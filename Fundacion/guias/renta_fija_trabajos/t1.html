@@ -7511,7 +7511,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=937416db">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2ec70a02">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7522,6 +7522,7 @@ Luiz Alberto Luzuriaga Izquierdo y Andrés Otárola</p>
 <p>Este notebook hace todo el cálculo del trabajo, en el mismo orden que el PDF y que el Excel
 <code>Trabajo1_Euribor_RentaFija.xlsx</code>. Cada bloque de código va precedido de una explicación y de la
 parte del Excel que hace lo mismo.</p>
+<p>El Excel es un libro autónomo: hace el mismo cálculo con fórmulas y no depende de este notebook. Cada bloque indica qué parte del Excel hace lo mismo, para poder comprobar uno con el otro.</p>
 <table>
 <thead>
 <tr>
@@ -7558,7 +7559,7 @@ parte del Excel que hace lo mismo.</p>
 </tr>
 <tr>
 <td>6</td>
-<td>Figuras del PDF y el propio Excel</td>
+<td>Figuras del PDF</td>
 <td>gráficos de cada hoja</td>
 </tr>
 </tbody>
@@ -7567,18 +7568,18 @@ parte del Excel que hace lo mismo.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19f311a9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5a0e4100">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Librer%C3%ADas">Librerías<a class="anchor-link" href="#Librer%C3%ADas">¶</a></h2><p><code>numpy</code> para los cálculos, <code>dateutil</code> para Pascua y para sumar meses a una fecha, <code>scipy</code> para
-suavizar la curva de la figura 3, <code>matplotlib</code> para los gráficos y <code>xlsxwriter</code> para escribir el Excel con fórmulas.</p>
+suavizar la curva de la figura 3, <code>matplotlib</code> para los gráficos.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=58bbe955">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=42b4f543">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7596,7 +7597,6 @@ suavizar la curva de la figura 3, <code>matplotlib</code> para los gráficos y <
 <span class="kn">from</span><span class="w"> </span><span class="nn">dateutil.easter</span><span class="w"> </span><span class="kn">import</span> <span class="n">easter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dateutil.relativedelta</span><span class="w"> </span><span class="kn">import</span> <span class="n">relativedelta</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.interpolate</span><span class="w"> </span><span class="kn">import</span> <span class="n">PchipInterpolator</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">xlsxwriter</span>
 
 <span class="n">OUT</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>          <span class="c1"># carpeta donde está este notebook</span>
 <span class="n">D</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">date</span>
@@ -7606,7 +7606,7 @@ suavizar la curva de la figura 3, <code>matplotlib</code> para los gráficos y <
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2bbf3289">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=da2b3f09">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7617,7 +7617,7 @@ suavizar la curva de la figura 3, <code>matplotlib</code> para los gráficos y <
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=38c65f4d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5bbb9c4c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7645,7 +7645,7 @@ suavizar la curva de la figura 3, <code>matplotlib</code> para los gráficos y <
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c7c26005">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=845bd90c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7658,7 +7658,7 @@ calendario TARGET (1 de enero, Viernes Santo, Lunes de Pascua, 1 de mayo, 25 y 2
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=55a7f236">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3c7e23b4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7692,7 +7692,7 @@ calendario TARGET (1 de enero, Viernes Santo, Lunes de Pascua, 1 de mayo, 25 y 2
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a879984">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=05518af9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7710,7 +7710,7 @@ f_{a;b} = \left(\frac{1+i_b\,n_b/360}{1+i_a\,n_a/360} - 1\right)\frac{360}{n_b-n
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=02e568c6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=85f91477">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7741,7 +7741,7 @@ f_{a;b} = \left(\frac{1+i_b\,n_b/360}{1+i_a\,n_a/360} - 1\right)\frac{360}{n_b-n
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d73bf5d8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=459b1ad9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7751,7 +7751,7 @@ f_{a;b} = \left(\frac{1+i_b\,n_b/360}{1+i_a\,n_a/360} - 1\right)\frac{360}{n_b-n
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e02dbec4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6355f047">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7945,7 +7945,7 @@ f_{a;b} = \left(\frac{1+i_b\,n_b/360}{1+i_a\,n_a/360} - 1\right)\frac{360}{n_b-n
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0f396b2b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=882d315f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7959,7 +7959,7 @@ sobreestima el tipo futuro (prima por plazo).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=625bced2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7d7655ad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7982,7 +7982,7 @@ sobreestima el tipo futuro (prima por plazo).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a746d54e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=80c30684">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8107,7 +8107,7 @@ sobreestima el tipo futuro (prima por plazo).</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cbd75030">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3141c96c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8117,7 +8117,7 @@ sobreestima el tipo futuro (prima por plazo).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1326b5ba">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c86c2805">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8154,7 +8154,7 @@ sobreestima el tipo futuro (prima por plazo).</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e084e747">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09fe140f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8164,7 +8164,7 @@ sobreestima el tipo futuro (prima por plazo).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=833012ab">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8879d1a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8187,7 +8187,7 @@ sobreestima el tipo futuro (prima por plazo).</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14e6280e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=55dae82d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8197,7 +8197,7 @@ sobreestima el tipo futuro (prima por plazo).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bdfb74ba">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9a0f0fbb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8230,7 +8230,7 @@ sobreestima el tipo futuro (prima por plazo).</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=43c3c036">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dcd1efaa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8240,7 +8240,7 @@ sobreestima el tipo futuro (prima por plazo).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f362bc72">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c261b9f1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8273,7 +8273,7 @@ sobreestima el tipo futuro (prima por plazo).</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9dcb3f1d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=707452a5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8285,7 +8285,7 @@ ni mínimos. <em>Excel:</em> gráfico de la hoja <em>ETTI c)</em>.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=34a71029">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f63880b9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8322,7 +8322,7 @@ ni mínimos. <em>Excel:</em> gráfico de la hoja <em>ETTI c)</em>.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3ef69249">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=85d74e03">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8332,7 +8332,7 @@ ni mínimos. <em>Excel:</em> gráfico de la hoja <em>ETTI c)</em>.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=04bf256d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6e3aaca4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8364,7 +8364,7 @@ ni mínimos. <em>Excel:</em> gráfico de la hoja <em>ETTI c)</em>.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cbbeaaba">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b92e493e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8376,7 +8376,7 @@ en que se calculó el forward que intentaba preverlo, así que la distancia vert
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c7550bbd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ea1a5aee">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8418,218 +8418,7 @@ en que se calculó el forward que intentaba preverlo, así que la distancia vert
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fd8e475f">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="El-Excel-con-f%C3%B3rmulas">El Excel con fórmulas<a class="anchor-link" href="#El-Excel-con-f%C3%B3rmulas">¶</a></h2><p>Se escribe el libro <code>Trabajo1_Euribor_RentaFija.xlsx</code>: en azul los datos y en negro las fórmulas, que repiten en Excel
-los pasos anteriores. Primero, los formatos de celda.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=24a19458">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">wb</span> <span class="o">=</span> <span class="n">xlsxwriter</span><span class="o">.</span><span class="n">Workbook</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"Trabajo1_Euribor_RentaFija.xlsx"</span><span class="p">))</span>
-<span class="n">cab</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_format</span><span class="p">({</span><span class="s2">"bold"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"bg_color"</span><span class="p">:</span> <span class="s2">"#DCE8F5"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"align"</span><span class="p">:</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"text_wrap"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
-<span class="n">f_fecha</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_format</span><span class="p">({</span><span class="s2">"num_format"</span><span class="p">:</span> <span class="s2">"dd/mm/yyyy"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
-<span class="n">f3</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_format</span><span class="p">({</span><span class="s2">"num_format"</span><span class="p">:</span> <span class="s2">"0.000"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
-<span class="n">f4</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_format</span><span class="p">({</span><span class="s2">"num_format"</span><span class="p">:</span> <span class="s2">"0.0000"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
-<span class="n">f0</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_format</span><span class="p">({</span><span class="s2">"num_format"</span><span class="p">:</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
-<span class="n">dato</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_format</span><span class="p">({</span><span class="s2">"num_format"</span><span class="p">:</span> <span class="s2">"0.000"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"font_color"</span><span class="p">:</span> <span class="s2">"#0000FF"</span><span class="p">})</span>
-<span class="n">dato_fecha</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_format</span><span class="p">({</span><span class="s2">"num_format"</span><span class="p">:</span> <span class="s2">"dd/mm/yyyy"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"font_color"</span><span class="p">:</span> <span class="s2">"#0000FF"</span><span class="p">})</span>
-<span class="n">fecha_excel</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">combine</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">time</span><span class="p">())</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46590f2b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Hoja <strong>Datos y calculos</strong>: pasos 1 a 4 (columnas A a U) y los gráficos de los apartados a) y b).</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6c25825d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">ws</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_worksheet</span><span class="p">(</span><span class="s2">"Datos y calculos"</span><span class="p">)</span>
-<span class="n">ws</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Trabajo 1 · Euríbor, forwards y ETTI (ACT/360, capitalización simple; compuesto equivalente (1+R)^(n/365)=1+i·n/360). Azul = dato; negro = fórmula."</span><span class="p">)</span>
-<span class="n">ws</span><span class="o">.</span><span class="n">write_row</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Fecha"</span><span class="p">,</span> <span class="s2">"Euríbor 1s (%)"</span><span class="p">,</span> <span class="s2">"Euríbor 3m (%)"</span><span class="p">,</span> <span class="s2">"Euríbor 6m (%)"</span><span class="p">,</span> <span class="s2">"Euríbor 12m (%)"</span><span class="p">,</span>
-                    <span class="s2">"Venc. 1s"</span><span class="p">,</span> <span class="s2">"Venc. 3m"</span><span class="p">,</span> <span class="s2">"Venc. 6m"</span><span class="p">,</span> <span class="s2">"Venc. 12m"</span><span class="p">,</span> <span class="s2">"n 1s"</span><span class="p">,</span> <span class="s2">"n 3m"</span><span class="p">,</span> <span class="s2">"n 6m"</span><span class="p">,</span> <span class="s2">"n 12m"</span><span class="p">,</span>
-                    <span class="s2">"R 1s (%)"</span><span class="p">,</span> <span class="s2">"R 3m (%)"</span><span class="p">,</span> <span class="s2">"R 6m (%)"</span><span class="p">,</span> <span class="s2">"R 12m (%)"</span><span class="p">,</span>
-                    <span class="s2">"F3/12;6/12 comp. (%)"</span><span class="p">,</span> <span class="s2">"F6/12;12/12 comp. (%)"</span><span class="p">,</span> <span class="s2">"F3/12;6/12 simple (%)"</span><span class="p">,</span> <span class="s2">"F6/12;12/12 simple (%)"</span><span class="p">],</span> <span class="n">cab</span><span class="p">)</span>
-<span class="n">ws</span><span class="o">.</span><span class="n">set_row</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">42</span><span class="p">)</span>
-<span class="n">ws</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">11</span><span class="p">);</span> <span class="n">ws</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span> <span class="n">ws</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">11</span><span class="p">);</span> <span class="n">ws</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">);</span> <span class="n">ws</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">filas</span><span class="p">):</span>
-    <span class="n">fila</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">+</span> <span class="n">k</span><span class="p">;</span> <span class="n">e</span> <span class="o">=</span> <span class="n">fila</span> <span class="o">+</span> <span class="mi">1</span>                                   <span class="c1"># e = número de fila en Excel</span>
-    <span class="n">ws</span><span class="o">.</span><span class="n">write_datetime</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">fecha_excel</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">"fecha"</span><span class="p">]),</span> <span class="n">dato_fecha</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
-        <span class="n">ws</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="n">euribor</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">dato</span><span class="p">)</span>                                   <span class="c1"># B:E Euríbor</span>
-        <span class="n">ws</span><span class="o">.</span><span class="n">write_datetime</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">5</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="n">fecha_excel</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">"venc"</span><span class="p">][</span><span class="n">j</span><span class="p">]),</span> <span class="n">dato_fecha</span><span class="p">)</span>              <span class="c1"># F:I vencimientos</span>
-        <span class="n">ws</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">9</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=</span><span class="si">{</span><span class="nb">chr</span><span class="p">(</span><span class="mi">70</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="si">}{</span><span class="n">e</span><span class="si">}</span><span class="s2">-$A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">f0</span><span class="p">,</span> <span class="n">f</span><span class="p">[</span><span class="s2">"n"</span><span class="p">][</span><span class="n">j</span><span class="p">])</span>            <span class="c1"># J:M días n</span>
-        <span class="n">i_col</span><span class="p">,</span> <span class="n">n_col</span> <span class="o">=</span> <span class="nb">chr</span><span class="p">(</span><span class="mi">66</span> <span class="o">+</span> <span class="n">j</span><span class="p">),</span> <span class="nb">chr</span><span class="p">(</span><span class="mi">74</span> <span class="o">+</span> <span class="n">j</span><span class="p">)</span>
-        <span class="n">ws</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">13</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=((1+</span><span class="si">{</span><span class="n">i_col</span><span class="si">}{</span><span class="n">e</span><span class="si">}</span><span class="s2">/100*</span><span class="si">{</span><span class="n">n_col</span><span class="si">}{</span><span class="n">e</span><span class="si">}</span><span class="s2">/360)^(365/</span><span class="si">{</span><span class="n">n_col</span><span class="si">}{</span><span class="n">e</span><span class="si">}</span><span class="s2">)-1)*100"</span><span class="p">,</span> <span class="n">f4</span><span class="p">,</span> <span class="n">f</span><span class="p">[</span><span class="s2">"R"</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>  <span class="c1"># N:Q R</span>
-    <span class="c1"># R:S forward compuesto (fórmula (7) del Tema 2) a partir de R (O = 3m, P = 6m, Q = 12m) y n (K, L, M)</span>
-    <span class="n">ws</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=((((1+P</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/100)^(L</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/365))/((1+O</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/100)^(K</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/365)))^(365/(L</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-K</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">))-1)*100"</span><span class="p">,</span> <span class="n">f4</span><span class="p">,</span> <span class="n">f</span><span class="p">[</span><span class="s2">"f36c"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
-    <span class="n">ws</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=((((1+Q</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/100)^(M</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/365))/((1+P</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/100)^(L</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/365)))^(365/(M</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-L</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">))-1)*100"</span><span class="p">,</span> <span class="n">f4</span><span class="p">,</span> <span class="n">f</span><span class="p">[</span><span class="s2">"f612c"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
-    <span class="c1"># T:U forward simple ACT/360 a partir del Euríbor (C = 3m, D = 6m, E = 12m)</span>
-    <span class="n">ws</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=(((1+D</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/100*L</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/360)/(1+C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/100*K</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/360))-1)*360/(L</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-K</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)*100"</span><span class="p">,</span> <span class="n">f4</span><span class="p">,</span> <span class="n">f</span><span class="p">[</span><span class="s2">"f36s"</span><span class="p">])</span>
-    <span class="n">ws</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=(((1+E</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/100*M</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/360)/(1+D</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/100*L</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/360))-1)*360/(M</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-L</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)*100"</span><span class="p">,</span> <span class="n">f4</span><span class="p">,</span> <span class="n">f</span><span class="p">[</span><span class="s2">"f612s"</span><span class="p">])</span>
-
-<span class="n">graf</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_chart</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"line"</span><span class="p">})</span>                         <span class="c1"># Figura 1</span>
-<span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">plazo</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">PLAZOS</span><span class="p">):</span>
-    <span class="n">graf</span><span class="o">.</span><span class="n">add_series</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Euríbor </span><span class="si">{</span><span class="n">plazo</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"categories"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Datos y calculos"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
-                     <span class="s2">"values"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Datos y calculos"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">j</span><span class="p">],</span> <span class="s2">"marker"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"circle"</span><span class="p">}})</span>
-<span class="n">graf</span><span class="o">.</span><span class="n">set_title</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"a) Evolución del Euríbor"</span><span class="p">});</span> <span class="n">graf</span><span class="o">.</span><span class="n">set_y_axis</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"%"</span><span class="p">})</span>
-<span class="n">graf</span><span class="o">.</span><span class="n">set_x_axis</span><span class="p">({</span><span class="s2">"date_axis"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"num_format"</span><span class="p">:</span> <span class="s2">"dd/mm/yy"</span><span class="p">});</span> <span class="n">graf</span><span class="o">.</span><span class="n">set_size</span><span class="p">({</span><span class="s2">"width"</span><span class="p">:</span> <span class="mi">720</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mi">340</span><span class="p">})</span>
-<span class="n">ws</span><span class="o">.</span><span class="n">insert_chart</span><span class="p">(</span><span class="s2">"A16"</span><span class="p">,</span> <span class="n">graf</span><span class="p">)</span>
-
-<span class="n">graf</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_chart</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"line"</span><span class="p">})</span>                         <span class="c1"># Figura 2</span>
-<span class="n">graf</span><span class="o">.</span><span class="n">add_series</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"F3/12;6/12"</span><span class="p">,</span> <span class="s2">"categories"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Datos y calculos"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"values"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Datos y calculos"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">17</span><span class="p">],</span> <span class="s2">"marker"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"circle"</span><span class="p">}})</span>
-<span class="n">graf</span><span class="o">.</span><span class="n">add_series</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"F6/12;12/12"</span><span class="p">,</span> <span class="s2">"categories"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Datos y calculos"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"values"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Datos y calculos"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">18</span><span class="p">],</span> <span class="s2">"marker"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"square"</span><span class="p">}})</span>
-<span class="n">graf</span><span class="o">.</span><span class="n">set_title</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"b) Tipos forward (compuesto equivalente)"</span><span class="p">});</span> <span class="n">graf</span><span class="o">.</span><span class="n">set_y_axis</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"%"</span><span class="p">});</span> <span class="n">graf</span><span class="o">.</span><span class="n">set_size</span><span class="p">({</span><span class="s2">"width"</span><span class="p">:</span> <span class="mi">720</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mi">340</span><span class="p">})</span>
-<span class="n">ws</span><span class="o">.</span><span class="n">insert_chart</span><span class="p">(</span><span class="s2">"L16"</span><span class="p">,</span> <span class="n">graf</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[16]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>0</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ce2a4830">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Hoja <strong>ETTI c)</strong>: plazo en meses y tipo compuesto de las tres fechas, con su gráfico.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=56420b3e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">we</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_worksheet</span><span class="p">(</span><span class="s2">"ETTI c)"</span><span class="p">)</span>
-<span class="n">we</span><span class="o">.</span><span class="n">write_row</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Plazo (meses)"</span><span class="p">,</span> <span class="s2">"ETTI 01/10/2024 (%)"</span><span class="p">,</span> <span class="s2">"ETTI 01/10/2025 (%)"</span><span class="p">,</span> <span class="s2">"ETTI 01/10/2026 (%)"</span><span class="p">],</span> <span class="n">cab</span><span class="p">)</span>
-<span class="n">we</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
-    <span class="n">we</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"='Datos y calculos'!</span><span class="si">{</span><span class="nb">chr</span><span class="p">(</span><span class="mi">74</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="si">}</span><span class="s2">4/365*12"</span><span class="p">,</span> <span class="n">f3</span><span class="p">,</span> <span class="n">filas</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"n"</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">/</span> <span class="mi">365</span> <span class="o">*</span> <span class="mi">12</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">col</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">)):</span>
-    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
-        <span class="n">we</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">col</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"='Datos y calculos'!</span><span class="si">{</span><span class="nb">chr</span><span class="p">(</span><span class="mi">78</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="si">}{</span><span class="mi">4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">f4</span><span class="p">,</span> <span class="n">filas</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">"R"</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
-<span class="n">we</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Nota: el eje de plazos usa los días de la 1.ª fila (01/10/2024); los plazos de las otras fechas difieren en pocos días."</span><span class="p">)</span>
-<span class="n">graf</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_chart</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"scatter"</span><span class="p">,</span> <span class="s2">"subtype"</span><span class="p">:</span> <span class="s2">"smooth_with_markers"</span><span class="p">})</span>
-<span class="k">for</span> <span class="n">col</span><span class="p">,</span> <span class="n">nombre</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"01/10/2024"</span><span class="p">,</span> <span class="s2">"01/10/2025"</span><span class="p">,</span> <span class="s2">"01/10/2026"</span><span class="p">]):</span>
-    <span class="n">graf</span><span class="o">.</span><span class="n">add_series</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">nombre</span><span class="p">,</span> <span class="s2">"categories"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ETTI c)"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"values"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ETTI c)"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">col</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">col</span><span class="p">]})</span>
-<span class="n">graf</span><span class="o">.</span><span class="n">set_title</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"c) ETTI del Euríbor"</span><span class="p">});</span> <span class="n">graf</span><span class="o">.</span><span class="n">set_x_axis</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"meses"</span><span class="p">});</span> <span class="n">graf</span><span class="o">.</span><span class="n">set_y_axis</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"%"</span><span class="p">})</span>
-<span class="n">graf</span><span class="o">.</span><span class="n">set_size</span><span class="p">({</span><span class="s2">"width"</span><span class="p">:</span> <span class="mi">640</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mi">340</span><span class="p">});</span> <span class="n">we</span><span class="o">.</span><span class="n">insert_chart</span><span class="p">(</span><span class="s2">"F2"</span><span class="p">,</span> <span class="n">graf</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[17]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>0</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=21adf26b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Hoja <strong>Contraste d)</strong>: paso 5, con la media de las diferencias, cuántas son positivas y los dos gráficos.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b3b99b61">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">wc</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_worksheet</span><span class="p">(</span><span class="s2">"Contraste d)"</span><span class="p">)</span>
-<span class="n">wc</span><span class="o">.</span><span class="n">write_row</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Fecha t"</span><span class="p">,</span> <span class="s2">"F3/12;6/12 simple (%)"</span><span class="p">,</span> <span class="s2">"Euríbor 3m en t+3m (%)"</span><span class="p">,</span> <span class="s2">"Diferencia (prima ex post)"</span><span class="p">,</span>
-                    <span class="s2">"F6/12;12/12 simple (%)"</span><span class="p">,</span> <span class="s2">"Euríbor 6m en t+6m (%)"</span><span class="p">,</span> <span class="s2">"Diferencia (prima ex post)"</span><span class="p">],</span> <span class="n">cab</span><span class="p">)</span>
-<span class="n">wc</span><span class="o">.</span><span class="n">set_row</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">32</span><span class="p">);</span> <span class="n">wc</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">17</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">contraste</span><span class="p">):</span>
-    <span class="n">fila</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">k</span><span class="p">;</span> <span class="n">e</span> <span class="o">=</span> <span class="n">fila</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span> <span class="n">origen</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">+</span> <span class="n">k</span>                    <span class="c1"># origen = fila en «Datos y calculos»</span>
-    <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"='Datos y calculos'!A</span><span class="si">{</span><span class="n">origen</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">f_fecha</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"='Datos y calculos'!T</span><span class="si">{</span><span class="n">origen</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">f4</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"f36s"</span><span class="p">])</span>
-    <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"real3"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>                                     <span class="c1"># Euríbor 3 m de la fila siguiente</span>
-        <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"='Datos y calculos'!C</span><span class="si">{</span><span class="n">origen</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">f3</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"real3"</span><span class="p">])</span>
-        <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">f4</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"f36s"</span><span class="p">]</span> <span class="o">-</span> <span class="n">c</span><span class="p">[</span><span class="s2">"real3"</span><span class="p">])</span>
-    <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"='Datos y calculos'!U</span><span class="si">{</span><span class="n">origen</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">f4</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"f612s"</span><span class="p">])</span>
-    <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"real6"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>                                     <span class="c1"># Euríbor 6 m dos filas después</span>
-        <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"='Datos y calculos'!D</span><span class="si">{</span><span class="n">origen</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">f3</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"real6"</span><span class="p">])</span>
-        <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=E</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-F</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">f4</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"f612s"</span><span class="p">]</span> <span class="o">-</span> <span class="n">c</span><span class="p">[</span><span class="s2">"real6"</span><span class="p">])</span>
-<span class="n">wc</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Media"</span><span class="p">)</span>
-<span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"=AVERAGE(D2:D9)"</span><span class="p">,</span> <span class="n">f4</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">"prima3_media"</span><span class="p">]);</span> <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s2">"=AVERAGE(G2:G8)"</span><span class="p">,</span> <span class="n">f4</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">"prima6_media"</span><span class="p">])</span>
-<span class="n">wc</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Nº diferencias &gt; 0"</span><span class="p">)</span>
-<span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'=COUNTIF(D2:D9,"&gt;0")'</span><span class="p">,</span> <span class="n">f0</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">"prima3_pos"</span><span class="p">]);</span> <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">'=COUNTIF(G2:G8,"&gt;0")'</span><span class="p">,</span> <span class="n">f0</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">"prima6_pos"</span><span class="p">])</span>
-<span class="k">for</span> <span class="n">col_f</span><span class="p">,</span> <span class="n">col_r</span><span class="p">,</span> <span class="n">nombre_f</span><span class="p">,</span> <span class="n">nombre_r</span><span class="p">,</span> <span class="n">ancla</span><span class="p">,</span> <span class="n">titulo</span> <span class="ow">in</span> <span class="p">(</span>
-        <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"Forward F3/12;6/12"</span><span class="p">,</span> <span class="s2">"Euríbor 3m observado tres meses después"</span><span class="p">,</span> <span class="s2">"I2"</span><span class="p">,</span> <span class="s2">"d) Forward a tres meses frente al Euríbor observado"</span><span class="p">),</span>
-        <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"Forward F6/12;12/12"</span><span class="p">,</span> <span class="s2">"Euríbor 6m observado seis meses después"</span><span class="p">,</span> <span class="s2">"I20"</span><span class="p">,</span> <span class="s2">"d) Forward a seis meses frente al Euríbor observado"</span><span class="p">)):</span>
-    <span class="n">graf</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_chart</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"line"</span><span class="p">})</span>
-    <span class="n">graf</span><span class="o">.</span><span class="n">add_series</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">nombre_f</span><span class="p">,</span> <span class="s2">"categories"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Contraste d)"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"values"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Contraste d)"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">col_f</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="n">col_f</span><span class="p">],</span> <span class="s2">"marker"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"circle"</span><span class="p">}})</span>
-    <span class="n">graf</span><span class="o">.</span><span class="n">add_series</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">nombre_r</span><span class="p">,</span> <span class="s2">"categories"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Contraste d)"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"values"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Contraste d)"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">col_r</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="n">col_r</span><span class="p">],</span>
-                     <span class="s2">"marker"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"circle"</span><span class="p">},</span> <span class="s2">"line"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"dash_type"</span><span class="p">:</span> <span class="s2">"dash"</span><span class="p">}})</span>
-    <span class="n">graf</span><span class="o">.</span><span class="n">set_title</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">titulo</span><span class="p">});</span> <span class="n">graf</span><span class="o">.</span><span class="n">set_y_axis</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"%"</span><span class="p">})</span>
-    <span class="n">graf</span><span class="o">.</span><span class="n">set_x_axis</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"fecha en que se calcula el forward"</span><span class="p">,</span> <span class="s2">"num_format"</span><span class="p">:</span> <span class="s2">"dd/mm/yy"</span><span class="p">})</span>
-    <span class="n">graf</span><span class="o">.</span><span class="n">set_size</span><span class="p">({</span><span class="s2">"width"</span><span class="p">:</span> <span class="mi">640</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mi">330</span><span class="p">});</span> <span class="n">wc</span><span class="o">.</span><span class="n">insert_chart</span><span class="p">(</span><span class="n">ancla</span><span class="p">,</span> <span class="n">graf</span><span class="p">)</span>
-<span class="n">wb</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cece221b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c9611ae4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8639,12 +8428,12 @@ los pasos anteriores. Primero, los formatos de celda.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b78a58ac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0660a317">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Forward a 3 meses por encima del observado: </span><span class="si">{</span><span class="n">res</span><span class="p">[</span><span class="s1">'prima3_pos'</span><span class="p">]</span><span class="si">}</span><span class="s2"> de </span><span class="si">{</span><span class="n">res</span><span class="p">[</span><span class="s1">'prima3_n'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (media </span><span class="si">{</span><span class="n">res</span><span class="p">[</span><span class="s1">'prima3_media'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> pp)"</span><span class="p">)</span>

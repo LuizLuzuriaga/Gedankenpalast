@@ -7511,7 +7511,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8c920af8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a8ab6ecc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7521,7 +7521,8 @@ a.anchor-link {
 Luiz Alberto Luzuriaga Izquierdo y Andrés Otárola</p>
 <p>Datos: cotizaciones de bonos y obligaciones del Estado del 11/09/2026 (fecha valor 14/09/2026).
 Este notebook hace todo el trabajo en un único archivo: lectura de datos, ajuste de los dos modelos, valoración de la
-Obligación 4 % 10/2064, figuras del PDF y el Excel <code>Trabajo2_ETTI_RentaFija.xlsx</code>.</p>
+Obligación 4 % 10/2064 y figuras del PDF.</p>
+<p>El Excel es un libro autónomo: hace el mismo cálculo con fórmulas y no depende de este notebook. Cada bloque indica qué parte del Excel hace lo mismo, para poder comprobar uno con el otro.</p>
 <table>
 <thead>
 <tr>
@@ -7568,7 +7569,7 @@ Obligación 4 % 10/2064, figuras del PDF y el Excel <code>Trabajo2_ETTI_RentaFij
 </tr>
 <tr>
 <td>8</td>
-<td>Resultados, figuras y Excel</td>
+<td>Resultados y figuras</td>
 <td>—</td>
 </tr>
 </tbody>
@@ -7577,7 +7578,7 @@ Obligación 4 % 10/2064, figuras del PDF y el Excel <code>Trabajo2_ETTI_RentaFij
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad1565e9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dfadac3e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7587,7 +7588,7 @@ Obligación 4 % 10/2064, figuras del PDF y el Excel <code>Trabajo2_ETTI_RentaFij
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d85e8f1f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=dcdcaa74">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7605,7 +7606,6 @@ Obligación 4 % 10/2064, figuras del PDF y el Excel <code>Trabajo2_ETTI_RentaFij
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">openpyxl</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">xlsxwriter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">brentq</span><span class="p">,</span> <span class="n">least_squares</span>
 
 <span class="n">OUT</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>          <span class="c1"># carpeta donde está este notebook</span>
@@ -7615,7 +7615,7 @@ Obligación 4 % 10/2064, figuras del PDF y el Excel <code>Trabajo2_ETTI_RentaFij
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79e3f6a9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d9e1f989">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7627,7 +7627,7 @@ El boletín da solo el mes y el año de vencimiento; el día se toma del calenda
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e83c6c5a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f0580246">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7647,7 +7647,7 @@ El boletín da solo el mes y el año de vencimiento; el día se toma del calenda
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=78d4943b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7cf4209f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7658,7 +7658,7 @@ así que queda fuera del ajuste y se valora al final (paso 7). <strong>Excel:</s
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2d6b9b0d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c4d255b2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7693,7 +7693,7 @@ así que queda fuera del ajuste y se valora al final (paso 7). <strong>Excel:</s
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=973967e2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=304067a6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7707,7 +7707,7 @@ flujo en años es la fracción hasta el próximo cupón más $k$ (convención AC
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=31238424">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6ac5d3c5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7749,7 +7749,7 @@ flujo en años es la fracción hasta el próximo cupón más $k$ (convención AC
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1ebc3027">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2824a596">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7761,7 +7761,7 @@ flujo en años es la fracción hasta el próximo cupón más $k$ (convención AC
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b6abc23d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=33de74c0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7789,7 +7789,7 @@ flujo en años es la fracción hasta el próximo cupón más $k$ (convención AC
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8682fcef">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5d2cd8f8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7800,7 +7800,7 @@ flujo en años es la fracción hasta el próximo cupón más $k$ (convención AC
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=305b130c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=07c62e0d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7826,7 +7826,7 @@ flujo en años es la fracción hasta el próximo cupón más $k$ (convención AC
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=800f62f6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5a5c7b42">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7840,7 +7840,7 @@ flujo en años es la fracción hasta el próximo cupón más $k$ (convención AC
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5eafabee">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fd2ffb53">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7873,7 +7873,7 @@ flujo en años es la fracción hasta el próximo cupón más $k$ (convención AC
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3c84fb28">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5443bc38">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7887,7 +7887,7 @@ flujo en años es la fracción hasta el próximo cupón más $k$ (convención AC
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8c6bf59c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=89baf468">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7939,7 +7939,7 @@ flujo en años es la fracción hasta el próximo cupón más $k$ (convención AC
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=96abfdc3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=60306de1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7949,7 +7949,7 @@ flujo en años es la fracción hasta el próximo cupón más $k$ (convención AC
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cc80c409">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=de44ad51">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7967,7 +7967,7 @@ flujo en años es la fracción hasta el próximo cupón más $k$ (convención AC
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e362cb53">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3b5ab5eb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8125,7 +8125,7 @@ flujo en años es la fracción hasta el próximo cupón más $k$ (convención AC
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=043ce020">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e26e1ca8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8139,7 +8139,7 @@ para no quedarse en un mínimo local, y se queda el mejor.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ae8dd682">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e082d4e6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8177,7 +8177,7 @@ para no quedarse en un mínimo local, y se queda el mejor.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f8a6660d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ada6239b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8210,7 +8210,7 @@ Name: Svensson, dtype: float64</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4f1434eb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=21648abf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8222,7 +8222,7 @@ a 1, 5, 10 y 30 años. <strong>Excel:</strong> hoja <em>Funcion_objetivo</em>.</
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b8b72faf">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f2095c2d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8254,7 +8254,7 @@ a 1, 5, 10 y 30 años. <strong>Excel:</strong> hoja <em>Funcion_objetivo</em>.</
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5820c35b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9f8170f0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8343,7 +8343,7 @@ a 1, 5, 10 y 30 años. <strong>Excel:</strong> hoja <em>Funcion_objetivo</em>.</
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fa988f18">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cd2e8d30">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8353,7 +8353,7 @@ a 1, 5, 10 y 30 años. <strong>Excel:</strong> hoja <em>Funcion_objetivo</em>.</
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2434ce65">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=84f2130e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8373,7 +8373,7 @@ a 1, 5, 10 y 30 años. <strong>Excel:</strong> hoja <em>Funcion_objetivo</em>.</
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=774c0d10">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3ed18c6c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8383,7 +8383,7 @@ a 1, 5, 10 y 30 años. <strong>Excel:</strong> hoja <em>Funcion_objetivo</em>.</
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a82957df">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=df73bf14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8404,7 +8404,7 @@ a 1, 5, 10 y 30 años. <strong>Excel:</strong> hoja <em>Funcion_objetivo</em>.</
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6d1f1b0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4246b613">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8415,7 +8415,7 @@ que penaliza el número de parámetros.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2eb0dec8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6a9fed2d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8444,7 +8444,7 @@ que penaliza el número de parámetros.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=786bbabf">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4078f06b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8536,7 +8536,7 @@ que penaliza el número de parámetros.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ea78fc32">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=03ca0866">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8547,7 +8547,7 @@ que penaliza el número de parámetros.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e2de0fef">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=41cddde2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8576,7 +8576,7 @@ que penaliza el número de parámetros.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6c4ebb5c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=18d14275">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8750,7 +8750,7 @@ que penaliza el número de parámetros.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7f589237">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0b9d1955">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8761,7 +8761,7 @@ de marzo (día 31). <strong>Excel:</strong> <em>Bonos</em> Q frente a U–V.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1685d5bd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1568fc24">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8780,7 +8780,7 @@ de marzo (día 31). <strong>Excel:</strong> <em>Bonos</em> Q frente a U–V.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d29d2df0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46d5b193">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8792,7 +8792,7 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8926cc5f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=abf46674">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8824,7 +8824,7 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0cbe3200">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7bf208be">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8906,17 +8906,17 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3d57011c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca9cb364">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="8.-Resultados,-figuras-y-Excel">8. Resultados, figuras y Excel<a class="anchor-link" href="#8.-Resultados,-figuras-y-Excel">¶</a></h2><p>Todas las cifras se guardan en <code>t2_resultados.json</code>, de donde salen las tablas del PDF.</p>
+<h2 id="8.-Resultados-y-figuras">8. Resultados y figuras<a class="anchor-link" href="#8.-Resultados-y-figuras">¶</a></h2><p>Todas las cifras se guardan en <code>t2_resultados.json</code>, de donde salen las tablas del PDF.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b0a2565f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c010333f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8958,7 +8958,7 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=74d18900">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6cc56b47">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8968,7 +8968,7 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=45e1f0e8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e77ec76b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8992,7 +8992,7 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=753ad881">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=82b197df">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9002,7 +9002,7 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4adab54c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a0691b27">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9034,7 +9034,7 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c2303cf8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d9d2463d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9044,7 +9044,7 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ea2e99d0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1a9f566c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9078,7 +9078,7 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=78d09f32">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b7367067">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9088,7 +9088,7 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e0b44735">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ca9a9c4b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9119,7 +9119,7 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=91416571">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=34aed77f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9129,7 +9129,7 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=62d6682d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26780086">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9161,7 +9161,7 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f985518f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1278fd3a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9188,515 +9188,6 @@ cotizadas más próximas (10/2054, 10/2056 y 10/2071). <strong>Excel:</strong> h
 <pre>Svensson: [ 0.0493  -0.02321 -0.0175  -0.04233  3.04729  0.46029] coste 0.01536923
 RMSE en TIR (pb): Svensson 3.91 | splines 2.8
 Obligacion 2064 (Svensson): precio limpio 90.183 TIR 4.546 %
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20f87fc2">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="El-Excel-con-f%C3%B3rmulas">El Excel con fórmulas<a class="anchor-link" href="#El-Excel-con-f%C3%B3rmulas">¶</a></h3><p>Se escribe <code>Trabajo2_ETTI_RentaFija.xlsx</code>: en azul datos y parámetros, en negro fórmulas. Cada hoja repite un paso de arriba
-con fórmulas vivas, así que si se cambian los parámetros en <em>Parametros</em> todo se recalcula. Primero se cargan los resultados y los formatos.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=171afa8b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">res</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"t2_resultados.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">psv</span> <span class="o">=</span> <span class="p">[</span><span class="n">res</span><span class="p">[</span><span class="s2">"sv"</span><span class="p">][</span><span class="s2">"params"</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"beta0"</span><span class="p">,</span> <span class="s2">"beta1"</span><span class="p">,</span> <span class="s2">"beta2"</span><span class="p">,</span> <span class="s2">"beta3"</span><span class="p">,</span> <span class="s2">"kappa1"</span><span class="p">,</span> <span class="s2">"kappa2"</span><span class="p">]]</span>
-<span class="n">beta</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="s2">"sp"</span><span class="p">][</span><span class="s2">"beta"</span><span class="p">];</span> <span class="n">NUD</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="s2">"sp"</span><span class="p">][</span><span class="s2">"nudos"</span><span class="p">]</span>
-<span class="n">Pm_sv</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">b</span><span class="p">[</span><span class="s2">"P_sv"</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">"bonos"</span><span class="p">])}</span>
-<span class="n">dtm</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">combine</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">time</span><span class="p">())</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2c8864e5">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [32]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">wb</span> <span class="o">=</span> <span class="n">xlsxwriter</span><span class="o">.</span><span class="n">Workbook</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"Trabajo2_ETTI_RentaFija.xlsx"</span><span class="p">))</span>
-<span class="n">hd</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_format</span><span class="p">({</span><span class="s2">"bold"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"bg_color"</span><span class="p">:</span> <span class="s2">"#DCE8F5"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"align"</span><span class="p">:</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"valign"</span><span class="p">:</span> <span class="s2">"vcenter"</span><span class="p">,</span> <span class="s2">"text_wrap"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
-<span class="n">F</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">nf</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">:</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_format</span><span class="p">({</span><span class="s2">"num_format"</span><span class="p">:</span> <span class="n">nf</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">})</span>
-<span class="n">dat</span><span class="p">,</span> <span class="n">n0</span><span class="p">,</span> <span class="n">n3</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="n">n6</span> <span class="o">=</span> <span class="n">F</span><span class="p">(</span><span class="s2">"dd/mm/yyyy"</span><span class="p">),</span> <span class="n">F</span><span class="p">(</span><span class="s2">"0"</span><span class="p">),</span> <span class="n">F</span><span class="p">(</span><span class="s2">"0.000"</span><span class="p">),</span> <span class="n">F</span><span class="p">(</span><span class="s2">"0.0000"</span><span class="p">),</span> <span class="n">F</span><span class="p">(</span><span class="s2">"0.000000"</span><span class="p">)</span>
-<span class="n">indat</span><span class="p">,</span> <span class="n">in3</span><span class="p">,</span> <span class="n">in6</span><span class="p">,</span> <span class="n">in4</span> <span class="o">=</span> <span class="n">F</span><span class="p">(</span><span class="s2">"dd/mm/yyyy"</span><span class="p">,</span> <span class="n">font_color</span><span class="o">=</span><span class="s2">"#0000FF"</span><span class="p">),</span> <span class="n">F</span><span class="p">(</span><span class="s2">"0.000"</span><span class="p">,</span> <span class="n">font_color</span><span class="o">=</span><span class="s2">"#0000FF"</span><span class="p">),</span> <span class="n">F</span><span class="p">(</span><span class="s2">"0.000000"</span><span class="p">,</span> <span class="n">font_color</span><span class="o">=</span><span class="s2">"#0000FF"</span><span class="p">),</span> <span class="n">F</span><span class="p">(</span><span class="s2">"0.0000"</span><span class="p">,</span> <span class="n">font_color</span><span class="o">=</span><span class="s2">"#0000FF"</span><span class="p">)</span>
-<span class="n">txt</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_format</span><span class="p">({</span><span class="s2">"border"</span><span class="p">:</span> <span class="mi">1</span><span class="p">});</span> <span class="n">intxt</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_format</span><span class="p">({</span><span class="s2">"border"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"font_color"</span><span class="p">:</span> <span class="s2">"#0000FF"</span><span class="p">})</span>
-<span class="n">key</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_format</span><span class="p">({</span><span class="s2">"bold"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"bg_color"</span><span class="p">:</span> <span class="s2">"#F6EAD8"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"num_format"</span><span class="p">:</span> <span class="s2">"0.000000"</span><span class="p">})</span>
-<span class="n">nota</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_format</span><span class="p">({</span><span class="s2">"italic"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"font_color"</span><span class="p">:</span> <span class="s2">"#57667A"</span><span class="p">})</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a974a764">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Hoja <strong>Parametros</strong>: fechas, parámetros de Svensson y objetivo para Solver, nudos y coeficientes de la spline.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eefda967">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">wp</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_worksheet</span><span class="p">(</span><span class="s2">"Parametros"</span><span class="p">)</span>
-<span class="n">wp</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">38</span><span class="p">);</span> <span class="n">wp</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
-<span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Trabajo 2 · ETTI cupón cero · cotizaciones 11/09/2026 (azul = dato / parámetro; negro = fórmula)"</span><span class="p">)</span>
-<span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Fecha de contratación"</span><span class="p">);</span> <span class="n">wp</span><span class="o">.</span><span class="n">write_datetime</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">indat</span><span class="p">)</span>
-<span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Fecha valor (liquidación)"</span><span class="p">);</span> <span class="n">wp</span><span class="o">.</span><span class="n">write_datetime</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtm</span><span class="p">(</span><span class="n">LIQ</span><span class="p">),</span> <span class="n">indat</span><span class="p">)</span>
-<span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Modelo de Svensson (cap. continua)"</span><span class="p">,</span> <span class="n">hd</span><span class="p">);</span> <span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"Parámetro"</span><span class="p">,</span> <span class="n">hd</span><span class="p">);</span> <span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"Valor inicial enunciado"</span><span class="p">,</span> <span class="n">hd</span><span class="p">)</span>
-<span class="n">nom</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"β0"</span><span class="p">,</span> <span class="s2">"β1"</span><span class="p">,</span> <span class="s2">"β2"</span><span class="p">,</span> <span class="s2">"β3"</span><span class="p">,</span> <span class="s2">"κ1"</span><span class="p">,</span> <span class="s2">"κ2"</span><span class="p">];</span> <span class="n">ini</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.025</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.04</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]</span>
-<span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
-    <span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">6</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">nom</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">txt</span><span class="p">);</span> <span class="n">wp</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="mi">6</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">psv</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">in6</span><span class="p">);</span> <span class="n">wp</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="mi">6</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">ini</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">in4</span><span class="p">)</span>
-<span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Función objetivo Svensson = Σ (error de precio / duración)²"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
-<span class="n">wp</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"=SUMSQ(Bonos!Z6:Z62)"</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">"sv"</span><span class="p">][</span><span class="s2">"metr"</span><span class="p">][</span><span class="s2">"sse_pond"</span><span class="p">])</span>
-<span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Solver: minimizar B14 cambiando B7:B12 (cotas: κ&gt;0,05; |β|≤0,1; método GRG no lineal; probar varios arranques)."</span><span class="p">,</span> <span class="n">nota</span><span class="p">)</span>
-<span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Splines cúbicas sobre D(0,T) = 1 + a1·T + a2·T² + a3·T³ + Σ b_p·(T−ξ_p)³₊"</span><span class="p">,</span> <span class="n">hd</span><span class="p">)</span>
-<span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Nudos internos ξ (años)"</span><span class="p">,</span> <span class="n">txt</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">NUD</span><span class="p">):</span> <span class="n">wp</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">in3</span><span class="p">)</span>
-<span class="n">lab</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"a1"</span><span class="p">,</span> <span class="s2">"a2"</span><span class="p">,</span> <span class="s2">"a3"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"b</span><span class="si">{</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">NUD</span><span class="p">))]</span>
-<span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">):</span>
-    <span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">19</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">lab</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">txt</span><span class="p">)</span>
-    <span class="n">wp</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="mi">19</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=INDEX(Splines!$K$6:$Q$6,1,</span><span class="si">{</span><span class="mi">7</span><span class="o">-</span><span class="n">j</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">beta</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>     <span class="c1"># LINEST devuelve los coeficientes en orden inverso</span>
-<span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">27</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Función objetivo splines = Σ (error de precio / duración)²"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
-<span class="n">wp</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="mi">27</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"=SUMSQ(Bonos!AE6:AE62)"</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">"sp"</span><span class="p">][</span><span class="s2">"metr"</span><span class="p">][</span><span class="s2">"sse_pond"</span><span class="p">])</span>
-<span class="n">wp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">29</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Pesos: w = 1/D (D = duración de Macaulay con la TIR de mercado). Plazos: t = fracción del primer periodo + k."</span><span class="p">,</span> <span class="n">nota</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[33]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>0</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8782b094">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Hoja <strong>Bonos</strong>: paso 1 (columnas A a V) y precios, errores y TIR de los dos modelos (W a AG).</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f505cb29">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [34]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">wbn</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_worksheet</span><span class="p">(</span><span class="s2">"Bonos"</span><span class="p">)</span>
-<span class="n">heads</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Nº"</span><span class="p">,</span> <span class="s2">"Título"</span><span class="p">,</span> <span class="s2">"ISIN"</span><span class="p">,</span> <span class="s2">"Cupón %"</span><span class="p">,</span> <span class="s2">"Vencimiento"</span><span class="p">,</span> <span class="s2">"Precio compra"</span><span class="p">,</span> <span class="s2">"Precio venta"</span><span class="p">,</span> <span class="s2">"Precio ex-cupón medio"</span><span class="p">,</span> <span class="s2">"Próx. cupón"</span><span class="p">,</span> <span class="s2">"Cupón anterior"</span><span class="p">,</span> <span class="s2">"Días periodo"</span><span class="p">,</span>
-         <span class="s2">"Fracción 1.er periodo"</span><span class="p">,</span> <span class="s2">"Cupón corrido"</span><span class="p">,</span> <span class="s2">"Precio bruto"</span><span class="p">,</span> <span class="s2">"Nº flujos"</span><span class="p">,</span> <span class="s2">"Plazo T (años)"</span><span class="p">,</span> <span class="s2">"TIR mercado (Python, raíz)"</span><span class="p">,</span> <span class="s2">"Precio con esa TIR (control)"</span><span class="p">,</span> <span class="s2">"Duración Macaulay"</span><span class="p">,</span>
-         <span class="s2">"Peso 1/D"</span><span class="p">,</span> <span class="s2">"TIR publ. compra %"</span><span class="p">,</span> <span class="s2">"TIR publ. venta %"</span><span class="p">,</span> <span class="s2">"P modelo Svensson"</span><span class="p">,</span> <span class="s2">"Error Svensson"</span><span class="p">,</span> <span class="s2">"Error ponderado Svensson"</span><span class="p">,</span> <span class="s2">"Error Svensson (pond.)"</span><span class="p">,</span> <span class="s2">"TIR modelo Svensson"</span><span class="p">,</span> <span class="s2">"Error TIR Svensson (pb)"</span><span class="p">,</span>
-         <span class="s2">"P modelo splines"</span><span class="p">,</span> <span class="s2">"Error splines"</span><span class="p">,</span> <span class="s2">"Error ponderado splines"</span><span class="p">,</span> <span class="s2">"TIR modelo splines"</span><span class="p">,</span> <span class="s2">"Error TIR splines (pb)"</span><span class="p">]</span>
-<span class="c1"># columnas (índice base 0): A0 Nº, B1, C2, D3, E4, F5, G6, H7, I8 próx, J9 ant, K10 días, L11 frac, M12 cc, N13 Pb, O14 nflujos, P15 T, Q16 TIR, R17 ctrl, S18 D, T19 peso,</span>
-<span class="c1"># U20, V21, W22 Psv, X23 err, Y24 -, Z25 err pond sv, AA26 TIRsv, AB27 errpb, AC28 Psp, AD29 err, AE30 errpond sp, AF31 TIRsp, AG32 errpb</span>
-<span class="n">heads</span> <span class="o">=</span> <span class="n">heads</span><span class="p">[:</span><span class="mi">24</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"(auxiliar)"</span><span class="p">]</span> <span class="o">+</span> <span class="n">heads</span><span class="p">[</span><span class="mi">25</span><span class="p">:]</span>
-<span class="n">wbn</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Bonos y obligaciones del Estado · 11/09/2026 · fecha valor 14/09/2026 · precios ex-cupón (compra/venta del Excel de la profesora)"</span><span class="p">)</span>
-<span class="n">wbn</span><span class="o">.</span><span class="n">write_row</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">hd</span><span class="p">);</span> <span class="n">wbn</span><span class="o">.</span><span class="n">set_row</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">56</span><span class="p">);</span> <span class="n">wbn</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">);</span> <span class="n">wbn</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">27</span><span class="p">);</span> <span class="n">wbn</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">14</span><span class="p">);</span> <span class="n">wbn</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
-<span class="n">wbn</span><span class="o">.</span><span class="n">freeze_panes</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-<span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">B</span><span class="p">);</span> <span class="n">NF</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"cf"</span><span class="p">])</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">B</span><span class="p">)</span>
-<span class="n">ap_row</span> <span class="o">=</span> <span class="p">{}</span>                                   <span class="c1"># fila de Excel de la primera fila de flujos por bono</span>
-<span class="n">frow</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">B</span><span class="p">):</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">+</span> <span class="n">i</span><span class="p">;</span> <span class="n">e</span> <span class="o">=</span> <span class="n">r</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="n">ap_row</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">frow</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">frow</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"cf"</span><span class="p">]));</span> <span class="n">frow</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"cf"</span><span class="p">])</span>
-    <span class="n">R</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="s2">"bonos"</span><span class="p">][</span><span class="n">i</span><span class="p">]</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n0</span><span class="p">);</span> <span class="n">wbn</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"nombre"</span><span class="p">],</span> <span class="n">intxt</span><span class="p">);</span> <span class="n">wbn</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"isin"</span><span class="p">],</span> <span class="n">intxt</span><span class="p">)</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"cupon"</span><span class="p">],</span> <span class="n">in3</span><span class="p">);</span> <span class="n">wbn</span><span class="o">.</span><span class="n">write_datetime</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">dtm</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"venc"</span><span class="p">]),</span> <span class="n">indat</span><span class="p">)</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"p_c"</span><span class="p">],</span> <span class="n">in3</span><span class="p">);</span> <span class="n">wbn</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"p_v"</span><span class="p">],</span> <span class="n">in3</span><span class="p">)</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=AVERAGE(F</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">:G</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"P_m"</span><span class="p">])</span>
-    <span class="n">nxt</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="s2">"fechas"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=DATE(YEAR(Parametros!$B$4)+IF(DATE(YEAR(Parametros!$B$4),MONTH(E</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">),DAY(E</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">))&lt;=Parametros!$B$4,1,0),MONTH(E</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">),DAY(E</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">))"</span><span class="p">,</span> <span class="n">dat</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=EDATE(I</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">,-12)"</span><span class="p">,</span> <span class="n">dat</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=I</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-J</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n0</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"base"</span><span class="p">])</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=(I</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!$B$4)/K</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=D</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*(Parametros!$B$4-J</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)/K</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"cc"</span><span class="p">])</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=H</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">+M</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"P_b"</span><span class="p">])</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=YEAR(E</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)-YEAR(I</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)+1"</span><span class="p">,</span> <span class="n">n0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"cf"</span><span class="p">]))</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=L</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">+O</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-1"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"T"</span><span class="p">])</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"y"</span><span class="p">],</span> <span class="n">in6</span><span class="p">)</span>
-    <span class="n">a</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">ap_row</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=SUMPRODUCT(Flujos!$D$</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">:$D$</span><span class="si">{</span><span class="n">z</span><span class="si">}</span><span class="s2">/(1+Q</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)^Flujos!$C$</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">:$C$</span><span class="si">{</span><span class="n">z</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"P_b"</span><span class="p">])</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=SUMPRODUCT(Flujos!$C$</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">:$C$</span><span class="si">{</span><span class="n">z</span><span class="si">}</span><span class="s2">,Flujos!$D$</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">:$D$</span><span class="si">{</span><span class="n">z</span><span class="si">}</span><span class="s2">/(1+Q</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)^Flujos!$C$</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">:$C$</span><span class="si">{</span><span class="n">z</span><span class="si">}</span><span class="s2">)/R</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"D"</span><span class="p">])</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=1/S</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">b</span><span class="p">[</span><span class="s2">"D"</span><span class="p">])</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"tir_c"</span><span class="p">],</span> <span class="n">in3</span><span class="p">);</span> <span class="n">wbn</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"tir_v"</span><span class="p">],</span> <span class="n">in3</span><span class="p">)</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=SUMIF(Flujos!$A$2:$A$</span><span class="si">{</span><span class="n">NF</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">,A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">,Flujos!$H$2:$H$</span><span class="si">{</span><span class="n">NF</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">R</span><span class="p">[</span><span class="s2">"P_sv"</span><span class="p">])</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=W</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-N</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">R</span><span class="p">[</span><span class="s2">"P_sv"</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span><span class="p">[</span><span class="s2">"P_b"</span><span class="p">])</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=X</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*T</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="p">(</span><span class="n">R</span><span class="p">[</span><span class="s2">"P_sv"</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span><span class="p">[</span><span class="s2">"P_b"</span><span class="p">])</span> <span class="o">/</span> <span class="n">b</span><span class="p">[</span><span class="s2">"D"</span><span class="p">])</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">26</span><span class="p">,</span> <span class="n">R</span><span class="p">[</span><span class="s2">"y_sv"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span><span class="p">,</span> <span class="n">in6</span><span class="p">)</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">27</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=(AA</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Q</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)*10000"</span><span class="p">,</span> <span class="n">n3</span><span class="p">,</span> <span class="p">(</span><span class="n">R</span><span class="p">[</span><span class="s2">"y_sv"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span> <span class="o">-</span> <span class="n">b</span><span class="p">[</span><span class="s2">"y"</span><span class="p">])</span> <span class="o">*</span> <span class="mf">1e4</span><span class="p">)</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=SUMIF(Flujos!$A$2:$A$</span><span class="si">{</span><span class="n">NF</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">,A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">,Flujos!$Q$2:$Q$</span><span class="si">{</span><span class="n">NF</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">R</span><span class="p">[</span><span class="s2">"P_sp"</span><span class="p">])</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">29</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=AC</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-N</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">R</span><span class="p">[</span><span class="s2">"P_sp"</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span><span class="p">[</span><span class="s2">"P_b"</span><span class="p">])</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=AD</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*T</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="p">(</span><span class="n">R</span><span class="p">[</span><span class="s2">"P_sp"</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span><span class="p">[</span><span class="s2">"P_b"</span><span class="p">])</span> <span class="o">/</span> <span class="n">b</span><span class="p">[</span><span class="s2">"D"</span><span class="p">])</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="n">R</span><span class="p">[</span><span class="s2">"y_sp"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span><span class="p">,</span> <span class="n">in6</span><span class="p">)</span>
-    <span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=(AF</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Q</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)*10000"</span><span class="p">,</span> <span class="n">n3</span><span class="p">,</span> <span class="p">(</span><span class="n">R</span><span class="p">[</span><span class="s2">"y_sp"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span> <span class="o">-</span> <span class="n">b</span><span class="p">[</span><span class="s2">"y"</span><span class="p">])</span> <span class="o">*</span> <span class="mf">1e4</span><span class="p">)</span>
-<span class="n">last</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">+</span> <span class="n">N</span>
-<span class="n">wbn</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">last</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"RMSE error TIR (pb)"</span><span class="p">,</span> <span class="n">txt</span><span class="p">)</span>
-<span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">last</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">27</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=SQRT(SUMSQ(AB6:AB</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">)/</span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">n3</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">"sv"</span><span class="p">][</span><span class="s2">"metr"</span><span class="p">][</span><span class="s2">"rmse_tir_bp"</span><span class="p">])</span>
-<span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">last</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=SQRT(SUMSQ(AG6:AG</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">)/</span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">n3</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">"sp"</span><span class="p">][</span><span class="s2">"metr"</span><span class="p">][</span><span class="s2">"rmse_tir_bp"</span><span class="p">])</span>
-<span class="n">wbn</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">last</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"RMSE error de precio"</span><span class="p">,</span> <span class="n">txt</span><span class="p">)</span>
-<span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">last</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=SQRT(SUMSQ(X6:X</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">)/</span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">"sv"</span><span class="p">][</span><span class="s2">"metr"</span><span class="p">][</span><span class="s2">"rmse_precio"</span><span class="p">])</span>
-<span class="n">wbn</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">last</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">29</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=SQRT(SUMSQ(AD6:AD</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">)/</span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">"sp"</span><span class="p">][</span><span class="s2">"metr"</span><span class="p">][</span><span class="s2">"rmse_precio"</span><span class="p">])</span>
-<span class="n">wbn</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">last</span> <span class="o">+</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"Nota: la TIR de mercado (col. Q) es la raíz de Σ CF/(1+y)^t = precio bruto; la columna R comprueba que reproduce el precio. La TIR de los modelos se obtuvo igual en Python."</span><span class="p">,</span> <span class="n">nota</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[34]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>0</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7ea45fc8">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Hoja <strong>Flujos</strong>: una fila por flujo, con su descuento de Svensson y su $D(t)$ de la spline.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f7f7baeb">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [35]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">wf</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_worksheet</span><span class="p">(</span><span class="s2">"Flujos"</span><span class="p">)</span>
-<span class="n">fh</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Bono nº"</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">,</span> <span class="s2">"Plazo t (años)"</span><span class="p">,</span> <span class="s2">"Flujo CF"</span><span class="p">,</span> <span class="s2">"Fecha"</span><span class="p">,</span> <span class="s2">"r Svensson (cont.)"</span><span class="p">,</span> <span class="s2">"Factor descuento Svensson"</span><span class="p">,</span> <span class="s2">"PV Svensson"</span><span class="p">,</span>
-      <span class="s2">"φ1=t"</span><span class="p">,</span> <span class="s2">"φ2=t²"</span><span class="p">,</span> <span class="s2">"φ3=t³"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"φ</span><span class="si">{</span><span class="mi">4</span><span class="o">+</span><span class="n">j</span><span class="si">}</span><span class="s2">=(t−ξ</span><span class="si">{</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">)³₊"</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">NUD</span><span class="p">))]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"D(t) spline"</span><span class="p">,</span> <span class="s2">"PV spline"</span><span class="p">]</span>
-<span class="c1"># columnas: A0 bono, B1 k, C2 t, D3 CF, E4 fecha, F5 r, G6 DF, H7 PV, I8..K10 φ1-3, L11..O14 φ4-7, P15 D(t), Q16 PV spline</span>
-<span class="n">wf</span><span class="o">.</span><span class="n">write_row</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">fh</span><span class="p">,</span> <span class="n">hd</span><span class="p">);</span> <span class="n">wf</span><span class="o">.</span><span class="n">set_row</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">44</span><span class="p">);</span> <span class="n">wf</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">13</span><span class="p">);</span> <span class="n">wf</span><span class="o">.</span><span class="n">freeze_panes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">row</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">B</span><span class="p">):</span>
-    <span class="n">br</span> <span class="o">=</span> <span class="mi">6</span> <span class="o">+</span> <span class="n">i</span>
-    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"cf"</span><span class="p">])):</span>
-        <span class="n">e</span> <span class="o">=</span> <span class="n">row</span> <span class="o">+</span> <span class="mi">1</span>
-        <span class="n">wf</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n0</span><span class="p">);</span> <span class="n">wf</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">n0</span><span class="p">)</span>
-        <span class="n">wf</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=Bonos!L</span><span class="si">{</span><span class="n">br</span><span class="si">}</span><span class="s2">+B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="n">k</span><span class="p">]))</span>
-        <span class="n">wf</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=Bonos!D</span><span class="si">{</span><span class="n">br</span><span class="si">}</span><span class="s2">+IF(B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">=Bonos!O</span><span class="si">{</span><span class="n">br</span><span class="si">}</span><span class="s2">-1,100,0)"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"cf"</span><span class="p">][</span><span class="n">k</span><span class="p">]))</span>
-        <span class="n">wf</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=EDATE(Bonos!I</span><span class="si">{</span><span class="n">br</span><span class="si">}</span><span class="s2">,12*B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">dat</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-        <span class="n">wf</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=Parametros!$B$7+(Parametros!$B$8+Parametros!$B$9)*(1-EXP(-Parametros!$B$11*C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">))/(Parametros!$B$11*C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)-Parametros!$B$9*EXP(-Parametros!$B$11*C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)"</span>
-                               <span class="sa">f</span><span class="s2">"+Parametros!$B$10*(1-EXP(-Parametros!$B$12*C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">))/(Parametros!$B$12*C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)-Parametros!$B$10*EXP(-Parametros!$B$12*C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">svensson</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="n">k</span><span class="p">],</span> <span class="n">psv</span><span class="p">)))</span>
-        <span class="n">wf</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=EXP(-F</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">svensson</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="n">k</span><span class="p">],</span> <span class="n">psv</span><span class="p">)</span> <span class="o">*</span> <span class="n">b</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="n">k</span><span class="p">])))</span>
-        <span class="n">wf</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=D</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*G</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"cf"</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">svensson</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="n">k</span><span class="p">],</span> <span class="n">psv</span><span class="p">)</span> <span class="o">*</span> <span class="n">b</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="n">k</span><span class="p">])))</span>
-        <span class="n">wf</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="n">k</span><span class="p">]));</span> <span class="n">wf</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">^2"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">));</span> <span class="n">wf</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">^3"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="o">**</span> <span class="mi">3</span><span class="p">))</span>
-        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">NUD</span><span class="p">)):</span>
-            <span class="n">wf</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">11</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=MAX(C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!</span><span class="si">{</span><span class="nb">chr</span><span class="p">(</span><span class="mi">66</span><span class="o">+</span><span class="n">j</span><span class="p">)</span><span class="si">}</span><span class="s2">$18,0)^3"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="n">NUD</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">3</span><span class="p">))</span>
-        <span class="n">wf</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="s2">"=1+"</span> <span class="o">+</span> <span class="s2">"+"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Parametros!$B$</span><span class="si">{</span><span class="mi">20</span><span class="o">+</span><span class="n">j</span><span class="si">}</span><span class="s2">*</span><span class="si">{</span><span class="n">c</span><span class="si">}{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="s2">"IJKLMNO"</span><span class="p">)),</span> <span class="n">n6</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">D_spline</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="n">k</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">beta</span><span class="p">),</span> <span class="n">NUD</span><span class="p">)))</span>
-        <span class="n">wf</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=D</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*P</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"cf"</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">D_spline</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="n">k</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">beta</span><span class="p">),</span> <span class="n">NUD</span><span class="p">)))</span>
-        <span class="n">row</span> <span class="o">+=</span> <span class="mi">1</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9abb3b6a">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Hoja <strong>Splines</strong>: variables ponderadas y <code>ESTIMACION.LINEAL</code> (LINEST) sin constante.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c2152447">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [36]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">wsp</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_worksheet</span><span class="p">(</span><span class="s2">"Splines"</span><span class="p">)</span>
-<span class="n">wsp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Splines cúbicas: la valoración es lineal en los parámetros, así que se estiman con LINEST (sin constante) sobre las variables ponderadas por 1/D."</span><span class="p">)</span>
-<span class="n">wsp</span><span class="o">.</span><span class="n">write_row</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Bono nº"</span><span class="p">,</span> <span class="s2">"y ponderada (P − ΣCF)/D"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"x</span><span class="si">{</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2"> ponderada"</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">)],</span> <span class="n">hd</span><span class="p">);</span> <span class="n">wsp</span><span class="o">.</span><span class="n">set_row</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span> <span class="n">wsp</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
-<span class="n">c0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="p">[</span><span class="s2">"cf"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">B</span><span class="p">]);</span> <span class="n">Aj</span> <span class="o">=</span> <span class="n">matriz_spline</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">NUD</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">B</span><span class="p">):</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">+</span> <span class="n">i</span><span class="p">;</span> <span class="n">e</span> <span class="o">=</span> <span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span> <span class="n">br</span> <span class="o">=</span> <span class="mi">6</span> <span class="o">+</span> <span class="n">i</span><span class="p">;</span> <span class="n">a</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">ap_row</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-    <span class="n">wsp</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n0</span><span class="p">)</span>
-    <span class="n">wsp</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=(Bonos!N</span><span class="si">{</span><span class="n">br</span><span class="si">}</span><span class="s2">-SUMIF(Flujos!$A$2:$A$</span><span class="si">{</span><span class="n">NF</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">,A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">,Flujos!$D$2:$D$</span><span class="si">{</span><span class="n">NF</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">))*Bonos!T</span><span class="si">{</span><span class="n">br</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"P_b"</span><span class="p">]</span> <span class="o">-</span> <span class="n">c0</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">/</span> <span class="n">b</span><span class="p">[</span><span class="s2">"D"</span><span class="p">])</span>
-    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="s2">"IJKLMNO"</span><span class="p">):</span>
-        <span class="n">wsp</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=SUMPRODUCT(Flujos!$D$</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">:$D$</span><span class="si">{</span><span class="n">z</span><span class="si">}</span><span class="s2">,Flujos!$</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">$</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">:$</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">$</span><span class="si">{</span><span class="n">z</span><span class="si">}</span><span class="s2">)*Bonos!T</span><span class="si">{</span><span class="n">br</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">Aj</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">/</span> <span class="n">b</span><span class="p">[</span><span class="s2">"D"</span><span class="p">])</span>
-<span class="n">wsp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"LINEST (coeficientes en orden inverso: x7 … x1) y estadísticos"</span><span class="p">,</span> <span class="n">nota</span><span class="p">)</span>
-<span class="n">wsp</span><span class="o">.</span><span class="n">write_array_formula</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=LINEST(B6:B</span><span class="si">{</span><span class="mi">5</span><span class="o">+</span><span class="n">N</span><span class="si">}</span><span class="s2">,C6:I</span><span class="si">{</span><span class="mi">5</span><span class="o">+</span><span class="n">N</span><span class="si">}</span><span class="s2">,FALSE,TRUE)"</span><span class="p">,</span> <span class="n">n6</span><span class="p">)</span>
-<span class="n">wsp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"Fila 1: coeficientes · Fila 2: errores típicos · Fila 3: R² y error típico · Fila 4: F y gl · Fila 5: SC regresión y SC residual."</span><span class="p">,</span> <span class="n">nota</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[36]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>0</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12f3421c">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Hoja <strong>Curva</strong>: tipos y forwards de los dos modelos en una malla de plazos, con el gráfico.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=09714be2">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [37]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">wc</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_worksheet</span><span class="p">(</span><span class="s2">"Curva"</span><span class="p">)</span>
-<span class="n">wc</span><span class="o">.</span><span class="n">write_row</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="s2">"T (años)"</span><span class="p">,</span> <span class="s2">"r Svensson cont. (%)"</span><span class="p">,</span> <span class="s2">"Svensson anual equiv. (%)"</span><span class="p">,</span> <span class="s2">"Forward inst. Svensson (%)"</span><span class="p">,</span> <span class="s2">"D(T) spline"</span><span class="p">,</span> <span class="s2">"r spline cont. (%)"</span><span class="p">,</span> <span class="s2">"Spline anual equiv. (%)"</span><span class="p">,</span> <span class="s2">"Forward inst. spline (%)"</span><span class="p">],</span> <span class="n">hd</span><span class="p">)</span>
-<span class="n">wc</span><span class="o">.</span><span class="n">set_row</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">44</span><span class="p">);</span> <span class="n">wc</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
-<span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">45.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)])</span>
-<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">T</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="p">):</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">i</span><span class="p">;</span> <span class="n">e</span> <span class="o">=</span> <span class="n">r</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="n">wc</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="n">in3</span><span class="p">)</span>
-    <span class="n">s</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">svensson</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">psv</span><span class="p">));</span> <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=(Parametros!$B$7+(Parametros!$B$8+Parametros!$B$9)*(1-EXP(-Parametros!$B$11*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">))/(Parametros!$B$11*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)-Parametros!$B$9*EXP(-Parametros!$B$11*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)+Parametros!$B$10*(1-EXP(-Parametros!$B$12*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">))/(Parametros!$B$12*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)-Parametros!$B$10*EXP(-Parametros!$B$12*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">))*100"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="n">s</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
-    <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=(EXP(B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/100)-1)*100"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
-    <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=(Parametros!$B$7+Parametros!$B$8*EXP(-Parametros!$B$11*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)+Parametros!$B$9*Parametros!$B$11*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*EXP(-Parametros!$B$11*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)+Parametros!$B$10*Parametros!$B$12*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*EXP(-Parametros!$B$12*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">))*100"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">svensson_fwd</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">psv</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
-    <span class="n">dsp</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">D_spline</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">beta</span><span class="p">),</span> <span class="n">NUD</span><span class="p">))</span>
-    <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=1+Parametros!$B$20*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">+Parametros!$B$21*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">^2+Parametros!$B$22*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">^3+Parametros!$B$23*MAX(A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!$B$18,0)^3+Parametros!$B$24*MAX(A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!$C$18,0)^3+Parametros!$B$25*MAX(A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!$D$18,0)^3+Parametros!$B$26*MAX(A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!$E$18,0)^3"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">dsp</span><span class="p">)</span>
-    <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=-LN(E</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)/A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*100"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">dsp</span><span class="p">)</span> <span class="o">/</span> <span class="n">T</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
-    <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=(EXP(F</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/100)-1)*100"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">dsp</span><span class="p">)</span> <span class="o">/</span> <span class="n">T</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
-    <span class="n">dd</span> <span class="o">=</span> <span class="n">beta</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">beta</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">T</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">beta</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">T</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">beta</span><span class="p">[</span><span class="mi">3</span> <span class="o">+</span> <span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="n">T</span> <span class="o">-</span> <span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">NUD</span><span class="p">))</span>
-    <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=-(Parametros!$B$20+2*Parametros!$B$21*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">+3*Parametros!$B$22*A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">^2+3*Parametros!$B$23*MAX(A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!$B$18,0)^2+3*Parametros!$B$24*MAX(A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!$C$18,0)^2+3*Parametros!$B$25*MAX(A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!$D$18,0)^2+3*Parametros!$B$26*MAX(A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!$E$18,0)^2)/E</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*100"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="o">-</span><span class="n">dd</span> <span class="o">/</span> <span class="n">dsp</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
-<span class="n">ng</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
-<span class="n">ch</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_chart</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"scatter"</span><span class="p">,</span> <span class="s2">"subtype"</span><span class="p">:</span> <span class="s2">"straight"</span><span class="p">})</span>
-<span class="n">ch</span><span class="o">.</span><span class="n">add_series</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Svensson (anual equiv.)"</span><span class="p">,</span> <span class="s2">"categories"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Curva"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ng</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"values"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Curva"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">ng</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="s2">"line"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"width"</span><span class="p">:</span> <span class="mf">2.25</span><span class="p">},</span> <span class="s2">"marker"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">}})</span>
-<span class="n">ch</span><span class="o">.</span><span class="n">add_series</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Splines cúbicas"</span><span class="p">,</span> <span class="s2">"categories"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Curva"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ng</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"values"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Curva"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">ng</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="s2">"line"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"width"</span><span class="p">:</span> <span class="mf">2.25</span><span class="p">,</span> <span class="s2">"dash_type"</span><span class="p">:</span> <span class="s2">"dash"</span><span class="p">},</span> <span class="s2">"marker"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">}})</span>
-<span class="n">ch</span><span class="o">.</span><span class="n">add_series</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"TIR bonos y obligaciones"</span><span class="p">,</span> <span class="s2">"categories"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Curva"</span><span class="p">,</span> <span class="n">ng</span> <span class="o">+</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ng</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">+</span> <span class="n">N</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"values"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Curva"</span><span class="p">,</span> <span class="n">ng</span> <span class="o">+</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ng</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">+</span> <span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"line"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"none"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="s2">"marker"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"circle"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#B3261E"</span><span class="p">},</span> <span class="s2">"border"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#B3261E"</span><span class="p">}}})</span>
-<span class="n">ch</span><span class="o">.</span><span class="n">set_title</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Curva cupón cero estimada y TIR de los bonos (11/09/2026)"</span><span class="p">});</span> <span class="n">ch</span><span class="o">.</span><span class="n">set_x_axis</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Plazo (años)"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="mi">46</span><span class="p">});</span> <span class="n">ch</span><span class="o">.</span><span class="n">set_y_axis</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"%"</span><span class="p">})</span>
-<span class="n">ch</span><span class="o">.</span><span class="n">set_size</span><span class="p">({</span><span class="s2">"width"</span><span class="p">:</span> <span class="mi">860</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mi">420</span><span class="p">});</span> <span class="n">wc</span><span class="o">.</span><span class="n">insert_chart</span><span class="p">(</span><span class="s2">"J2"</span><span class="p">,</span> <span class="n">ch</span><span class="p">)</span>
-<span class="n">wc</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">ng</span> <span class="o">+</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Auxiliar para el gráfico: TIR de mercado en </span><span class="si">% f</span><span class="s2">rente al plazo de cada bono."</span><span class="p">,</span> <span class="n">nota</span><span class="p">)</span>
-<span class="n">wc</span><span class="o">.</span><span class="n">write_row</span><span class="p">(</span><span class="n">ng</span> <span class="o">+</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="s2">"T bono"</span><span class="p">,</span> <span class="s2">"TIR mercado (%)"</span><span class="p">],</span> <span class="n">hd</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">B</span><span class="p">):</span>
-    <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">ng</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">+</span> <span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=Bonos!P</span><span class="si">{</span><span class="mi">6</span><span class="o">+</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"T"</span><span class="p">]);</span> <span class="n">wc</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">ng</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">+</span> <span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=Bonos!Q</span><span class="si">{</span><span class="mi">6</span><span class="o">+</span><span class="n">i</span><span class="si">}</span><span class="s2">*100"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=87b2bfed">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Hoja <strong>Obligacion_2064</strong>: valoración del paso 7 con fórmulas.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=180606a3">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [38]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">V</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="s2">"val64"</span><span class="p">]</span>
-<span class="n">o64</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">nombre</span><span class="o">=</span><span class="s2">"OBL TESORO- 4,000 10/2064"</span><span class="p">,</span> <span class="n">cupon</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">venc</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2064</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">31</span><span class="p">));</span> <span class="n">o64</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">flujos</span><span class="p">(</span><span class="n">o64</span><span class="p">))</span>
-<span class="n">wo</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_worksheet</span><span class="p">(</span><span class="s2">"Obligacion_2064"</span><span class="p">)</span>
-<span class="n">wo</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">44</span><span class="p">);</span> <span class="n">wo</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
-<span class="n">wo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Valoración teórica de la Obligación 4 % 10/2064: no cotizó el 11/09/2026, así que se excluye del ajuste y se valora con las curvas estimadas."</span><span class="p">)</span>
-<span class="n">L</span> <span class="o">=</span> <span class="s2">"Parametros!$B$4"</span>
-<span class="n">filas_inf</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Cupón anual (%)"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="n">in3</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Vencimiento"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dtm</span><span class="p">(</span><span class="n">o64</span><span class="p">[</span><span class="s2">"venc"</span><span class="p">]),</span> <span class="n">indat</span><span class="p">),</span>
-             <span class="p">(</span><span class="s2">"Próximo cupón"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=DATE(YEAR(</span><span class="si">{</span><span class="n">L</span><span class="si">}</span><span class="s2">)+IF(DATE(YEAR(</span><span class="si">{</span><span class="n">L</span><span class="si">}</span><span class="s2">),10,31)&lt;=</span><span class="si">{</span><span class="n">L</span><span class="si">}</span><span class="s2">,1,0),10,31)"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dat</span><span class="p">),</span>
-             <span class="p">(</span><span class="s2">"Cupón anterior"</span><span class="p">,</span> <span class="s2">"=EDATE(B5,-12)"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dat</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Días del periodo"</span><span class="p">,</span> <span class="s2">"=B5-B6"</span><span class="p">,</span> <span class="n">o64</span><span class="p">[</span><span class="s2">"base"</span><span class="p">],</span> <span class="n">n0</span><span class="p">),</span>
-             <span class="p">(</span><span class="s2">"Fracción hasta el próximo cupón τ"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=(B5-</span><span class="si">{</span><span class="n">L</span><span class="si">}</span><span class="s2">)/B7"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">o64</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span> <span class="n">n6</span><span class="p">),</span>
-             <span class="p">(</span><span class="s2">"Cupón corrido"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=B3*(</span><span class="si">{</span><span class="n">L</span><span class="si">}</span><span class="s2">-B6)/B7"</span><span class="p">,</span> <span class="n">o64</span><span class="p">[</span><span class="s2">"cc"</span><span class="p">],</span> <span class="n">n6</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Nº de flujos"</span><span class="p">,</span> <span class="s2">"=YEAR(B4)-YEAR(B5)+1"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">o64</span><span class="p">[</span><span class="s2">"cf"</span><span class="p">]),</span> <span class="n">n0</span><span class="p">)]</span>
-<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">lab</span><span class="p">,</span> <span class="n">fml</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">fmt_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">filas_inf</span><span class="p">):</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">i</span><span class="p">;</span> <span class="n">wo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">lab</span><span class="p">,</span> <span class="n">txt</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">fml</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="p">(</span><span class="n">wo</span><span class="o">.</span><span class="n">write_datetime</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">)</span> <span class="k">else</span> <span class="n">wo</span><span class="o">.</span><span class="n">write_number</span><span class="p">)(</span><span class="n">r</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">fmt_</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">wo</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">fml</span><span class="p">,</span> <span class="n">fmt_</span><span class="p">,</span> <span class="n">val</span> <span class="k">if</span> <span class="n">val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">wo</span><span class="o">.</span><span class="n">write_row</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="s2">"k"</span><span class="p">,</span> <span class="s2">"Plazo t"</span><span class="p">,</span> <span class="s2">"Flujo CF"</span><span class="p">,</span> <span class="s2">"r Svensson (cont.)"</span><span class="p">,</span> <span class="s2">"Descuento Svensson"</span><span class="p">,</span> <span class="s2">"PV Svensson"</span><span class="p">,</span> <span class="s2">"D(t) spline"</span><span class="p">,</span> <span class="s2">"PV spline"</span><span class="p">],</span> <span class="n">hd</span><span class="p">)</span>
-<span class="n">beta_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">beta</span><span class="p">);</span> <span class="n">top</span> <span class="o">=</span> <span class="mi">13</span>
-<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">o64</span><span class="p">[</span><span class="s2">"cf"</span><span class="p">])):</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="n">top</span> <span class="o">+</span> <span class="n">k</span><span class="p">;</span> <span class="n">e</span> <span class="o">=</span> <span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">o64</span><span class="p">[</span><span class="s2">"t"</span><span class="p">][</span><span class="n">k</span><span class="p">]);</span> <span class="n">cf</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">o64</span><span class="p">[</span><span class="s2">"cf"</span><span class="p">][</span><span class="n">k</span><span class="p">])</span>
-    <span class="n">s</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">svensson</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">psv</span><span class="p">));</span> <span class="n">dsp</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">D_spline</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">beta_a</span><span class="p">,</span> <span class="n">NUD</span><span class="p">))</span>
-    <span class="n">wo</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">n0</span><span class="p">)</span>
-    <span class="n">wo</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=$B$8+A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
-    <span class="n">wo</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=$B$3+IF(A</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">=$B$10-1,100,0)"</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="n">cf</span><span class="p">)</span>
-    <span class="n">wo</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=Parametros!$B$7+(Parametros!$B$8+Parametros!$B$9)*(1-EXP(-Parametros!$B$11*B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">))/(Parametros!$B$11*B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)-Parametros!$B$9*EXP(-Parametros!$B$11*B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)"</span>
-                           <span class="sa">f</span><span class="s2">"+Parametros!$B$10*(1-EXP(-Parametros!$B$12*B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">))/(Parametros!$B$12*B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)-Parametros!$B$10*EXP(-Parametros!$B$12*B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
-    <span class="n">wo</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=EXP(-D</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">s</span> <span class="o">*</span> <span class="n">t</span><span class="p">)))</span>
-    <span class="n">wo</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*E</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">cf</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">s</span> <span class="o">*</span> <span class="n">t</span><span class="p">)))</span>
-    <span class="n">wo</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=1+Parametros!$B$20*B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">+Parametros!$B$21*B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">^2+Parametros!$B$22*B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">^3+Parametros!$B$23*MAX(B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!$B$18,0)^3"</span>
-                           <span class="sa">f</span><span class="s2">"+Parametros!$B$24*MAX(B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!$C$18,0)^3+Parametros!$B$25*MAX(B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!$D$18,0)^3+Parametros!$B$26*MAX(B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">-Parametros!$E$18,0)^3"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">dsp</span><span class="p">)</span>
-    <span class="n">wo</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*G</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">n6</span><span class="p">,</span> <span class="n">cf</span> <span class="o">*</span> <span class="n">dsp</span><span class="p">)</span>
-<span class="n">last</span> <span class="o">=</span> <span class="n">top</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">o64</span><span class="p">[</span><span class="s2">"cf"</span><span class="p">])</span>            <span class="c1"># fila (base 1) del último flujo</span>
-<span class="n">vs</span><span class="p">,</span> <span class="n">vp</span> <span class="o">=</span> <span class="n">V</span><span class="p">[</span><span class="s2">"svensson"</span><span class="p">],</span> <span class="n">V</span><span class="p">[</span><span class="s2">"splines"</span><span class="p">]</span>
-<span class="n">wo</span><span class="o">.</span><span class="n">write_row</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Resultado"</span><span class="p">,</span> <span class="s2">"Svensson"</span><span class="p">,</span> <span class="s2">"Splines"</span><span class="p">],</span> <span class="n">hd</span><span class="p">)</span>
-<span class="n">res_rows</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Precio bruto"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=SUM(F</span><span class="si">{</span><span class="n">top</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">:F</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=SUM(H</span><span class="si">{</span><span class="n">top</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">:H</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">vs</span><span class="p">[</span><span class="s2">"P_bruto"</span><span class="p">],</span> <span class="n">vp</span><span class="p">[</span><span class="s2">"P_bruto"</span><span class="p">],</span> <span class="n">n6</span><span class="p">,</span> <span class="n">n6</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">"Precio limpio (ex cupón)"</span><span class="p">,</span> <span class="s2">"=E4-$B$9"</span><span class="p">,</span> <span class="s2">"=F4-$B$9"</span><span class="p">,</span> <span class="n">vs</span><span class="p">[</span><span class="s2">"P_limpio"</span><span class="p">],</span> <span class="n">vp</span><span class="p">[</span><span class="s2">"P_limpio"</span><span class="p">],</span> <span class="n">n6</span><span class="p">,</span> <span class="n">n6</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">"TIR (%) (Python, raíz de la ecuación)"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">vs</span><span class="p">[</span><span class="s2">"tir"</span><span class="p">],</span> <span class="n">vp</span><span class="p">[</span><span class="s2">"tir"</span><span class="p">],</span> <span class="n">in6</span><span class="p">,</span> <span class="n">in6</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">"Precio con esa TIR (control)"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=SUMPRODUCT(C</span><span class="si">{</span><span class="n">top</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">:C</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">/(1+E6/100)^B</span><span class="si">{</span><span class="n">top</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">:B</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=SUMPRODUCT(C</span><span class="si">{</span><span class="n">top</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">:C</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">/(1+F6/100)^B</span><span class="si">{</span><span class="n">top</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">:B</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">vs</span><span class="p">[</span><span class="s2">"P_bruto"</span><span class="p">],</span> <span class="n">vp</span><span class="p">[</span><span class="s2">"P_bruto"</span><span class="p">],</span> <span class="n">n6</span><span class="p">,</span> <span class="n">n6</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">"Tipo cupón cero al vencimiento R_T (%)"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=(E</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">^(-1/B</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">)-1)*100"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"=(G</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">^(-1/B</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">)-1)*100"</span><span class="p">,</span> <span class="n">vs</span><span class="p">[</span><span class="s2">"R_T"</span><span class="p">],</span> <span class="n">vp</span><span class="p">[</span><span class="s2">"R_T"</span><span class="p">],</span> <span class="n">n6</span><span class="p">,</span> <span class="n">n6</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">"Sesgo del cupón (pb) = TIR − R_T"</span><span class="p">,</span> <span class="s2">"=(E6-E8)*100"</span><span class="p">,</span> <span class="s2">"=(F6-F8)*100"</span><span class="p">,</span> <span class="n">vs</span><span class="p">[</span><span class="s2">"sesgo_bp"</span><span class="p">],</span> <span class="n">vp</span><span class="p">[</span><span class="s2">"sesgo_bp"</span><span class="p">],</span> <span class="n">n3</span><span class="p">,</span> <span class="n">n3</span><span class="p">)]</span>
-<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">lab</span><span class="p">,</span> <span class="n">f1</span><span class="p">,</span> <span class="n">f2</span><span class="p">,</span> <span class="n">v1</span><span class="p">,</span> <span class="n">v2</span><span class="p">,</span> <span class="n">fm1</span><span class="p">,</span> <span class="n">fm2</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">res_rows</span><span class="p">):</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">+</span> <span class="n">i</span><span class="p">;</span> <span class="n">wo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">lab</span><span class="p">,</span> <span class="n">txt</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">f1</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">wo</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">v1</span><span class="p">,</span> <span class="n">fm1</span><span class="p">);</span> <span class="n">wo</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">v2</span><span class="p">,</span> <span class="n">fm2</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span> <span class="n">wo</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">f1</span><span class="p">,</span> <span class="n">fm1</span><span class="p">,</span> <span class="n">v1</span><span class="p">);</span> <span class="n">wo</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">f2</span><span class="p">,</span> <span class="n">fm2</span><span class="p">,</span> <span class="n">v2</span><span class="p">)</span>
-<span class="n">wo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"La fila «Precio con esa TIR» comprueba que la TIR reproduce el precio bruto."</span><span class="p">,</span> <span class="n">nota</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[38]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>0</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=25405bbd">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Hoja <strong>Funcion_objetivo</strong>: el paso 3, con los tipos recalculados en Excel con la fórmula de Svensson.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a1715d51">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [39]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">wfo</span> <span class="o">=</span> <span class="n">wb</span><span class="o">.</span><span class="n">add_worksheet</span><span class="p">(</span><span class="s2">"Funcion_objetivo"</span><span class="p">)</span>
-<span class="n">wfo</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">52</span><span class="p">);</span> <span class="n">wfo</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
-<span class="n">wfo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Efecto de la función objetivo sobre Svensson (Tabla 1 del trabajo). Los parámetros y los RMSE vienen de Python (cada fila es una estimación distinta); los tipos r_T se calculan aquí con la fórmula de Svensson."</span><span class="p">)</span>
-<span class="n">wfo</span><span class="o">.</span><span class="n">write_row</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Función objetivo"</span><span class="p">,</span> <span class="s2">"β0"</span><span class="p">,</span> <span class="s2">"β1"</span><span class="p">,</span> <span class="s2">"β2"</span><span class="p">,</span> <span class="s2">"β3"</span><span class="p">,</span> <span class="s2">"κ1"</span><span class="p">,</span> <span class="s2">"κ2"</span><span class="p">,</span> <span class="s2">"RMSE TIR (pb)"</span><span class="p">,</span> <span class="s2">"RMSE &lt;3 años"</span><span class="p">,</span> <span class="s2">"RMSE ≥15 años"</span><span class="p">,</span> <span class="s2">"r(1) %"</span><span class="p">,</span> <span class="s2">"r(5) %"</span><span class="p">,</span> <span class="s2">"r(10) %"</span><span class="p">,</span> <span class="s2">"r(30) %"</span><span class="p">],</span> <span class="n">hd</span><span class="p">)</span>
-<span class="n">wfo</span><span class="o">.</span><span class="n">set_row</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">"objetivo"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">+</span> <span class="n">i</span><span class="p">;</span> <span class="n">e</span> <span class="o">=</span> <span class="n">r</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="n">wfo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">txt</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s2">"params"</span><span class="p">]):</span> <span class="n">wfo</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">in6</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="s2">"rmse_tir_bp"</span><span class="p">,</span> <span class="s2">"rmse_tir_corto_bp"</span><span class="p">,</span> <span class="s2">"rmse_tir_largo_bp"</span><span class="p">)):</span> <span class="n">wfo</span><span class="o">.</span><span class="n">write_number</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">7</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">in3</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">T</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">)):</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"=($B</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">+($C</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">+$D</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)*(1-EXP(-$F</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*</span><span class="si">{</span><span class="n">T</span><span class="si">}</span><span class="s2">))/($F</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*</span><span class="si">{</span><span class="n">T</span><span class="si">}</span><span class="s2">)-$D</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*EXP(-$F</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*</span><span class="si">{</span><span class="n">T</span><span class="si">}</span><span class="s2">)"</span>
-             <span class="sa">f</span><span class="s2">"+$E</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*(1-EXP(-$G</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*</span><span class="si">{</span><span class="n">T</span><span class="si">}</span><span class="s2">))/($G</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*</span><span class="si">{</span><span class="n">T</span><span class="si">}</span><span class="s2">)-$E</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*EXP(-$G</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">*</span><span class="si">{</span><span class="n">T</span><span class="si">}</span><span class="s2">))*100"</span><span class="p">)</span>
-        <span class="n">wfo</span><span class="o">.</span><span class="n">write_formula</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">10</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">n4</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="s2">"r"</span><span class="p">][</span><span class="n">j</span><span class="p">])</span>
-<span class="n">wfo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Sin ponderar, los bonos largos dominan el ajuste: el error de los cortos se dispara y el tipo a un año sube. Con 1/(D_mod·P) la curva casi no cambia."</span><span class="p">,</span> <span class="n">nota</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[39]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>0</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3dfc5bdd">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [40]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">wb</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Excel escrito;"</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="s2">"bonos,"</span><span class="p">,</span> <span class="n">NF</span><span class="p">,</span> <span class="s2">"flujos"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Excel escrito; 57 bonos, 594 flujos
 </pre>
 </div>
 </div>
