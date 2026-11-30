@@ -184,7 +184,9 @@ html { scroll-behavior: smooth; }
       <tr><td><a href="#t3-preg">Preguntas del Tema 3</a></td><td>Preguntas 14 a 27, dentro del propio tema</td><td>14 a 27</td></tr>
       <tr><td><a href="#t3-md2">3.1 (cont.) Diapositivas del 23/11</a></td><td>Kolmogorov, trayectoria 0 → 1, cadenas de Markov, patrón de bajas al comienzo del año, de independientes a dependientes</td><td>26, 27</td></tr>
       <tr><td><a href="#t3-32">3.2 Supervivencia de dos personas</a></td><td>\(T_{xy}\), \(T_{\overline{xy}}\), probabilidades conjuntas y de último superviviente, vidas independientes, rentas y seguros</td><td>25</td></tr>
-      <tr><td><a href="#t3-ej32">Ejercicios de dos vidas (hoja del 23/11)</a></td><td>Probabilidades con tablas, rentas temporales conjunta y de último superviviente, seguro con renta diferida</td><td>Ejercicios 1 y 2</td></tr>
+      <tr><td><a href="#t3-32b">3.2 (cont.) Dos vidas como multiestado</a></td><td>Estados 0 a 3, intensidades \(\mu^{01}_{x+t:y+t}\), \(\mu^{02}_{x+t:y+t}\), \(\mu^{13}_{x+t}\), \(\mu^{23}_{y+t}\), vidas dependientes</td><td>Ejercicios 3 y 4 de dos vidas</td></tr>
+      <tr><td><a href="#t3-33">3.3 Valoración de las obligaciones (inicio)</a></td><td>Hipótesis económico-financieras y demográficas, tabla de servicio \(l_x\), \(w_x\), \(i_x\), \(r_x\), \(d_x\)</td><td><a href="#t3-ej33">Ejercicio de la tabla de servicio</a></td></tr>
+      <tr><td><a href="#t3-ej32">Ejercicios de dos vidas (hoja del 23/11)</a></td><td>Probabilidades con tablas, rentas temporales conjunta y de último superviviente, seguro con renta diferida</td><td>Ejercicios 1 a 4</td></tr>
       <tr><td><a href="#t3-ej">Ejercicios del Tema 3</a></td><td>Chapman–Kolmogorov con tablas, múltiples decrementos (uniformidad), intensidades constantes, permanencia y probabilidades condicionadas</td><td>Ejercicios 3 a 10 (en el propio tema)</td></tr>
       <tr><td><a href="#trabajo1">Trabajo 1 · Calculadora de rentas</a></td><td>Programa en VBA para el valor actual esperado de siete rentas de una y dos vidas (PER2020, pagos fraccionados); Excel, PDF en LaTeX y código</td><td>—</td></tr>
     </tbody>
@@ -483,7 +485,7 @@ html { scroll-behavior: smooth; }
     .t3pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     @media (max-width:640px){.t3pair{grid-template-columns:1fr}}
   </style>
-  <p class="note">Índice del tema según las diapositivas: 3.1 Modelos de múltiples estados y múltiples decrementos · 3.2 Supervivencia de dos o más personas · 3.3 Valoración de las obligaciones del plan: métodos de coste actuarial · 3.4 Aleatoriedad de las obligaciones · 3.5 Valoración de los activos del plan · 3.6 Solvencia del plan. El material disponible desarrolla los apartados 3.1 (incluidas la clase del 16/11 y las diapositivas del 23/11) y 3.2, y un repaso del modelo de mortalidad del curso anterior, que es la base de todo el tema; los apartados 3.3 a 3.6 se añadirán a esta guía cuando haya documentos.</p>
+  <p class="note">Índice del tema según las diapositivas: 3.1 Modelos de múltiples estados y múltiples decrementos · 3.2 Supervivencia de dos o más personas · 3.3 Valoración de las obligaciones del plan: métodos de coste actuarial · 3.4 Aleatoriedad de las obligaciones · 3.5 Valoración de los activos del plan · 3.6 Solvencia del plan. El material disponible desarrolla los apartados 3.1 (incluidas la clase del 16/11 y las diapositivas del 23/11) y 3.2, el inicio del 3.3 (clase del 30/11) y un repaso del modelo de mortalidad del curso anterior, que es la base de todo el tema; el resto del 3.3 y los apartados 3.4 a 3.6 se añadirán a esta guía cuando haya documentos.</p>
 
   <div class="sub" id="t3-mort">
     <h3>Repaso del modelo de mortalidad</h3>
@@ -889,6 +891,70 @@ html { scroll-behavior: smooth; }
       <p class="note">Los ejercicios de esta parte están en «<a href="#t3-ej32">Ejercicios de supervivencia de dos vidas</a>»: el 1 pide probabilidades y rentas temporales con tablas (diapositiva 38) y el 2 es un seguro con renta diferida (diapositiva 39).</p></div>
   </div>
 
+  <div class="sub" id="t3-32b">
+    <h3>3.2 (cont.) Dos vidas como modelo de múltiples estados (clases del 23/11 y 30/11)</h3>
+    <p class="note">La supervivencia de dos personas se puede ver como un modelo de múltiples estados. Así se puede trabajar también con <b>vidas dependientes</b>, sin suponer independencia. Se supone que se conocen las intensidades de transición. Notación de clase: \(x\) hombre, \(y\) mujer; \(T_x\) es la variable aleatoria tiempo de transición del estado «vivo» al estado «fallecido».</p>
+    <div class="tbl"><table class="mini">
+      <thead><tr><th>Estado</th><th>\(x\)</th><th>\(y\)</th><th>Salidas posibles</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>vivo</td><td>vivo</td><td>a 1 (fallece \(y\)) con \(\mu^{01}_{x+t:y+t}\); a 2 (fallece \(x\)) con \(\mu^{02}_{x+t:y+t}\)</td></tr>
+        <tr><td>1</td><td>vivo</td><td>fallecido</td><td>a 3 (fallece \(x\)) con \(\mu^{13}_{x+t}\)</td></tr>
+        <tr><td>2</td><td>fallecido</td><td>vivo</td><td>a 3 (fallece \(y\)) con \(\mu^{23}_{y+t}\)</td></tr>
+        <tr><td>3</td><td>fallecido</td><td>fallecido</td><td>absorbente</td></tr>
+      </tbody></table></div>
+    <div class="card"><span class="tag">Hipótesis sobre las intensidades</span>
+      <p>\(\mu^{02}_{x+t:y+t}\) es la fuerza de transición de 0 a 2, es decir, la mortalidad de \(x\): depende de la edad de \(x\) <b>y de que \(y\) esté vivo</b>. La fuerza de mortalidad de cada vida depende de si la pareja está viva:</p>
+      <ul class="tight">
+        <li>Si la pareja está viva, la intensidad puede depender de la edad exacta de la pareja y de la edad propia (\(\mu^{01}_{x+t:y+t}\), \(\mu^{02}_{x+t:y+t}\)).</li>
+        <li>Si la pareja ha fallecido, la intensidad de transición depende solo de su propia edad (\(\mu^{13}_{x+t}\), \(\mu^{23}_{y+t}\)).</li>
+      </ul>
+      <p class="note">Así se recoge, por ejemplo, el «efecto viudedad»: la mortalidad del superviviente puede cambiar tras la muerte de la pareja. Con vidas independientes, \(\mu^{02}_{x+t:y+t}=\mu^{13}_{x+t}=\mu_{x+t}\) y \(\mu^{01}_{x+t:y+t}=\mu^{23}_{y+t}=\mu_{y+t}\).</p></div>
+    <div class="card"><span class="tag">Probabilidades a partir de las intensidades</span>
+      <p>Cuando se abandona un estado ya no se puede volver a él, así que para cada estado la probabilidad de estar en él coincide con la de permanecer en él:</p>
+      <div class="math">\[ {}_tp^{ii}_{xy}={}_tp^{\overline{ii}}_{xy},\qquad i=0,1,2,3 \]</div>
+      <p>Por tanto, si se conocen las intensidades de transición:</p>
+      <div class="math">\[ {}_tp^{00}_{xy}=e^{-\int_0^t\bigl(\mu^{01}_{x+s:y+s}+\mu^{02}_{x+s:y+s}\bigr)ds},\qquad {}_tp^{11}_{x}=e^{-\int_0^t\mu^{13}_{x+s}\,ds},\qquad {}_tp^{22}_{y}=e^{-\int_0^t\mu^{23}_{y+s}\,ds} \]</div>
+      <div class="math">\[ {}_tp^{01}_{xy}=\int_0^t{}_sp^{00}_{xy}\;\mu^{01}_{x+s:y+s}\;{}_{t-s}p^{11}_{x+s}\,ds \]</div>
+      <p class="note">La última es la trayectoria 0 → 1 del apartado 3.1: los dos viven hasta \(s\), fallece \(y\) en \(s\) y después \(x\) sigue vivo hasta \(t\) con su mortalidad de viudo. \({}_tp^{02}_{xy}\) es igual cambiando los papeles.</p></div>
+    <p class="note"><b>Corrección de la diapositiva 37 (clase del 23/11).</b> La probabilidad de que \(x\) e \(y\) vivan \(k\) años juntos y al menos uno fallezca en el año siguiente lleva la barra de último superviviente por error: es \({}_{k|}q_{xy}={}_kp_{xy}-{}_{k+1}p_{xy}\), sin barra.</p>
+  </div>
+
+  <div class="sub" id="t3-33">
+    <h3>3.3 Valoración de las obligaciones de un plan. Métodos de coste actuarial (clase del 30/11)</h3>
+    <p class="note">Inicio del apartado 3.3. Para valorar las obligaciones de un plan de pensiones hacen falta hipótesis económico-financieras y demográficas.</p>
+    <div class="t3pair">
+      <div class="card"><span class="tag">Hipótesis económico-financieras</span>
+        <ul class="tight">
+          <li><b>Tasa de inflación</b>, porque el crecimiento salarial suele estar ligado a la tasa de inflación.</li>
+          <li><b>Tipo de interés técnico</b>, para descontar.</li>
+        </ul></div>
+      <div class="card"><span class="tag">Hipótesis demográficas</span>
+        <ul class="tight">
+          <li><b>Modelo de mortalidad</b>.</li>
+          <li><b>Tabla de servicio</b>: modeliza las salidas de un plan de pensiones; es una tabla de múltiples decrementos.</li>
+        </ul></div>
+    </div>
+    <h4>La tabla de servicio</h4>
+    <p>Es un modelo de múltiples decrementos con el estado activo (0) y cuatro salidas:</p>
+    <div class="tbl"><table class="mini">
+      <thead><tr><th>Estado</th><th>Salida</th><th>Columna de la tabla</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Renuncia o abandono del plan</td><td>\(w_x\) (<i>withdrawal</i>)</td></tr>
+        <tr><td>2</td><td>Invalidez</td><td>\(i_x\)</td></tr>
+        <tr><td>3</td><td>Jubilación</td><td>\(r_x\) (<i>retirement</i>)</td></tr>
+        <tr><td>4</td><td>Fallecimiento</td><td>\(d_x\) (<i>death</i>)</td></tr>
+      </tbody></table></div>
+    <div class="card"><span class="tag">Columnas de la tabla a partir del grupo inicial \(l_{x_0}\)</span>
+      <div class="math">\[ l_{x_0+k}=l_{x_0}\cdot{}_kp^{00}_{x_0} \]</div>
+      <p>Número esperado de vidas activas a la edad \(x_0+k\) del grupo inicial \(l_{x_0}\).</p>
+      <div class="math">\[ w_{x_0+k}=l_{x_0}\cdot{}_kp^{00}_{x_0}\cdot p^{01}_{x_0+k} \]</div>
+      <p>Número esperado de personas que renuncian entre las edades \(x_0+k\) y \(x_0+k+1\) del grupo inicial \(l_{x_0}\). \(p^{01}_{x_0+k}\) es la probabilidad de que un partícipe de edad \(x_0+k\) abandone el plan entre \(x_0+k\) y \(x_0+k+1\).</p>
+      <div class="math">\[ i_{x_0+k}=l_{x_0}\cdot{}_kp^{00}_{x_0}\cdot p^{02}_{x_0+k},\qquad r_{x_0+k}=l_{x_0}\cdot{}_kp^{00}_{x_0}\cdot p^{03}_{x_0+k},\qquad d_{x_0+k}=l_{x_0}\cdot{}_kp^{00}_{x_0}\cdot p^{04}_{x_0+k} \]</div>
+      <p>Y cada año los activos se reducen en todas las salidas:</p>
+      <div class="math">\[ l_x=l_{x-1}-w_{x-1}-i_{x-1}-r_{x-1}-d_{x-1} \]</div>
+      <p class="note">Es la misma construcción que la tabla de múltiples decrementos del ejercicio 4 (\(d^{(j)}_x=l_x\,p^{0j}_x\)), con nombres propios de los planes de pensiones para cada salida.</p></div>
+  </div>
+
   <div class="sub" id="t3-preg">
     <h3>Preguntas del Tema 3</h3>
     <p class="note">Preguntas 14 a 27: repaso de mortalidad (14 a 16), modelos de múltiples estados (17 y 18), múltiples decrementos de la clase del 16/11 (19 a 24) y diapositivas del 23/11 (25 a 27).</p>
@@ -1184,7 +1250,7 @@ html { scroll-behavior: smooth; }
 
   <div class="sub" id="t3-ej32">
     <h3>Ejercicios de supervivencia de dos vidas (hoja del 23/11)</h3>
-    <p class="note">«Ejercicios Tema 3 · PSC (MCAF · UAH)», apartado «Ejercicios probabilidades de supervivencia múltiples vidas». Se numeran 1 y 2 en la hoja; son distintos de los ejercicios 3 a 10 de más arriba. Bibliografía de la hoja: Dickson, Hardy y Waters (2020), <i>Actuarial Mathematics for Life Contingent Risks</i>, 3.ª ed., Cambridge University Press.</p>
+    <p class="note">«Ejercicios Tema 3 · PSC (MCAF · UAH)», apartado «Ejercicios probabilidades de supervivencia múltiples vidas». Se numeran 1 y 2 en la hoja; los ejercicios 3 y 4 son los dictados en la clase del 23/11. Son distintos de los ejercicios 3 a 10 de la colección. Bibliografía de la hoja: Dickson, Hardy y Waters (2020), <i>Actuarial Mathematics for Life Contingent Risks</i>, 3.ª ed., Cambridge University Press.</p>
     <div class="stack">
 
   <div class="q" id="evv1"><span class="qn">EJERCICIO 1 · SUPERVIVENCIA DE DOS VIDAS</span>
@@ -1273,6 +1339,97 @@ html { scroll-behavior: smooth; }
     <p>Desglose del <b>factor actuarial</b> \({}_{10}E_{55:50}\) que aparece en la fórmula: es el factor de descuento financiero por la probabilidad de que ambos vivan a los 10 años (vidas independientes):</p>
     <div class="math">\[ {}_{10}E_{55:50}=v^{10}\cdot{}_{10}p_{55:50}=v^{10}\cdot{}_{10}p_{55}\cdot{}_{10}p_{50}=v^{10}\cdot\frac{l_{65}}{l_{55}}\cdot\frac{l_{60}}{l_{50}} \]</div>
     <p class="note"><b>Resultado numérico pendiente.</b> La hoja no da el modelo de mortalidad (la tabla o la ley) ni el tipo de interés; el enunciado solo dice «mismo modelo de mortalidad para cada vida» y «vidas independientes». Con esos datos se calculan \({}_kp_{55}\), \({}_kp_{50}\), \({}_kp_{xy}\), \(A^1\) y las rentas mensuales (con \(\ddot a^{(12)}\) calculada como en la diapositiva 39, o por la aproximación \(\ddot a^{(12)}\approx\ddot a-\tfrac{11}{24}\) en rentas de vida entera). También se ha leído «durante al menos 10 años» como «durante 10 años como máximo»; si se refiere a otra duración, solo cambia el límite de la renta de primas.</p>
+  </div>
+  <div class="q" id="evv3"><span class="qn">EJERCICIO 3 · DOS VIDAS (DICTADO EN CLASE, 23/11)</span>
+    <p class="stmt">\(x=60\) e \(y=70\) son independientes en relación con la mortalidad. Se sabe que \({}_{10}p_{60}=0{,}94\), \({}_{10}p_{70}=0{,}83\) y \({}_{10}p_{80}=0{,}72\). Calcule la probabilidad de que: a) ambas vidas estén vivas dentro de 10 años; b) al menos una vida esté viva dentro de 10 años; c) exactamente una de las vidas esté viva dentro de 10 años; d) el estado de vida conjunta falle en los próximos 10 años; e) el estado de último superviviente falle en los próximos 10 años; f) el estado de vida conjunta no cambie en los próximos 10 años pero sí en los 20 desde ahora; g) el estado de último superviviente siga durante los próximos 10 años pero no en los 20 desde ahora.</p>
+    <p><b>a)</b> Ambas vivas: \({}_{10}p_{60:70}={}_{10}p_{60}\cdot{}_{10}p_{70}=0{,}94\cdot0{,}83=\mathbf{0{,}7802}\).</p>
+    <p><b>b)</b> Al menos una viva: \({}_{10}p_{\overline{60:70}}={}_{10}p_{60}+{}_{10}p_{70}-{}_{10}p_{60:70}=0{,}94+0{,}83-0{,}7802=\mathbf{0{,}9898}\).</p>
+    <p><b>c)</b> Exactamente una: al menos una menos las dos, \({}_{10}p_{\overline{60:70}}-{}_{10}p_{60:70}=0{,}9898-0{,}7802=\mathbf{0{,}2096}\).</p>
+    <p><b>d)</b> La vida conjunta falla en 10 años (fallece al menos uno): \({}_{10}q_{60:70}=1-0{,}7802=\mathbf{0{,}2198}\).</p>
+    <p><b>e)</b> El último superviviente falla en 10 años (fallecen los dos): \({}_{10}q_{\overline{60:70}}={}_{10}q_{60}\cdot{}_{10}q_{70}=0{,}06\cdot0{,}17=\mathbf{0{,}0102}\).</p>
+    <p><b>f)</b> Hacen falta las supervivencias a 20 años: \({}_{20}p_{60}={}_{10}p_{60}\,{}_{10}p_{70}=0{,}7802\) y \({}_{20}p_{70}={}_{10}p_{70}\,{}_{10}p_{80}=0{,}83\cdot0{,}72=0{,}5976\), así que \({}_{20}p_{60:70}=0{,}7802\cdot0{,}5976=0{,}466248\):</p>
+    <div class="math">\[ {}_{10|10}q_{60:70}={}_{10}p_{60:70}-{}_{20}p_{60:70}=0{,}7802-0{,}466248=\mathbf{0{,}31395} \]</div>
+    <p><b>g)</b> \({}_{20}p_{\overline{60:70}}=0{,}7802+0{,}5976-0{,}466248=0{,}911552\):</p>
+    <div class="math">\[ {}_{10|10}q_{\overline{60:70}}={}_{10}p_{\overline{60:70}}-{}_{20}p_{\overline{60:70}}=0{,}9898-0{,}911552=\mathbf{0{,}07825} \]</div>
+    <div class="result">a) 0,7802 · b) 0,9898 · c) 0,2096 · d) 0,2198 · e) 0,0102 · f) 0,31395 · g) 0,07825</div>
+    <div class="intu"><span class="tag">Interpretación</span><p>Los apartados se emparejan: d) es el complementario de a) y e) el de b). En f) y g) «no cambia en 10 pero sí en 20» es una probabilidad diferida: seguir en el estado a los 10 años menos seguir a los 20. El dato \({}_{10}p_{80}\) solo sirve para llevar a \(y\) de los 80 a los 90, y \({}_{10}p_{70}\) se usa dos veces: para \(y\) en los 10 primeros años y para \(x\) entre los 70 y los 80.</p></div>
+  </div>
+
+  <div class="q" id="evv4"><span class="qn">EJERCICIO 4 · DOS VIDAS (DICTADO EN CLASE, 23/11)</span>
+    <p class="stmt">Una pareja de edades \(x\) e \(y\) tiene, para \(t=0,1,2\), \(p_{x+t}=0{,}75\), \(p_{y+t}=0{,}85\) y \(p_{x+t:y+t}=0{,}70\). Calcule la probabilidad de que \(x\) sobreviva 2 años y fallezca en el tercero, e \(y\) sobreviva 3 años.</p>
+    <p>Las vidas no son independientes: \(0{,}75\cdot0{,}85=0{,}6375\ne0{,}70\), así que no se puede multiplicar \(x\) por \(y\) y hay que trabajar con la probabilidad conjunta. Durante los 2 primeros años tienen que vivir <b>los dos</b>:</p>
+    <div class="math">\[ {}_2p_{xy}=p_{x:y}\cdot p_{x+1:y+1}=0{,}70^2=0{,}49 \]</div>
+    <p>En el tercer año, partiendo de los dos vivos, \(y\) sobrevive y \(x\) fallece. Es «\(y\) sobrevive» menos «sobreviven los dos»:</p>
+    <div class="math">\[ \Pr[\,y\text{ vive},\ x\text{ fallece en el año}\,]=p_{y+2}-p_{x+2:y+2}=0{,}85-0{,}70=0{,}15 \]</div>
+    <div class="math">\[ \Pr={}_2p_{xy}\,\bigl(p_{y+2}-p_{x+2:y+2}\bigr)=0{,}49\cdot0{,}15=\mathbf{0{,}0735} \]</div>
+    <div class="result">Pr = 0,0735</div>
+    <div class="intu"><span class="tag">Interpretación</span><p>Es el camino 0 → 0 → 0 → 2 del modelo de dos vidas: dos años en el estado 0 (ambos vivos) y en el tercero transición a «\(x\) fallecido, \(y\) vivo». Restar la conjunta de la marginal de \(y\) da exactamente los casos en que \(y\) sobrevive y \(x\) no.</p></div>
+  </div>
+
+    </div>
+  </div>
+
+  <div class="sub" id="t3-ej33">
+    <h3>Ejercicio de la tabla de servicio (clase del 30/11)</h3>
+    <div class="stack">
+  <div class="q" id="ets1"><span class="qn">EJERCICIO DE CLASE 30/11 · TABLA DE SERVICIO</span>
+    <p class="stmt">Un partícipe de un plan tiene derecho a un pago único si fallece en servicio activo, de cuantía 4 veces el salario del año de fallecimiento. Las causas de salida del plan corresponden al modelo de múltiples decrementos especificado por las intensidades siguientes. Además, el 30 % de los partícipes que sobreviven activos a los 60 años se jubilan en ese momento, y el 100 % de los supervivientes activos a los 65 años. a) Calcule la probabilidad de que un partícipe activo en el momento actual, de 35 años, se jubile a los 65 años. b) Para cada causa de salida, calcule la probabilidad de que un partícipe activo de 35 años abandone el plan por dicha causa.</p>
+    <div class="math">\[ \mu^{01}_x=\mu^{w}_x=\begin{cases}0{,}1 & x&lt;35\\ 0{,}05 & 35\le x&lt;45\\ 0{,}02 & 45\le x&lt;60\\ 0 & x\ge60\end{cases}\qquad \mu^{02}_x=\mu^{i}_x=0{,}001\qquad \mu^{03}_x=\mu^{r}_x=\begin{cases}0 & x\le60\\ 0{,}10 & 60&lt;x&lt;65\end{cases} \]</div>
+    <div class="math">\[ \mu^{04}_x=\mu^{d}_x=A+B\,c^x\ \ (\text{Makeham}),\qquad A=0{,}00022,\quad B=2{,}7\cdot10^{-6},\quad c=1{,}124 \]</div>
+    <p>Hay dos procedimientos, que dan el mismo resultado: <b>(1)</b> construir la tabla de múltiples decrementos a partir de las intensidades \(\mu_x\), o <b>(2)</b> trabajar directamente con la tabla de servicio.</p>
+    <div class="card"><span class="tag">Procedimiento 1 · de las intensidades \(\mu_x\) a la tabla</span>
+      <p>Dentro de cada año de edad \([x,x+1)\) las intensidades de abandono, invalidez y jubilación son constantes, y la de fallecimiento es la de Makeham. La probabilidad de seguir activo un año y la de salir por cada causa son:</p>
+      <div class="math">\[ p^{00}_x=\exp\Bigl(-\mu^w_x-\mu^i_x-\mu^r_x-\int_0^1\mu^d_{x+s}\,ds\Bigr),\qquad \int_0^1\mu^d_{x+s}\,ds=A+\frac{B\,c^x(c-1)}{\ln c} \]</div>
+      <div class="math">\[ p^{0j}_x=\int_0^1{}_sp^{00}_x\;\mu^{j}_{x+s}\,ds\qquad (j=w,i,r,d) \]</div>
+      <p>Para las intensidades constantes, \(p^{0j}_x=\mu^j_x\int_0^1{}_sp^{00}_x\,ds\); para la de fallecimiento la integral se hace numéricamente. Con ellas se construye la tabla desde \(l_{35}\):</p>
+      <div class="math">\[ w_x=l_x\,p^{0w}_x,\quad i_x=l_x\,p^{0i}_x,\quad r_x=l_x\,p^{0r}_x,\quad d_x=l_x\,p^{0d}_x,\qquad l_{x+1}=l_x\,p^{00}_x \]</div>
+      <p>A los 60 exactos se jubila el 30 % (\(r_{60^-}=0{,}3\,l_{60^-}\), \(l_{60^+}=0{,}7\,l_{60^-}\)) y a los 65 el resto (\(r_{65^-}=l_{65^-}\)). Partiendo de \(l_{35}=218834\), este cálculo reproduce la tabla de abajo cifra a cifra (como mucho, una unidad de diferencia por redondeo). Por ejemplo, a los 50: \(p^{00}_{50}=\exp\bigl(-0{,}02-0{,}001-0{,}00022-\tfrac{2{,}7\cdot10^{-6}\cdot1{,}124^{50}\cdot0{,}124}{\ln1{,}124}\bigr)=0{,}978036\), y \(117145\cdot0{,}978036=114572\) = \(l_{51}\).</p></div>
+    <p><b>Procedimiento 2 · tabla de servicio.</b> Es la tabla D.9 de Dickson, Hardy y Waters, construida con estas mismas intensidades a partir de \(l_{20}=1\,000\,000\). Las filas \(60^-\) y \(65^-\) recogen las jubilaciones en el momento exacto de cumplir 60 y 65 años; \(60^+\) es la población justo después. Extracto desde los 35 años:</p>
+    <div class="tbl"><table class="mini">
+      <thead><tr><th>\(x\)</th><th>\(l_x\)</th><th>\(w_x\)</th><th>\(i_x\)</th><th>\(r_x\)</th><th>\(d_x\)</th><th>\(x\)</th><th>\(l_x\)</th><th>\(w_x\)</th><th>\(i_x\)</th><th>\(r_x\)</th><th>\(d_x\)</th></tr></thead>
+      <tbody>
+        <tr><td>35</td><td class="num">218834</td><td class="num">10665</td><td class="num">213</td><td class="num">0</td><td class="num">83</td><td>51</td><td class="num">114572</td><td class="num">2266</td><td class="num">113</td><td class="num">0</td><td class="num">151</td></tr>
+        <tr><td>36</td><td class="num">207872</td><td class="num">10131</td><td class="num">203</td><td class="num">0</td><td class="num">84</td><td>52</td><td class="num">112042</td><td class="num">2216</td><td class="num">111</td><td class="num">0</td><td class="num">163</td></tr>
+        <tr><td>37</td><td class="num">197455</td><td class="num">9623</td><td class="num">192</td><td class="num">0</td><td class="num">84</td><td>53</td><td class="num">109553</td><td class="num">2166</td><td class="num">108</td><td class="num">0</td><td class="num">176</td></tr>
+        <tr><td>38</td><td class="num">187555</td><td class="num">9141</td><td class="num">183</td><td class="num">0</td><td class="num">85</td><td>54</td><td class="num">107102</td><td class="num">2118</td><td class="num">106</td><td class="num">0</td><td class="num">190</td></tr>
+        <tr><td>39</td><td class="num">178147</td><td class="num">8682</td><td class="num">174</td><td class="num">0</td><td class="num">86</td><td>55</td><td class="num">104688</td><td class="num">2070</td><td class="num">103</td><td class="num">0</td><td class="num">206</td></tr>
+        <tr><td>40</td><td class="num">169206</td><td class="num">8246</td><td class="num">165</td><td class="num">0</td><td class="num">87</td><td>56</td><td class="num">102308</td><td class="num">2023</td><td class="num">101</td><td class="num">0</td><td class="num">224</td></tr>
+        <tr><td>41</td><td class="num">160708</td><td class="num">7832</td><td class="num">157</td><td class="num">0</td><td class="num">89</td><td>57</td><td class="num">99960</td><td class="num">1976</td><td class="num">99</td><td class="num">0</td><td class="num">243</td></tr>
+        <tr><td>42</td><td class="num">152631</td><td class="num">7438</td><td class="num">149</td><td class="num">0</td><td class="num">90</td><td>58</td><td class="num">97642</td><td class="num">1930</td><td class="num">96</td><td class="num">0</td><td class="num">264</td></tr>
+        <tr><td>43</td><td class="num">144954</td><td class="num">7064</td><td class="num">141</td><td class="num">0</td><td class="num">93</td><td>59</td><td class="num">95351</td><td class="num">1884</td><td class="num">94</td><td class="num">0</td><td class="num">288</td></tr>
+        <tr><td>44</td><td class="num">137656</td><td class="num">6708</td><td class="num">134</td><td class="num">0</td><td class="num">95</td><td>60⁻</td><td class="num">93085</td><td class="num">0</td><td class="num">0</td><td class="num">27926</td><td class="num">0</td></tr>
+        <tr><td>45</td><td class="num">130719</td><td class="num">2586</td><td class="num">129</td><td class="num">0</td><td class="num">100</td><td>60⁺</td><td class="num">65160</td><td class="num">0</td><td class="num">62</td><td class="num">6188</td><td class="num">210</td></tr>
+        <tr><td>46</td><td class="num">127904</td><td class="num">2530</td><td class="num">127</td><td class="num">0</td><td class="num">106</td><td>61</td><td class="num">58700</td><td class="num">0</td><td class="num">56</td><td class="num">5573</td><td class="num">212</td></tr>
+        <tr><td>47</td><td class="num">125140</td><td class="num">2476</td><td class="num">124</td><td class="num">0</td><td class="num">113</td><td>62</td><td class="num">52860</td><td class="num">0</td><td class="num">50</td><td class="num">5018</td><td class="num">213</td></tr>
+        <tr><td>48</td><td class="num">122428</td><td class="num">2422</td><td class="num">121</td><td class="num">0</td><td class="num">121</td><td>63</td><td class="num">47579</td><td class="num">0</td><td class="num">45</td><td class="num">4515</td><td class="num">214</td></tr>
+        <tr><td>49</td><td class="num">119763</td><td class="num">2369</td><td class="num">118</td><td class="num">0</td><td class="num">130</td><td>64</td><td class="num">42805</td><td class="num">0</td><td class="num">41</td><td class="num">4061</td><td class="num">215</td></tr>
+        <tr><td>50</td><td class="num">117145</td><td class="num">2317</td><td class="num">116</td><td class="num">0</td><td class="num">140</td><td>65⁻</td><td class="num">38488</td><td class="num">0</td><td class="num">0</td><td class="num">38488</td><td class="num">0</td></tr>
+      </tbody></table></div>
+    <p class="note">La tabla cuadra con \(l_x=l_{x-1}-w_{x-1}-i_{x-1}-r_{x-1}-d_{x-1}\) salvo redondeos de una unidad. A los 60 exactos se jubila el 30 % de los activos: \(0{,}3\cdot93085=27926\); y a los 65 exactos, todos los que quedan: 38488.</p>
+
+    <p><b>a)</b> Se jubila a los 65 quien llega activo a esa edad, porque en ese momento se jubila el 100 %. Es la probabilidad de seguir activo 30 años:</p>
+    <p><b>Con la tabla (procedimiento 2):</b></p>
+    <div class="math">\[ {}_{30}p^{00}_{35}=\frac{l_{65^-}}{l_{35}}=\frac{38488}{218834}=\mathbf{0{,}17588} \]</div>
+    <p><b>Con las intensidades (procedimiento 1):</b> se integra la intensidad total de salida de los 35 a los 65 y se multiplica por el 70 % que no se jubila a los 60:</p>
+    <div class="math">\[ \int_{35}^{65}\mu^w=0{,}05\cdot10+0{,}02\cdot15=0{,}8,\qquad \int_{35}^{65}\mu^i=0{,}001\cdot30=0{,}03,\qquad \int_{35}^{65}\mu^r=0{,}10\cdot5=0{,}5 \]</div>
+    <div class="math">\[ \int_{35}^{65}\mu^d=30A+\frac{B\,(c^{65}-c^{35})}{\ln c}=0{,}0066+0{,}044685=0{,}051285 \]</div>
+    <div class="math">\[ {}_{30}p^{00}_{35}=0{,}7\cdot e^{-(0{,}8+0{,}03+0{,}5+0{,}051285)}=0{,}7\cdot e^{-1{,}381285}=0{,}7\cdot0{,}251256=\mathbf{0{,}17588} \]</div>
+    <div class="intu"><span class="tag">Interpretación</span><p>De cada 218834 activos de 35 años, 38488 siguen activos a los 65: no han renunciado, ni se han invalidado, ni han fallecido, ni se han jubilado antes (a los 60 o entre los 60 y los 65). Todos ellos se jubilan entonces, así que la probabilidad de jubilarse justo a los 65 es la de llegar activo a esa edad. Solo un 17,6 % llega, sobre todo porque más de la mitad abandona el plan antes.</p></div>
+
+    <p><b>b)</b> La probabilidad de salir por la causa \(j\) es la suma de todas las salidas futuras por esa causa entre los activos de partida (tabla de múltiples decrementos):</p>
+    <div class="math">\[ \Pr[\text{salida por }j]=\frac{\sum_{k\ge0}d^{(j)}_{35+k}}{l_{35}}=\frac1{l_{35}}\sum_{k\ge0}l_{35}\,{}_kp^{00}_{35}\,p^{0j}_{35+k}=\sum_{k\ge0}{}_kp^{00}_{35}\,p^{0j}_{35+k} \]</div>
+    <div class="tbl"><table class="mini">
+      <thead><tr><th>Causa</th><th>Salidas desde los 35</th><th>Probabilidad</th></tr></thead>
+      <tbody>
+        <tr><td>Abandono \(w\)</td><td class="num">85530 (35–44) + 33349 (45–59) = 118879</td><td class="num"><b>0,54324</b></td></tr>
+        <tr><td>Invalidez \(i\)</td><td class="num">3377 (35–59) + 254 (60–64) = 3631</td><td class="num"><b>0,01659</b></td></tr>
+        <tr><td>Jubilación \(r\)</td><td class="num">27926 (a los 60) + 25355 (60–64) + 38488 (a los 65) = 91769</td><td class="num"><b>0,41935</b></td></tr>
+        <tr><td>Fallecimiento \(d\)</td><td class="num">3491 (35–59) + 1064 (60–64) = 4555</td><td class="num"><b>0,02081</b></td></tr>
+        <tr><td>Total</td><td class="num">218834</td><td class="num">1</td></tr>
+      </tbody></table></div>
+    <div class="result">a) 0,17588 · b) abandono 0,54324 · invalidez 0,01659 · jubilación 0,41935 · fallecimiento 0,02081</div>
+    <div class="intu"><span class="tag">Interpretación</span><p>Las cuatro probabilidades suman 1 porque, con la jubilación obligatoria a los 65, todo partícipe acaba saliendo del plan por alguna causa. El abandono domina (54 %) por las intensidades altas hasta los 45 años; la jubilación (42 %) se reparte entre los 60 exactos (12,8 %), los 60 a 65 (11,6 %) y los 65 exactos (17,6 %). El pago por fallecimiento en activo, el seguro de este plan, solo se dará en un 2,1 % de los casos.</p></div>
+    <p class="note"><b>b) con las intensidades (procedimiento 1).</b> \(\Pr[\text{salida por }j]=\int_0^{30}{}_tp^{00}_{35}\,\mu^j_{35+t}\,dt\) más los saltos de jubilación a los 60 y 65, con \({}_tp^{00}_{35}=e^{-\int_0^t(\mu^w+\mu^i+\mu^r+\mu^d)}\). Integrando numéricamente se obtienen los mismos valores: 0,54324, 0,01659, 0,41935 y 0,02081. La tabla de servicio es la tabla de múltiples decrementos de este modelo.</p>
   </div>
     </div>
   </div>
