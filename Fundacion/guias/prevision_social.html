@@ -141,6 +141,7 @@ html { scroll-behavior: smooth; }
     <a href="#t1">Tema 1</a>
     <a href="#t2">Tema 2</a>
     <a href="#t3">Tema 3</a>
+    <a href="#trabajo1">Trabajo 1</a>
     <a href="#preguntas">Preguntas posibles</a>
     <a href="#calc">Calculadora</a>
     <a href="#tarjetas">Tarjetas</a>
@@ -185,6 +186,7 @@ html { scroll-behavior: smooth; }
       <tr><td><a href="#t3-32">3.2 Supervivencia de dos personas</a></td><td>\(T_{xy}\), \(T_{\overline{xy}}\), probabilidades conjuntas y de último superviviente, vidas independientes, rentas y seguros</td><td>25</td></tr>
       <tr><td><a href="#t3-ej32">Ejercicios de dos vidas (hoja del 23/11)</a></td><td>Probabilidades con tablas, rentas temporales conjunta y de último superviviente, seguro con renta diferida</td><td>Ejercicios 1 y 2</td></tr>
       <tr><td><a href="#t3-ej">Ejercicios del Tema 3</a></td><td>Chapman–Kolmogorov con tablas, múltiples decrementos (uniformidad), intensidades constantes, permanencia y probabilidades condicionadas</td><td>Ejercicios 3 a 10 (en el propio tema)</td></tr>
+      <tr><td><a href="#trabajo1">Trabajo 1 · Calculadora de rentas</a></td><td>Programa en VBA para el valor actual esperado de siete rentas de una y dos vidas (PER2020, pagos fraccionados); Excel, PDF en LaTeX y código</td><td>—</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -1275,6 +1277,873 @@ html { scroll-behavior: smooth; }
     </div>
   </div>
 </section>
+
+<!-- TRABAJO1:INICIO -->
+<section id="trabajo1">
+  <div class="sec-head"><div class="eyebrow">Evaluación continua 2026-27 · Actividad 1</div><h2>Trabajo 1 · Calculadora de rentas en VBA</h2></div>
+  <style>
+    #trabajo1 > *, #trabajo1 .sub > *, #trabajo1 details, #trabajo1 .ans > * { min-width:0; max-width:100%; }
+    #trabajo1 img.t1-img { display:block; width:100%; height:auto; border-radius:6px; border:1px solid var(--rule); background:#fff; }
+    #trabajo1 pre.codigo { margin:0; max-height:540px; overflow:auto; background:var(--code-bg); border:1px solid var(--rule); border-radius:6px;
+      padding:12px 14px; font-family:var(--font-data); font-size:12.5px; line-height:1.5; white-space:pre; tab-size:4; color:var(--ink); }
+    #trabajo1 pre.codigo .k { color:var(--accent); }
+    #trabajo1 pre.codigo .s { color:var(--pres); }
+    #trabajo1 pre.codigo .c { color:var(--muted); font-style:italic; }
+    #trabajo1 code { font-family:var(--font-data); font-size:13px; }
+    #trabajo1 .tools a { text-decoration:none; }
+  </style>
+  <p class="note">Mario Espinosa, Luiz Luzuriaga y Mario Torralba (por orden del primer apellido). Se entregan dos archivos: el libro de Excel con el programa y un PDF de cuatro páginas como máximo con las expresiones que calcula y el proceso de elaboración, escrito en LaTeX. Fecha tope: 23 de noviembre de 2026.</p>
+  <div class="tools">
+    <a href="psc_trabajos/trabajo1.pdf"><button type="button">PDF del trabajo</button></a>
+    <a href="psc_trabajos/Trabajo1_CalculadoraRentas_PSC.xlsm" download><button type="button">Excel con el programa (.xlsm)</button></a>
+    <a href="#t1-latex"><button type="button" data-abrir="t1-latex">Ver el código LaTeX</button></a>
+    <a href="#t1-vba"><button type="button" data-abrir="t1-vba">Ver el código VBA</button></a>
+  </div>
+
+  <div class="card"><span class="tag">Enunciado</span>
+    <p><i>Elaborar un programa en VBA que permita calcular el valor actual esperado de la renta vitalicia \(a_x\), la temporal \(a_{x:\overline{n}|}\), la vitalicia conjunta \(a_{xy}\), la temporal conjunta \(a_{xy:\overline{n}|}\), la vitalicia de último superviviente \(a_{\overline{xy}}\), la temporal de último superviviente \(a_{\overline{xy}:\overline{n}|}\) y la vitalicia reversible \(a_{x|y}\), con las opciones de la calculadora de clase: frecuencia de pago, prepagable o pospagable, interés nominal o efectivo, sexo y edad entera o fraccionada.</i></p></div>
+
+  <div class="sub" id="t1-hip">
+    <h3>Hipótesis</h3>
+    <ul class="tight">
+      <li><b>Tablas PER2020</b> (Resolución de la DGSFP de 17/12/2020): \(q_x^T=q_x^{2012}\,e^{-\lambda_x(T-2012)}\). Por defecto, la colectiva de primer orden del año 2023, como la calculadora de clase; también la individual, las de segundo orden y el uso generacional (la edad \(x+k\) toma el año \(T+k\)).</li>
+      <li><b>Distribución uniforme</b> de los fallecimientos en cada año de edad: \(l_{a+f}=l_a-f\,d_a\), así que valen edades y pagos fraccionados.</li>
+      <li><b>Vidas independientes</b>: \({}_tp_{xy}={}_tp_x\,{}_tp_y\).</li>
+      <li><b>Interés</b>: efectivo, \((1+i_m)^m=1+i\), o nominal, \(i_m=i^{(m)}/m\). El pago \(k\) se descuenta con \(v^{k/m}=(1+i_m)^{-k}\).</li>
+    </ul>
+  </div>
+
+  <div class="sub" id="t1-formula">
+    <h3>Una sola suma para las siete rentas</h3>
+    <p>El pago \(k\) vence en \(t=k/m\), vale \(1/m\) y se cobra con una probabilidad \(P_k\). Lo único que cambia de una renta a otra es \(P_k\):</p>
+    <div class="math">\[ \text{VAE}=\sum_k \frac1m\,v^{k/m}\,P_k,\qquad k=0,1,\dots\ \text{(prepagable)},\quad k=1,2,\dots\ \text{(pospagable)} \]</div>
+    <figure class="tl"><div class="tl-scroll"><svg viewBox="0 0 780 200" width="780" role="img" aria-label="Línea temporal de una renta fraccionada">
+  <rect x="128" y="34" width="458" height="58" fill="var(--pres-soft)"/>
+  <path class="tl-axis" d="M128 30 q0 -8 8 -8 h213 l8 -8 l8 8 h213 q8 0 8 8"/>
+  <text class="tl-t" x="357" y="10" text-anchor="middle">temporal: nm pagos</text>
+  <text class="tl-l" x="118" y="58" text-anchor="end">pago prepagable</text>
+  <text class="tl-l" x="118" y="84" text-anchor="end">pago pospagable</text>
+  <text class="tl-l" x="118" y="140" text-anchor="end">t</text>
+  <text class="tl-l" x="118" y="163" text-anchor="end">probabilidad</text>
+  <text class="tl-l" x="118" y="186" text-anchor="end">valor actual</text>
+  <line class="tl-axis" x1="128" y1="112" x2="770" y2="112"/>
+  <path class="tl-axis" d="M764 108 l6 4 l-6 4"/>
+  <line class="tl-tick" x1="150" y1="107" x2="150" y2="117"/><line class="tl-tick" x1="230" y1="107" x2="230" y2="117"/><line class="tl-tick" x1="310" y1="107" x2="310" y2="117"/><line class="tl-tick" x1="470" y1="107" x2="470" y2="117"/><line class="tl-tick" x1="560" y1="107" x2="560" y2="117"/><line class="tl-tick" x1="720" y1="107" x2="720" y2="117"/>
+  <text class="tl-txt tl-lbl-a" x="150" y="58" text-anchor="middle">1/m</text><text class="tl-txt tl-lbl-a" x="230" y="58" text-anchor="middle">1/m</text><text class="tl-txt tl-lbl-a" x="310" y="58" text-anchor="middle">1/m</text><text class="tl-txt tl-lbl-a" x="470" y="58" text-anchor="middle">1/m</text>
+  <text class="tl-txt tl-lbl-w" x="560" y="58" text-anchor="middle" opacity=".55">1/m</text>
+  <text class="tl-txt tl-lbl-p" x="150" y="84" text-anchor="middle">–</text>
+  <text class="tl-txt tl-lbl-p" x="230" y="84" text-anchor="middle">1/m</text><text class="tl-txt tl-lbl-p" x="310" y="84" text-anchor="middle">1/m</text><text class="tl-txt tl-lbl-p" x="470" y="84" text-anchor="middle">1/m</text><text class="tl-txt tl-lbl-p" x="560" y="84" text-anchor="middle">1/m</text>
+  <text class="tl-t" x="390" y="58" text-anchor="middle">⋯</text><text class="tl-t" x="390" y="84" text-anchor="middle">⋯</text><text class="tl-t" x="390" y="140" text-anchor="middle">⋯</text><text class="tl-t" x="390" y="163" text-anchor="middle">⋯</text><text class="tl-t" x="390" y="186" text-anchor="middle">⋯</text>
+  <text class="tl-t" x="150" y="140" text-anchor="middle">0</text>
+  <text class="tl-t" x="230" y="140" text-anchor="middle">1/m</text>
+  <text class="tl-t" x="310" y="140" text-anchor="middle">2/m</text>
+  <text class="tl-t" x="470" y="140" text-anchor="middle">n − 1/m</text>
+  <text class="tl-t" x="560" y="140" text-anchor="middle">n</text>
+  <text class="tl-t" x="720" y="140" text-anchor="middle">ω − x</text>
+  <text class="tl-txt" x="150" y="163" text-anchor="middle">1</text>
+  <text class="tl-txt" x="230" y="163" text-anchor="middle"><tspan font-size="9" dy="3">1/m</tspan><tspan dy="-3">p</tspan><tspan font-size="9" dy="3">x</tspan><tspan dy="-3"></tspan></text>
+  <text class="tl-txt" x="310" y="163" text-anchor="middle"><tspan font-size="9" dy="3">2/m</tspan><tspan dy="-3">p</tspan><tspan font-size="9" dy="3">x</tspan><tspan dy="-3"></tspan></text>
+  <text class="tl-txt" x="470" y="163" text-anchor="middle"><tspan font-size="9" dy="3">n−1/m</tspan><tspan dy="-3">p</tspan><tspan font-size="9" dy="3">x</tspan><tspan dy="-3"></tspan></text>
+  <text class="tl-txt" x="560" y="163" text-anchor="middle"><tspan font-size="9" dy="3">n</tspan><tspan dy="-3">p</tspan><tspan font-size="9" dy="3">x</tspan><tspan dy="-3"></tspan></text>
+  <text class="tl-txt" x="720" y="163" text-anchor="middle">0</text>
+  <text class="tl-txt" x="150" y="186" text-anchor="middle">1</text>
+  <text class="tl-txt" x="230" y="186" text-anchor="middle">v<tspan font-size="9" dy="-5">1/m</tspan></text>
+  <text class="tl-txt" x="310" y="186" text-anchor="middle">v<tspan font-size="9" dy="-5">2/m</tspan></text>
+  <text class="tl-txt" x="470" y="186" text-anchor="middle">v<tspan font-size="9" dy="-5">n−1/m</tspan></text>
+  <text class="tl-txt" x="560" y="186" text-anchor="middle">v<tspan font-size="9" dy="-5">n</tspan></text>
+  <line class="tl-mark" x1="600" y1="64" x2="712" y2="64"/>
+  <path class="tl-axis" d="M706 60 l6 4 l-6 4"/>
+  <text class="tl-t" x="656" y="54" text-anchor="middle">vitalicia: sigue</text>
+</svg></div>
+      <figcaption>Renta fraccionada de una vida. El pago de \(t=0\) solo existe en la prepagable y el de \(t=n\) solo en la temporal pospagable. En las vitalicias la suma sigue hasta que la persona más joven cumpliría 121 años.</figcaption></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>Renta</th><th>Se paga si</th><th>\(P_k\) con \(t=k/m\)</th><th>Relación (comprobación)</th></tr></thead>
+      <tbody><tr><td>Vitalicia \(\ddot a^{(m)}_x\)</td><td>vive \(x\)</td><td>\({}_tp_x\)</td><td>\(\ddot a^{(m)}_x-a^{(m)}_x=\tfrac1m\)</td></tr><tr><td>Temporal \(\ddot a^{(m)}_{x:\overline{n}|}\)</td><td>vive \(x\) y \(t&lt;n\)</td><td>\({}_tp_x\)</td><td>\(\ddot a^{(m)}_{x:\overline{n}|}-a^{(m)}_{x:\overline{n}|}=\tfrac{1-v^n\,{}_np_x}{m}\)</td></tr><tr><td>Vitalicia conjunta \(\ddot a^{(m)}_{xy}\)</td><td>viven los dos</td><td>\({}_tp_x\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{xy}-a^{(m)}_{xy}=\tfrac1m\)</td></tr><tr><td>Temporal conjunta \(\ddot a^{(m)}_{xy:\overline{n}|}\)</td><td>viven los dos y \(t&lt;n\)</td><td>\({}_tp_x\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{xy:\overline{n}|}-a^{(m)}_{xy:\overline{n}|}=\tfrac{1-v^n\,{}_np_{xy}}{m}\)</td></tr><tr><td>Último superviviente \(\ddot a^{(m)}_{\overline{xy}}\)</td><td>vive alguno</td><td>\({}_tp_x+{}_tp_y-{}_tp_x\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{\overline{xy}}=\ddot a^{(m)}_x+\ddot a^{(m)}_y-\ddot a^{(m)}_{xy}\)</td></tr><tr><td>Temporal de último superviviente \(\ddot a^{(m)}_{\overline{xy}:\overline{n}|}\)</td><td>vive alguno y \(t&lt;n\)</td><td>\({}_tp_x+{}_tp_y-{}_tp_x\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{\overline{xy}:\overline{n}|}=\ddot a^{(m)}_{x:\overline{n}|}+\ddot a^{(m)}_{y:\overline{n}|}-\ddot a^{(m)}_{xy:\overline{n}|}\)</td></tr><tr><td>Reversible \(\ddot a^{(m)}_{x|y}\)</td><td>ha muerto \(x\) y vive \(y\)</td><td>\((1-{}_tp_x)\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{x|y}=\ddot a^{(m)}_y-\ddot a^{(m)}_{xy}=a^{(m)}_{x|y}\)</td></tr></tbody></table></div>
+    <figure class="tl"><div class="tl-scroll"><svg viewBox="0 0 800 200" width="800" role="img" aria-label="Pagos de las rentas de dos vidas">
+  <text class="tl-l" x="160" y="28" text-anchor="end">vive x</text>
+  <text class="tl-l" x="160" y="52" text-anchor="end">vive y</text>
+  <text class="tl-l" x="160" y="90" text-anchor="end">conjunta</text>
+  <text class="tl-l" x="160" y="114" text-anchor="end">último superviviente</text>
+  <text class="tl-l" x="160" y="138" text-anchor="end">reversible</text>
+  <line x1="170" y1="24" x2="390" y2="24" stroke="var(--accent)" stroke-width="5"/>
+  <text class="tl-txt" x="390" y="29" text-anchor="middle" font-size="14">×</text>
+  <line x1="170" y1="48" x2="610" y2="48" stroke="var(--pres)" stroke-width="5"/>
+  <text class="tl-txt" x="610" y="53" text-anchor="middle" font-size="14">×</text>
+  <circle class="tl-f" cx="170" cy="86" r="3"/><circle class="tl-f" cx="192" cy="86" r="3"/><circle class="tl-f" cx="214" cy="86" r="3"/><circle class="tl-f" cx="236" cy="86" r="3"/><circle class="tl-f" cx="258" cy="86" r="3"/><circle class="tl-f" cx="280" cy="86" r="3"/><circle class="tl-f" cx="302" cy="86" r="3"/><circle class="tl-f" cx="324" cy="86" r="3"/><circle class="tl-f" cx="346" cy="86" r="3"/><circle class="tl-f" cx="368" cy="86" r="3"/>
+  <circle class="tl-f" cx="170" cy="110" r="3"/><circle class="tl-f" cx="192" cy="110" r="3"/><circle class="tl-f" cx="214" cy="110" r="3"/><circle class="tl-f" cx="236" cy="110" r="3"/><circle class="tl-f" cx="258" cy="110" r="3"/><circle class="tl-f" cx="280" cy="110" r="3"/><circle class="tl-f" cx="302" cy="110" r="3"/><circle class="tl-f" cx="324" cy="110" r="3"/><circle class="tl-f" cx="346" cy="110" r="3"/><circle class="tl-f" cx="368" cy="110" r="3"/><circle class="tl-f" cx="390" cy="110" r="3"/><circle class="tl-f" cx="412" cy="110" r="3"/><circle class="tl-f" cx="434" cy="110" r="3"/><circle class="tl-f" cx="456" cy="110" r="3"/><circle class="tl-f" cx="478" cy="110" r="3"/><circle class="tl-f" cx="500" cy="110" r="3"/><circle class="tl-f" cx="522" cy="110" r="3"/><circle class="tl-f" cx="544" cy="110" r="3"/><circle class="tl-f" cx="566" cy="110" r="3"/><circle class="tl-f" cx="588" cy="110" r="3"/>
+  <circle class="tl-f" cx="390" cy="134" r="3"/><circle class="tl-f" cx="412" cy="134" r="3"/><circle class="tl-f" cx="434" cy="134" r="3"/><circle class="tl-f" cx="456" cy="134" r="3"/><circle class="tl-f" cx="478" cy="134" r="3"/><circle class="tl-f" cx="500" cy="134" r="3"/><circle class="tl-f" cx="522" cy="134" r="3"/><circle class="tl-f" cx="544" cy="134" r="3"/><circle class="tl-f" cx="566" cy="134" r="3"/><circle class="tl-f" cx="588" cy="134" r="3"/>
+  <line class="tl-mark" x1="390" y1="30" x2="390" y2="160"/>
+  <line class="tl-mark" x1="610" y1="54" x2="610" y2="160"/>
+  <text class="tl-t" x="628" y="90">hasta la primera muerte</text>
+  <text class="tl-t" x="628" y="114">hasta la segunda</text>
+  <text class="tl-t" x="628" y="138">entre las dos</text>
+  <line class="tl-axis" x1="170" y1="160" x2="790" y2="160"/>
+  <path class="tl-axis" d="M784 156 l6 4 l-6 4"/>
+  <text class="tl-t" x="170" y="182" text-anchor="middle">0</text>
+  <text class="tl-t" x="390" y="182" text-anchor="middle">T<tspan font-size="9" dy="3">x</tspan></text>
+  <text class="tl-t" x="610" y="182" text-anchor="middle">T<tspan font-size="9" dy="3">y</tspan></text>
+  <text class="tl-t" x="790" y="182" text-anchor="end">t</text>
+</svg></div>
+      <figcaption>Qué paga cada renta de dos vidas en una trayectoria con \(T_x&lt;T_y\) (cada punto, un pago de \(1/m\)). Si \(y\) muriera antes que \(x\), la reversible no pagaría nada. En la reversible, prepagable y pospagable valen lo mismo: solo difieren en el pago de \(t=0\), y entonces \(x\) vive.</figcaption></figure>
+  </div>
+
+  <div class="sub" id="t1-excel">
+    <h3>La calculadora</h3>
+    <p>Se rellenan las celdas amarillas (listas desplegables para la renta, el sexo, la frecuencia, el momento del pago, la clase de interés y la tabla). Al lado de cada dato y de cada resultado aparece la fórmula en la que interviene, y los cuadros con flecha explican qué hacer. El botón <b>Calcular</b> da el valor de la renta elegida, las siete rentas con los mismos datos y las comprobaciones de clase; los datos que la renta no usa (la persona \(y\), la duración \(n\)) se ven en gris.</p>
+    <figure class="tl"><img class="t1-img" src="psc_trabajos/t1_calculadora.png" alt="Hoja Calculadora del libro de Excel" loading="lazy">
+      <figcaption>Hoja Calculadora con el ejemplo de partida: renta vitalicia mensual prepagable, \(x=65\) hombre, \(i=4\,\%\) efectivo, PER2020_Col_1er.orden de 2023.</figcaption></figure>
+    <figure class="tl"><img class="t1-img" src="psc_trabajos/t1_flujos_reversible.png" alt="Hoja Flujos de la renta reversible" loading="lazy">
+      <figcaption>Hoja Flujos de la renta reversible (\(x=65\) hombre, \(y=62\) mujer): cada pago con \({}_tp_x\), \({}_tp_y\), \(P_k=(1-{}_tp_x)\,{}_tp_y\), \(v^{k/m}\) y su valor actual. La probabilidad de pago empieza en 0, sube mientras aumenta la probabilidad de que \(x\) haya muerto y vuelve a bajar cuando \(y\) envejece.</figcaption></figure>
+  </div>
+
+  <div class="sub" id="t1-codigo">
+    <h3>El programa</h3>
+    <p>Un único módulo, <code>Rentas</code>, lee la hoja por nombres de rango (<code>EdadX</code>, <code>Interes</code>, <code>ResValor</code>…) en vez de direcciones de celda. El núcleo es el bucle de <code>ValorRenta</code>, que es la suma de arriba escrita en VBA:</p>
+    <pre class="codigo">    <span class="k">For</span> k = kIni <span class="k">To</span> kFin
+        t = k / d.m
+        px = ProbVivir(lx, d.x, t)
+        <span class="k">If</span> dosVidas <span class="k">Then</span> py = ProbVivir(ly, d.y, t)
+
+        <span class="k">Select</span> <span class="k">Case</span> d.tipo
+            <span class="k">Case</span> VITALICIA, TEMPORAL:                   prob = px
+            <span class="k">Case</span> CONJUNTA, TEMPORAL_CONJUNTA:           prob = px * py
+            <span class="k">Case</span> ULTIMO_SUPERVIVIENTE, TEMPORAL_ULTIMO: prob = px + py - px * py
+            <span class="k">Case</span> REVERSIBLE:                            prob = (1 - px) * py
+        <span class="k">End</span> <span class="k">Select</span>
+
+        v = (1 + d.iSub) ^ (-k)
+        suma = suma + (1 / d.m) * v * prob
+
+        nFlujos = nFlujos + 1
+        <span class="k">If</span> guardar <span class="k">Then</span>
+            flujos(nFlujos, 1) = k
+            flujos(nFlujos, 2) = t
+            flujos(nFlujos, 3) = d.x + t
+            flujos(nFlujos, 4) = px
+            <span class="k">If</span> dosVidas <span class="k">Then</span>
+                flujos(nFlujos, 5) = d.y + t
+                flujos(nFlujos, 6) = py
+            <span class="k">End</span> <span class="k">If</span>
+            flujos(nFlujos, 7) = prob
+            flujos(nFlujos, 8) = v
+            flujos(nFlujos, 9) = d.cuantia / d.m
+            flujos(nFlujos, 10) = d.cuantia / d.m * prob * v
+        <span class="k">End</span> <span class="k">If</span>
+    <span class="k">Next</span> k</pre>
+    <div class="tbl"><table><thead><tr><th>Procedimiento</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>Calcular (botón)</code></td><td>Lee los datos, calcula la renta elegida y escribe el resultado, los flujos y las siete rentas.</td></tr><tr><td><code>LeerDatos, LeerNumero</code></td><td>Validan los datos (edades de 0 a 120, n·m entero…), avisan señalando la celda y obtienen \(i_m\).</td></tr><tr><td><code>CargarTabla, TasaMortalidad</code></td><td>Toman la tabla elegida y calculan \(q_x^T=q_x^{2012}e^{-\lambda_x(T-2012)}\).</td></tr><tr><td><code>Supervivientes, LEdad, ProbVivir</code></td><td>Construyen \(l_a\), interpolan \(l_{a+f}=l_a-f\,d_a\) y devuelven \({}_tp_x=l_{x+t}/l_x\).</td></tr><tr><td><code>ValorRenta</code></td><td>Suma \(\frac1m v^{k/m}P_k\) y guarda cada pago para la hoja Flujos.</td></tr><tr><td><code>RellenarSieteRentas, Comprobar</code></td><td>Calculan las siete rentas, prepagables y pospagables, y las relaciones de clase.</td></tr><tr><td><code>RestablecerEjemplo, VerFlujos</code></td><td>Botones auxiliares: vuelven al ejemplo y cambian de hoja.</td></tr></tbody></table></div>
+  </div>
+
+  <div class="sub" id="t1-valid">
+    <h3>Validación</h3>
+    <p>El mismo modelo se programó en Python, sin compartir código, y se ejecutó el botón Calcular en 50 casos al azar: las siete rentas, \(m=1,2,4,12\), prepagable y pospagable, interés efectivo y nominal, edades con decimales, las cuatro tablas, año fijo y generacional, y casos límite como \(x=120\). La mayor diferencia fue de \(4\cdot10^{-14}\), y todas las relaciones de la tabla anterior dieron cero. Con edad entera, interés efectivo y tabla fija, la distribución uniforme da además la relación exacta \(\ddot a^{(m)}_x=\alpha(m)\,\ddot a_x-\beta(m)\), que el programa cumple con diez decimales.</p>
+    <div class="tbl"><table><caption style="caption-side:top;text-align:left;font-size:13px;color:var(--muted)">\(\ddot a^{(m)}_{65}\), hombre, PER2020_Col_1er.orden de 2023, \(i=4\,\%\) efectivo</caption>
+      <thead><tr><th></th><th>m = 1</th><th>m = 2</th><th>m = 4</th><th>m = 12</th></tr></thead><tbody><tr><td>Programa (suma de los pagos)</td><td class='num'>14,929644</td><td class='num'>14,676128</td><td class='num'>14,550249</td><td class='num'>14,466656</td></tr><tr><td>\(\alpha(m)\,\ddot a_{65}-\beta(m)\)</td><td class='num'>14,929644</td><td class='num'>14,676128</td><td class='num'>14,550249</td><td class='num'>14,466656</td></tr><tr><td>Aproximación \(\ddot a_{65}-\frac{m-1}{2m}\)</td><td class='num'>14,929644</td><td class='num'>14,679644</td><td class='num'>14,554644</td><td class='num'>14,471311</td></tr><tr><td>Hoja de clase (exponente \(t\))</td><td class='num'>14,929644</td><td class='num'>18,171675</td><td class='num'>20,299498</td><td class='num'>21,959770</td></tr></tbody></table></div>
+    <div class="intu"><p><b>Sobre la hoja de clase.</b> Al replicarla vimos que su columna <i>vk</i> eleva el tipo del subperiodo al tiempo en años, \((1+i_m)^{-t}\), en lugar de al número de subperiodos, \((1+i_m)^{-k}=(1+i_m)^{-mt}\). Con pagos anuales coincide; con pagos fraccionados descuenta de menos (última fila).</p></div>
+  </div>
+
+  <div class="sub" id="t1-res">
+    <h3>Las siete rentas del ejemplo</h3>
+    <div class="tbl"><table><caption style="caption-side:top;text-align:left;font-size:13px;color:var(--muted)">\(x=65\) hombre, \(y=62\) mujer, \(n=20\), pagos mensuales, \(i=4\,\%\) efectivo, PER2020_Col_1er.orden de 2023</caption>
+      <thead><tr><th>Renta</th><th>Prepagable \(\ddot a^{(12)}\)</th><th>Pospagable \(a^{(12)}\)</th><th>12.000 € al año (prepagable)</th></tr></thead>
+      <tbody><tr><td>Vitalicia</td><td class='num'>14,466656</td><td class='num'>14,383322</td><td class='num'>173.599,87 €</td></tr><tr><td>Temporal</td><td class='num'>12,519661</td><td class='num'>12,460835</td><td class='num'>150.235,93 €</td></tr><tr><td>Vitalicia conjunta</td><td class='num'>13,402220</td><td class='num'>13,318886</td><td class='num'>160.826,64 €</td></tr><tr><td>Temporal conjunta</td><td class='num'>12,069382</td><td class='num'>12,006921</td><td class='num'>144.832,58 €</td></tr><tr><td>Último superviviente</td><td class='num'>17,881302</td><td class='num'>17,797969</td><td class='num'>214.575,63 €</td></tr><tr><td>Temporal de último superviviente</td><td class='num'>13,782241</td><td class='num'>13,734933</td><td class='num'>165.386,89 €</td></tr><tr><td>Reversible</td><td class='num'>3,414647</td><td class='num'>3,414647</td><td class='num'>40.975,76 €</td></tr></tbody></table></div>
+    <p>La de último superviviente es la mayor porque paga mientras viva cualquiera de los dos; la reversible, la menor, porque solo paga si \(y\) sobrevive a \(x\). Con el uso generacional de la tabla, \(\ddot a^{(12)}_{65}\) sube a 15,238705 (un 5,3 % más), y con un 4 % nominal en lugar de efectivo baja a 14,360042.</p>
+  </div>
+
+  <div class="sub" id="t1-fuentes">
+    <h3>Documentos y código</h3>
+    <details class="fc" id="t1-latex"><summary>Código LaTeX del PDF (trabajo1.tex)</summary>
+      <div class="ans"><div class="tools"><button type="button" data-copiar="t1-tex">Copiar</button> <a href="psc_trabajos/trabajo1.tex" download><button type="button">Descargar .tex</button></a> <a href="psc_trabajos/trabajo1.pdf"><button type="button">Abrir el PDF</button></a></div>
+      <pre class="codigo" id="t1-tex"><span class="k">\documentclass</span>[a4paper,12pt]{article}
+<span class="k">\usepackage</span>[utf8]{inputenc}
+<span class="k">\usepackage</span>[T1]{fontenc}
+<span class="k">\usepackage</span>{lmodern}
+<span class="k">\usepackage</span>{geometry}
+<span class="k">\usepackage</span>{setspace}
+<span class="k">\usepackage</span>{fancyhdr}
+<span class="k">\usepackage</span>{hyperref}
+<span class="k">\usepackage</span>{amsmath}
+<span class="k">\usepackage</span>{amsfonts}
+<span class="k">\usepackage</span>{amssymb}
+<span class="k">\usepackage</span>{mathtools}
+<span class="k">\usepackage</span>{float}
+<span class="k">\usepackage</span>{tabularx}
+<span class="k">\usepackage</span>{enumitem}
+<span class="k">\usepackage</span>{graphicx}
+<span class="k">\usepackage</span>{ragged2e}
+<span class="k">\usepackage</span>[spanish]{babel}
+<span class="k">\usepackage</span>{booktabs}
+<span class="k">\usepackage</span>{multirow}
+<span class="k">\usepackage</span>{xcolor}
+<span class="k">\usepackage</span>{microtype}
+<span class="k">\usepackage</span>{caption}
+<span class="k">\usepackage</span>{listings}
+<span class="k">\usepackage</span>{tikz}
+<span class="k">\usetikzlibrary</span>{arrows.meta,decorations.pathreplacing,calc}
+<span class="k">\addto</span><span class="k">\captionsspanish</span>{<span class="k">\renewcommand</span>{<span class="k">\tablename</span>}{Tabla}}
+<span class="k">\addto</span><span class="k">\captionsspanish</span>{<span class="k">\renewcommand</span>{<span class="k">\figurename</span>}{Figura}}
+<span class="k">\captionsetup</span>{font=small,labelfont=bf}
+<span class="k">\lstset</span>{basicstyle=<span class="k">\ttfamily</span><span class="k">\scriptsize</span>,breaklines=true,showstringspaces=false,columns=fullflexible,keepspaces=true,keywordstyle=<span class="k">\color</span>{blue!60!black},commentstyle=<span class="k">\color</span>{gray},frame=single,numbers=left,numberstyle=<span class="k">\tiny</span><span class="k">\color</span>{gray}}
+<span class="k">\lstdefinelanguage</span>{VBA}{morekeywords={Dim,As,Double,Long,For,To,Next,If,Then,Else,End,Select,Case,Function,Sub,Private,Public},sensitive=false,morecomment=[l]{'},morestring=[b]"}
+<span class="c">% Enunciado: recuadro y cursiva</span>
+<span class="k">\newcommand</span>{<span class="k">\enunciado</span>}[1]{<span class="k">\par</span><span class="k">\medskip</span><span class="k">\noindent</span><span class="k">\fbox</span>{<span class="k">\begin</span>{minipage}{<span class="k">\dimexpr</span><span class="k">\textwidth</span>-2<span class="k">\fboxsep</span>-2<span class="k">\fboxrule</span><span class="k">\relax</span>}<span class="k">\itshape</span> #1<span class="k">\end</span>{minipage}}<span class="k">\par</span><span class="k">\medskip</span>}
+<span class="c">% Notación actuarial</span>
+<span class="k">\newcommand</span>{<span class="k">\tp</span>}[2]{{}_{#1}p_{#2}}
+<span class="k">\newcommand</span>{<span class="k">\angl</span>}[1]{<span class="k">\overline</span>{#1}|}
+<span class="k">\newcommand</span>{<span class="k">\xyls</span>}{<span class="k">\overline</span>{xy}}
+<span class="k">\newcommand</span>{<span class="k">\pre</span>}[1]{<span class="k">\ddot</span> a^{(m)}_{#1}}
+<span class="k">\newcommand</span>{<span class="k">\pos</span>}[1]{a^{(m)}_{#1}}
+<span class="c">% Colores pastel de las figuras (los mismos que la calculadora)</span>
+<span class="k">\definecolor</span>{pazul}{RGB}{189,215,238}
+<span class="k">\definecolor</span>{pnaranja}{RGB}{244,177,131}
+<span class="k">\definecolor</span>{pverde}{RGB}{197,224,180}
+<span class="k">\definecolor</span>{pamarillo}{RGB}{255,242,204}
+
+<span class="c">% Configuración de márgenes</span>
+<span class="k">\geometry</span>{left=2.5cm,right=2.5cm,top=3cm,bottom=3cm}
+
+<span class="c">% Configuración de encabezados y pies de página</span>
+<span class="k">\pagestyle</span>{fancy}
+<span class="k">\fancyhf</span>{}
+<span class="k">\renewcommand</span>{<span class="k">\headrulewidth</span>}{0pt}
+<span class="k">\fancyfoot</span>[C]{<span class="k">\thepage</span>}
+
+<span class="c">% Configuración de interlineado</span>
+<span class="k">\onehalfspacing</span>
+<span class="k">\justifying</span>
+
+<span class="c">% Configuración de hipervínculos</span>
+<span class="k">\hypersetup</span>{
+    hidelinks,
+    colorlinks=false
+}
+
+<span class="k">\begin</span>{document}
+
+<span class="c">% Primera página (Título, Resumen y Abstract)</span>
+<span class="k">\begin</span>{titlepage}
+    <span class="k">\centering</span>
+    <span class="k">\vspace</span>*{0.1cm}
+    <span class="k">\LARGE</span><span class="k">\textbf</span>{Primer trabajo de evaluación continua: calculadora en VBA del valor actual esperado de rentas de supervivencia}\\
+    <span class="k">\vspace</span>{1cm}
+    <span class="k">\small</span>{Mario Espinosa, Luiz Luzuriaga y Mario Torralba}\\
+    <span class="k">\vspace</span>{0.1cm}
+    Previsión Social Complementaria. \\
+    <span class="k">\vspace</span>{0.1cm}
+    Facultad de ciencias económicas, empresariales y turismo. \\
+    <span class="k">\vspace</span>{0.1cm}
+    Universidad de Alcalá de Henares. \\
+    <span class="k">\vspace</span>{0.1cm}
+    Curso 2026-2027\\
+    <span class="k">\vspace</span>{0.5cm}
+
+{<span class="k">\bfseries</span> Resumen}
+
+<span class="k">\vspace</span>{0.1cm}
+<span class="k">\noindent</span>
+<span class="k">\begin</span>{justify}
+Se presenta un programa en VBA, integrado en un libro de Excel, que calcula el valor actual esperado de las siete rentas del enunciado: vitalicia, temporal, vitalicia y temporal conjuntas, vitalicia y temporal de último superviviente y vitalicia reversible. Admite pagos anuales, semestrales, trimestrales o mensuales, prepagables o pospagables, tipo de interés efectivo o nominal, edades con decimales y las tablas PER2020, con distribución uniforme de los fallecimientos y vidas independientes. Se exponen las expresiones que calcula, la estructura del programa y su validación frente a un modelo independiente en Python, las relaciones vistas en clase y la relación exacta entre rentas fraccionadas y anuales.
+\\\\
+<span class="k">\vspace</span>{0.1cm}
+<span class="k">\noindent</span>
+<span class="k">\textbf</span>{Palabras clave}: rentas de supervivencia, valor actual esperado, rentas fraccionadas, rentas de dos vidas, tablas PER2020, VBA.
+<span class="k">\end</span>{justify}
+<span class="k">\begin</span>{center}
+    {<span class="k">\bfseries</span> Abstract}
+<span class="k">\end</span>{center}
+<span class="k">\vspace</span>{0.1cm}
+<span class="k">\noindent</span>
+<span class="k">\begin</span>{justify}
+We present a VBA program, embedded in an Excel workbook, that computes the expected present value of the seven annuities of the assignment: whole life, temporary, joint life, temporary joint life, last survivor, temporary last survivor and reversionary. It handles annual, semi-annual, quarterly or monthly payments in advance or in arrears, effective or nominal interest, fractional ages and the PER2020 tables, under uniform distribution of deaths and independent lives. We describe the formulas, the program and its validation against an independent Python model and the relations seen in class.\\\\
+<span class="k">\vspace</span>{0.1cm}
+<span class="k">\noindent</span>
+<span class="k">\textbf</span>{Keywords}: life annuities, expected present value, fractional annuities, multiple life annuities, PER2020, VBA.
+<span class="k">\end</span>{justify}
+
+<span class="k">\end</span>{titlepage}
+
+<span class="k">\newpage</span>
+<span class="k">\numberwithin</span>{equation}{section}
+<span class="k">\pagenumbering</span>{arabic}
+<span class="k">\setcounter</span>{page}{1}
+<span class="k">\section</span>{Planteamiento e hipótesis}
+<span class="k">\enunciado</span>{Elaborar un programa en VBA que calcule el valor actual esperado de la renta vitalicia $a_x$, la temporal $a_{x:<span class="k">\angl</span>{n}}$, la vitalicia conjunta $a_{xy}$, la temporal conjunta $a_{xy:<span class="k">\angl</span>{n}}$, la vitalicia de último superviviente $a_{<span class="k">\xyls</span>}$, la temporal de último superviviente $a_{<span class="k">\xyls</span>:<span class="k">\angl</span>{n}}$ y la vitalicia reversible $a_{x|y}$, con las opciones de la calculadora de clase: frecuencia de pago, pago prepagable o pospagable, interés nominal o efectivo, sexo y edad entera o fraccionada.}
+El programa valora una renta de 1 al año repartida en $m$ pagos de $1/m$ ($m=1,2,4,12$); una renta de cuantía anual $C$ vale $C$ veces lo anterior. Hipótesis:
+<span class="k">\begin</span>{itemize}[leftmargin=*,itemsep=0pt,topsep=2pt]
+<span class="k">\item</span> <span class="k">\textbf</span>{Mortalidad.} Tablas PER2020: $q_x^{T}=q_x^{2012}\,e^{-<span class="k">\lambda</span>_x(T-2012)}$, con $l_{a+1}=l_a(1-q_a)$ y $<span class="k">\tp</span>{t}{x}=l_{x+t}/l_x$. Por defecto, la colectiva de primer orden (con recargos técnicos) del año $T=2023$, como en la calculadora de clase. También pueden elegirse la individual, las de segundo orden y el uso generacional, en el que la edad $x+k$ toma el año $T+k$.
+<span class="k">\item</span> <span class="k">\textbf</span>{Edades fraccionadas.} Fallecimientos uniformes dentro de cada año de edad: $l_{a+f}=l_a-f\,d_a$, $0<span class="k">\le</span> f&lt;1$, también cuando $x$ tiene decimales.
+<span class="k">\item</span> <span class="k">\textbf</span>{Dos vidas independientes:} $<span class="k">\tp</span>{t}{xy}=<span class="k">\tp</span>{t}{x}\,<span class="k">\tp</span>{t}{y}$ y $<span class="k">\tp</span>{t}{<span class="k">\xyls</span>}=<span class="k">\tp</span>{t}{x}+<span class="k">\tp</span>{t}{y}-<span class="k">\tp</span>{t}{x}\,<span class="k">\tp</span>{t}{y}$.
+<span class="k">\item</span> <span class="k">\textbf</span>{Interés.} El tipo del subperiodo cumple $(1+i_m)^m=1+i$ si se da el efectivo, o $i_m=i^{(m)}/m$ si se da el nominal; el pago $k$ se descuenta con $v^{k/m}=(1+i_m)^{-k}$.
+<span class="k">\end</span>{itemize}
+
+<span class="k">\section</span>{Expresiones que calcula el programa}
+Todas las rentas se calculan con la misma suma. El pago $k$ vence en $t=k/m$, vale $1/m$ y se cobra con una probabilidad $P_k$ que depende de la renta (Figura~<span class="k">\ref</span>{fig:linea}):
+<span class="k">\begin</span>{equation}<span class="k">\label</span>{eq:vae}
+<span class="k">\text</span>{VAE}=<span class="k">\sum</span>_{k}<span class="k">\frac</span>1m\,v^{k/m}\,P_k,<span class="k">\qquad</span> k=0,1,<span class="k">\dots</span>\ <span class="k">\text</span>{(prepagable)},<span class="k">\quad</span> k=1,2,<span class="k">\dots</span>\ <span class="k">\text</span>{(pospagable)}.
+<span class="k">\end</span>{equation}
+En las temporales hay $nm$ pagos (hasta $k=nm-1$ si es prepagable o $k=nm$ si es pospagable); en las vitalicias la suma llega hasta que el más joven cumpliría 121 años, edad a la que la tabla ya no deja a nadie vivo.
+
+<span class="k">\begin</span>{figure}[!htb]<span class="k">\centering</span>
+<span class="k">\begin</span>{tikzpicture}[x=1.3cm,y=0.58cm,font=<span class="k">\small</span>]
+  <span class="k">\fill</span>[pamarillo] (-0.3,0.55) rectangle (6.25,2.65);
+  <span class="k">\foreach</span> <span class="k">\lab</span>/<span class="k">\yy</span> in {Pago prepagable/2.1,Pago pospagable/1.15,$t$/-0.75,Prob.\ $P_k$/-1.65,V.A./-2.55}
+    <span class="k">\node</span>[anchor=east,font=<span class="k">\small</span><span class="k">\bfseries</span>] at (-0.4,<span class="k">\yy</span>) {<span class="k">\lab</span>};
+  <span class="k">\draw</span>[-{Latex[length=2.2mm]}] (-0.3,0) -- (9.2,0);
+  <span class="k">\foreach</span> <span class="k">\xx</span>/<span class="k">\tt</span>/<span class="k">\pp</span>/<span class="k">\vv</span> in {0/0/1/1,1/{<span class="k">\frac</span>1m}/{<span class="k">\tp</span>{1/m}{x}}/{v^{1/m}},2/{<span class="k">\frac</span>2m}/{<span class="k">\tp</span>{2/m}{x}}/{v^{2/m}},4.6/{n-<span class="k">\frac</span>1m}/{<span class="k">\tp</span>{n-1/m}{x}}/{v^{n-1/m}},6/{n}/{<span class="k">\tp</span>{n}{x}}/{v^{n}},8.3/{<span class="k">\omega</span>-x}/{0}/{}}
+    {<span class="k">\draw</span> (<span class="k">\xx</span>,0.12) -- (<span class="k">\xx</span>,-0.12);
+     <span class="k">\node</span> at (<span class="k">\xx</span>,-0.75) {$<span class="k">\tt</span>$};
+     <span class="k">\node</span> at (<span class="k">\xx</span>,-1.65) {$<span class="k">\pp</span>$};
+     <span class="k">\node</span> at (<span class="k">\xx</span>,-2.55) {$<span class="k">\vv</span>$};}
+  <span class="k">\foreach</span> <span class="k">\xx</span> in {0,1,2,4.6} <span class="k">\node</span> at (<span class="k">\xx</span>,2.1) {$<span class="k">\frac</span>1m$};
+  <span class="k">\node</span> at (6,2.1) {<span class="k">\color</span>{black!40}$<span class="k">\frac</span>1m$};
+  <span class="k">\foreach</span> <span class="k">\xx</span> in {1,2,4.6,6} <span class="k">\node</span> at (<span class="k">\xx</span>,1.15) {$<span class="k">\frac</span>1m$};
+  <span class="k">\node</span> at (0,1.15) {--};
+  <span class="k">\foreach</span> <span class="k">\yy</span> in {2.1,1.15,-0.75,-1.65,-2.55} <span class="k">\node</span> at (3.3,<span class="k">\yy</span>) {$<span class="k">\cdots</span>$};
+  <span class="k">\draw</span>[decorate,decoration={brace,amplitude=4pt}] (-0.3,2.8) -- node[above=3pt,font=<span class="k">\footnotesize</span>]{temporal: $nm$ pagos} (6.25,2.8);
+  <span class="k">\draw</span>[-{Latex[length=1.6mm]},densely dashed] (6.25,1.6) -- node[above,font=<span class="k">\footnotesize</span>]{vitalicia: sigue} (8.3,1.6);
+<span class="k">\end</span>{tikzpicture}
+<span class="k">\caption</span>{Línea temporal de una renta fraccionada de una vida. El pago de $t=0$ solo existe en la prepagable y el de $t=n$ solo en la temporal pospagable (en gris, el que la prepagable ya no paga).}<span class="k">\label</span>{fig:linea}
+<span class="k">\end</span>{figure}
+
+La Tabla~<span class="k">\ref</span>{tab:rentas} da la probabilidad $P_k$ de cada renta, que es lo único que cambia de una a otra en el programa, y las relaciones vistas en clase que sirven de comprobación ($t=k/m$). Por ejemplo, la conjunta prepagable es $<span class="k">\pre</span>{xy}=<span class="k">\sum</span>_{k<span class="k">\ge</span>0}<span class="k">\frac</span>1m v^{k/m}\,<span class="k">\tp</span>{k/m}{x}\,<span class="k">\tp</span>{k/m}{y}$, la expresión de la diapositiva 38 con pagos fraccionados.
+
+<span class="k">\begin</span>{table}[!htb]<span class="k">\centering</span><span class="k">\footnotesize</span>
+<span class="k">\caption</span>{Probabilidad de cobrar el pago $k$ y relaciones entre las rentas.}<span class="k">\label</span>{tab:rentas}
+<span class="k">\renewcommand</span>{<span class="k">\arraystretch</span>}{1.55}<span class="k">\setlength</span>{<span class="k">\tabcolsep</span>}{4pt}
+<span class="k">\begin</span>{tabular}{llll}<span class="k">\toprule</span>
+Renta &amp; Se paga si &amp; $P_k$ &amp; Relación\\<span class="k">\midrule</span>
+Vitalicia $<span class="k">\pre</span>{x}$ &amp; vive $x$ &amp; $<span class="k">\tp</span>{t}{x}$ &amp; $<span class="k">\pre</span>{x}-<span class="k">\pos</span>{x}=<span class="k">\frac</span>1m$\\
+Temporal $<span class="k">\pre</span>{x:<span class="k">\angl</span>{n}}$ &amp; vive $x$ y $t&lt;n$ &amp; $<span class="k">\tp</span>{t}{x}$ &amp; $<span class="k">\pre</span>{x:<span class="k">\angl</span>{n}}-<span class="k">\pos</span>{x:<span class="k">\angl</span>{n}}=<span class="k">\frac</span>{1-v^{n}<span class="k">\tp</span>{n}{x}}{m}$\\
+Conjunta $<span class="k">\pre</span>{xy}$ &amp; viven los dos &amp; $<span class="k">\tp</span>{t}{x}\,<span class="k">\tp</span>{t}{y}$ &amp; $<span class="k">\pre</span>{xy}-<span class="k">\pos</span>{xy}=<span class="k">\frac</span>1m$\\
+Temporal conjunta $<span class="k">\pre</span>{xy:<span class="k">\angl</span>{n}}$ &amp; viven los dos y $t&lt;n$ &amp; $<span class="k">\tp</span>{t}{x}\,<span class="k">\tp</span>{t}{y}$ &amp; $<span class="k">\pre</span>{xy:<span class="k">\angl</span>{n}}-<span class="k">\pos</span>{xy:<span class="k">\angl</span>{n}}=<span class="k">\frac</span>{1-v^{n}<span class="k">\tp</span>{n}{xy}}{m}$\\
+Último superviviente $<span class="k">\pre</span>{<span class="k">\xyls</span>}$ &amp; vive alguno &amp; $<span class="k">\tp</span>{t}{x}+<span class="k">\tp</span>{t}{y}-<span class="k">\tp</span>{t}{x}<span class="k">\tp</span>{t}{y}$ &amp; $<span class="k">\pre</span>{<span class="k">\xyls</span>}=<span class="k">\pre</span>{x}+<span class="k">\pre</span>{y}-<span class="k">\pre</span>{xy}$\\
+Temp.\ últ.\ superv.\ $<span class="k">\pre</span>{<span class="k">\xyls</span>:<span class="k">\angl</span>{n}}$ &amp; vive alguno y $t&lt;n$ &amp; $<span class="k">\tp</span>{t}{x}+<span class="k">\tp</span>{t}{y}-<span class="k">\tp</span>{t}{x}<span class="k">\tp</span>{t}{y}$ &amp; $<span class="k">\pre</span>{<span class="k">\xyls</span>:<span class="k">\angl</span>{n}}=<span class="k">\pre</span>{x:<span class="k">\angl</span>{n}}+<span class="k">\pre</span>{y:<span class="k">\angl</span>{n}}-<span class="k">\pre</span>{xy:<span class="k">\angl</span>{n}}$\\
+Reversible $<span class="k">\pre</span>{x|y}$ &amp; ha muerto $x$ y vive $y$ &amp; $(1-<span class="k">\tp</span>{t}{x})\,<span class="k">\tp</span>{t}{y}$ &amp; $<span class="k">\pre</span>{x|y}=<span class="k">\pre</span>{y}-<span class="k">\pre</span>{xy}=<span class="k">\pos</span>{x|y}$\\<span class="k">\bottomrule</span>
+<span class="k">\end</span>{tabular}
+<span class="k">\end</span>{table}
+
+En la reversible, prepagable y pospagable coinciden porque solo se distinguen en el pago de $t=0$, y en ese momento $x$ está vivo. La Figura~<span class="k">\ref</span>{fig:dosvidas} muestra qué paga cada renta de dos vidas en una misma trayectoria.
+
+<span class="k">\begin</span>{figure}[!htb]<span class="k">\centering</span>
+<span class="k">\begin</span>{tikzpicture}[x=1.2cm,y=0.48cm,font=<span class="k">\small</span>]
+  <span class="k">\def</span><span class="k">\Tx</span>{3.6}<span class="k">\def</span><span class="k">\Ty</span>{6.4}
+  <span class="k">\draw</span>[-{Latex[length=2.2mm]}] (0,0) -- (8.3,0) node[right] {$t$};
+  <span class="k">\foreach</span> <span class="k">\xx</span>/<span class="k">\lab</span> in {0/0,<span class="k">\Tx</span>/T_x,<span class="k">\Ty</span>/T_y} {<span class="k">\draw</span> (<span class="k">\xx</span>,0.12) -- (<span class="k">\xx</span>,-0.12); <span class="k">\node</span>[below] at (<span class="k">\xx</span>,-0.1) {$<span class="k">\lab</span>$};}
+  <span class="k">\foreach</span> <span class="k">\lab</span>/<span class="k">\yy</span> in {vive $x$/5.4,vive $y$/4.5,conjunta/3.3,últ.\ superviviente/2.4,reversible/1.5}
+    <span class="k">\node</span>[anchor=east] at (-0.3,<span class="k">\yy</span>) {<span class="k">\lab</span>};
+  <span class="k">\draw</span>[line width=3pt,pazul] (0,5.4) -- (<span class="k">\Tx</span>,5.4); <span class="k">\node</span> at (<span class="k">\Tx</span>,5.4) {<span class="k">\large</span>$<span class="k">\times</span>$};
+  <span class="k">\draw</span>[line width=3pt,pnaranja] (0,4.5) -- (<span class="k">\Ty</span>,4.5); <span class="k">\node</span> at (<span class="k">\Ty</span>,4.5) {<span class="k">\large</span>$<span class="k">\times</span>$};
+  <span class="k">\foreach</span> <span class="k">\xx</span> in {0,0.4,...,3.4} <span class="k">\fill</span> (<span class="k">\xx</span>,3.3) circle (1.6pt);
+  <span class="k">\foreach</span> <span class="k">\xx</span> in {0,0.4,...,6.2} <span class="k">\fill</span> (<span class="k">\xx</span>,2.4) circle (1.6pt);
+  <span class="k">\foreach</span> <span class="k">\xx</span> in {3.6,4.0,...,6.2} <span class="k">\fill</span> (<span class="k">\xx</span>,1.5) circle (1.6pt);
+  <span class="k">\draw</span>[densely dotted,black!50] (<span class="k">\Tx</span>,0) -- (<span class="k">\Tx</span>,5.4) (<span class="k">\Ty</span>,0) -- (<span class="k">\Ty</span>,4.5);
+  <span class="k">\node</span>[anchor=west,font=<span class="k">\footnotesize</span>] at (6.6,3.3) {hasta la primera muerte};
+  <span class="k">\node</span>[anchor=west,font=<span class="k">\footnotesize</span>] at (6.6,2.4) {hasta la segunda};
+  <span class="k">\node</span>[anchor=west,font=<span class="k">\footnotesize</span>] at (6.6,1.5) {entre las dos};
+<span class="k">\end</span>{tikzpicture}
+<span class="k">\caption</span>{Pagos de las rentas de dos vidas en una trayectoria con $T_x&lt;T_y$ (cada punto, un pago de $1/m$). Si $y$ falleciera antes que $x$, la reversible no pagaría nada; las temporales cortan además en $t=n$.}<span class="k">\label</span>{fig:dosvidas}
+<span class="k">\end</span>{figure}
+
+<span class="k">\section</span>{El programa}
+El libro <span class="k">\texttt</span>{Trabajo1\_CalculadoraRentas\_PSC.xlsm} tiene tres hojas. En <span class="k">\textit</span>{Calculadora} se rellenan las celdas amarillas con listas desplegables (renta, edades y sexos, $n$, frecuencia, momento del pago, interés, cuantía y tabla); junto a cada dato y resultado figura la fórmula en la que interviene, y unos cuadros con flecha indican qué hacer. El botón <span class="k">\textit</span>{Calcular} da el valor de la renta elegida, la tabla de las siete rentas con los mismos datos y las comprobaciones de la Tabla~<span class="k">\ref</span>{tab:rentas}. <span class="k">\textit</span>{Flujos} detalla cada pago ($k$, $t$, $<span class="k">\tp</span>{t}{x}$, $<span class="k">\tp</span>{t}{y}$, $P_k$, $v^{k/m}$ y su valor actual) con un gráfico de $P_k$, y <span class="k">\textit</span>{Tablas PER2020} guarda las $q^{2012}$ y las $<span class="k">\lambda</span>$ de las cuatro tablas.
+
+El código es un único módulo, <span class="k">\texttt</span>{Rentas} (Tabla~<span class="k">\ref</span>{tab:vba}), que lee la hoja por nombres de rango (<span class="k">\texttt</span>{EdadX}, <span class="k">\texttt</span>{Interes}, <span class="k">\texttt</span>{ResValor}<span class="k">\dots</span>) en vez de direcciones de celda. Su núcleo es el bucle de <span class="k">\texttt</span>{ValorRenta}, que traduce la ecuación~<span class="k">\eqref</span>{eq:vae}:
+<span class="k">\begin</span>{lstlisting}[language=VBA]
+For k = kIni To kFin
+    t = k / d.m
+    px = ProbVivir(lx, d.x, t)
+    If dosVidas Then py = ProbVivir(ly, d.y, t)
+    Select Case d.tipo
+        Case VITALICIA, TEMPORAL:                   prob = px
+        Case CONJUNTA, TEMPORAL_CONJUNTA:           prob = px * py
+        Case ULTIMO_SUPERVIVIENTE, TEMPORAL_ULTIMO: prob = px + py - px * py
+        Case REVERSIBLE:                            prob = (1 - px) * py
+    End Select
+    v = (1 + d.iSub) ^ (-k)
+    suma = suma + (1 / d.m) * v * prob
+Next k
+<span class="k">\end</span>{lstlisting}
+
+<span class="k">\begin</span>{table}[!htb]<span class="k">\centering</span><span class="k">\footnotesize</span>
+<span class="k">\caption</span>{Procedimientos del módulo <span class="k">\texttt</span>{Rentas}.}<span class="k">\label</span>{tab:vba}
+<span class="k">\begin</span>{spacing}{1.1}
+<span class="k">\begin</span>{tabularx}{<span class="k">\textwidth</span>}{lX}<span class="k">\toprule</span>
+Procedimiento &amp; Qué hace\\<span class="k">\midrule</span>
+<span class="k">\texttt</span>{Calcular} (botón) &amp; Lee los datos, calcula la renta elegida y escribe el resultado, los flujos y las siete rentas.\\
+<span class="k">\texttt</span>{LeerDatos}, <span class="k">\texttt</span>{LeerNumero} &amp; Validan los datos (edades de 0 a 120, $nm$ entero<span class="k">\dots</span>), avisan señalando la celda y obtienen $i_m$.\\
+<span class="k">\texttt</span>{CargarTabla}, <span class="k">\texttt</span>{TasaMortalidad} &amp; Toman la tabla elegida y calculan $q_x^{T}=q_x^{2012}e^{-<span class="k">\lambda</span>_x(T-2012)}$.\\
+<span class="k">\texttt</span>{Supervivientes}, <span class="k">\texttt</span>{LEdad}, <span class="k">\texttt</span>{ProbVivir} &amp; Construyen $l_a$, interpolan $l_{a+f}=l_a-f\,d_a$ y devuelven $<span class="k">\tp</span>{t}{x}=l_{x+t}/l_x$.\\
+<span class="k">\texttt</span>{ValorRenta} &amp; Suma $<span class="k">\frac</span>1m v^{k/m}P_k$ con el bucle anterior y guarda cada pago para <span class="k">\textit</span>{Flujos}.\\
+<span class="k">\texttt</span>{RellenarSieteRentas}, <span class="k">\texttt</span>{Comprobar} &amp; Calculan las siete rentas, prepagables y pospagables, y las relaciones de la Tabla~<span class="k">\ref</span>{tab:rentas}.\\
+<span class="k">\texttt</span>{RestablecerEjemplo}, <span class="k">\texttt</span>{VerFlujos} &amp; Botones auxiliares: vuelven al ejemplo y cambian de hoja.\\<span class="k">\bottomrule</span>
+<span class="k">\end</span>{tabularx}
+<span class="k">\end</span>{spacing}
+<span class="k">\end</span>{table}
+
+<span class="k">\section</span>{Proceso de elaboración y validación}
+Partimos de la hoja <span class="k">\textit</span>{RentaVitalicia\_Calculadora} de clase: replicamos su cálculo, separamos las tablas, diseñamos la hoja de datos con nombres de rango y listas, y escribimos el módulo para las siete rentas a la vez (una sola suma con distinta $P_k$). Para comprobarlo programamos el mismo modelo en Python, sin compartir código, y ejecutamos <span class="k">\textit</span>{Calcular} en 50 casos al azar: las siete rentas, $m=1,2,4,12$, prepagable y pospagable, interés efectivo y nominal, edades con decimales, las cuatro tablas, año fijo y generacional, y casos límite como $x=120$. La mayor diferencia fue de $4<span class="k">\cdot</span>10^{-14}$, y todas las relaciones de la Tabla~<span class="k">\ref</span>{tab:rentas} dieron cero.
+
+Además, con edad entera, interés efectivo y tabla fija, la distribución uniforme implica la relación exacta $<span class="k">\pre</span>{x}=<span class="k">\alpha</span>(m)\,<span class="k">\ddot</span> a_x-<span class="k">\beta</span>(m)$, con $<span class="k">\alpha</span>(m)=<span class="k">\frac</span>{i\,d}{i^{(m)}d^{(m)}}$ y $<span class="k">\beta</span>(m)=<span class="k">\frac</span>{i-i^{(m)}}{i^{(m)}d^{(m)}}$, que la suma del programa cumple con diez decimales (Tabla~<span class="k">\ref</span>{tab:valid}). Al replicar la hoja de clase vimos que su columna <span class="k">\textit</span>{vk} eleva el tipo del subperiodo al tiempo en años, $(1+i_m)^{-t}$, en lugar de al número de subperiodos, $(1+i_m)^{-k}=(1+i_m)^{-mt}$: con pagos anuales coincide con nuestro cálculo, pero con pagos fraccionados descuenta de menos.
+
+<span class="k">\begin</span>{table}[!htb]<span class="k">\centering</span><span class="k">\footnotesize</span>
+<span class="k">\caption</span>{Validación de $<span class="k">\pre</span>{65}$ (hombre, PER2020\_Col\_1er.orden de 2023, $i=4$\,\% efectivo).}<span class="k">\label</span>{tab:valid}
+<span class="k">\begin</span>{tabular}{lcccc}<span class="k">\toprule</span>
+ &amp; $m=1$ &amp; $m=2$ &amp; $m=4$ &amp; $m=12$\\<span class="k">\midrule</span>
+Programa (suma de los pagos) &amp; 14,929644 &amp; 14,676128 &amp; 14,550249 &amp; 14,466656\\
+$<span class="k">\alpha</span>(m)\,<span class="k">\ddot</span> a_{65}-<span class="k">\beta</span>(m)$ &amp; 14,929644 &amp; 14,676128 &amp; 14,550249 &amp; 14,466656\\
+Aproximación $<span class="k">\ddot</span> a_{65}-<span class="k">\frac</span>{m-1}{2m}$ &amp; 14,929644 &amp; 14,679644 &amp; 14,554644 &amp; 14,471311\\
+Hoja de clase (exponente $t$) &amp; 14,929644 &amp; 18,171675 &amp; 20,299498 &amp; 21,959770\\<span class="k">\bottomrule</span>
+<span class="k">\end</span>{tabular}
+<span class="k">\end</span>{table}
+
+La Tabla~<span class="k">\ref</span>{tab:base} recoge las siete rentas del ejemplo del libro. La de último superviviente es la mayor porque paga mientras viva cualquiera de los dos, y la reversible la menor porque solo paga si $y$ sobrevive a $x$. Con el uso generacional de la tabla, $<span class="k">\pre</span>{65}$ sube a 15,238705 (un 5,3\,\% más); con un 4\,\% nominal en lugar de efectivo baja a 14,360042.
+
+<span class="k">\begin</span>{table}[!htb]<span class="k">\centering</span><span class="k">\footnotesize</span>
+<span class="k">\caption</span>{Las siete rentas con $x=65$ (hombre), $y=62$ (mujer), $n=20$, pagos mensuales, $i=4$\,\% efectivo y PER2020\_Col\_1er.orden de 2023.}<span class="k">\label</span>{tab:base}
+<span class="k">\setlength</span>{<span class="k">\tabcolsep</span>}{5pt}
+<span class="k">\begin</span>{tabular}{lccc}<span class="k">\toprule</span>
+Renta &amp; Prepagable $<span class="k">\ddot</span> a^{(12)}$ &amp; Pospagable $a^{(12)}$ &amp; Cuantía 12.000 <span class="k">\texteuro</span>{}/año (pre.)\\<span class="k">\midrule</span>
+Vitalicia &amp; 14,466656 &amp; 14,383322 &amp; 173.599,87 <span class="k">\texteuro</span>\\
+Temporal &amp; 12,519661 &amp; 12,460835 &amp; 150.235,93 <span class="k">\texteuro</span>\\
+Vitalicia conjunta &amp; 13,402220 &amp; 13,318886 &amp; 160.826,64 <span class="k">\texteuro</span>\\
+Temporal conjunta &amp; 12,069382 &amp; 12,006921 &amp; 144.832,58 <span class="k">\texteuro</span>\\
+Último superviviente &amp; 17,881302 &amp; 17,797969 &amp; 214.575,63 <span class="k">\texteuro</span>\\
+Temporal de último superviviente &amp; 13,782241 &amp; 13,734933 &amp; 165.386,89 <span class="k">\texteuro</span>\\
+Reversible &amp; 3,414647 &amp; 3,414647 &amp; 40.975,76 <span class="k">\texteuro</span>\\<span class="k">\bottomrule</span>
+<span class="k">\end</span>{tabular}
+<span class="k">\end</span>{table}
+
+<span class="k">\section</span>{Conclusiones}
+Una sola expresión, la suma de los pagos ponderados por su probabilidad y descontados, basta para las siete rentas: solo cambia la probabilidad de cobrar cada pago, y así lo refleja el programa. La hipótesis de distribución uniforme permite trabajar con edades y pagos fraccionados sin aproximaciones, y las comprobaciones (el modelo en Python, las relaciones de clase y la fórmula con $<span class="k">\alpha</span>(m)$ y $<span class="k">\beta</span>(m)$) confirman los resultados. Con pagos fraccionados es importante descontar cada pago por el número de subperiodos transcurridos.
+
+<span class="k">\end</span>{document}</pre></div></details>
+    <details class="fc" id="t1-vba"><summary>Código VBA del módulo Rentas (Rentas.bas)</summary>
+      <div class="ans"><div class="tools"><button type="button" data-copiar="t1-bas">Copiar</button> <a href="psc_trabajos/Rentas.bas" download><button type="button">Descargar .bas</button></a> <a href="psc_trabajos/Trabajo1_CalculadoraRentas_PSC.xlsm" download><button type="button">Descargar el Excel</button></a></div>
+      <pre class="codigo" id="t1-bas"><span class="k">Attribute</span> VB_Name = <span class="s">"Rentas"</span>
+<span class="c">'==========================================================================</span>
+<span class="c">'  CALCULADORA DE RENTAS ACTUARIALES</span>
+<span class="c">'  Previsión Social Complementaria - MUCAF 2026-27 - Actividad 1</span>
+<span class="c">'  Mario Espinosa, Luiz Luzuriaga y Mario Torralba</span>
+<span class="c">'</span>
+<span class="c">'  Valor actual esperado (VAE) de una renta de 1 al año pagada en m pagos</span>
+<span class="c">'  de 1/m (m = 1, 2, 4 o 12), prepagable o pospagable:</span>
+<span class="c">'</span>
+<span class="c">'        VAE = suma de  (1/m) * v^k * (probabilidad de que se haga el pago k)</span>
+<span class="c">'</span>
+<span class="c">'  El pago k se hace en t = k/m años y se descuenta con v^k = (1 + i_m)^(-k),</span>
+<span class="c">'  siendo i_m el tipo de interés de un subperiodo. Se paga si sigue vivo</span>
+<span class="c">'  quien tiene que estarlo:</span>
+<span class="c">'</span>
+<span class="c">'     vitalicia y temporal ............... tpx</span>
+<span class="c">'     conjunta ........................... tpx * tpy</span>
+<span class="c">'     último superviviente ............... tpx + tpy - tpx * tpy</span>
+<span class="c">'     reversible (a y, tras fallecer x) .. (1 - tpx) * tpy</span>
+<span class="c">'</span>
+<span class="c">'  con tpx = l(x+t) / l(x) y fallecimientos repartidos de manera uniforme</span>
+<span class="c">'  dentro de cada año de edad: l(a + f) = l(a) - f * d(a).</span>
+<span class="c">'==========================================================================</span>
+<span class="k">Option</span> <span class="k">Explicit</span>
+
+<span class="k">Private</span> <span class="k">Const</span> OMEGA <span class="k">As</span> <span class="k">Integer</span> = 120        <span class="c">' última edad de las tablas PER2020</span>
+<span class="k">Private</span> <span class="k">Const</span> ANIO_BASE <span class="k">As</span> <span class="k">Integer</span> = 2012   <span class="c">' año base de las tasas q</span>
+<span class="k">Private</span> <span class="k">Const</span> MAX_FILAS <span class="k">As</span> <span class="k">Long</span> = 1500      <span class="c">' filas que se limpian en la hoja Flujos</span>
+
+<span class="c">' Las siete rentas, en el orden de la lista desplegable</span>
+<span class="k">Private</span> <span class="k">Const</span> VITALICIA = 1, TEMPORAL = 2, CONJUNTA = 3, TEMPORAL_CONJUNTA = 4
+<span class="k">Private</span> <span class="k">Const</span> ULTIMO_SUPERVIVIENTE = 5, TEMPORAL_ULTIMO = 6, REVERSIBLE = 7
+
+<span class="c">' Datos que se rellenan en la hoja Calculadora</span>
+<span class="k">Private</span> <span class="k">Type</span> DatosRenta
+    tipo <span class="k">As</span> <span class="k">Integer</span>          <span class="c">' renta elegida (1 a 7)</span>
+    x <span class="k">As</span> <span class="k">Double</span>              <span class="c">' edad de x (puede tener decimales)</span>
+    sexoX <span class="k">As</span> <span class="k">String</span>          <span class="c">' "Hombre" o "Mujer"</span>
+    y <span class="k">As</span> <span class="k">Double</span>
+    sexoY <span class="k">As</span> <span class="k">String</span>
+    hayY <span class="k">As</span> <span class="k">Boolean</span>          <span class="c">' True si la edad y el sexo de y son válidos</span>
+    n <span class="k">As</span> <span class="k">Double</span>              <span class="c">' duración de las temporales, en años</span>
+    hayN <span class="k">As</span> <span class="k">Boolean</span>          <span class="c">' True si n es válida (n*m pagos enteros)</span>
+    m <span class="k">As</span> <span class="k">Integer</span>             <span class="c">' pagos al año</span>
+    prepagable <span class="k">As</span> <span class="k">Boolean</span>
+    iSub <span class="k">As</span> <span class="k">Double</span>           <span class="c">' tipo de interés de cada subperiodo (i_m)</span>
+    cuantia <span class="k">As</span> <span class="k">Double</span>        <span class="c">' importe anual de la renta</span>
+    tabla <span class="k">As</span> <span class="k">Integer</span>         <span class="c">' 1 a 4, en el orden de la lista de tablas</span>
+    anio <span class="k">As</span> <span class="k">Integer</span>          <span class="c">' año T con el que se aplica la tabla</span>
+    generacional <span class="k">As</span> <span class="k">Boolean</span>  <span class="c">' True: el año de la tasa avanza con la edad</span>
+<span class="k">End</span> <span class="k">Type</span>
+
+<span class="c">' Tabla elegida, ya preparada para calcular (columna 1 mujer, 2 hombre)</span>
+<span class="k">Private</span> qBase(0 <span class="k">To</span> OMEGA, 1 <span class="k">To</span> 2) <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Private</span> lambda(0 <span class="k">To</span> OMEGA, 1 <span class="k">To</span> 2) <span class="k">As</span> <span class="k">Double</span>
+
+<span class="c">' Pagos de la última renta calculada, para la hoja Flujos</span>
+<span class="k">Private</span> flujos() <span class="k">As</span> <span class="k">Variant</span>
+<span class="k">Private</span> nFlujos <span class="k">As</span> <span class="k">Long</span>
+
+
+<span class="c">'--------------------------------------------------------------------------</span>
+<span class="c">'  BOTONES</span>
+<span class="c">'--------------------------------------------------------------------------</span>
+
+<span class="c">' Botón "Calcular": la renta elegida, sus pagos y la tabla de las siete rentas</span>
+<span class="k">Public</span> <span class="k">Sub</span> Calcular()
+    <span class="k">Dim</span> d <span class="k">As</span> DatosRenta, hc <span class="k">As</span> <span class="k">Worksheet</span>, valor <span class="k">As</span> <span class="k">Double</span>
+
+    <span class="k">If</span> <span class="k">Not</span> LeerDatos(d) <span class="k">Then</span> <span class="k">Exit</span> <span class="k">Sub</span>
+    Application.ScreenUpdating = <span class="k">False</span>
+    CargarTabla d
+
+    valor = ValorRenta(d, <span class="k">True</span>)      <span class="c">' True: guarda los pagos para la hoja Flujos</span>
+
+    <span class="k">Set</span> hc = ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>)
+    hc.<span class="k">Range</span>(<span class="s">"ResValor"</span>).Value = valor
+    hc.<span class="k">Range</span>(<span class="s">"ResCuantia"</span>).Value = valor * d.cuantia
+    hc.<span class="k">Range</span>(<span class="s">"ResInteres"</span>).Value = d.iSub
+    hc.<span class="k">Range</span>(<span class="s">"ResPagos"</span>).Value = nFlujos
+    hc.<span class="k">Range</span>(<span class="s">"ResDescripcion"</span>).Value = Descripcion(d)
+
+    EscribirFlujos d
+    RellenarSieteRentas d
+    Application.ScreenUpdating = <span class="k">True</span>
+<span class="k">End</span> <span class="k">Sub</span>
+
+<span class="c">' Botón "Restablecer el ejemplo": vuelve a los datos de partida y calcula</span>
+<span class="k">Public</span> <span class="k">Sub</span> RestablecerEjemplo()
+    <span class="k">With</span> ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>)
+        .<span class="k">Range</span>(<span class="s">"RentaElegida"</span>).Value = Lista(<span class="s">"ListaRentas"</span>).Cells(1).Value
+        .<span class="k">Range</span>(<span class="s">"EdadX"</span>).Value = 65
+        .<span class="k">Range</span>(<span class="s">"SexoX"</span>).Value = <span class="s">"Hombre"</span>
+        .<span class="k">Range</span>(<span class="s">"EdadY"</span>).Value = 62
+        .<span class="k">Range</span>(<span class="s">"SexoY"</span>).Value = <span class="s">"Mujer"</span>
+        .<span class="k">Range</span>(<span class="s">"Duracion"</span>).Value = 20
+        .<span class="k">Range</span>(<span class="s">"Frecuencia"</span>).Value = <span class="s">"Mensual"</span>
+        .<span class="k">Range</span>(<span class="s">"MomentoPago"</span>).Value = <span class="s">"Prepagable"</span>
+        .<span class="k">Range</span>(<span class="s">"Interes"</span>).Value = 0.04
+        .<span class="k">Range</span>(<span class="s">"TipoInteres"</span>).Value = <span class="s">"Efectivo"</span>
+        .<span class="k">Range</span>(<span class="s">"Cuantia"</span>).Value = 12000
+        .<span class="k">Range</span>(<span class="s">"Tabla"</span>).Value = Lista(<span class="s">"ListaTablas"</span>).Cells(1).Value
+        .<span class="k">Range</span>(<span class="s">"AnioTabla"</span>).Value = 2023
+        .<span class="k">Range</span>(<span class="s">"UsoTabla"</span>).Value = <span class="s">"Año fijo"</span>
+    <span class="k">End</span> <span class="k">With</span>
+    Calcular
+<span class="k">End</span> <span class="k">Sub</span>
+
+<span class="k">Public</span> <span class="k">Sub</span> VerFlujos()
+    ThisWorkbook.Worksheets(<span class="s">"Flujos"</span>).Activate
+    ThisWorkbook.Worksheets(<span class="s">"Flujos"</span>).<span class="k">Range</span>(<span class="s">"B8"</span>).<span class="k">Select</span>
+<span class="k">End</span> <span class="k">Sub</span>
+
+<span class="k">Public</span> <span class="k">Sub</span> VolverCalculadora()
+    ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>).Activate
+    ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>).<span class="k">Range</span>(<span class="s">"RentaElegida"</span>).<span class="k">Select</span>
+<span class="k">End</span> <span class="k">Sub</span>
+
+
+<span class="c">'--------------------------------------------------------------------------</span>
+<span class="c">'  CÁLCULO</span>
+<span class="c">'--------------------------------------------------------------------------</span>
+
+<span class="c">' Valor actual esperado de la renta de 1 al año (pagos de 1/m)</span>
+<span class="k">Private</span> <span class="k">Function</span> ValorRenta(d <span class="k">As</span> DatosRenta, <span class="k">Optional</span> guardar <span class="k">As</span> <span class="k">Boolean</span> = <span class="k">False</span>) <span class="k">As</span> <span class="k">Double</span>
+    <span class="k">Dim</span> lx() <span class="k">As</span> <span class="k">Double</span>, ly() <span class="k">As</span> <span class="k">Double</span>, dosVidas <span class="k">As</span> <span class="k">Boolean</span>
+    <span class="k">Dim</span> k <span class="k">As</span> <span class="k">Long</span>, kIni <span class="k">As</span> <span class="k">Long</span>, kFin <span class="k">As</span> <span class="k">Long</span>, edadMin <span class="k">As</span> <span class="k">Double</span>
+    <span class="k">Dim</span> t <span class="k">As</span> <span class="k">Double</span>, px <span class="k">As</span> <span class="k">Double</span>, py <span class="k">As</span> <span class="k">Double</span>, prob <span class="k">As</span> <span class="k">Double</span>, v <span class="k">As</span> <span class="k">Double</span>, suma <span class="k">As</span> <span class="k">Double</span>
+
+    dosVidas = (d.tipo &gt;= CONJUNTA)
+    lx = Supervivientes(d, d.x, d.sexoX)
+    <span class="k">If</span> dosVidas <span class="k">Then</span> ly = Supervivientes(d, d.y, d.sexoY)
+
+    <span class="c">' Prepagable: primer pago hoy (k = 0). Pospagable: al final del primer subperiodo (k = 1).</span>
+    <span class="k">If</span> d.prepagable <span class="k">Then</span> kIni = 0 <span class="k">Else</span> kIni = 1
+
+    <span class="k">If</span> EsTemporal(d.tipo) <span class="k">Then</span>
+        kFin = kIni + CLng(d.n * d.m) - 1                <span class="c">' n*m pagos</span>
+    <span class="k">Else</span>
+        edadMin = d.x                                     <span class="c">' vitalicia: hasta que la persona más</span>
+        <span class="k">If</span> dosVidas <span class="k">And</span> d.y &lt; d.x <span class="k">Then</span> edadMin = d.y      <span class="c">' joven llega a OMEGA + 1 (no vive nadie)</span>
+        kFin = Int((OMEGA + 1 - edadMin) * d.m + 0.000001)
+    <span class="k">End</span> <span class="k">If</span>
+
+    nFlujos = 0
+    <span class="k">If</span> kFin &lt; kIni <span class="k">Then</span> <span class="k">Exit</span> <span class="k">Function</span>                     <span class="c">' ningún pago posible</span>
+    <span class="k">If</span> guardar <span class="k">Then</span> <span class="k">ReDim</span> flujos(1 <span class="k">To</span> kFin - kIni + 1, 1 <span class="k">To</span> 10)
+
+    <span class="k">For</span> k = kIni <span class="k">To</span> kFin
+        t = k / d.m
+        px = ProbVivir(lx, d.x, t)
+        <span class="k">If</span> dosVidas <span class="k">Then</span> py = ProbVivir(ly, d.y, t)
+
+        <span class="k">Select</span> <span class="k">Case</span> d.tipo
+            <span class="k">Case</span> VITALICIA, TEMPORAL:                   prob = px
+            <span class="k">Case</span> CONJUNTA, TEMPORAL_CONJUNTA:           prob = px * py
+            <span class="k">Case</span> ULTIMO_SUPERVIVIENTE, TEMPORAL_ULTIMO: prob = px + py - px * py
+            <span class="k">Case</span> REVERSIBLE:                            prob = (1 - px) * py
+        <span class="k">End</span> <span class="k">Select</span>
+
+        v = (1 + d.iSub) ^ (-k)
+        suma = suma + (1 / d.m) * v * prob
+
+        nFlujos = nFlujos + 1
+        <span class="k">If</span> guardar <span class="k">Then</span>
+            flujos(nFlujos, 1) = k
+            flujos(nFlujos, 2) = t
+            flujos(nFlujos, 3) = d.x + t
+            flujos(nFlujos, 4) = px
+            <span class="k">If</span> dosVidas <span class="k">Then</span>
+                flujos(nFlujos, 5) = d.y + t
+                flujos(nFlujos, 6) = py
+            <span class="k">End</span> <span class="k">If</span>
+            flujos(nFlujos, 7) = prob
+            flujos(nFlujos, 8) = v
+            flujos(nFlujos, 9) = d.cuantia / d.m
+            flujos(nFlujos, 10) = d.cuantia / d.m * prob * v
+        <span class="k">End</span> <span class="k">If</span>
+    <span class="k">Next</span> k
+
+    ValorRenta = suma
+<span class="k">End</span> <span class="k">Function</span>
+
+<span class="c">' Supervivientes l(a) de una persona desde su edad entera hasta OMEGA + 1.</span>
+<span class="c">' Empieza en 1 porque solo se usan cocientes l(x+t)/l(x).</span>
+<span class="c">' Con la tabla generacional, la tasa de la edad a se toma del año T + (a - edad inicial).</span>
+<span class="k">Private</span> <span class="k">Function</span> Supervivientes(d <span class="k">As</span> DatosRenta, edad <span class="k">As</span> <span class="k">Double</span>, sexo <span class="k">As</span> <span class="k">String</span>) <span class="k">As</span> <span class="k">Double</span>()
+    <span class="k">Dim</span> l() <span class="k">As</span> <span class="k">Double</span>, a <span class="k">As</span> <span class="k">Integer</span>, a0 <span class="k">As</span> <span class="k">Integer</span>, anio <span class="k">As</span> <span class="k">Integer</span>
+
+    a0 = Int(edad)
+    <span class="k">ReDim</span> l(a0 <span class="k">To</span> OMEGA + 1)
+    l(a0) = 1
+    <span class="k">For</span> a = a0 <span class="k">To</span> OMEGA
+        anio = d.anio
+        <span class="k">If</span> d.generacional <span class="k">Then</span> anio = d.anio + (a - a0)
+        l(a + 1) = l(a) * (1 - TasaMortalidad(a, sexo, anio))
+    <span class="k">Next</span> a
+    Supervivientes = l
+<span class="k">End</span> <span class="k">Function</span>
+
+<span class="c">' q(x, T) = q base 2012 * exp(-lambda * (T - 2012))   (Resolución de la DGSFP de 17/12/2020)</span>
+<span class="k">Private</span> <span class="k">Function</span> TasaMortalidad(edad <span class="k">As</span> <span class="k">Integer</span>, sexo <span class="k">As</span> <span class="k">String</span>, anio <span class="k">As</span> <span class="k">Integer</span>) <span class="k">As</span> <span class="k">Double</span>
+    <span class="k">Dim</span> s <span class="k">As</span> <span class="k">Integer</span>
+    <span class="k">If</span> sexo = <span class="s">"Mujer"</span> <span class="k">Then</span> s = 1 <span class="k">Else</span> s = 2
+    TasaMortalidad = qBase(edad, s) * Exp(-lambda(edad, s) * (anio - ANIO_BASE))
+    <span class="k">If</span> TasaMortalidad &gt; 1 <span class="k">Then</span> TasaMortalidad = 1
+<span class="k">End</span> <span class="k">Function</span>
+
+<span class="c">' Probabilidad de que alguien de edad 'edad' viva t años más: l(edad + t) / l(edad)</span>
+<span class="k">Private</span> <span class="k">Function</span> ProbVivir(l() <span class="k">As</span> <span class="k">Double</span>, edad <span class="k">As</span> <span class="k">Double</span>, t <span class="k">As</span> <span class="k">Double</span>) <span class="k">As</span> <span class="k">Double</span>
+    ProbVivir = LEdad(l, edad + t) / LEdad(l, edad)
+<span class="k">End</span> <span class="k">Function</span>
+
+<span class="c">' l en una edad con decimales, con distribución uniforme de fallecimientos en el año:</span>
+<span class="c">' l(a + f) = l(a) - f * (l(a) - l(a + 1)),  0 &lt;= f &lt; 1</span>
+<span class="k">Private</span> <span class="k">Function</span> LEdad(l() <span class="k">As</span> <span class="k">Double</span>, edad <span class="k">As</span> <span class="k">Double</span>) <span class="k">As</span> <span class="k">Double</span>
+    <span class="k">Dim</span> a <span class="k">As</span> <span class="k">Integer</span>, f <span class="k">As</span> <span class="k">Double</span>
+    <span class="k">If</span> edad &gt;= OMEGA + 1 <span class="k">Then</span> <span class="k">Exit</span> <span class="k">Function</span>          <span class="c">' fuera de la tabla: nadie vive</span>
+    a = Int(edad)
+    f = edad - a
+    LEdad = l(a) - f * (l(a) - l(a + 1))
+<span class="k">End</span> <span class="k">Function</span>
+
+<span class="c">' Copia la tabla elegida de la hoja "Tablas PER2020" (las q vienen en tanto por mil)</span>
+<span class="k">Private</span> <span class="k">Sub</span> CargarTabla(d <span class="k">As</span> DatosRenta)
+    <span class="k">Dim</span> datos <span class="k">As</span> <span class="k">Variant</span>, edad <span class="k">As</span> <span class="k">Integer</span>, col <span class="k">As</span> <span class="k">Integer</span>
+
+    datos = ThisWorkbook.Worksheets(<span class="s">"Tablas PER2020"</span>).<span class="k">Range</span>(<span class="s">"TablasPER"</span>).Value
+    col = 2 + 4 * (d.tabla - 1)      <span class="c">' q mujer, lambda mujer, q hombre, lambda hombre</span>
+    <span class="k">For</span> edad = 0 <span class="k">To</span> OMEGA
+        qBase(edad, 1) = datos(edad + 1, col) / 1000
+        lambda(edad, 1) = datos(edad + 1, col + 1)
+        qBase(edad, 2) = datos(edad + 1, col + 2) / 1000
+        lambda(edad, 2) = datos(edad + 1, col + 3)
+    <span class="k">Next</span> edad
+<span class="k">End</span> <span class="k">Sub</span>
+
+<span class="k">Private</span> <span class="k">Function</span> EsTemporal(tipo <span class="k">As</span> <span class="k">Integer</span>) <span class="k">As</span> <span class="k">Boolean</span>
+    EsTemporal = (tipo = TEMPORAL <span class="k">Or</span> tipo = TEMPORAL_CONJUNTA <span class="k">Or</span> tipo = TEMPORAL_ULTIMO)
+<span class="k">End</span> <span class="k">Function</span>
+
+
+<span class="c">'--------------------------------------------------------------------------</span>
+<span class="c">'  LECTURA DE LOS DATOS</span>
+<span class="c">'--------------------------------------------------------------------------</span>
+
+<span class="c">' Lee y comprueba los datos. Si falta algo avisa, marca la celda y devuelve False.</span>
+<span class="k">Private</span> <span class="k">Function</span> LeerDatos(d <span class="k">As</span> DatosRenta) <span class="k">As</span> <span class="k">Boolean</span>
+    <span class="k">Dim</span> hc <span class="k">As</span> <span class="k">Worksheet</span>, pos <span class="k">As</span> <span class="k">Variant</span>, i <span class="k">As</span> <span class="k">Double</span>, anio <span class="k">As</span> <span class="k">Double</span>
+    <span class="k">Set</span> hc = ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>)
+
+    pos = Application.Match(hc.<span class="k">Range</span>(<span class="s">"RentaElegida"</span>).Value, Lista(<span class="s">"ListaRentas"</span>), 0)
+    <span class="k">If</span> IsError(pos) <span class="k">Then</span> Aviso <span class="s">"Elige en la lista la renta que quieres calcular."</span>, <span class="s">"RentaElegida"</span>: <span class="k">Exit</span> <span class="k">Function</span>
+    d.tipo = pos
+
+    <span class="k">If</span> <span class="k">Not</span> LeerNumero(<span class="s">"EdadX"</span>, 0, OMEGA, d.x) <span class="k">Then</span> Aviso <span class="s">"La edad de x debe estar entre 0 y 120 años."</span>, <span class="s">"EdadX"</span>: <span class="k">Exit</span> <span class="k">Function</span>
+    d.sexoX = hc.<span class="k">Range</span>(<span class="s">"SexoX"</span>).Value
+    <span class="k">If</span> d.sexoX &lt;&gt; <span class="s">"Hombre"</span> <span class="k">And</span> d.sexoX &lt;&gt; <span class="s">"Mujer"</span> <span class="k">Then</span> Aviso <span class="s">"Indica el sexo de x."</span>, <span class="s">"SexoX"</span>: <span class="k">Exit</span> <span class="k">Function</span>
+
+    <span class="c">' y solo es obligatoria en las rentas de dos vidas; si está bien se usa también en la tabla de las siete</span>
+    d.sexoY = hc.<span class="k">Range</span>(<span class="s">"SexoY"</span>).Value
+    d.hayY = LeerNumero(<span class="s">"EdadY"</span>, 0, OMEGA, d.y) <span class="k">And</span> (d.sexoY = <span class="s">"Hombre"</span> <span class="k">Or</span> d.sexoY = <span class="s">"Mujer"</span>)
+    <span class="k">If</span> d.tipo &gt;= CONJUNTA <span class="k">And</span> <span class="k">Not</span> d.hayY <span class="k">Then</span> Aviso <span class="s">"Es una renta de dos vidas: indica la edad (0 a 120) y el sexo de y."</span>, <span class="s">"EdadY"</span>: <span class="k">Exit</span> <span class="k">Function</span>
+
+    <span class="k">Select</span> <span class="k">Case</span> hc.<span class="k">Range</span>(<span class="s">"Frecuencia"</span>).Value
+        <span class="k">Case</span> <span class="s">"Anual"</span>:      d.m = 1
+        <span class="k">Case</span> <span class="s">"Semestral"</span>:  d.m = 2
+        <span class="k">Case</span> <span class="s">"Trimestral"</span>: d.m = 4
+        <span class="k">Case</span> <span class="s">"Mensual"</span>:    d.m = 12
+        <span class="k">Case</span> <span class="k">Else</span>: Aviso <span class="s">"Elige la frecuencia de los pagos."</span>, <span class="s">"Frecuencia"</span>: <span class="k">Exit</span> <span class="k">Function</span>
+    <span class="k">End</span> <span class="k">Select</span>
+
+    <span class="c">' n solo es obligatoria en las temporales, y n*m tiene que ser un número entero de pagos</span>
+    d.hayN = LeerNumero(<span class="s">"Duracion"</span>, 0.0001, 200, d.n)
+    <span class="k">If</span> d.hayN <span class="k">Then</span> d.hayN = (Abs(d.n * d.m - Round(d.n * d.m)) &lt; 0.000001)
+    <span class="k">If</span> EsTemporal(d.tipo) <span class="k">And</span> <span class="k">Not</span> d.hayN <span class="k">Then</span> Aviso <span class="s">"La duración n debe ser positiva y dar un número entero de pagos "</span> &amp; _
+        <span class="s">"(con pagos trimestrales vale n = 10,25; n = 10,1 no)."</span>, <span class="s">"Duracion"</span>: <span class="k">Exit</span> <span class="k">Function</span>
+
+    d.prepagable = (hc.<span class="k">Range</span>(<span class="s">"MomentoPago"</span>).Value = <span class="s">"Prepagable"</span>)
+
+    <span class="c">' Tipo de interés de cada subperiodo</span>
+    <span class="k">If</span> <span class="k">Not</span> LeerNumero(<span class="s">"Interes"</span>, -0.5, 1, i) <span class="k">Then</span> Aviso <span class="s">"Escribe el tipo de interés anual (por ejemplo, 4 %)."</span>, <span class="s">"Interes"</span>: <span class="k">Exit</span> <span class="k">Function</span>
+    <span class="k">If</span> hc.<span class="k">Range</span>(<span class="s">"TipoInteres"</span>).Value = <span class="s">"Nominal"</span> <span class="k">Then</span>
+        d.iSub = i / d.m                     <span class="c">' nominal i(m):  i_m = i(m) / m</span>
+    <span class="k">Else</span>
+        d.iSub = (1 + i) ^ (1 / d.m) - 1     <span class="c">' efectivo i:    (1 + i_m)^m = 1 + i</span>
+    <span class="k">End</span> <span class="k">If</span>
+
+    <span class="k">If</span> <span class="k">Not</span> LeerNumero(<span class="s">"Cuantia"</span>, 0, 1E+15, d.cuantia) <span class="k">Then</span> Aviso <span class="s">"Escribe la cuantía anual de la renta."</span>, <span class="s">"Cuantia"</span>: <span class="k">Exit</span> <span class="k">Function</span>
+
+    pos = Application.Match(hc.<span class="k">Range</span>(<span class="s">"Tabla"</span>).Value, Lista(<span class="s">"ListaTablas"</span>), 0)
+    <span class="k">If</span> IsError(pos) <span class="k">Then</span> Aviso <span class="s">"Elige la tabla de mortalidad."</span>, <span class="s">"Tabla"</span>: <span class="k">Exit</span> <span class="k">Function</span>
+    d.tabla = pos
+    <span class="k">If</span> <span class="k">Not</span> LeerNumero(<span class="s">"AnioTabla"</span>, 2000, 2100, anio) <span class="k">Then</span> Aviso <span class="s">"El año de la tabla debe estar entre 2000 y 2100."</span>, <span class="s">"AnioTabla"</span>: <span class="k">Exit</span> <span class="k">Function</span>
+    d.anio = Int(anio)
+    d.generacional = (hc.<span class="k">Range</span>(<span class="s">"UsoTabla"</span>).Value = <span class="s">"Generacional"</span>)
+
+    LeerDatos = <span class="k">True</span>
+<span class="k">End</span> <span class="k">Function</span>
+
+<span class="c">' Lee un número de la hoja y comprueba que está entre minimo y maximo</span>
+<span class="k">Private</span> <span class="k">Function</span> LeerNumero(nombre <span class="k">As</span> <span class="k">String</span>, minimo <span class="k">As</span> <span class="k">Double</span>, maximo <span class="k">As</span> <span class="k">Double</span>, valor <span class="k">As</span> <span class="k">Double</span>) <span class="k">As</span> <span class="k">Boolean</span>
+    <span class="k">Dim</span> c <span class="k">As</span> <span class="k">Range</span>
+    <span class="k">Set</span> c = ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>).<span class="k">Range</span>(nombre)
+    <span class="k">If</span> IsEmpty(c.Value) <span class="k">Or</span> <span class="k">Not</span> IsNumeric(c.Value) <span class="k">Then</span> <span class="k">Exit</span> <span class="k">Function</span>
+    <span class="k">If</span> CDbl(c.Value) &lt; minimo <span class="k">Or</span> CDbl(c.Value) &gt; maximo <span class="k">Then</span> <span class="k">Exit</span> <span class="k">Function</span>
+    valor = CDbl(c.Value)
+    LeerNumero = <span class="k">True</span>
+<span class="k">End</span> <span class="k">Function</span>
+
+<span class="k">Private</span> <span class="k">Function</span> Lista(nombre <span class="k">As</span> <span class="k">String</span>) <span class="k">As</span> <span class="k">Range</span>
+    <span class="k">Set</span> Lista = ThisWorkbook.Names(nombre).RefersToRange
+<span class="k">End</span> <span class="k">Function</span>
+
+<span class="k">Private</span> <span class="k">Sub</span> Aviso(mensaje <span class="k">As</span> <span class="k">String</span>, celda <span class="k">As</span> <span class="k">String</span>)
+    MsgBox mensaje, vbExclamation, <span class="s">"Revisa los datos"</span>
+    ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>).Activate
+    ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>).<span class="k">Range</span>(celda).<span class="k">Select</span>
+<span class="k">End</span> <span class="k">Sub</span>
+
+
+<span class="c">'--------------------------------------------------------------------------</span>
+<span class="c">'  RESULTADOS EN LAS HOJAS</span>
+<span class="c">'--------------------------------------------------------------------------</span>
+
+<span class="c">' Pago a pago de la renta calculada</span>
+<span class="k">Private</span> <span class="k">Sub</span> EscribirFlujos(d <span class="k">As</span> DatosRenta)
+    <span class="k">Dim</span> hf <span class="k">As</span> <span class="k">Worksheet</span>
+    <span class="k">Set</span> hf = ThisWorkbook.Worksheets(<span class="s">"Flujos"</span>)
+
+    <span class="k">With</span> hf.<span class="k">Range</span>(<span class="s">"FlujosInicio"</span>).Resize(MAX_FILAS, 10)
+        .ClearContents
+        .Borders.LineStyle = xlNone
+    <span class="k">End</span> <span class="k">With</span>
+    hf.<span class="k">Range</span>(<span class="s">"FlujosDescripcion"</span>).Value = Descripcion(d)
+    <span class="k">If</span> nFlujos = 0 <span class="k">Then</span> <span class="k">Exit</span> <span class="k">Sub</span>
+
+    <span class="k">With</span> hf.<span class="k">Range</span>(<span class="s">"FlujosInicio"</span>).Resize(nFlujos, 10)
+        .Value = flujos
+        .Borders.LineStyle = xlContinuous
+        .Borders.Color = RGB(217, 217, 217)
+    <span class="k">End</span> <span class="k">With</span>
+<span class="k">End</span> <span class="k">Sub</span>
+
+<span class="c">' Las siete rentas con los mismos datos y las comprobaciones de clase</span>
+<span class="k">Private</span> <span class="k">Sub</span> RellenarSieteRentas(d <span class="k">As</span> DatosRenta)
+    <span class="k">Dim</span> hc <span class="k">As</span> <span class="k">Worksheet</span>, e <span class="k">As</span> DatosRenta, r <span class="k">As</span> <span class="k">Integer</span>
+    <span class="k">Dim</span> pre(1 <span class="k">To</span> 7) <span class="k">As</span> <span class="k">Double</span>, pos(1 <span class="k">To</span> 7) <span class="k">As</span> <span class="k">Double</span>, ay <span class="k">As</span> <span class="k">Double</span>
+
+    <span class="k">Set</span> hc = ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>)
+    e = d
+    <span class="k">For</span> r = 1 <span class="k">To</span> 7
+        e.tipo = r
+        <span class="k">If</span> (r &gt;= CONJUNTA <span class="k">And</span> <span class="k">Not</span> d.hayY) <span class="k">Or</span> (EsTemporal(r) <span class="k">And</span> <span class="k">Not</span> d.hayN) <span class="k">Then</span>
+            hc.<span class="k">Range</span>(<span class="s">"SietePre"</span>).Cells(r).Value = <span class="s">"-"</span>          <span class="c">' faltan los datos de y o la n</span>
+            hc.<span class="k">Range</span>(<span class="s">"SietePos"</span>).Cells(r).Value = <span class="s">"-"</span>
+            hc.<span class="k">Range</span>(<span class="s">"SieteCuantia"</span>).Cells(r).Value = <span class="s">"-"</span>
+        <span class="k">Else</span>
+            e.prepagable = <span class="k">True</span>:  pre(r) = ValorRenta(e)
+            e.prepagable = <span class="k">False</span>: pos(r) = ValorRenta(e)
+            hc.<span class="k">Range</span>(<span class="s">"SietePre"</span>).Cells(r).Value = pre(r)
+            hc.<span class="k">Range</span>(<span class="s">"SietePos"</span>).Cells(r).Value = pos(r)
+            hc.<span class="k">Range</span>(<span class="s">"SieteCuantia"</span>).Cells(r).Value = <span class="k">IIf</span>(d.prepagable, pre(r), pos(r)) * d.cuantia
+        <span class="k">End</span> <span class="k">If</span>
+    <span class="k">Next</span> r
+
+    <span class="c">' Relaciones de clase: ä(último superv.) = äx + äy - äxy ;  ä(x|y) = äy - äxy ;  äx - ax = 1/m</span>
+    <span class="k">If</span> d.hayY <span class="k">Then</span>
+        e = d
+        e.tipo = VITALICIA: e.prepagable = <span class="k">True</span>
+        e.x = d.y: e.sexoX = d.sexoY                           <span class="c">' vitalicia de y</span>
+        ay = ValorRenta(e)
+        Comprobar 1, pre(ULTIMO_SUPERVIVIENTE) - (pre(VITALICIA) + ay - pre(CONJUNTA)), 0
+        Comprobar 2, pre(REVERSIBLE) - (ay - pre(CONJUNTA)), 0
+    <span class="k">Else</span>
+        hc.<span class="k">Range</span>(<span class="s">"CompValor"</span>).Cells(1).Resize(2).Value = <span class="s">"-"</span>
+        hc.<span class="k">Range</span>(<span class="s">"CompEstado"</span>).Cells(1).Resize(2).Value = <span class="s">"-"</span>
+    <span class="k">End</span> <span class="k">If</span>
+    Comprobar 3, pre(VITALICIA) - pos(VITALICIA), 1 / d.m
+<span class="k">End</span> <span class="k">Sub</span>
+
+<span class="k">Private</span> <span class="k">Sub</span> Comprobar(fila <span class="k">As</span> <span class="k">Integer</span>, valor <span class="k">As</span> <span class="k">Double</span>, esperado <span class="k">As</span> <span class="k">Double</span>)
+    <span class="k">With</span> ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>)
+        .<span class="k">Range</span>(<span class="s">"CompValor"</span>).Cells(fila).Value = valor
+        <span class="k">If</span> Abs(valor - esperado) &lt; 0.000000001 <span class="k">Then</span>
+            .<span class="k">Range</span>(<span class="s">"CompEstado"</span>).Cells(fila).Value = <span class="s">"Correcto"</span>
+        <span class="k">Else</span>
+            .<span class="k">Range</span>(<span class="s">"CompEstado"</span>).Cells(fila).Value = <span class="s">"Revisar"</span>
+        <span class="k">End</span> <span class="k">If</span>
+    <span class="k">End</span> <span class="k">With</span>
+<span class="k">End</span> <span class="k">Sub</span>
+
+<span class="c">' Frase que resume la renta calculada</span>
+<span class="k">Private</span> <span class="k">Function</span> Descripcion(d <span class="k">As</span> DatosRenta) <span class="k">As</span> <span class="k">String</span>
+    <span class="k">Dim</span> s <span class="k">As</span> <span class="k">String</span>
+    s = Lista(<span class="s">"ListaRentas"</span>).Cells(d.tipo).Value &amp; <span class="s">", "</span> &amp; <span class="k">IIf</span>(d.prepagable, <span class="s">"prepagable"</span>, <span class="s">"pospagable"</span>) &amp; _
+        <span class="s">", con "</span> &amp; d.m &amp; <span class="s">" pago"</span> &amp; <span class="k">IIf</span>(d.m = 1, <span class="s">""</span>, <span class="s">"s"</span>) &amp; <span class="s">" al año de 1/"</span> &amp; d.m &amp; <span class="s">". "</span> &amp; _
+        <span class="s">"x: "</span> &amp; Num(d.x) &amp; <span class="s">" años ("</span> &amp; LCase(d.sexoX) &amp; <span class="s">")"</span>
+    <span class="k">If</span> d.tipo &gt;= CONJUNTA <span class="k">Then</span> s = s &amp; <span class="s">"; y: "</span> &amp; Num(d.y) &amp; <span class="s">" años ("</span> &amp; LCase(d.sexoY) &amp; <span class="s">")"</span>
+    <span class="k">If</span> EsTemporal(d.tipo) <span class="k">Then</span> s = s &amp; <span class="s">"; n = "</span> &amp; Num(d.n) &amp; <span class="s">" años"</span>
+    s = s &amp; <span class="s">". Interés de cada subperiodo i_m = "</span> &amp; Format(d.iSub, <span class="s">"0.0000%"</span>) &amp; <span class="s">". "</span> &amp; _
+        Lista(<span class="s">"ListaTablas"</span>).Cells(d.tabla).Value &amp; <span class="s">", año "</span> &amp; d.anio &amp; _
+        <span class="k">IIf</span>(d.generacional, <span class="s">" (generacional)"</span>, <span class="s">" (fijo)"</span>) &amp; <span class="s">"."</span>
+    Descripcion = s
+<span class="k">End</span> <span class="k">Function</span>
+
+<span class="k">Private</span> <span class="k">Function</span> Num(v <span class="k">As</span> <span class="k">Double</span>) <span class="k">As</span> <span class="k">String</span>
+    <span class="k">If</span> v = Int(v) <span class="k">Then</span> Num = CStr(v) <span class="k">Else</span> Num = Format(v, <span class="s">"0.00"</span>)
+<span class="k">End</span> <span class="k">Function</span></pre></div></details>
+    <p class="note">El libro trae las macros dentro: al abrirlo, Excel pide habilitar el contenido para que funcionen los botones. Sin macros se ven los últimos resultados calculados.</p>
+  </div>
+  <script>
+  (function () {
+    document.querySelectorAll('#trabajo1 [data-copiar]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var texto = document.getElementById(b.dataset.copiar).textContent;
+        navigator.clipboard.writeText(texto).then(function () { b.textContent = '¡Copiado!'; setTimeout(function () { b.textContent = 'Copiar'; }, 1400); });
+      });
+    });
+    document.querySelectorAll('#trabajo1 [data-abrir]').forEach(function (b) {
+      b.addEventListener('click', function () { document.getElementById(b.dataset.abrir).open = true; });
+    });
+  })();
+  </script>
+</section>
+<!-- TRABAJO1:FIN -->
 
 <section id="preguntas">
   <div class="sec-head"><div class="eyebrow">Para practicar</div><h2>Preguntas posibles</h2>
