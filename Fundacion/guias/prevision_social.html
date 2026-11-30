@@ -185,7 +185,7 @@ html { scroll-behavior: smooth; }
       <tr><td><a href="#t3-md2">3.1 (cont.) Diapositivas del 23/11</a></td><td>Kolmogorov, trayectoria 0 → 1, cadenas de Markov, patrón de bajas al comienzo del año, de independientes a dependientes</td><td>26, 27</td></tr>
       <tr><td><a href="#t3-32">3.2 Supervivencia de dos personas</a></td><td>\(T_{xy}\), \(T_{\overline{xy}}\), probabilidades conjuntas y de último superviviente, vidas independientes, rentas y seguros</td><td>25</td></tr>
       <tr><td><a href="#t3-32b">3.2 (cont.) Dos vidas como multiestado</a></td><td>Estados 0 a 3, intensidades \(\mu^{01}_{x+t:y+t}\), \(\mu^{02}_{x+t:y+t}\), \(\mu^{13}_{x+t}\), \(\mu^{23}_{y+t}\), vidas dependientes</td><td>Ejercicios 3 y 4 de dos vidas</td></tr>
-      <tr><td><a href="#t3-33">3.3 Valoración de las obligaciones (inicio)</a></td><td>Hipótesis económico-financieras y demográficas, tabla de servicio \(l_x\), \(w_x\), \(i_x\), \(r_x\), \(d_x\)</td><td><a href="#t3-ej33">Ejercicio de la tabla de servicio</a></td></tr>
+      <tr><td><a href="#t3-33">3.3 Valoración de las obligaciones (inicio)</a></td><td>Hipótesis económico-financieras y demográficas, tabla de servicio \(l_x\), \(w_x\), \(i_x\), \(r_x\), \(d_x\), métodos de coste actuarial, unidad de crédito proyectada (\(B_{x_r}\), \(CN_x\), \(AL_x\))</td><td><a href="#t3-ej33">Ejercicio de la tabla de servicio</a></td></tr>
       <tr><td><a href="#t3-ej32">Ejercicios de dos vidas (hoja del 23/11)</a></td><td>Probabilidades con tablas, rentas temporales conjunta y de último superviviente, seguro con renta diferida</td><td>Ejercicios 1 a 4</td></tr>
       <tr><td><a href="#t3-ej">Ejercicios del Tema 3</a></td><td>Chapman–Kolmogorov con tablas, múltiples decrementos (uniformidad), intensidades constantes, permanencia y probabilidades condicionadas</td><td>Ejercicios 3 a 10 (en el propio tema)</td></tr>
       <tr><td><a href="#trabajo1">Trabajo 1 · Calculadora de rentas</a></td><td>Programa en VBA para el valor actual esperado de siete rentas de una y dos vidas (PER2020, pagos fraccionados); Excel, PDF en LaTeX y código</td><td>—</td></tr>
@@ -953,6 +953,40 @@ html { scroll-behavior: smooth; }
       <p>Y cada año los activos se reducen en todas las salidas:</p>
       <div class="math">\[ l_x=l_{x-1}-w_{x-1}-i_{x-1}-r_{x-1}-d_{x-1} \]</div>
       <p class="note">Es la misma construcción que la tabla de múltiples decrementos del ejercicio 4 (\(d^{(j)}_x=l_x\,p^{0j}_x\)), con nombres propios de los planes de pensiones para cada salida.</p></div>
+    <h4>Métodos de coste actuarial</h4>
+    <div class="card"><span class="tag">Definición (clase del 30/11)</span>
+      <p>Un método de coste actuarial sirve para <b>repartir el coste</b> de los compromisos asumidos en el plan de pensiones <b>a lo largo de la vida activa</b> del trabajador. Hay dos familias:</p>
+      <div class="tbl"><table class="mini">
+        <thead><tr><th>Familia</th><th>Idea</th><th>Métodos</th></tr></thead>
+        <tbody>
+          <tr><td>Asignación de beneficios (de prestación)</td><td>A cada año de actividad del partícipe le corresponde un porcentaje de prestación devengada, que es lo que hay que financiar en ese periodo</td><td>Crédito unitario proyectado (<i>projected unit credit</i>) · crédito unitario actual (<i>traditional unit credit</i>)</td></tr>
+          <tr><td>Asignación de coste</td><td>Se reparte directamente el coste total entre los años de actividad</td><td>Método de la edad de entrada</td></tr>
+        </tbody></table></div>
+      <p class="note">El método de la unidad de crédito proyectada ya apareció en el Tema 2 (<a href="#t2-capital">cobertura y capitalización</a>) con \(AL\), \(NC\) y \(UAL\); aquí se escribe con notación actuarial.</p></div>
+    <div class="intu"><span class="tag">Interpretación</span><p>La pensión se cobrará al jubilarse, pero se «gana» poco a poco durante los años de trabajo. El método de coste actuarial decide qué parte del coste se paga cada año. En los de asignación de beneficios, primero se reparte la pensión (tanto devengado por año) y luego se calcula cuánto cuesta financiar lo devengado; en los de asignación de coste se reparte el coste sin pasar por la pensión devengada.</p></div>
+    <h4>Método de la unidad de crédito proyectada</h4>
+    <div class="tbl"><table class="mini">
+      <thead><tr><th>Símbolo</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td>\(SF_{x_r}\)</td><td>Salario medio de un periodo anterior a la fecha de jubilación: el <b>salario proyectado</b> a la jubilación</td></tr>
+        <tr><td>\(\alpha\)</td><td>Porcentaje sobre \(SF_{x_r}\) que da lugar a la cuantía de prestación devengada en un año de vida activa</td></tr>
+        <tr><td>\(x_e,\ x,\ x_r\)</td><td>Edad de entrada en el plan, edad actual y edad de jubilación</td></tr>
+        <tr><td>\({}_{x_r-x}E_x=v^{x_r-x}\,{}_{x_r-x}p_x\)</td><td>Factor actuarial de descuento de \(x\) a \(x_r\): descuento financiero por probabilidad de llegar a \(x_r\)</td></tr>
+        <tr><td>\(\ddot a_{x_r}\)</td><td>Renta vitalicia prepagable unitaria a la edad de jubilación</td></tr>
+      </tbody></table></div>
+    <div class="card"><span class="tag">Pensión y su reparto en servicios pasados y futuros</span>
+      <div class="math">\[ \text{Pensión}_{x_r}=B_{x_r}=SF_{x_r}\cdot\alpha\,(x_r-x_e) \]</div>
+      <p>Separando los años de servicio en los ya trabajados y los que faltan, con \(x\) la edad actual:</p>
+      <div class="math">\[ B_{x_r}=\underbrace{SF_{x_r}\cdot\alpha\,(x_r-x)}_{\text{servicios futuros}}+\underbrace{SF_{x_r}\cdot\alpha\,(x-x_e)}_{\text{servicios pasados}} \]</div>
+      <p>La primera parte es la prestación que se devengará en el futuro hasta la jubilación; la segunda, la devengada desde la edad de entrada hasta la actual. Se puede ver también desde el punto de vista de las provisiones matemáticas.</p></div>
+    <div class="intu"><span class="tag">Interpretación</span><p>Cada año trabajado da derecho a un \(\alpha\) % del salario final proyectado. Un trabajador que entró a los \(x_e\) años y se jubila a los \(x_r\) acumula \(x_r-x_e\) tramos. A la edad actual ya ha ganado \(x-x_e\) tramos (servicios pasados) y le faltan \(x_r-x\) (servicios futuros). Se usa el salario <b>proyectado</b>, no el actual, porque la pensión se calculará con el salario de los últimos años.</p></div>
+    <div class="card"><span class="tag">Coste normal y obligación actuarial</span>
+      <p><b>Aportación anual</b> que hay que realizar al fondo de pensiones a la edad \(x\) (coste normal): el valor actual esperado, a la edad \(x\), del tramo de pensión que se devenga ese año:</p>
+      <div class="math">\[ CN_x=SF_{x_r}\cdot\alpha\cdot\ddot a_{x_r}\cdot{}_{x_r-x}E_x \]</div>
+      <p><b>Obligación actuarial</b> a la edad \(x\): valor esperado actuarial de la prestación ya devengada (servicios pasados):</p>
+      <div class="math">\[ AL_x=SF_{x_r}\cdot\alpha\,(x-x_e)\cdot\ddot a_{x_r}\cdot{}_{x_r-x}E_x=(x-x_e)\cdot CN_x \]</div>
+      <p class="note">En los apuntes, \(CN_x\) aparece descrito como «valor esperado de la pensión a la edad \(x\)», que la propia nota de clase marca como mal explicado. La lectura correcta es la de arriba: \(CN_x\) es el valor a la edad \(x\) de la pensión de <b>un</b> año de servicio. Con varias causas de salida, la probabilidad de llegar a \(x_r\) dentro de \({}_{x_r-x}E_x\) es la de seguir activo, \(l_{x_r}/l_x\) de la tabla de servicio.</p></div>
+    <div class="intu"><span class="tag">Interpretación</span><p>\(SF_{x_r}\,\alpha\) es el tramo de pensión anual que se gana en un año de trabajo; \(\ddot a_{x_r}\) lo convierte en un capital a la edad de jubilación (lo que costará pagar ese tramo de por vida); y \({}_{x_r-x}E_x\) trae ese capital a hoy, descontando el interés y la probabilidad de no llegar activo a \(x_r\). La obligación \(AL_x\) es lo mismo multiplicado por los años ya trabajados, es decir, lo que el fondo debería tener hoy para cubrir lo ya devengado.</p></div>
   </div>
 
   <div class="sub" id="t3-preg">
@@ -1384,6 +1418,7 @@ html { scroll-behavior: smooth; }
       <p>Para las intensidades constantes, \(p^{0j}_x=\mu^j_x\int_0^1{}_sp^{00}_x\,ds\); para la de fallecimiento la integral se hace numéricamente. Con ellas se construye la tabla desde \(l_{35}\):</p>
       <div class="math">\[ w_x=l_x\,p^{0w}_x,\quad i_x=l_x\,p^{0i}_x,\quad r_x=l_x\,p^{0r}_x,\quad d_x=l_x\,p^{0d}_x,\qquad l_{x+1}=l_x\,p^{00}_x \]</div>
       <p>A los 60 exactos se jubila el 30 % (\(r_{60^-}=0{,}3\,l_{60^-}\), \(l_{60^+}=0{,}7\,l_{60^-}\)) y a los 65 el resto (\(r_{65^-}=l_{65^-}\)). Partiendo de \(l_{35}=218834\), este cálculo reproduce la tabla de abajo cifra a cifra (como mucho, una unidad de diferencia por redondeo). Por ejemplo, a los 50: \(p^{00}_{50}=\exp\bigl(-0{,}02-0{,}001-0{,}00022-\tfrac{2{,}7\cdot10^{-6}\cdot1{,}124^{50}\cdot0{,}124}{\ln1{,}124}\bigr)=0{,}978036\), y \(117145\cdot0{,}978036=114572\) = \(l_{51}\).</p></div>
+    <div class="intu"><span class="tag">Interpretación</span><p>Este procedimiento hace a mano lo que ya trae hecho la tabla: cada año, de los activos que hay, una parte sale por cada causa según su intensidad, y el resto pasa al año siguiente. Por eso la tabla de servicio no es un dato nuevo, sino la consecuencia de las intensidades de la pizarra aplicadas a una cohorte inicial.</p></div>
     <p><b>Procedimiento 2 · tabla de servicio.</b> Es la tabla D.9 de Dickson, Hardy y Waters, construida con estas mismas intensidades a partir de \(l_{20}=1\,000\,000\). Las filas \(60^-\) y \(65^-\) recogen las jubilaciones en el momento exacto de cumplir 60 y 65 años; \(60^+\) es la población justo después. Extracto desde los 35 años:</p>
     <div class="tbl"><table class="mini">
       <thead><tr><th>\(x\)</th><th>\(l_x\)</th><th>\(w_x\)</th><th>\(i_x\)</th><th>\(r_x\)</th><th>\(d_x\)</th><th>\(x\)</th><th>\(l_x\)</th><th>\(w_x\)</th><th>\(i_x\)</th><th>\(r_x\)</th><th>\(d_x\)</th></tr></thead>
@@ -1412,11 +1447,13 @@ html { scroll-behavior: smooth; }
     <p><b>Paso 1. Quién se jubila a los 65.</b> En la fila \(65^-\) de la tabla, \(r_{65}=38488\): son todos los activos que llegan a los 65, porque a esa edad se jubila el 100 % (por eso \(r_{65}=l_{65}\)).</p>
     <p><b>Paso 2. Sobre cuántos.</b> Se divide entre los activos de partida a los 35 años, \(l_{35}=218834\).</p>
     <div class="math">\[ \Pr[\text{jubilarse a los 65}]=\frac{r_{65}}{l_{35}}=\frac{38488}{218834}=\mathbf{0{,}17588} \]</div>
+    <div class="intu"><span class="tag">Interpretación</span><p>Se cuenta cuántos de los 218834 activos de 35 años acaban jubilándose justo a los 65 (38488) y se divide entre los que había al principio. Se usa \(r_{65}\) y no otra columna porque la pregunta es «jubilarse a los 65», y en esa fila todos los que llegan activos se jubilan.</p></div>
     <p class="note">Es lo mismo que la probabilidad de seguir activo 30 años, \({}_{30}p^{00}_{35}=l_{65}/l_{35}\), porque a los 65 coinciden \(r_{65}\) y \(l_{65}\).</p>
     <p><b>Con las intensidades (procedimiento 1):</b> se integra la intensidad total de salida de los 35 a los 65 y se multiplica por el 70 % que no se jubila a los 60:</p>
     <div class="math">\[ \int_{35}^{65}\mu^w=0{,}05\cdot10+0{,}02\cdot15=0{,}8,\qquad \int_{35}^{65}\mu^i=0{,}001\cdot30=0{,}03,\qquad \int_{35}^{65}\mu^r=0{,}10\cdot5=0{,}5 \]</div>
     <div class="math">\[ \int_{35}^{65}\mu^d=30A+\frac{B\,(c^{65}-c^{35})}{\ln c}=0{,}0066+0{,}044685=0{,}051285 \]</div>
     <div class="math">\[ {}_{30}p^{00}_{35}=0{,}7\cdot e^{-(0{,}8+0{,}03+0{,}5+0{,}051285)}=0{,}7\cdot e^{-1{,}381285}=0{,}7\cdot0{,}251256=\mathbf{0{,}17588} \]</div>
+    <div class="intu"><span class="tag">Interpretación</span><p>Cada integral mide cuánta «presión de salida» acumula cada causa entre los 35 y los 65: 0,8 de abandono, 0,03 de invalidez, 0,5 de jubilación entre 60 y 65 y 0,051 de mortalidad. La exponencial de su suma, con signo menos, es la probabilidad de no salir por ninguna en esos 30 años, y el factor 0,7 quita al 30 % que se jubila a los 60 exactos (un salto, no una intensidad).</p></div>
     <div class="intu"><span class="tag">Interpretación</span><p>De cada 218834 activos de 35 años, 38488 siguen activos a los 65: no han renunciado, ni se han invalidado, ni han fallecido, ni se han jubilado antes (a los 60 o entre los 60 y los 65). Todos ellos se jubilan entonces, así que la probabilidad de jubilarse justo a los 65 es la de llegar activo a esa edad. Solo un 17,6 % llega, sobre todo porque más de la mitad abandona el plan antes.</p></div>
 
     <p><b>b)</b> La probabilidad de salir por la causa \(j\) es la suma de todas las salidas futuras por esa causa entre los activos de partida (tabla de múltiples decrementos):</p>
@@ -1424,12 +1461,16 @@ html { scroll-behavior: smooth; }
     <p>Paso a paso, para cada causa se suman todas las salidas de su columna desde los 35 años y se divide entre \(l_{35}=218834\):</p>
     <p><b>Renuncia (abandono, \(w\)).</b> Solo hay abandonos hasta los 59 años, porque a partir de los 60 \(\mu^w=0\):</p>
     <div class="math">\[ \begin{aligned}\Pr[\text{renuncia}]&=\frac{w_{35}+w_{36}+\cdots+w_{59}}{l_{35}}\\&=\frac{1}{218834}\bigl(10665+10131+9623+9141+8682+8246+7832+7438+7064\\&\qquad+6708+2586+2530+2476+2422+2369+2317+2266+2216\\&\qquad+2166+2118+2070+2023+1976+1930+1884\bigr)\\&=\frac{118879}{218834}=\mathbf{0{,}54324}\end{aligned} \]</div>
+    <div class="intu"><span class="tag">Interpretación</span><p>Cada \(w_x\) es el número de activos que abandonan el plan entre \(x\) y \(x+1\). Sumándolos desde los 35 se obtienen todos los que acaban saliendo por renuncia, y al dividir entre los 218834 iniciales queda la probabilidad. Se para en los 59 porque desde los 60 la intensidad de abandono es cero. Es la causa principal (54 %) por las intensidades altas hasta los 45 años.</p></div>
     <p><b>Invalidez (\(i\)).</b> Se suman las invalideces de 35 a 59 años y las de 60 a 64 (filas \(60^+\) a 64); en las filas \(60^-\) y \(65^-\) no hay:</p>
     <div class="math">\[ \begin{aligned}\Pr[\text{invalidez}]&=\frac{i_{35}+\cdots+i_{59}+i_{60^+}+\cdots+i_{64}}{l_{35}}\\&=\frac{1}{218834}\bigl(213+203+192+183+174+165+157+149+141\\&\qquad+134+129+127+124+121+118+116+113+111\\&\qquad+108+106+103+101+99+96+94+62+56\\&\qquad+50+45+41\bigr)\\&=\frac{3631}{218834}=\mathbf{0{,}01659}\end{aligned} \]</div>
+    <div class="intu"><span class="tag">Interpretación</span><p>La intensidad de invalidez es pequeña y constante (0,001), así que cada año se invalida aproximadamente el 1 por mil de los activos que quedan. Por eso las \(i_x\) bajan con la edad: no porque la invalidez sea menos probable, sino porque quedan menos activos. En total solo un 1,7 % sale por invalidez.</p></div>
     <p><b>Jubilación (\(r\)).</b> Solo hay jubilaciones desde los 60: la del 30 % a los 60 exactos, las de 60 a 64 y la de todos los que quedan a los 65:</p>
     <div class="math">\[ \begin{aligned}\Pr[\text{jubilación}]&=\frac{r_{60^-}+r_{60^+}+r_{61}+r_{62}+r_{63}+r_{64}+r_{65^-}}{l_{35}}\\&=\frac{27926+6188+5573+5018+4515+4061+38488}{218834}\\&=\frac{91769}{218834}=\mathbf{0{,}41935}\end{aligned} \]</div>
+    <div class="intu"><span class="tag">Interpretación</span><p>La jubilación tiene tres momentos: el 30 % a los 60 exactos (salto), las jubilaciones anticipadas entre 60 y 65 (intensidad 0,10) y todos los que quedan a los 65 (salto final). Por eso se suman las \(r_x\) desde la fila \(60^-\) hasta la \(65^-\). La jubilación a los 65 del apartado a) es solo una parte de este 42 %.</p></div>
     <p><b>Fallecimiento (\(d\)).</b> Se suman los fallecimientos en activo de 35 a 59 años y de 60 a 64:</p>
     <div class="math">\[ \begin{aligned}\Pr[\text{fallecimiento}]&=\frac{d_{35}+\cdots+d_{59}+d_{60^+}+\cdots+d_{64}}{l_{35}}\\&=\frac{1}{218834}\bigl(83+84+84+85+86+87+89+90+93\\&\qquad+95+100+106+113+121+130+140+151+163\\&\qquad+176+190+206+224+243+264+288+210+212\\&\qquad+213+214+215\bigr)\\&=\frac{4555}{218834}=\mathbf{0{,}02081}\end{aligned} \]</div>
+    <div class="intu"><span class="tag">Interpretación</span><p>Son los fallecimientos <b>en servicio activo</b>: los que disparan el pago único de 4 salarios del enunciado. Aunque la mortalidad de Makeham crece con la edad, las \(d_x\) no crecen tanto porque cada vez hay menos activos. Solo un 2,1 % de los partícipes de 35 años cobrará esa prestación.</p></div>
     <p><b>Comprobación.</b> \(118879+3631+91769+4555=218834=l_{35}\): las cuatro probabilidades suman 1, porque todo partícipe acaba saliendo del plan por alguna causa. Resumen:</p>
     <div class="tbl"><table class="mini">
       <thead><tr><th>Causa</th><th>Salidas desde los 35</th><th>Probabilidad</th></tr></thead>
