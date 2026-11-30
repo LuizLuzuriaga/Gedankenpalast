@@ -1409,7 +1409,10 @@ html { scroll-behavior: smooth; }
 
     <p><b>a)</b> Se jubila a los 65 quien llega activo a esa edad, porque en ese momento se jubila el 100 %. Es la probabilidad de seguir activo 30 años:</p>
     <p><b>Con la tabla (procedimiento 2):</b></p>
-    <div class="math">\[ {}_{30}p^{00}_{35}=\frac{l_{65^-}}{l_{35}}=\frac{38488}{218834}=\mathbf{0{,}17588} \]</div>
+    <p><b>Paso 1. Quién se jubila a los 65.</b> En la fila \(65^-\) de la tabla, \(r_{65}=38488\): son todos los activos que llegan a los 65, porque a esa edad se jubila el 100 % (por eso \(r_{65}=l_{65}\)).</p>
+    <p><b>Paso 2. Sobre cuántos.</b> Se divide entre los activos de partida a los 35 años, \(l_{35}=218834\).</p>
+    <div class="math">\[ \Pr[\text{jubilarse a los 65}]=\frac{r_{65}}{l_{35}}=\frac{38488}{218834}=\mathbf{0{,}17588} \]</div>
+    <p class="note">Es lo mismo que la probabilidad de seguir activo 30 años, \({}_{30}p^{00}_{35}=l_{65}/l_{35}\), porque a los 65 coinciden \(r_{65}\) y \(l_{65}\).</p>
     <p><b>Con las intensidades (procedimiento 1):</b> se integra la intensidad total de salida de los 35 a los 65 y se multiplica por el 70 % que no se jubila a los 60:</p>
     <div class="math">\[ \int_{35}^{65}\mu^w=0{,}05\cdot10+0{,}02\cdot15=0{,}8,\qquad \int_{35}^{65}\mu^i=0{,}001\cdot30=0{,}03,\qquad \int_{35}^{65}\mu^r=0{,}10\cdot5=0{,}5 \]</div>
     <div class="math">\[ \int_{35}^{65}\mu^d=30A+\frac{B\,(c^{65}-c^{35})}{\ln c}=0{,}0066+0{,}044685=0{,}051285 \]</div>
@@ -1418,6 +1421,16 @@ html { scroll-behavior: smooth; }
 
     <p><b>b)</b> La probabilidad de salir por la causa \(j\) es la suma de todas las salidas futuras por esa causa entre los activos de partida (tabla de múltiples decrementos):</p>
     <div class="math">\[ \Pr[\text{salida por }j]=\frac{\sum_{k\ge0}d^{(j)}_{35+k}}{l_{35}}=\frac1{l_{35}}\sum_{k\ge0}l_{35}\,{}_kp^{00}_{35}\,p^{0j}_{35+k}=\sum_{k\ge0}{}_kp^{00}_{35}\,p^{0j}_{35+k} \]</div>
+    <p>Paso a paso, para cada causa se suman todas las salidas de su columna desde los 35 años y se divide entre \(l_{35}=218834\):</p>
+    <p><b>Renuncia (abandono, \(w\)).</b> Solo hay abandonos hasta los 59 años, porque a partir de los 60 \(\mu^w=0\):</p>
+    <div class="math">\[ \begin{aligned}\Pr[\text{renuncia}]&=\frac{w_{35}+w_{36}+\cdots+w_{59}}{l_{35}}\\&=\frac{1}{218834}\bigl(10665+10131+9623+9141+8682+8246+7832+7438+7064\\&\qquad+6708+2586+2530+2476+2422+2369+2317+2266+2216\\&\qquad+2166+2118+2070+2023+1976+1930+1884\bigr)\\&=\frac{118879}{218834}=\mathbf{0{,}54324}\end{aligned} \]</div>
+    <p><b>Invalidez (\(i\)).</b> Se suman las invalideces de 35 a 59 años y las de 60 a 64 (filas \(60^+\) a 64); en las filas \(60^-\) y \(65^-\) no hay:</p>
+    <div class="math">\[ \begin{aligned}\Pr[\text{invalidez}]&=\frac{i_{35}+\cdots+i_{59}+i_{60^+}+\cdots+i_{64}}{l_{35}}\\&=\frac{1}{218834}\bigl(213+203+192+183+174+165+157+149+141\\&\qquad+134+129+127+124+121+118+116+113+111\\&\qquad+108+106+103+101+99+96+94+62+56\\&\qquad+50+45+41\bigr)\\&=\frac{3631}{218834}=\mathbf{0{,}01659}\end{aligned} \]</div>
+    <p><b>Jubilación (\(r\)).</b> Solo hay jubilaciones desde los 60: la del 30 % a los 60 exactos, las de 60 a 64 y la de todos los que quedan a los 65:</p>
+    <div class="math">\[ \begin{aligned}\Pr[\text{jubilación}]&=\frac{r_{60^-}+r_{60^+}+r_{61}+r_{62}+r_{63}+r_{64}+r_{65^-}}{l_{35}}\\&=\frac{27926+6188+5573+5018+4515+4061+38488}{218834}\\&=\frac{91769}{218834}=\mathbf{0{,}41935}\end{aligned} \]</div>
+    <p><b>Fallecimiento (\(d\)).</b> Se suman los fallecimientos en activo de 35 a 59 años y de 60 a 64:</p>
+    <div class="math">\[ \begin{aligned}\Pr[\text{fallecimiento}]&=\frac{d_{35}+\cdots+d_{59}+d_{60^+}+\cdots+d_{64}}{l_{35}}\\&=\frac{1}{218834}\bigl(83+84+84+85+86+87+89+90+93\\&\qquad+95+100+106+113+121+130+140+151+163\\&\qquad+176+190+206+224+243+264+288+210+212\\&\qquad+213+214+215\bigr)\\&=\frac{4555}{218834}=\mathbf{0{,}02081}\end{aligned} \]</div>
+    <p><b>Comprobación.</b> \(118879+3631+91769+4555=218834=l_{35}\): las cuatro probabilidades suman 1, porque todo partícipe acaba saliendo del plan por alguna causa. Resumen:</p>
     <div class="tbl"><table class="mini">
       <thead><tr><th>Causa</th><th>Salidas desde los 35</th><th>Probabilidad</th></tr></thead>
       <tbody>
