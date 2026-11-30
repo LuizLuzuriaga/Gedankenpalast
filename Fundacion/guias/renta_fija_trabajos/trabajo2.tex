@@ -57,7 +57,7 @@
     \vspace*{0.1cm}
     \LARGE\textbf{Segundo trabajo de evaluación continua: estimación de la estructura temporal de los tipos de interés cupón cero}\\
     \vspace{1cm}
-    \small{Luiz Alberto Luzuriaga Izquierdo y Andrés Otárola}\\
+    \small{Luiz Luzuriaga y Andrés Otárola}\\
     \vspace{0.1cm}
     Facultad de ciencias económicas, empresariales y turismo. \\
     \vspace{0.1cm}
@@ -71,9 +71,7 @@
 \vspace{0.1cm}
 \noindent
 \begin{justify}
-En este trabajo se estima la estructura temporal de los tipos de interés (ETTI) cupón cero a partir de las cotizaciones de bonos y obligaciones del Estado del 11 de septiembre de 2026, con fecha valor del 14 de septiembre. Para ello se aplica el modelo de Svensson y se comparan sus resultados con los obtenidos mediante splines cúbicas sobre la función de descuento.
-
-El análisis utiliza 57 títulos y toma como precio ex cupón la media de las cotizaciones de compra y venta. Para equilibrar el ajuste entre vencimientos, se minimiza la suma de los cuadrados de los errores de precio divididos por la duración de Macaulay de cada bono. El error de ajuste en TIR, medido mediante la raíz del error cuadrático medio (RMSE), es de 3{,}9 puntos básicos con Svensson y de 2{,}8 con las splines. La curva estimada con Svensson presenta una trayectoria creciente: los tipos cupón cero, expresados en capitalización continua, pasan del 2{,}62\,\% a 0,1 años al 4{,}70\,\% a 45 años.
+Se estima la estructura temporal de los tipos de interés (ETTI) cupón cero con las cotizaciones de bonos y obligaciones del Estado del 11 de septiembre de 2026 mediante el modelo de Svensson, contrastado con splines cúbicas sobre la función de descuento. Con 57 títulos y los errores de precio divididos por la duración, el error de ajuste en TIR (RMSE) es de 3{,}9 puntos básicos con Svensson y de 2{,}8 con splines. La curva es creciente: del 2{,}62\,\% a 0,1 años al 4{,}70\,\% a 45 años.
 \\\\
 \vspace{0.1cm}
 \noindent
@@ -85,7 +83,7 @@ El análisis utiliza 57 títulos y toma como precio ex cupón la media de las co
 \vspace{0.1cm}
 \noindent
 \begin{justify}
-This paper estimates the zero-coupon term structure of interest rates from the Spanish Treasury bond quotes of 11 September 2026, with value date 14 September, using the Svensson model and comparing it with cubic splines on the discount function. 57 bonds are used, with the mean bid/ask clean price, and the sum of squared price errors divided by each bond's Macaulay duration is minimised. The yield root mean squared error is 3{,}9 basis points with Svensson and 2{,}8 with the splines. The Svensson curve is upward sloping, from 2{,}62\,\% at 0.1 years to 4{,}70\,\% at 45 years (continuous compounding).\\\\
+We estimate the zero-coupon term structure from Spanish Treasury bond quotes of 11 September 2026 with the Svensson model, using cubic splines on the discount function as a benchmark. With 57 bonds and duration-weighted price errors, the yield RMSE is 3{.}9 basis points with Svensson and 2{.}8 with splines. The curve is upward sloping, from 2{.}62\,\% at 0.1 years to 4{.}70\,\% at 45 years.\\\\
 \vspace{0.1cm}
 \noindent
 \textbf{Keywords}: term structure of interest rates, Svensson model, cubic splines, zero-coupon rates, government bonds.
@@ -107,10 +105,13 @@ This paper estimates the zero-coupon term structure of interest rates from the S
 \enunciado{A partir del fichero con las cotizaciones de los bonos y obligaciones del Estado correspondientes al día 11 de septiembre de 2026 (fecha de contratación), estime la estructura temporal de tipos de interés cupón cero aplicando uno de los siguientes modelos: a) Svensson; b) splines cúbicas. Una vez estimados los parámetros, represente en un único gráfico la curva de tipo cupón cero y la TIR de los bonos y obligaciones utilizados para su estimación. Comente los resultados.}
 
 \section{Datos y tratamiento}
-\paragraph{Muestra.} El fichero de cotizaciones contiene 58 bonos y obligaciones. La Obligación 4,000\,\% 10/2064 no tiene cotización y se excluye del ajuste, por lo que quedan 57 títulos (dos de ellos cupón cero: el Bono 0,000\,\% 01/2027 y la Obligación 0,000\,\% 01/2028); su valoración teórica con la curva estimada se presenta en la Sección~\ref{sec:o64}. Se usa el \textbf{precio ex cupón medio} $P^*=\frac12(P^{compra}+P^{venta})$ en porcentaje del nominal.
-\paragraph{Fecha valor.} La operación se contrata el viernes 11 de septiembre de 2026 y se liquida el siguiente día hábil, el lunes 14 de septiembre de 2026, que es la fecha valor que figura en el propio fichero. Todos los plazos y el cupón corrido se cuentan desde esa fecha.
-\paragraph{Fechas de pago.} Como la descripción de los títulos solo indica el mes y el año de vencimiento, se ha tomado el día habitual de las emisiones del Tesoro según el mes (31/01, 31/03, 30/04, 31/05, 30/07, 31/10) y cupones anuales en el aniversario del vencimiento. Como comprobación de los cálculos, se compara la TIR obtenida a partir del precio bruto y los flujos de cada bono con la media de las TIR de compra y venta publicadas: la diferencia media absoluta es de aproximadamente 0{,}3 puntos básicos. La mayor discrepancia, de unos 8{,}4 puntos básicos, corresponde a la obligación al 1,30\,\% con vencimiento en 10/2026; su proximidad al vencimiento hace que pequeñas diferencias en el precio o en las convenciones de cálculo tengan un efecto mayor sobre la rentabilidad anualizada. En el bono al 2,35\,\% con vencimiento en marzo de 2029 se ha tomado el 31 de marzo como fecha de vencimiento; con ella su TIR difiere 0{,}6 puntos básicos de la publicada (0,7 con el 30 de marzo), y el cambio apenas afecta a la estimación: los tipos de la curva a 1, 5, 10 y 30 años varían menos de 0,1 puntos básicos.
-\paragraph{Plazos y precio bruto.} Según el Tema~1 el cupón corrido es $CC=C\cdot\frac{d}{b}$, con $d$ los días desde el último cupón hasta la fecha valor y $b$ los días entre cupones (ACT/ACT), y el precio bruto es $P=P^*+CC$. Los flujos futuros se sitúan en $t_k=\tau+k$ años, con $\tau=\frac{\text{días hasta el próximo cupón}}{b}$ y $k=0,1,\dots$. La TIR $y$ de cada título es la raíz de $P=\sum_k CF_k(1+y)^{-t_k}$ y su duración de Macaulay $D=\sum_k t_kCF_k(1+y)^{-t_k}/P$.
+En cuanto a la \textbf{muestra}, el fichero de cotizaciones contiene 58 bonos y obligaciones. La Obligación 4,000\,\% 10/2064 no tiene cotización y se excluye del ajuste, por lo que quedan 57 títulos (dos de ellos cupón cero: el Bono 0,000\,\% 01/2027 y la Obligación 0,000\,\% 01/2028); su valoración teórica con la curva estimada se presenta en la Sección~\ref{sec:o64}. Se usa el \textbf{precio ex cupón medio} $P^*=\frac12(P^{compra}+P^{venta})$ en porcentaje del nominal.
+
+En cuanto a la \textbf{fecha valor}, la operación se contrata el viernes 11 de septiembre de 2026 y se liquida el siguiente día hábil, el lunes 14 de septiembre de 2026, que es la fecha valor que figura en el propio fichero. Todos los plazos y el cupón corrido se cuentan desde esa fecha.
+
+En cuanto a las \textbf{fechas de pago}, como la descripción de los títulos solo indica el mes y el año de vencimiento, se ha tomado el día habitual de las emisiones del Tesoro según el mes (31/01, 31/03, 30/04, 31/05, 30/07, 31/10) y cupones anuales en el aniversario del vencimiento. Como comprobación de los cálculos, se compara la TIR obtenida a partir del precio bruto y los flujos de cada bono con la media de las TIR de compra y venta publicadas: la diferencia media absoluta es de aproximadamente 0{,}3 puntos básicos. La mayor discrepancia, de unos 8{,}4 puntos básicos, corresponde a la obligación al 1,30\,\% con vencimiento en 10/2026; su proximidad al vencimiento hace que pequeñas diferencias en el precio o en las convenciones de cálculo tengan un efecto mayor sobre la rentabilidad anualizada. En el bono al 2,35\,\% con vencimiento en marzo de 2029 se ha tomado el 31 de marzo como fecha de vencimiento; con ella su TIR difiere 0{,}6 puntos básicos de la publicada (0,7 con el 30 de marzo), y el cambio apenas afecta a la estimación: los tipos de la curva a 1, 5, 10 y 30 años varían menos de 0,1 puntos básicos.
+
+En cuanto a los \textbf{plazos y el precio bruto}, según el Tema~1 el cupón corrido es $CC=C\cdot\frac{d}{b}$, con $d$ los días desde el último cupón hasta la fecha valor y $b$ los días entre cupones (ACT/ACT), y el precio bruto es $P=P^*+CC$. Los flujos futuros se sitúan en $t_k=\tau+k$ años, con $\tau=\frac{\text{días hasta el próximo cupón}}{b}$ y $k=0,1,\dots$. La TIR $y$ de cada título es la raíz de $P=\sum_k CF_k(1+y)^{-t_k}$ y su duración de Macaulay $D=\sum_k t_kCF_k(1+y)^{-t_k}/P$.
 
 \section{Metodología}
 \subsection{Modelo de Svensson}
