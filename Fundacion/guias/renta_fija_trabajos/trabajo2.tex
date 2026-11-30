@@ -311,7 +311,7 @@ Obl. 6,000 01/2029 & 6{,}00 & 31/01/2029 & 106{,}185 & 109{,}900 & 2{,}38 & 2{,}
 \normalsize
 \section*{Anexo II. Excel y notebook de Python (t2.ipynb)}
 \addcontentsline{toc}{section}{Anexo II. Excel y notebook de Python (t2.ipynb)}
-El libro \texttt{Trabajo2\_ETTI\_RentaFija.xlsx} reproduce todo el cálculo con fórmulas (hojas \emph{Parametros}, \emph{Bonos}, \emph{Flujos}, \emph{Splines}, \emph{Curva}, \emph{Obligacion\_2064} y \emph{Funcion\_objetivo}); en \emph{Parametros} está preparada la función objetivo de Svensson para Solver y los coeficientes de las splines se obtienen con \texttt{LINEST}.
+El libro \texttt{Trabajo2\_ETTI\_RentaFija.xlsx} reproduce todo el cálculo con fórmulas (hojas \emph{Parametros}, \emph{Bonos}, \emph{Flujos}, \emph{TIR}, \emph{Splines}, \emph{Curva}, \emph{Obligacion\_2064} y \emph{Funcion\_objetivo}) y no depende de ningún código: las TIR se calculan con Newton-Raphson en la hoja \emph{TIR}, en \emph{Parametros} está preparada la función objetivo de Svensson para Solver y los coeficientes de las splines se obtienen con \texttt{ESTIMACION.LINEAL}. Los únicos valores escritos a mano son los datos, los parámetros de Svensson que devuelve Solver y los resultados de las dos funciones objetivo alternativas.
 El notebook \texttt{t2.ipynb} repite en Python el mismo cálculo que el Excel (que es autónomo y no depende del código); a continuación se reproduce su contenido, con las explicaciones de cada bloque como comentarios.
 \lstinputlisting[language=Python]{listing_t2.py}
 \end{document}
