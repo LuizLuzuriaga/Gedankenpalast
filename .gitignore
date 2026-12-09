@@ -15,3 +15,4 @@ Fundacion/guias/tfm_hogar/**/*.csv
 *.rdata
 *.rds
 
+node_modules/
