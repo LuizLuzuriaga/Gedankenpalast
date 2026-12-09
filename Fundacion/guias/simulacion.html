@@ -264,6 +264,7 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
     <a href="#t2">Tema 2 · Regresión</a>
     <a href="#t3">Tema 3 · Regularización</a>
     <a href="#t4">Tema 4 · GLM binario</a>
+    <a href="#t5">Tema 5 · GLM de conteo</a>
     <a href="#preguntas">Preguntas posibles</a>
     <a href="#trampas">Trampas del código</a>
     <a href="#tarjetas">Tarjetas</a>
@@ -276,7 +277,7 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
 <header class="hero">
   <div class="eyebrow">Máster CC. Actuariales y Financieras · UAH · Prof. David Atance del Olmo</div>
   <h1>Simulación y modelos para el análisis de datos actuariales y financieros</h1>
-  <p class="lede">Guía de estudio de los Temas 1, 2, 3 y 4: cómo fabricar números aleatorios y variables con la distribución que queramos (incluso correlacionadas), cómo ajustar y validar una regresión lineal y cómo regularla con Ridge, LASSO y Elastic Net. Cada método lleva su diagrama de flujo, un laboratorio que puedes mover, el código R del curso y la explicación de cada línea.</p>
+  <p class="lede">Guía de estudio de los Temas 1 a 5: cómo fabricar números aleatorios y variables con la distribución que queramos (incluso correlacionadas), cómo ajustar y validar una regresión lineal y cómo regularla con Ridge, LASSO y Elastic Net. Cada método lleva su diagrama de flujo, un laboratorio que puedes mover, el código R del curso y la explicación de cada línea.</p>
   <div class="hero-meta">
     <span class="chip" id="examChip">Examen · 25 de noviembre de 2026 · <b id="examLeft">…</b></span>
     <span class="src">Código y diapositivas: <b>David Atance del Olmo</b>, CC BY-NC-SA 4.0</span>
@@ -329,6 +330,11 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
       <tr><td><a href="#t4-roc">4.5 Umbral y ROC</a></td><td>Matriz de confusión, Youden, AUC</td><td>Tema 4</td><td>17</td></tr>
       <tr><td><a href="#t4-ridge">4.6 Ridge binomial</a></td><td>Coste penalizado con optim, errores dentro y fuera de muestra</td><td>Tema 4</td><td>18</td></tr>
       <tr><td><a href="#t4-ejer">4.7 Ejercicio mortalidad</a></td><td>Tres enlaces, AIC/BIC, log q<sub>x</sub> frente a PASEM</td><td>Tema 4. EjercicioTema4.R</td><td>18</td></tr>
+      <tr><td><a href="#t5-pois">5.1 Poisson con offset</a></td><td>Conteos, exposición, frecuencia frente a tasa, equilibrio</td><td>Tema 5. Tema5_Poisson.R</td><td>19</td></tr>
+      <tr><td><a href="#t5-disp">5.2 Dispersión y quasi-Poisson</a></td><td>Deviance, Pearson, \(\hat\phi\), errores estándar corregidos</td><td>Tema 5. Tema5_Poisson.R</td><td>19, Test 4</td></tr>
+      <tr><td><a href="#t5-nb">5.3 Binomial negativa</a></td><td>Mezcla Poisson–Gamma, \(\theta\), AIC</td><td>Tema 5. Tema5_Poisson.R</td><td>20</td></tr>
+      <tr><td><a href="#t5-comp">5.4 Comparación</a></td><td>Log-verosimilitud, AIC/BIC, deviance-loss y RMSE dentro y fuera</td><td>Tema 5. Tema5_Poisson.R</td><td>20</td></tr>
+      <tr><td><a href="#t5-ridge">5.5 Ridge para conteos</a></td><td>Coste penalizado con offset, rejilla de \(\lambda\)</td><td>Tema 5. Tema5_Ridge.R</td><td>21</td></tr>
     </tbody>
   </table></div>
   <div class="callout key" id="examen">
@@ -3816,7 +3822,7 @@ print(pd.DataFrame({"Ridge": res_ridge.loc[i_r, ["MAPE_in", "MAPE_out"]], "LASSO
       <li><b>\(\lambda=0\) es el extremo sin penalización</b> (máxima verosimilitud): coincide con OLS salvo el optimizador. La rejilla va de 0 a 50 con 20 valores.</li>
       <li><b>Optimizador.</b> Ridge es derivable (BFGS). LASSO y Elastic Net no lo son en 0, así que se usa Nelder–Mead, que con 12 parámetros es lento y poco preciso: de ahí <code>maxit = 5000</code>. Se nota incluso con \(\lambda=0\): BFGS reproduce el OLS (MAPE fuera 8,416) y Nelder–Mead se queda en 8,429.</li>
       <li><b>Qué sale con <code>Credit</code> (resultados reales).</b> En los tres métodos el \(\lambda\) con menor MAPE fuera de muestra es <b>0</b>, es decir, no penalizar. OLS tiene AIC 182,8, BIC 231,8, MAPE dentro 7,54 % y fuera 8,42 %. Al subir \(\lambda\) el error fuera de muestra solo empeora: con Ridge pasa de 8,42 % a 11,23 % en \(\lambda=50\) y con LASSO a 13,07 %. A \(\lambda=50\) LASSO ya anula <code>Age</code>, <code>Education</code>, <code>Balance</code> y <code>Student_Yes</code>, justo las que más pesan en el modelo, de ahí el empeoramiento. En Elastic Net gana también \(\lambda=0\), así que el \(lpha\) no importa (el valor 0 es solo el primero de la rejilla).</li>
-      <li><b>d) ¿Cuál elegir y por qué?</b> Con estos datos la regularización no mejora: 320 observaciones y 11 predictores no sobreajustan, y la multicolinealidad entre <code>Limit</code> y <code>Rating</code> perjudica a los p-valores pero no a las predicciones. Se elegiría el modelo sin penalización (\(\lambda=0\), OLS), o el más sencillo si se prefiere interpretar (quitando las no significativas). Hay que justificarlo con los MAPE y recordar que el test se ha usado para elegir \(\lambda\): para una evaluación limpia haría falta validación cruzada.</li>
+      <li><b>d) ¿Cuál elegir y por qué?</b> Con estos datos la regularización no mejora: 320 observaciones y 11 predictores no sobreajustan, y la multicolinealidad entre <code>Limit</code> y <code>Rating</code> perjudica a los p-valores pero no a las predicciones. Se elegiría el modelo sin penalización (\(\lambda=0\), OLS), o el más sencillo si se prefiere interpretar (quitando las no significativas). Hay que justificarlo con los MAPE y recordar que el test se ha usado para elegir \(\lambda\): para una evaluación limpia haría falta validación cruzada. El resultado depende de la partición: con la de R (semilla 301026) gana \(\lambda=0\); con la de Python (otra semilla), Ridge mejora algo con \(\lambdapprox5\) (MAPE fuera 7,10 % frente a 7,22 % de OLS). Con 80 observaciones de test, esas diferencias son ruido.</li>
     </ol>
   </div>
 </section>
@@ -4258,6 +4264,89 @@ plt.xlabel("1 - Especificidad"); plt.ylabel("Sensibilidad"); plt.title("Curva RO
       <h4>Resultados con tus datos (R 4.5.2) · umbral y ROC</h4>
       <p>Umbral de Youden \(c^*=0{,}0572\) (con 0,5 casi todo sería 0). Matriz en test: VN 6 352, FN 245, FP 6 324, VP 650. Sensibilidad 0,726, especificidad 0,501, accuracy 0,516 y precisión (PPV) 0,093: se detectan tres de cada cuatro siniestros a costa de muchas falsas alarmas, porque el modelo discrimina poco. AUC en train 0,662 y en test 0,654 (poco sobreajuste, pero capacidad de discriminación modesta).</p>
     </div>
+
+    <div class="callout key">
+      <h4>Sobre SMOTE (y otras formas de «equilibrar» los siniestros)</h4>
+      <p><b>Qué es.</b> SMOTE (<i>Synthetic Minority Over-sampling Technique</i>) fabrica siniestros sintéticos: para cada póliza con siniestro elige uno de sus \(k\) vecinos más cercanos entre los siniestros y crea un punto aleatorio del segmento que los une, hasta igualar las dos clases al 50 %. Es una de las respuestas habituales a «solo el 6,8 % tiene siniestro».</p>
+      <p><b>Qué hace con tus datos.</b> Sin SMOTE, el logit tiene AUC 0,653, probabilidad media estimada 0,0687 (la real es 0,0659) y \(\sum\hat p=933\) frente a 895 siniestros reales en test. Con SMOTE, el AUC es el mismo (0,652) pero la probabilidad media sube a 0,459 y \(\sum\hat p=6\,229\): <b>siete veces los siniestros reales</b>. Sensibilidad con corte 0,5: de 0 a 0,617, a cambio de una especificidad de 0,605. Con un umbral de Youden se obtiene algo parecido sin fabricar datos.</p>
+      <p><b>Cuándo sí y cuándo no.</b> Sirve si el objetivo es solo <i>clasificar</i> al minoritario (alerta de fraude, abandono) con un modelo que no necesita probabilidades fiables. No sirve para <i>tarificar</i>: la prima es probabilidad (o frecuencia) por coste, y SMOTE cambia la tasa base del modelo, estropea la calibración y hace incomparables la verosimilitud, la deviance y el AIC con los del modelo sin remuestrear. No crea información nueva: el AUC no mejora. Además interpola entre vecinos, lo que no tiene sentido con dummies (existe SMOTE-NC) ni con una exposición continua, y en conteos (Tema 5) no está definido.</p>
+      <p><b>Reglas si se usa.</b> (1) Solo sobre el conjunto de <b>entrenamiento</b>, <i>después</i> de partir; nunca en test, ni antes de la validación cruzada (fuga de información). (2) Si se necesitan probabilidades, recalibrar: restar \(\ln\frac{1-\tau}{\tau}\) al intercepto, con \(\tau\) la frecuencia real; con esta cartera devuelve \(\sum\hat p\) a 957 (R) frente a 895, y el AUC sigue en 0,652. (3) Alternativas que respetan la calibración: ponderar, cambiar el umbral, usar el offset y modelos de frecuencia.</p>
+    </div>
+    <div class="codepair" data-file="SMOTE a mano y con themis · efecto sobre la calibración" data-src="complemento">
+<script type="text/x-r">
+library(recipes); library(themis); library(pROC)
+load(file = "Tema4Data.RData")                                     # dataCar
+d <- dataCar[, !(names(dataCar) %in% c("numclaims", "claimcst0"))]  # sin las variables-consecuencia
+X <- as.data.frame(model.matrix(clm ~ ., data = d)[, -1])           # dummies k-1
+X$clm <- factor(d$clm, levels = c(0, 1))
+set.seed(2122026)
+idx <- sample(1:nrow(X), round(0.8 * nrow(X)))
+tr <- X[idx, ]; te <- X[-idx, ]
+
+fit0 <- glm(clm ~ ., family = binomial, data = tr)                  # sin remuestreo
+tr_sm <- recipe(clm ~ ., data = tr) |> step_smote(clm, neighbors = 5) |> prep() |> bake(new_data = NULL)
+table(tr$clm); table(tr_sm$clm)                                     # ahora 50 % / 50 %
+fit1 <- glm(clm ~ ., family = binomial, data = tr_sm)               # con SMOTE (solo en train)
+
+y_te <- as.numeric(te$clm == "1")
+for (m in list(sin = fit0, con = fit1)) {
+  p <- predict(m, newdata = te, type = "response")
+  cat("media p_hat:", round(mean(p), 4), " frecuencia real:", round(mean(y_te), 4),
+      " sum p:", round(sum(p)), " sum y:", sum(y_te),
+      " AUC:", round(as.numeric(auc(roc(y_te, p, quiet = TRUE))), 3),
+      " sens(0,5):", round(sum(p >= 0.5 & y_te == 1) / sum(y_te == 1), 3),
+      " esp(0,5):", round(sum(p < 0.5 & y_te == 0) / sum(y_te == 0), 3), "\n")
+}
+
+# Recalibración del intercepto (corrección de prior): se resta log((1 - tau) / tau), con tau = frecuencia real
+tau <- mean(tr$clm == "1")
+p_rec <- plogis(predict(fit1, newdata = te, type = "link") - log((1 - tau) / tau))
+cat("SMOTE + corrección de prior: media p:", round(mean(p_rec), 4), " sum p:", round(sum(p_rec)), " sum y:", sum(y_te),
+    " AUC:", round(as.numeric(auc(roc(y_te, p_rec, quiet = TRUE))), 3), "\n")
+</script>
+<script type="text/x-py">
+import numpy as np
+import pandas as pd
+import pyreadr
+from sklearn.neighbors import NearestNeighbors
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+
+def smote(X, y, k=5, seed=0):
+    """SMOTE: crea ejemplos sintéticos de la clase minoritaria (y = 1) interpolando entre cada punto y uno de sus k vecinos."""
+    rng = np.random.default_rng(seed)
+    X1 = X[y == 1]
+    n_new = int((y == 0).sum() - (y == 1).sum())                     # hasta igualar las dos clases
+    vecinos = NearestNeighbors(n_neighbors=k + 1).fit(X1).kneighbors(X1, return_distance=False)[:, 1:]
+    i = rng.integers(0, len(X1), n_new)                              # punto base
+    j = vecinos[i, rng.integers(0, k, n_new)]                        # un vecino suyo al azar
+    nuevos = X1[i] + rng.uniform(size=(n_new, 1)) * (X1[j] - X1[i])  # punto aleatorio del segmento
+    return np.vstack([X, nuevos]), np.r_[y, np.ones(n_new, dtype=int)]
+
+d = pyreadr.read_r("Tema4Data.RData")["dataCar"].drop(columns=["numclaims", "claimcst0"])
+X = pd.get_dummies(d.drop(columns="clm"), drop_first=True).astype(float)       # dummies k-1
+y = d["clm"].to_numpy().astype(int)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.20, stratify=y, random_state=2122026)
+mu, sd = X_tr.mean(), X_tr.std()
+Z_tr, Z_te = ((X_tr - mu) / sd).to_numpy(), ((X_te - mu) / sd).to_numpy()
+Z_sm, y_sm = smote(Z_tr, y_tr)                                       # SOLO en entrenamiento, después de partir
+print(np.bincount(y_tr), np.bincount(y_sm))                          # clases desequilibradas -> 50 % / 50 %
+
+for nombre, (Za, ya) in {"sin SMOTE": (Z_tr, y_tr), "con SMOTE": (Z_sm, y_sm)}.items():
+    p = LogisticRegression(C=1e10, max_iter=2000).fit(Za, ya).predict_proba(Z_te)[:, 1]
+    print(f"{nombre}: media p = {p.mean():.4f} (real {y_te.mean():.4f}), sum p = {p.sum():.0f} (real {y_te.sum()}), "
+          f"AUC = {roc_auc_score(y_te, p):.3f}, sensibilidad(0,5) = {((p >= .5) & (y_te == 1)).sum() / (y_te == 1).sum():.3f}, "
+          f"especificidad(0,5) = {((p < .5) & (y_te == 0)).sum() / (y_te == 0).sum():.3f}")
+
+# Recalibración del intercepto (corrección de prior): se resta ln((1 - tau) / tau), con tau = frecuencia real
+tau = y_tr.mean()
+m = LogisticRegression(C=1e10, max_iter=2000).fit(Z_sm, y_sm)
+eta = m.decision_function(Z_te) - np.log((1 - tau) / tau)
+p_rec = 1 / (1 + np.exp(-eta))
+print(f"SMOTE + corrección de prior: media p = {p_rec.mean():.4f}, sum p = {p_rec.sum():.0f} (real {y_te.sum()}), AUC = {roc_auc_score(y_te, p_rec):.3f}")
+</script>
+</div>
   </div>
 
   <!-- ---------- 4.6 -->
@@ -4546,6 +4635,470 @@ plt.xlabel("Edad"); plt.ylabel("log(qx)"); plt.legend(); plt.show()
   </div>
 </section>
 
+<!-- ===================================================== TEMA 5 -->
+<section id="t5">
+  <div class="sec-head"><div class="eyebrow">Tema 5</div><h2>Modelos GLM de conteo: Poisson, quasi-Poisson y binomial negativa</h2></div>
+  <p class="note">Idea: cuando la respuesta es un <b>número de sucesos</b> (siniestros por póliza: 0, 1, 2…) se modela su media \(\mu_i\) con enlace logaritmo, para que sea siempre positiva, y se corrige por el tiempo que cada póliza estuvo expuesta al riesgo con un <b>offset</b>. Poisson impone que la varianza iguale a la media; los datos reales casi siempre tienen más varianza (<b>sobredispersión</b>), y se arregla con quasi-Poisson (mismos coeficientes, errores estándar corregidos) o con la binomial negativa (otra distribución).</p>
+  <figure class="fig" data-fig="t5flujo">
+    <div class="tl-scroll"></div>
+    <figcaption>Del conteo de siniestros al modelo: Poisson con offset de exposición, diagnóstico de la dispersión y las dos salidas (quasi-Poisson o binomial negativa).</figcaption>
+  </figure>
+
+  <!-- ---------- 5.1 -->
+  <div class="sub" id="t5-pois">
+    <h3>5.1 Poisson con offset de exposición</h3>
+    <p>Datos: <code>datosMTPfrance</code> (<code>freMTPL2freq</code>: responsabilidad civil de automóviles en Francia). <code>ClaimNb</code> es el número de siniestros y <code>Exposure</code> la fracción de año en vigor. Una póliza expuesta medio año tiene, a igualdad de todo lo demás, la mitad de siniestros esperados: eso se consigue sumando \(\ln E_i\) al predictor lineal.</p>
+    <div class="card"><span class="tag">Modelo, offset y log-verosimilitud</span>
+      <div class="math">\[ Y_i\sim\text{Poisson}(\mu_i),\quad \ln\mu_i=\ln E_i+x_i^\top\beta\ \Rightarrow\ \mu_i=E_i\,e^{x_i^\top\beta},\qquad \ell(\beta)=\sum_i\big[y_i\ln\mu_i-\mu_i-\ln y_i!\big] \]</div>
+      <p class="note">\(e^{x^\top\beta}=\mu_i/E_i\) es la <b>tasa</b> (siniestros por año expuesto); \(\mu_i\) es el número esperado en el periodo. En <code>glm</code> se escribe <code>offset(log(Exposure))</code>: es un término con coeficiente fijo igual a 1. Aquí sí va con logaritmo (en el Tema 4, con la binomial, el script usaba <code>offset(exposure)</code> sin él).</p>
+    </div>
+    <div class="grid2">
+      <div class="callout key"><h4>Frecuencia frente a tasa</h4><p><b>Frecuencia</b> \(=\sum y/n\) (siniestros por póliza) y <b>tasa</b> \(=\sum y/\sum E\) (por año expuesto). Con la exposición media de 0,53 años, la frecuencia es la mitad que la tasa. Solo la tasa es comparable entre carteras.</p></div>
+      <div class="callout tip"><h4>Propiedad de equilibrio</h4><p>Con enlace log (canónico de Poisson) y término independiente, \(\sum\hat\mu_i=\sum y_i\): los siniestros estimados igualan a los reales y la tasa estimada a la real. La binomial negativa (enlace log, pero no canónico) solo lo cumple aproximadamente.</p></div>
+    </div>
+    <div class="callout key">
+      <h4>Resultados con tus datos (R 4.5.2) · Poisson</h4>
+      <p>Cartera de 677 991 pólizas; 70 % para entrenar (474 594) y 30 % para test. Frecuencia 0,0390 siniestros por póliza y tasa 0,0738 por año expuesto (train: 0,0390 y 0,0736). Con <code>BonusMalus_Cat_Bueno</code>: \(\hat\beta_0=-1{,}3503\), \(\hat\beta_1=-1{,}3318\) (\(z=-53{,}4\)). Los conductores con bonificación tienen \(e^{-1{,}332}=0{,}264\) veces la tasa del resto: un 74 % menos. Deviance 118 043 frente a 120 068 del modelo nulo; AIC 153 560. Equilibrio: 18 491 siniestros estimados y 18 491 reales; tasa estimada 0,07364 igual a la real.</p>
+    </div>
+    <div class="codepair" data-file="Tema5_Poisson.R · carga, variables dicotómicas y partición" data-src="complemento">
+<script type="text/x-r">
+load(file = "Tema5_MTPfrance.RData")                    # data.frame datosMTPfrance
+data <- datosMTPfrance
+head(data); names(data)
+
+# Transformaciones y variables dicotómicas
+data$Exposure <- ifelse(data$Exposure > 1, 1, data$Exposure)                          # acotar exposición a 1
+data$BonusMalus_Cat_Bueno  <- ifelse(data$BonusMalus < 100, 1, 0)                     # < 100: bonificación
+data$BonusMalus_Cat_Neutro <- ifelse(data$BonusMalus == 100, 1, 0)                    # referencia: "Malo" (> 100)
+data$VehBrand_Grupo_Francia  <- ifelse(data$VehBrand %in% c("B1", "B2"), 1, 0)
+data$VehBrand_Grupo_Europeas <- ifelse(data$VehBrand %in% c("B3", "B4", "B5", "B6", "B10", "B11"), 1, 0)
+data$VehGas_Diesel <- ifelse(data$VehGas == "Diesel", 1, 0)
+for (a in c("A", "B", "C", "D", "E")) data[[paste0("Area_", a)]] <- ifelse(data$Area == a, 1, 0)   # F: referencia
+# OJO: Region trae nombres ("Ile-de-France"), no códigos "R11": el script compara con códigos y estas tres quedan a 0
+data$Region_Paris_IDF  <- ifelse(data$Region == "R11", 1, 0)
+data$Region_Norte_Este <- ifelse(data$Region %in% c("R21", "R22", "R23", "R31", "R41", "R42", "R43"), 1, 0)
+data$Region_Oeste      <- ifelse(data$Region %in% c("R24", "R25", "R26", "R52", "R53", "R54"), 1, 0)
+data[, c("IDpol", "BonusMalus", "VehBrand", "VehGas", "Area", "Region")] <- NULL
+
+# Partición 70 / 30
+set.seed(91226)
+n <- nrow(data)
+train_idx <- sample(1:n, size = round(0.70 * n), replace = FALSE)
+train <- data[train_idx, ]; test <- data[-train_idx, ]
+
+# Frecuencia (siniestros / póliza) y tasa (siniestros / año expuesto)
+sum(data$ClaimNb) / nrow(data);  sum(data$ClaimNb) / sum(data$Exposure)
+sum(train$ClaimNb) / nrow(train); sum(train$ClaimNb) / sum(train$Exposure)
+</script>
+<script type="text/x-py">
+import numpy as np
+import pandas as pd
+import pyreadr
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+from scipy import stats
+
+data = pyreadr.read_r("Tema5_MTPfrance.RData")["datosMTPfrance"]
+print(data.head())
+
+# Transformaciones y variables dicotómicas (igual que el script de R)
+data["Exposure"] = data["Exposure"].clip(upper=1)                                  # acotar exposición a 1
+data["BonusMalus_Cat_Bueno"] = (data["BonusMalus"] < 100).astype(int)               # < 100: bonificación
+data["BonusMalus_Cat_Neutro"] = (data["BonusMalus"] == 100).astype(int)             # referencia: "Malo" (> 100)
+marca = data["VehBrand"].astype(str)
+data["VehBrand_Grupo_Francia"] = marca.isin(["B1", "B2"]).astype(int)
+data["VehBrand_Grupo_Europeas"] = marca.isin(["B3", "B4", "B5", "B6", "B10", "B11"]).astype(int)
+data["VehGas_Diesel"] = (data["VehGas"].astype(str) == "Diesel").astype(int)
+for a in "ABCDE":                                                                   # Area F es la referencia
+    data["Area_" + a] = (data["Area"].astype(str) == a).astype(int)
+reg = data["Region"].astype(str)
+data["Region_Paris_IDF"] = (reg == "Ile-de-France").astype(int)
+data["Region_Norte_Este"] = reg.isin(["Champagne-Ardenne", "Picardie", "Haute-Normandie", "Nord-Pas-de-Calais", "Lorraine", "Alsace", "Franche-Comte"]).astype(int)
+data["Region_Oeste"] = reg.isin(["Centre", "Basse-Normandie", "Bourgogne", "Pays-de-la-Loire", "Bretagne", "Poitou-Charentes"]).astype(int)
+# Ojo: la columna Region trae los nombres, no los códigos "R11"...; el script de R compara con códigos y deja estas tres dummies a 0.
+data = data.drop(columns=["IDpol", "BonusMalus", "VehBrand", "VehGas", "Area", "Region"])
+
+# Partición 70 / 30 (no reproduce el sample() de R)
+rng = np.random.default_rng(91226)
+idx = rng.permutation(len(data)); n_tr = round(0.70 * len(data))
+train, test = data.iloc[idx[:n_tr]].copy(), data.iloc[idx[n_tr:]].copy()
+
+# Frecuencia (siniestros / póliza) y tasa (siniestros / año expuesto)
+print(data["ClaimNb"].sum() / len(data), data["ClaimNb"].sum() / data["Exposure"].sum())
+print(train["ClaimNb"].sum() / len(train), train["ClaimNb"].sum() / train["Exposure"].sum())
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Exposición acotada.</b> El máximo observado es 2,01 años; no tiene sentido y se acota a 1.</li>
+      <li><b>BonusMalus en dos dummies.</b> «Bueno» (&lt; 100), «Neutro» (= 100) y «Malo» (&gt; 100, referencia): k−1 dummies, como siempre.</li>
+      <li><b>Región.</b> En la base la región viene con nombres («Ile-de-France»), no con códigos «R11». El script compara con códigos, así que sus tres dummies de región valen siempre 0. Los modelos del tema no las usan, pero habría que corregirlo antes de meterlas (en Python va ya corregido).</li>
+    </ol>
+    <div class="codepair" data-file="Tema5_Poisson.R · modelo Poisson con offset y log-verosimilitud" data-src="complemento">
+<script type="text/x-r">
+# Poisson con enlace log y offset(log(Exposure)): log(mu_i) = log(E_i) + x_i' beta
+mod1 <- glm(ClaimNb ~ BonusMalus_Cat_Bueno + offset(log(Exposure)),
+            family = poisson(link = "log"), data = train)
+summary(mod1)
+
+# A mano: mu = exp(b0 + b1 x + log E)
+xb <- mod1$coef[1] + mod1$coef[2] * train$BonusMalus_Cat_Bueno[1] + log(train$Exposure[1])
+exp(xb); mod1$fitted.values[1]                           # deben coincidir
+
+# Propiedad de equilibrio: siniestros estimados = reales (y tasa media igual)
+sum(fitted(mod1)); sum(train$ClaimNb)
+sum(fitted(mod1)) / sum(train$Exposure); sum(train$ClaimNb) / sum(train$Exposure)
+
+# Log-verosimilitud válida para Poisson, quasi-Poisson (QLL) y binomial negativa
+loglik_conteos <- function(mu_hat, yi, modelo = "poisson", theta = NULL, phi = 1) {
+  mu_hat <- pmax(mu_hat, 1e-15)                          # en conteos mu > 0, sin cota superior
+  if (modelo == "poisson") {
+    sum(yi * log(mu_hat) - mu_hat - lgamma(yi + 1))      # = sum(dpois(yi, mu_hat, log = TRUE))
+  } else if (modelo == "quasipoisson") {
+    sum((yi * log(mu_hat) - mu_hat) / phi)               # quasi-log-verosimilitud: no es una verosimilitud real
+  } else if (modelo == "negbin") {
+    sum(lgamma(yi + theta) - lgamma(theta) - lgamma(yi + 1) +
+        theta * log(theta / (theta + mu_hat)) + yi * log(mu_hat / (theta + mu_hat)))   # = sum(dnbinom(yi, mu=, size=theta, log=TRUE))
+  } else stop("modelo debe ser 'poisson', 'quasipoisson' o 'negbin'")
+}
+loglik_conteos(mod1$fitted.values, train$ClaimNb, "poisson"); logLik(mod1)
+</script>
+<script type="text/x-py">
+# ---------- Poisson con offset log(Exposure)
+mod1 = smf.glm("ClaimNb ~ BonusMalus_Cat_Bueno", data=train, family=sm.families.Poisson(), offset=np.log(train["Exposure"])).fit()
+print(mod1.summary())
+xb = mod1.params.iloc[0] + mod1.params.iloc[1] * train["BonusMalus_Cat_Bueno"].iloc[0] + np.log(train["Exposure"].iloc[0])
+print(np.exp(xb), mod1.fittedvalues.iloc[0])                                          # deben coincidir
+
+# Propiedad de equilibrio: siniestros estimados = reales
+print(mod1.fittedvalues.sum(), train["ClaimNb"].sum())
+print(mod1.fittedvalues.sum() / train["Exposure"].sum(), train["ClaimNb"].sum() / train["Exposure"].sum())
+
+def loglik_conteos(mu_hat, yi, modelo="poisson", theta=None, phi=1.0):
+    """Log-verosimilitud (Poisson, binomial negativa) o quasi-log-verosimilitud (quasi-Poisson)."""
+    mu = np.maximum(np.asarray(mu_hat, float), 1e-15); y = np.asarray(yi, float)
+    if modelo == "poisson":
+        return np.sum(stats.poisson.logpmf(y, mu))
+    if modelo == "quasipoisson":
+        return np.sum((y * np.log(mu) - mu) / phi)              # no es una verosimilitud real
+    if modelo == "negbin":
+        return np.sum(stats.nbinom.logpmf(y, theta, theta / (theta + mu)))
+    raise ValueError("modelo debe ser 'poisson', 'quasipoisson' o 'negbin'")
+
+print(loglik_conteos(mod1.fittedvalues, train["ClaimNb"]), mod1.llf)                  # a mano frente a statsmodels
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Cálculo a mano.</b> \(\mu_1=\exp(\beta_0+\beta_1x_1+\ln E_1)\) debe coincidir con <code>fitted.values[1]</code>: es la prueba de que se ha entendido el offset.</li>
+      <li><b>Verosimilitud a mano.</b> <code>loglik_conteos</code> sirve para Poisson, quasi-Poisson (quasi-verosimilitud) y binomial negativa; con Poisson coincide con <code>logLik()</code> (−76 778,10).</li>
+    </ol>
+  </div>
+
+  <!-- ---------- 5.2 -->
+  <div class="sub" id="t5-disp">
+    <h3>5.2 Diagnóstico de la dispersión y quasi-Poisson</h3>
+    <p>Poisson impone \(\operatorname{Var}(Y_i)=\mu_i\). Se contrasta con la <b>dispersión</b> \(\hat\phi=\sum r_i^2/(n-p)\), con los residuos de Pearson \(r_i=(y_i-\hat\mu_i)/\sqrt{\hat\mu_i}\). Si \(\hat\phi\approx1\) hay equidispersión; si \(\hat\phi&gt;1\), sobredispersión.</p>
+    <div class="card"><span class="tag">Dos estimadores de \(\phi\)</span>
+      <div class="math">\[ \hat\phi_P=\frac{X^2}{n-p}=\frac{\sum_i (y_i-\hat\mu_i)^2/\hat\mu_i}{n-p},\qquad \hat\phi_D=\frac{D_{res}}{n-p} \]</div>
+      <p class="note">Con pólizas individuales y muchísimos ceros la deviance residual <b>no</b> sigue una \(\chi^2_{n-p}\), así que \(\hat\phi_D\) sale por debajo de 1 aunque haya sobredispersión. El estimador fiable es \(\hat\phi_P\) (el que usa R en <code>quasipoisson</code>).</p>
+    </div>
+    <div class="card"><span class="tag">Quasi-Poisson</span>
+      <div class="math">\[ \mathbb E[Y_i]=\mu_i,\quad \operatorname{Var}(Y_i)=\phi\,\mu_i,\qquad \hat\beta_{QP}=\hat\beta_{P},\quad \operatorname{se}_{QP}=\sqrt{\hat\phi}\ \operatorname{se}_{P} \]</div>
+      <p class="note">Los coeficientes, los valores ajustados y el equilibrio no cambian (\(\phi\) se cancela en las ecuaciones de estimación). Solo se agrandan los errores estándar, y por tanto los p-valores. No hay verosimilitud real: <code>logLik()</code> y <code>AIC()</code> dan NA; solo existe la quasi-verosimilitud \(\sum(y\ln\mu-\mu)/\phi\).</p>
+    </div>
+    <div class="lab" id="lab-disp">
+      <div class="lab-title">Laboratorio · Poisson frente a binomial negativa con la misma media</div>
+      <div class="ctl">
+        <label>Media \(\mu\) = <span class="val" id="d_muv">0.50</span><input id="d_mu" type="range" min="0.05" max="3" step="0.05" value="0.5"></label>
+        <label>Forma \(\theta\) = <span class="val" id="d_thv">0.75</span><input id="d_th" type="range" min="0.2" max="20" step="0.05" value="0.75"></label>
+      </div>
+      <div class="stats" id="d_stats"></div>
+      <figure class="fig" id="d_fig"><div class="tl-scroll"></div><figcaption>\(P(Y=k)\) con la misma media. Con \(\theta\) pequeño la binomial negativa tiene más ceros y más cola; cuando \(\theta\) crece converge a Poisson.</figcaption></figure>
+    </div>
+    <div class="callout key">
+      <h4>Resultados con tus datos (R 4.5.2) · dispersión</h4>
+      <p>\(\hat\phi_D=0{,}249\) (engañoso, por los ceros) y \(\hat\phi_P=1{,}782\): <b>hay sobredispersión</b>. R da \(\hat\phi=1{,}7824\) en <code>quasipoisson</code>. Los coeficientes son idénticos (−1,3503 y −1,3318), pero los errores estándar se multiplican por \(\sqrt{1{,}782}=1{,}335\): de 0,0237 a 0,0316 y de 0,0249 a 0,0333. La QLL es −42 634,9. Aun así, con \(z=-40\) el efecto sigue siendo muy significativo.</p>
+    </div>
+    <div class="codepair" data-file="Tema5_Poisson.R · deviance, Pearson, dispersión y quasi-Poisson" data-src="complemento">
+<script type="text/x-r">
+# Diagnóstico: deviance, chi-cuadrado de Pearson y dispersión
+D_nula <- mod1$null.deviance; D_res <- mod1$deviance
+dif_gl <- mod1$df.null - mod1$df.residual                # 1 gl
+c(G2 = D_nula - D_res, crit = qchisq(0.95, dif_gl), p = pchisq(D_nula - D_res, dif_gl, lower.tail = FALSE))
+
+X2_pearson   <- sum(residuals(mod1, type = "pearson")^2)
+phi_deviance <- D_res / mod1$df.residual                 # < 1 con muchos ceros: NO sirve para medir la dispersión
+phi_pearson  <- X2_pearson / mod1$df.residual            # > 1: sobredispersión
+c(phi_deviance = phi_deviance, phi_pearson = phi_pearson)
+
+# Quasi-Poisson: mismos coeficientes, errores estándar multiplicados por sqrt(phi)
+mod2 <- glm(ClaimNb ~ BonusMalus_Cat_Bueno + offset(log(Exposure)),
+            family = quasipoisson(link = "log"), data = train)
+cbind(Poisson = coef(mod1), QuasiPoisson = coef(mod2))
+all.equal(fitted(mod1), fitted(mod2))
+phi_qpois <- summary(mod2)$dispersion
+c(phi_pearson_manual = phi_pearson, phi_R_quasipoisson = phi_qpois)
+se_pois <- summary(mod1)$coefficients[, "Std. Error"]; se_qpois <- summary(mod2)$coefficients[, "Std. Error"]
+cbind(SE_Poisson = se_pois, SE_QuasiPoisson = se_qpois, Factor = se_qpois / se_pois, Raiz_Phi = sqrt(phi_qpois))
+loglik_conteos(mod2$fitted.values, train$ClaimNb, "quasipoisson", phi = phi_qpois)   # QLL (logLik(mod2) da NA)
+</script>
+<script type="text/x-py">
+# ---------- Diagnóstico: deviance, Pearson y dispersión
+D_nula, D_res = mod1.null_deviance, mod1.deviance
+crit_chi = stats.chi2.ppf(0.95, df=mod1.df_model)                                    # valor crítico (1 gl): 3,8415
+print(D_nula - D_res, crit_chi, stats.chi2.sf(D_nula - D_res, mod1.df_model))
+phi_deviance = D_res / mod1.df_resid                                                 # < 1 con muchos ceros: no es fiable
+phi_pearson = mod1.pearson_chi2 / mod1.df_resid                                      # > 1: sobredispersión
+print(phi_deviance, phi_pearson)
+
+# ---------- Quasi-Poisson: mismos coeficientes, errores estándar × sqrt(phi)
+mod2 = smf.glm("ClaimNb ~ BonusMalus_Cat_Bueno", data=train, family=sm.families.Poisson(), offset=np.log(train["Exposure"])).fit(scale="X2")
+print(pd.DataFrame({"Poisson": mod1.params, "QuasiPoisson": mod2.params}))
+print(np.allclose(mod1.fittedvalues, mod2.fittedvalues), mod2.scale)
+print(pd.DataFrame({"SE_Poisson": mod1.bse, "SE_QuasiPoisson": mod2.bse, "Factor": mod2.bse / mod1.bse, "Raiz_Phi": np.sqrt(mod2.scale)}))
+print(loglik_conteos(mod2.fittedvalues, train["ClaimNb"], "quasipoisson", phi=mod2.scale))
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Contraste global.</b> \(G^2=D_{nula}-D_{res}\) se compara con \(\chi^2_{1}\) (3,84 al 95 %). Aquí \(G^2\) es de unos 2 000: el modelo mejora con claridad al nulo.</li>
+      <li><b>\(\hat\phi_P&gt;1\)</b> invalida los errores estándar de Poisson (demasiado optimistas) pero no los coeficientes.</li>
+      <li><b>Mismos ajustados, misma calibración.</b> <code>all.equal(fitted(mod1), fitted(mod2))</code> es <code>TRUE</code>.</li>
+    </ol>
+  </div>
+
+  <!-- ---------- 5.3 -->
+  <div class="sub" id="t5-nb">
+    <h3>5.3 Binomial negativa (mezcla Poisson–Gamma)</h3>
+    <p>Si cada póliza tiene una tasa propia no observada \(\Lambda_i\sim\text{Gamma}\) y, dada \(\Lambda_i\), \(Y_i\sim\text{Poisson}(E_i\Lambda_i)\), entonces \(Y_i\) es binomial negativa: media \(\mu_i\) y varianza \(\mu_i+\mu_i^2/\theta\) (\(\theta\) en <code>glm.nb</code>, \(\alpha\) en Wüthrich–Merz). Es una <b>distribución nueva</b>, con verosimilitud propia (AIC y BIC válidos), y \(\theta\to\infty\) devuelve Poisson.</p>
+    <div class="card"><span class="tag">Binomial negativa (NB2)</span>
+      <div class="math">\[ P(Y=y)=\frac{\Gamma(y+\theta)}{\Gamma(\theta)\,y!}\Big(\frac{\theta}{\theta+\mu}\Big)^{\theta}\Big(\frac{\mu}{\theta+\mu}\Big)^{y},\qquad \operatorname{Var}(Y)=\mu+\frac{\mu^2}{\theta} \]</div>
+    </div>
+    <div class="callout key">
+      <h4>Resultados con tus datos (R 4.5.2) · binomial negativa</h4>
+      <p>\(\hat\theta=0{,}7507\) (error estándar 0,0416): sobredispersión fuerte. Los coeficientes cambian poco: −1,3515 y −1,3233 (Poisson: −1,3503 y −1,3318). Se pierde algo el equilibrio: 18 611 siniestros estimados frente a 18 491 reales (tasa 0,0741 frente a 0,0736). Log-verosimilitud −76 462,16 (la calculada a mano coincide), AIC 152 930,3 y BIC 152 963,5, ambos menores que los de Poisson (153 560,2 y 153 582,3): <b>gana la binomial negativa</b> por unos 630 puntos de AIC.</p>
+    </div>
+    <div class="codepair" data-file="Tema5_Poisson.R · binomial negativa" data-src="complemento">
+<script type="text/x-r">
+library(MASS)
+# Binomial negativa (Poisson-Gamma): Var(Y) = mu + mu^2 / theta
+mod3 <- glm.nb(ClaimNb ~ BonusMalus_Cat_Bueno + offset(log(Exposure)), data = train)
+summary(mod3)
+theta_nb <- mod3$theta
+c(Theta_NB = theta_nb, SE_Theta = mod3$SE.theta)         # theta -> infinito: se vuelve Poisson
+
+cbind(Poisson = coef(mod1), QuasiPoisson = coef(mod2), NegBin = coef(mod3))
+# La NB no usa su enlace canónico: se pierde (algo) el equilibrio sum(mu) = sum(y)
+c(Reales = sum(train$ClaimNb), Est_Poisson = sum(fitted(mod1)), Est_NegBin = sum(fitted(mod3)))
+c(Manual = loglik_conteos(mod3$fitted.values, train$ClaimNb, "negbin", theta = theta_nb),
+  Interna_R = as.numeric(logLik(mod3)))
+</script>
+<script type="text/x-py">
+# ---------- Binomial negativa (NB2: Var = mu + mu^2 / theta, con alpha = 1 / theta)
+X_nb = sm.add_constant(train[["BonusMalus_Cat_Bueno"]])
+nb = sm.NegativeBinomial(train["ClaimNb"], X_nb, offset=np.log(train["Exposure"])).fit(
+    start_params=np.r_[mod1.params.to_numpy(), 1.0], method="bfgs", maxiter=500, disp=0)    # arranque desde Poisson (alpha = 1)
+theta_nb = 1 / nb.params["alpha"]
+mu_nb = nb.predict(X_nb, offset=np.log(train["Exposure"]))
+print(nb.params, "theta =", theta_nb)
+print(pd.DataFrame({"Poisson": mod1.params.to_numpy(), "NegBin": nb.params.iloc[:2].to_numpy()}, index=mod1.params.index))
+print({"Reales": train["ClaimNb"].sum(), "Est_Poisson": mod1.fittedvalues.sum(), "Est_NegBin": mu_nb.sum()})
+print(loglik_conteos(mu_nb, train["ClaimNb"], "negbin", theta=theta_nb), nb.llf)
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Parámetros.</b> <code>glm.nb</code> estima \(\beta\) y \(\theta\) de forma alterna. En el AIC cuenta como un parámetro más (df = 3).</li>
+      <li><b>Equilibrio.</b> Al no usar el enlace canónico, \(\sum\hat\mu\ne\sum y\) exactamente; en este caso se sobreestima un 0,6 %.</li>
+      <li><b>En Python</b> se usa <code>sm.NegativeBinomial</code> (parametrización NB2 con \(\alpha=1/\theta\)); necesita valores iniciales cercanos (los de Poisson) porque con los de defecto diverge.</li>
+    </ol>
+  </div>
+
+  <!-- ---------- 5.4 -->
+  <div class="sub" id="t5-comp">
+    <h3>5.4 Comparación de modelos: dentro y fuera de muestra</h3>
+    <div class="tbl"><table class="plain mini">
+      <thead><tr><th>Medida</th><th>Tipo</th><th>Poisson</th><th>Quasi-Poisson</th><th>Binomial negativa</th></tr></thead>
+      <tbody>
+        <tr><td>Log-verosimilitud</td><td>no penalizada</td><td>−76 778,1</td><td>NA</td><td>−76 462,2</td></tr>
+        <tr><td>Deviance</td><td>no penalizada</td><td>118 042,6</td><td>118 042,6</td><td>100 087,5 (con su \(\theta\)), no comparable</td></tr>
+        <tr><td>AIC / BIC</td><td>penalizada, solo dentro</td><td>153 560,2 / 153 582,3</td><td>NA / NA</td><td>152 930,3 / 152 963,5</td></tr>
+        <tr><td>Deviance-loss ×100 (dentro / fuera)</td><td>no penalizada</td><td>24,872 / 24,974</td><td>24,872 / 24,974</td><td>24,873 / 24,974</td></tr>
+        <tr><td>RMSE (dentro / fuera)</td><td>no penalizada</td><td>0,2057 / 0,2060</td><td>0,2057 / 0,2060</td><td>0,2057 / 0,2060</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout key">
+      <h4>Qué enseña esta tabla</h4>
+      <p>La binomial negativa gana en verosimilitud, AIC y BIC porque modela bien la <b>distribución</b> (la varianza), pero las <b>predicciones de la media</b> son casi idénticas a las de Poisson (mismo enlace y mismas covariables): deviance-loss y RMSE fuera de muestra coinciden hasta el cuarto decimal. Dicho de otro modo, para tarifar (la media) da lo mismo; para el intervalo, los p-valores y la cola (reservas, reaseguro) sí importa. Quasi-Poisson no entra en AIC ni BIC porque no tiene verosimilitud.</p>
+    </div>
+    <div class="codepair" data-file="Tema5_Poisson.R · medidas de bondad de ajuste dentro y fuera de muestra" data-src="complemento">
+<script type="text/x-r">
+# Medidas no penalizadas y penalizadas (dentro de muestra)
+c(logLik(mod1), logLik(mod2), logLik(mod3))              # mod2: NA (no hay verosimilitud)
+c(deviance(mod1), deviance(mod2), deviance(mod3))
+c(AIC(mod1), AIC(mod2), AIC(mod3)); c(BIC(mod1), BIC(mod2), BIC(mod3))
+
+# Deviance-loss de Poisson: media de 2 [ y ln(y/mu) - (y - mu) ]
+loss_deviance_pois <- function(y, mu) {
+  mu <- pmax(mu, 1e-15)
+  mean(2 * (ifelse(y == 0, 0, y * log(y / mu)) - (y - mu)))
+}
+pred_train <- list(m1 = fitted(mod1), m2 = fitted(mod2), m3 = fitted(mod3))
+pred_test  <- list(m1 = predict(mod1, newdata = test, type = "response"),
+                   m2 = predict(mod2, newdata = test, type = "response"),
+                   m3 = predict(mod3, newdata = test, type = "response"))
+sapply(pred_train, function(p) 100 * loss_deviance_pois(train$ClaimNb, p))        # deviance-loss x 100, dentro
+sapply(pred_test,  function(p) 100 * loss_deviance_pois(test$ClaimNb, p))         # ... y fuera de muestra
+sapply(pred_train, function(p) sqrt(mean((train$ClaimNb - p)^2)))                 # RMSE dentro
+sapply(pred_test,  function(p) sqrt(mean((test$ClaimNb - p)^2)))                  # RMSE fuera
+</script>
+<script type="text/x-py">
+# ---------- Medidas: no penalizadas y penalizadas
+ll1, ll3 = mod1.llf, nb.llf
+print("logLik", ll1, ll3, " deviance", mod1.deviance)
+print("AIC", -2 * ll1 + 2 * 2, -2 * ll3 + 2 * 3, " BIC", -2 * ll1 + 2 * np.log(len(train)), -2 * ll3 + 3 * np.log(len(train)))   # NB cuenta theta como parámetro
+
+def loss_deviance_pois(y, mu):
+    """Deviance-loss de Poisson: media de 2[y ln(y/mu) - (y - mu)]."""
+    y = np.asarray(y, float); mu = np.maximum(np.asarray(mu, float), 1e-15)
+    term1 = np.where(y == 0, 0.0, y * np.log(np.where(y == 0, 1, y) / mu))
+    return np.mean(2 * (term1 - (y - mu)))
+
+pred_tr = {"mod1": mod1.fittedvalues, "mod2": mod2.fittedvalues, "mod3": mu_nb}
+X_nb_te = sm.add_constant(test[["BonusMalus_Cat_Bueno"]])
+pred_te = {"mod1": mod1.predict(test, offset=np.log(test["Exposure"])), "mod2": mod2.predict(test, offset=np.log(test["Exposure"])),
+           "mod3": nb.predict(X_nb_te, offset=np.log(test["Exposure"]))}
+for k in pred_tr:
+    print(k, "deviance-loss x100 in/out:", 100 * loss_deviance_pois(train["ClaimNb"], pred_tr[k]), 100 * loss_deviance_pois(test["ClaimNb"], pred_te[k]),
+          " RMSE in/out:", np.sqrt(np.mean((train["ClaimNb"] - pred_tr[k]) ** 2)), np.sqrt(np.mean((test["ClaimNb"] - pred_te[k]) ** 2)))
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Deviance-loss de Poisson</b> \(=\frac1n\sum 2[y\ln(y/\hat\mu)-(y-\hat\mu)]\); el término \(y\ln(y/\mu)\) vale 0 si \(y=0\). Se multiplica por 100 solo para leerla mejor.</li>
+      <li><b>Fuera de muestra</b> se usa <code>predict(..., type="response")</code> con el offset de cada póliza del test.</li>
+      <li><b>El script de R</b> acaba con una comparación por edad. Ojo: recorre <code>ages &lt;- sort(unique(train$DrivAge))</code> pero filtra por <code>train$VehAge == ages[i]</code>: mezcla edad del conductor con edad del vehículo. Además llama a un objeto <code>comparativa</code> que nunca se crea.</li>
+    </ol>
+  </div>
+
+  <!-- ---------- 5.5 -->
+  <div class="sub" id="t5-ridge">
+    <h3>5.5 Ridge para conteos</h3>
+    <p>Misma idea que en el Tema 4: se minimiza \(-\ell(\beta)+\lambda\sum_{j\ge1}\beta_j^2\) con la verosimilitud negativa de Poisson (o la quasi-verosimilitud, o la binomial negativa con \(\ln\theta\) como parámetro extra), con <code>optim(method="BFGS")</code>. Las variables se estandarizan por dentro (la respuesta no se centra: es un conteo) y al final se deshace la estandarización.</p>
+    <div class="card"><span class="tag">Coste y vuelta a la escala original</span>
+      <div class="math">\[ -\sum_i\big[y_i\ln\mu_i-\mu_i-\ln y_i!\big]+\lambda\sum_{j}\beta_j^2,\quad \mu_i=\exp(\beta_0+z_i^\top\beta+\ln E_i);\qquad \beta_j=\beta_j^{std}/s_j,\ \ \beta_0=\beta_0^{std}-\sum_j\beta_j\bar x_j \]</div>
+    </div>
+    <div class="callout key">
+      <h4>Dos errores del script de R que cambian los números</h4>
+      <p><b>1. No usa el offset.</b> <code>f_loglik_ridge_conteos</code> admite <code>offset</code>, pero el bucle no se lo pasa (queda 0) y las predicciones tampoco suman \(\ln E\): modela siniestros por póliza ignorando la exposición (el <code>glm</code> de comparación del propio script también va sin offset, así que entre sí cuadran, pero no con los modelos de 5.1 a 5.4). <b>2.</b> <code>rmse_out</code> se calcula con <code>train$ClaimNb</code> (474 594 valores) contra las predicciones del test (203 397): R recicla el vector con un aviso y el resultado no significa nada. El bloque de abajo es la versión corregida (offset en el coste y en las predicciones, <code>y_test</code> en el RMSE, y calibración \(\sum y_{test}-\sum\hat\mu_{test}\)).</p>
+    </div>
+    <div class="codepair" data-file="Tema5_Ridge.R · Ridge de Poisson con offset (versión corregida)" data-src="complemento">
+<script type="text/x-r">
+# Función de coste: log-verosimilitud negativa (Poisson, quasi-Poisson o NegBin) + lambda * sum(betas^2)
+f_loglik_ridge_conteos <- function(params, x, y, lambda, count_type = "Poisson",
+                                   offset = 0, phi = 1, theta = NULL) {
+  x <- as.matrix(x); p <- ncol(x)
+  beta0 <- params[1]; betas <- params[2:(p + 1)]                 # el intercepto no se penaliza
+  if (count_type == "NegBin" && is.null(theta)) theta <- exp(params[p + 2])   # log(theta) como parámetro extra
+  x_c <- scale(x, center = TRUE, scale = TRUE)                    # estandarizar X (no se centra y: es un conteo)
+  eta <- as.vector(beta0 + x_c %*% betas + offset)                # offset = log(Exposure), coeficiente fijo 1
+  mu_hat <- pmax(exp(pmin(eta, 20)), 1e-15)                       # acotar para evitar overflow y log(0)
+  nll <- switch(count_type,
+    Poisson      = -sum(dpois(y, lambda = mu_hat, log = TRUE)),
+    QuasiPoisson = -sum((y * log(mu_hat) - mu_hat) / phi),
+    NegBin       = -sum(dnbinom(y, mu = mu_hat, size = theta, log = TRUE)))
+  nll + lambda * sum(betas^2)
+}
+
+# Gradiente analítico (Poisson): acelera mucho BFGS frente a las diferencias finitas de optim()
+grad_ridge_poisson <- function(params, x, y, lambda, count_type = "Poisson", offset = 0, ...) {
+  x_c <- scale(as.matrix(x)); p <- ncol(x_c); betas <- params[2:(p + 1)]
+  mu <- exp(pmin(params[1] + as.vector(x_c %*% betas) + offset, 20))
+  c(sum(mu - y), as.vector(crossprod(x_c, mu - y)) + 2 * lambda * betas)
+}
+
+vars_x  <- c("BonusMalus_Cat_Bueno", "VehAge", "DrivAge")
+X_train <- as.matrix(train[, vars_x]); y_train <- train$ClaimNb; off_train <- log(train$Exposure)
+X_test  <- as.matrix(test[, vars_x]);  y_test  <- test$ClaimNb;  off_test  <- log(test$Exposure)
+p_vars <- ncol(X_train); x_mean <- colMeans(X_train); x_sd <- apply(X_train, 2, sd)
+
+grid_lambda <- 10^seq(0, 6, length.out = 50)
+nombres <- c("LogLik-in", "LogLik-out", "RMSE-in", "RMSE-out", "clm-out")
+betas   <- matrix(NA, length(grid_lambda), p_vars + 1, dimnames = list(NULL, c("b0", vars_x)))
+errores <- matrix(NA, length(grid_lambda), length(nombres), dimnames = list(NULL, nombres))
+
+par_init <- c(log(sum(y_train) / sum(train$Exposure)), rep(0, p_vars))
+for (i in seq_along(grid_lambda)) {
+  opt <- optim(par = par_init, fn = f_loglik_ridge_conteos, gr = grad_ridge_poisson, x = X_train, y = y_train,
+               lambda = grid_lambda[i], count_type = "Poisson", offset = off_train, method = "BFGS")
+  par_init <- opt$par                                             # arranque en caliente para el siguiente lambda
+  b  <- opt$par[2:(p_vars + 1)] / x_sd                            # deshacer la estandarización
+  b0 <- opt$par[1] - sum(b * x_mean)
+  mu_in  <- exp(b0 + X_train %*% b + off_train)                   # predicciones: ¡con el offset!
+  mu_out <- exp(b0 + X_test  %*% b + off_test)
+  betas[i, ] <- c(b0, b)
+  errores[i, ] <- c(loglik_conteos(mu_in, y_train), loglik_conteos(mu_out, y_test),
+                    sqrt(mean((y_train - mu_in)^2)), sqrt(mean((y_test - mu_out)^2)),   # el script usaba train$ClaimNb en RMSE-out
+                    sum(y_test) - sum(mu_out))                    # calibración fuera de muestra
+}
+which.max(errores[, "LogLik-out"]); which.min(errores[, "RMSE-out"])
+round(cbind(lambda = grid_lambda, betas, errores)[c(1, 10, 20, 30, 40, 50), ], 5)
+matplot(log10(grid_lambda), betas[, -1], type = "l", lwd = 2, lty = 1, xlab = "log10(lambda)", ylab = "Coeficientes Ridge (escala original)")
+</script>
+<script type="text/x-py">
+# ---------- Ridge para conteos: coste = -log L + lambda * sum(betas^2), sin penalizar el intercepto
+from scipy.optimize import minimize
+from scipy.special import gammaln
+
+def f_loglik_ridge_conteos(params, Z, y, lam, count_type="Poisson", offset=0.0, phi=1.0, theta=None):
+    beta0, betas = params[0], params[1:Z.shape[1] + 1]
+    if count_type == "NegBin" and theta is None:
+        theta = np.exp(params[Z.shape[1] + 1])                                  # log(theta) como parámetro extra
+    eta = beta0 + Z @ betas + offset                                            # offset = log(Exposure)
+    mu = np.maximum(np.exp(np.minimum(eta, 20)), 1e-15)
+    if count_type == "Poisson":
+        nll = -np.sum(y * np.log(mu) - mu - gammaln(y + 1))
+    elif count_type == "QuasiPoisson":
+        nll = -np.sum((y * np.log(mu) - mu) / phi)
+    else:
+        nll = -np.sum(stats.nbinom.logpmf(y, theta, theta / (theta + mu)))
+    return nll + lam * np.sum(betas ** 2)
+
+def grad_ridge_poisson(params, Z, y, lam, count_type="Poisson", offset=0.0, **kw):
+    """Gradiente analítico del coste (Poisson): acelera BFGS frente a las diferencias finitas de optim()."""
+    mu = np.exp(np.minimum(params[0] + Z @ params[1:] + offset, 20))
+    return np.r_[np.sum(mu - y), Z.T @ (mu - y) + 2 * lam * params[1:]]
+
+vars_x = ["BonusMalus_Cat_Bueno", "VehAge", "DrivAge"]
+X_train, y_train, off_train = train[vars_x].to_numpy(float), train["ClaimNb"].to_numpy(float), np.log(train["Exposure"].to_numpy())
+X_test, y_test, off_test = test[vars_x].to_numpy(float), test["ClaimNb"].to_numpy(float), np.log(test["Exposure"].to_numpy())
+x_mean, x_sd = X_train.mean(axis=0), X_train.std(axis=0, ddof=1)
+Z_train = (X_train - x_mean) / x_sd                                            # la función de R estandariza por dentro
+
+grid_lambda = 10 ** np.linspace(0, 6, 50)
+par = np.r_[np.log(y_train.sum() / train["Exposure"].sum()), np.zeros(len(vars_x))]
+filas = []
+for lam in grid_lambda:
+    opt = minimize(f_loglik_ridge_conteos, par, args=(Z_train, y_train, lam, "Poisson", off_train), jac=grad_ridge_poisson, method="BFGS")
+    par = opt.x                                                                  # arranque en caliente
+    b = opt.x[1:] / x_sd                                                         # deshacer la estandarización
+    b0 = opt.x[0] - np.sum(b * x_mean)
+    mu_in, mu_out = np.exp(b0 + X_train @ b + off_train), np.exp(b0 + X_test @ b + off_test)
+    filas.append([lam, b0, *b, loglik_conteos(mu_in, y_train), loglik_conteos(mu_out, y_test),
+                  np.sqrt(np.mean((y_train - mu_in) ** 2)), np.sqrt(np.mean((y_test - mu_out) ** 2)), y_test.sum() - mu_out.sum()])
+res = pd.DataFrame(filas, columns=["lambda", "b0", *vars_x, "LogLik-in", "LogLik-out", "RMSE-in", "RMSE-out", "clm-out"])
+print(res["LogLik-out"].idxmax(), res["RMSE-out"].idxmin())
+print(res.iloc[[0, 9, 19, 29, 39, 49]].round(5).to_string())
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Rejilla.</b> \(\lambda\) va de 1 a \(10^6\) en 50 puntos (escala logarítmica); con casi medio millón de filas la verosimilitud pesa muchísimo y hace falta un \(\lambda\) enorme para que la penalización se note.</li>
+      <li><b>Arranque en caliente.</b> Cada optimización parte del óptimo del \(\lambda\) anterior: ahorra mucho tiempo con 474 594 filas.</li>
+      <li><b>Qué se espera.</b> Con tres variables y casi medio millón de observaciones no hay sobreajuste: el mejor \(\lambda\) fuera de muestra es de los más pequeños y la penalización solo empeora el ajuste (comprobado en los resultados de abajo).</li>
+    </ol>
+    <div class="callout key">
+      <h4>Resultados con tus datos (R 4.5.2) · Ridge de conteos (versión corregida)</h4>
+      <p>Con <code>BonusMalus_Cat_Bueno</code>, <code>VehAge</code> y <code>DrivAge</code> y 50 valores de \(\lambda\) entre 1 y \(10^6\): la mayor log-verosimilitud fuera de muestra (−32 999,35) se da en el primer \(\lambda\) (1) y el menor RMSE fuera (0,20597) en el segundo (1,26): <b>el mejor es el menos penalizado</b>. Hasta \(\lambdapprox200\) los coeficientes casi no se mueven (<code>Bueno</code> −1,256, <code>VehAge</code> −0,0116, <code>DrivAge</code> −0,0056); con \(\lambda=3\,556\) ya empeora (−33 017,5) y con \(10^6\) todos tienden a 0 (log-verosimilitud fuera −33 486,9). Calibración \(\sum y_{test}-\sum\hat\mu_{test}pprox+54\) (unos 54 siniestros más de los estimados, el 0,7 %). Con Python y su propia partición sale lo mismo: mejor \(\lambda\) el primero.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ===================================================== PREGUNTAS -->
 <section id="preguntas">
   <div class="sec-head"><div class="eyebrow">Para practicar</div><h2>Preguntas posibles</h2>
@@ -4675,6 +5228,21 @@ plt.xlabel("Edad"); plt.ylabel("log(qx)"); plt.legend(); plt.show()
     <p class="stmt">Escribe la función de coste de Ridge para la regresión logística y detalla cómo se recuperan los coeficientes en la escala original.</p>
     <p>\(-\ell(\beta)+\lambda\sum_{j\ge1}\beta_j^2\), sin penalizar \(\beta_0\). Se estandarizan las variables dentro del ajuste; después \(\beta_j=\beta_j^{std}/s_j\) y \(\beta_0=\beta_0^{std}-\sum_j\beta_j\bar x_j\). Se optimiza con <code>optim(method="BFGS")</code>; \(\lambda\) se elige por error fuera de muestra (NLL, deviance o AUC), no dentro, donde siempre ganaría \(\lambda=0\).</p>
   </div>
+
+  <div class="q" id="q19"><span class="qn">PREGUNTA 19 · POISSON CON OFFSET Y DISPERSIÓN</span>
+    <p class="stmt">Ajustas un Poisson a siniestros con <code>offset(log(Exposure))</code> y obtienes \(\hat\beta=-1{,}33\) para <code>BonusMalus_Cat_Bueno</code>, \(\hat\phi_P=1{,}78\) y \(\hat\phi_D=0{,}25\). Interpreta el coeficiente y decide si hay sobredispersión.</p>
+    <p>\(e^{-1{,}33}=0{,}264\): los conductores con bonificación tienen un 74 % menos de tasa de siniestros por año expuesto. \(\hat\phi_P=1{,}78&gt;1\) indica sobredispersión; \(\hat\phi_D\) sale menor que 1 por los muchos ceros y no es fiable. Con quasi-Poisson los coeficientes no cambian y los errores estándar se multiplican por \(\sqrt{1{,}78}=1{,}335\).</p>
+  </div>
+
+  <div class="q" id="q20"><span class="qn">PREGUNTA 20 · POISSON, QUASI-POISSON O BINOMIAL NEGATIVA</span>
+    <p class="stmt">¿En qué se diferencian los tres modelos, cuál ganó por AIC y por qué eso no cambia las predicciones de la media?</p>
+    <p>Poisson: \(\operatorname{Var}=\mu\). Quasi-Poisson: \(\operatorname{Var}=\phi\mu\), mismos coeficientes y errores estándar corregidos, sin verosimilitud (AIC = NA). Binomial negativa: \(\operatorname{Var}=\mu+\mu^2/\theta\), verosimilitud propia. Con los datos: AIC 153 560 (Poisson) frente a 152 930 (NB, \(\hat\theta=0{,}75\)). Las medias estimadas son casi iguales (mismo enlace y covariables): RMSE fuera de muestra 0,2060 en los tres. La NB importa para la varianza, los intervalos y las colas, no para la prima pura.</p>
+  </div>
+
+  <div class="q" id="q21"><span class="qn">PREGUNTA 21 · RIDGE PARA CONTEOS</span>
+    <p class="stmt">¿Qué hay que cambiar en la función de coste de Ridge de Poisson para que use la exposición, y qué se espera de \(\lambda\) con medio millón de filas y tres variables?</p>
+    <p>Hay que pasar <code>offset = log(Exposure)</code> en el coste y sumarlo también en las predicciones dentro y fuera de muestra; el RMSE fuera usa <code>y_test</code>. Con tantos datos por parámetro apenas hay sobreajuste, y el mejor \(\lambda\) fuera de muestra es el más pequeño de la rejilla (casi sin penalización).</p>
+  </div>
 </section>
 
 <!-- ===================================================== TRAMPAS -->
@@ -4703,6 +5271,11 @@ plt.xlabel("Edad"); plt.ylabel("log(qx)"); plt.legend(); plt.show()
       <tr><td>Tema 4 · Ridge binomial</td><td>El intercepto no se penaliza y al estandarizar hay que deshacer la transformación.</td><td>\(\beta=\beta^{std}/s\), \(\beta_0=\beta_0^{std}-\sum\beta_j\bar x_j\).</td></tr>
       <tr><td>Tema 4 · clm-out</td><td>Medir el error de calibración como \(\sum y_{test}-\sum\hat p_{test}\); un nombre de variable mal escrito lo rompe.</td><td>Comprobar que usa el test y la \(\hat p\) fuera de muestra.</td></tr>
       <tr><td>Tema 4 · umbral 0,5</td><td>Con eventos raros casi todo se clasifica como 0.</td><td>Umbral de Youden o el que maximice la métrica pedida.</td></tr>
+      <tr><td>Tema 5 · offset</td><td>Con Poisson el offset va con logaritmo: <code>offset(log(Exposure))</code>. El script de Ridge no lo pasa a <code>optim</code> ni a las predicciones.</td><td>Pasar <code>offset = log(Exposure)</code> en el coste y al predecir.</td></tr>
+      <tr><td>Tema 5 · dispersión</td><td>\(\hat\phi_D=D/(n-p)\) sale &lt; 1 con muchos ceros aunque haya sobredispersión.</td><td>Mirar \(\hat\phi_P=X^2/(n-p)\).</td></tr>
+      <tr><td>Tema 5 · RMSE fuera</td><td><code>rmse_out</code> usa <code>train$ClaimNb</code> frente a predicciones de test: R recicla vectores con un aviso.</td><td>Usar <code>y_test</code>.</td></tr>
+      <tr><td>Tema 5 · Region y comparación por edad</td><td>Las dummies de región comparan con códigos «R11» pero la columna trae nombres (quedan a 0); el gráfico por edad filtra por <code>VehAge</code> en vez de <code>DrivAge</code> y llama a <code>comparativa</code>, que no existe.</td><td>Usar los nombres de región y la variable correcta.</td></tr>
+      <tr><td>Tema 4 · SMOTE</td><td>Equilibrar los siniestros con SMOTE sube la probabilidad media del 6,6 % al 46 % y descalibra el modelo.</td><td>Solo en train, tras partir; recalibrar el intercepto o usar el umbral.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -4748,6 +5321,12 @@ plt.xlabel("Edad"); plt.ylabel("log(qx)"); plt.legend(); plt.show()
     <details class="fc"><summary>Odds ratio en un logit</summary><div class="ans"><p>\(OR=e^{\beta}\): los odds se multiplican por \(e^\beta\) por unidad de la variable (β=0,30 → 1,35).</p></div></details>
     <details class="fc"><summary>Sensibilidad, especificidad, PPV, Youden y AUC</summary><div class="ans"><p>Sens = VP/(VP+FN); esp = VN/(VN+FP); PPV = VP/(VP+FP); Youden = sens+esp−1. AUC = probabilidad de ordenar bien un par (evento, no evento).</p></div></details>
     <details class="fc"><summary>Deviance, McFadden y test de razón de verosimilitudes</summary><div class="ans"><p>Deviance = −2ℓ (modelo saturado en 0). McFadden = 1−ℓ₁/ℓ₀. LR = 2(ℓ_grande−ℓ_pequeño) ~ χ² con los parámetros de diferencia, solo para modelos anidados.</p></div></details>
+
+    <details class="fc"><summary>Poisson con offset de exposición</summary><div class="ans"><div class="math">\[ \ln\mu_i=\ln E_i+x_i^\top\beta,\quad \mu_i=E_i\,e^{x_i^\top\beta} \]</div><p>El coeficiente de log E está fijo en 1. \(e^{\beta}\) multiplica la tasa. Con log y término independiente, \(\sum\hat\mu=\sum y\).</p></div></details>
+    <details class="fc"><summary>Dispersión: \(\hat\phi_P\) frente a \(\hat\phi_D\)</summary><div class="ans"><p>\(\hat\phi_P=X^2/(n-p)\) es el fiable; \(\hat\phi_D=D/(n-p)\) engaña con muchos ceros. \(\hat\phi_P&gt;1\): sobredispersión (aquí 1,78).</p></div></details>
+    <details class="fc"><summary>Quasi-Poisson</summary><div class="ans"><p>\(\operatorname{Var}=\phi\mu\). Mismos \(\hat\beta\) y ajustados; errores estándar \(\times\sqrt{\hat\phi}\). Sin verosimilitud: logLik y AIC dan NA.</p></div></details>
+    <details class="fc"><summary>Binomial negativa</summary><div class="ans"><div class="math">\[ \operatorname{Var}(Y)=\mu+\mu^2/\theta \]</div><p>Mezcla Poisson–Gamma. \(\theta\to\infty\) da Poisson. Tiene verosimilitud, AIC y BIC; no cumple exactamente \(\sum\hat\mu=\sum y\).</p></div></details>
+    <details class="fc"><summary>SMOTE: ¿cuándo usarlo?</summary><div class="ans"><p>Solo para clasificar al minoritario, en train y tras partir. No mejora el AUC y descalibra las probabilidades (hay que recalibrar el intercepto). No sirve para tarificar.</p></div></details>
   </div>
 </section>
 
@@ -5345,6 +5924,18 @@ const FIG = {
     ],
     edges: [{ a: 0, b: 1 }, { a: 1, b: 2 }, { a: 1, b: 3 }, { a: 1, b: 4 }, { a: 2, b: 5 }, { a: 3, b: 5 }, { a: 4, b: 5 }]
   }),
+  t5flujo: () => flow({
+    aria: 'Modelos de conteo',
+    nodes: [
+      { t: 'Conteo\nClaimNb', s: '0, 1, 2…', tone: 'f', col: 0, row: 1 },
+      { t: 'Poisson + offset', s: 'ln μ = ln E + xᵀβ · Var = μ', tone: 'a', col: 1, row: 1 },
+      { t: '¿φ̂ de Pearson > 1?', s: 'sobredispersión', tone: 'w', col: 2, row: 1 },
+      { t: 'Quasi-Poisson', s: 'mismos β · se × √φ̂', tone: 'p', col: 3, row: 0 },
+      { t: 'Binomial negativa', s: 'Var = μ + μ²/θ', tone: 'p', col: 3, row: 2 },
+      { t: 'Comparar', s: 'AIC/BIC · deviance-loss · RMSE', tone: 'ok', col: 4, row: 1 }
+    ],
+    edges: [{ a: 0, b: 1 }, { a: 1, b: 2 }, { a: 2, b: 3 }, { a: 2, b: 4 }, { a: 3, b: 5 }, { a: 4, b: 5 }]
+  }),
   biasvar: () => {
     const bias = (x) => 5 * Math.exp(-0.5 * x), vr = (x) => 0.018 * Math.pow(x, 2.1), noise = 1;
     const test = (x) => bias(x) + vr(x) + noise, train = (x) => Math.max(0.25, 1 + 4.4 * Math.exp(-0.42 * x) - 0.1 * x);
@@ -5882,9 +6473,34 @@ window.guiaHistFig = function (s) {
     items: [{ k: 'hist', edges: H.edges, dens: H.dens, cls: 'f-a o50' }], aria: 'Histograma de la variable Y' });
 };
 
+/* ---------- Tema 5: Poisson frente a binomial negativa ---------- */
+function labDisp() {
+  const lnPois = (k, m) => -m + k * Math.log(m) - sumLn(k);
+  const sumLn = (k) => { let s = 0; for (let j = 2; j <= k; j++) s += Math.log(j); return s; };
+  const lnNB = (k, m, th) => { let s = th * Math.log(th / (th + m)) + k * Math.log(m / (th + m)); for (let j = 0; j < k; j++) s += Math.log(th + j); for (let j = 2; j <= k; j++) s -= Math.log(j); return s; };
+  function run() {
+    const m = num('d_mu'), th = num('d_th'); $('#d_muv').textContent = fmt(m, 2); $('#d_thv').textContent = fmt(th, 2);
+    const ks = Array.from({ length: 9 }, (_, i) => i);
+    const pp = ks.map(k => Math.exp(lnPois(k, m))), pn = ks.map(k => Math.exp(lnNB(k, m, th)));
+    const vn = m + m * m / th, ymax = Math.min(1, Math.max(...pp, ...pn) * 1.1);
+    setFig('#d_fig', chart({
+      w: 520, h: 290, x: [0, 8], y: [0, ymax], xl: 'número de siniestros k', yl: 'P(Y = k)', xticks: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      items: [
+        { k: 'line', pts: ks.map((k, i) => [k, pp[i]]), cls: 's-a' }, { k: 'pts', pts: ks.map((k, i) => [k, pp[i]]), cls: 'f-a', r: 4, op: 1 },
+        { k: 'line', pts: ks.map((k, i) => [k, pn[i]]), cls: 's-p' }, { k: 'pts', pts: ks.map((k, i) => [k, pn[i]]), cls: 'f-p', r: 4, op: 1 },
+        { k: 'text', x: 5.2, y: ymax * 0.92, t: 'Poisson', cls: 'tx-a' }, { k: 'text', x: 5.2, y: ymax * 0.82, t: 'Binomial negativa', cls: 'tx-p' }
+      ], aria: 'Funciones de probabilidad de Poisson y binomial negativa'
+    }));
+    $('#d_stats').innerHTML = stat('Var Poisson = μ', fmt(m, 3)) + stat('Var NB = μ + μ²/θ', fmt(vn, 3)) + stat('Var / media (φ de la NB)', fmt(vn / m, 3), vn / m > 1.5 ? 'bad' : 'ok') +
+      stat('P(Y=0) Poisson / NB', `${fmt(pp[0], 4)} / ${fmt(pn[0], 4)}`) + stat('P(Y≥4) Poisson / NB', `${fmt(1 - pp[0] - pp[1] - pp[2] - pp[3], 4)} / ${fmt(1 - pn[0] - pn[1] - pn[2] - pn[3], 4)}`);
+  }
+  on(['d_mu', 'd_th'], run);
+  run();
+}
+
 function init() {
   mountCode(); mountTimelines(); mountFigs(); countdown(); mountCards();
-  [labGcls, labInv, labTabla, labAr, labNor, labChol, labReg, labGeo, labPath, labHist, labLink, labRoc].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
+  [labGcls, labInv, labTabla, labAr, labNor, labChol, labReg, labGeo, labPath, labHist, labLink, labRoc, labDisp].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
 }
 init();
 
@@ -6089,7 +6705,48 @@ const TESTS = [
  ['Dentro de muestra el mínimo sin penalizar es λ = 0; cualquier λ > 0 aleja el ajuste, así que el error en entrenamiento aumenta de forma monótona.','Eso ocurre con el error fuera de muestra, no con el de entrenamiento.','Cambia: los coeficientes se encogen y el ajuste en entrenamiento empeora.','Esa forma (mejora y luego empeora) es la del error fuera de muestra.']],
 ['En el script de logit se excluyen numclaims y claimcst0 del modelo (clm ~ 1 + . - numclaims - claimcst0). ¿Por qué?',
  ['Porque son una consecuencia del siniestro (valen 0 si clm = 0): incluirlas «predice» la respuesta con ella misma','Porque tienen muchos valores ausentes','Porque son variables categóricas','Porque están correlacionadas con la edad del conductor'],
- ['Son variables posteriores al evento: si no hay siniestro, valen 0. Meterlas es fuga de información y arruina la estimación y la interpretación.','No es una cuestión de datos ausentes.','Son numéricas, no categóricas.','La correlación con la edad no es el motivo.']]
+ ['Son variables posteriores al evento: si no hay siniestro, valen 0. Meterlas es fuga de información y arruina la estimación y la interpretación.','No es una cuestión de datos ausentes.','Son numéricas, no categóricas.','La correlación con la edad no es el motivo.']],
+['Tras aplicar SMOTE al entrenamiento de un logit con 6,8 % de siniestros, la probabilidad media estimada en el test sube de 0,07 a 0,46 y el AUC no cambia. ¿Qué se concluye?',
+ ['SMOTE desplaza la tasa base y descalibra las probabilidades sin mejorar la discriminación; para tarificar no sirve y habría que recalibrar el intercepto','SMOTE ha mejorado el modelo porque ahora detecta más siniestros','El AUC debería haber subido: hay un error en el código','Las probabilidades altas son correctas porque ahora las clases están equilibradas'],
+ ['Con las clases al 50 % el modelo aprende que la mitad tiene siniestro: la tasa base y Σp̂ se disparan (aquí siete veces los reales). El AUC mide solo el orden y no cambia. Se corrige restando ln((1−τ)/τ) al intercepto.','Detecta más con el corte 0,5 porque las probabilidades están infladas; con otro umbral se consigue lo mismo sin sintéticos.','El AUC no depende de la tasa base ni del umbral: que no mejore es lo esperado.','Las clases equilibradas son artificiales; las probabilidades ya no representan la cartera real.']]
+]},
+{ id: 't4', name: 'Test 4 · Tema 5', qs: [
+['En un GLM de Poisson para siniestros con pólizas que llevan distinto tiempo en vigor, ¿cómo se incluye la exposición Eᵢ?',
+ ['Con offset(log(Exposure)): coeficiente fijo 1 sumado al predictor lineal, μᵢ = Eᵢ·exp(xᵢᵀβ)','Como una covariable más, cuyo coeficiente se estima libremente','Con offset(Exposure) sin logaritmo','Dividiendo la respuesta entre la exposición y ajustando un modelo Normal'],
+ ['Con enlace log, ln μᵢ = ln Eᵢ + xᵢᵀβ: la exposición entra con coeficiente exactamente 1 y el modelo explica la tasa por año expuesto.','Si se estimara su coeficiente, el modelo no garantizaría que doble exposición implique doble número esperado de siniestros.','Sin logaritmo sumaría Eᵢ al log de la media y la relación con la exposición sería exponencial, no proporcional.','Dividir convierte la respuesta en una tasa continua con varianza no constante; se pierde la distribución de conteo y los pesos de cada póliza.']],
+['Con 677 991 pólizas la frecuencia es 0,039 siniestros por póliza y la tasa 0,074 por año expuesto. ¿Por qué son distintas?',
+ ['La exposición media es 0,53 años: la tasa divide entre los años expuestos y la frecuencia entre las pólizas','Porque la tasa incluye pólizas sin siniestros y la frecuencia no','Porque Poisson infraestima la frecuencia','Son iguales; la diferencia es un error de redondeo'],
+ ['Tasa = Σy/ΣE y frecuencia = Σy/n. Como E medio ≈ 0,53, la tasa es casi el doble (0,039/0,53 ≈ 0,074).','Ambas incluyen todas las pólizas; cambia solo el denominador.','No depende del modelo: son cantidades observadas.','No son iguales: el denominador es distinto (años expuestos frente a pólizas).']],
+['Un Poisson con BonusMalus_Cat_Bueno da un coeficiente de −1,33. ¿Cómo se interpreta?',
+ ['Los conductores con bonificación tienen e^−1,33 ≈ 0,26 veces la tasa de siniestros del resto (un 74 % menos)','La probabilidad de siniestro baja 1,33 puntos porcentuales','Tienen 1,33 siniestros menos por póliza','La tasa se multiplica por −1,33'],
+ ['Con enlace log, e^β es el factor multiplicativo sobre la tasa: e^−1,33 ≈ 0,264, es decir, un 74 % menos.','El coeficiente actúa sobre el logaritmo de la media, no sobre una probabilidad ni en puntos porcentuales.','El efecto es multiplicativo, no una resta de 1,33 siniestros.','Un factor multiplicativo nunca es negativo; −1,33 es el coeficiente, y el factor es e^−1,33.']],
+['En un Poisson con enlace log y término independiente, ¿qué propiedad se cumple dentro de muestra?',
+ ['Σ μ̂ᵢ = Σ yᵢ: los siniestros estimados igualan a los reales','La varianza residual es siempre 1','La deviance residual sigue exactamente una χ² con n−p grados de libertad','Los residuos de Pearson suman 0 pero no los de la deviance'],
+ ['Es la propiedad de equilibrio del enlace canónico: ecuaciones de puntuación Σ(yᵢ − μ̂ᵢ)xᵢ = 0 y, con intercepto, Σ(yᵢ − μ̂ᵢ) = 0.','Eso es lo que se supone (φ = 1), no algo que se cumpla.','Con muchos ceros la deviance residual no sigue una χ²; por eso φ̂_D engaña.','La propiedad de equilibrio se expresa con los residuos de la respuesta, no con los de Pearson ni los de la deviance.']],
+['En el modelo Poisson se obtiene φ̂_P = 1,78 y φ̂_D = 0,25. ¿Qué se concluye?',
+ ['Hay sobredispersión; φ̂_D no es fiable con tantos ceros y se mira φ̂_P','No hay sobredispersión porque φ̂_D < 1','Hay infradispersión porque uno de los dos está por debajo de 1','No se puede concluir nada: hay que usar el AIC'],
+ ['φ̂_P > 1 indica varianza mayor que la media. La deviance residual de datos individuales con muchos ceros no sigue una χ², así que φ̂_D no mide la dispersión.','φ̂_D < 1 es un artefacto de los ceros, no evidencia de equidispersión.','El estimador consistente es φ̂_P; el que sale < 1 no es fiable.','El AIC compara modelos, no contrasta la dispersión.']],
+['¿Qué cambia al pasar de Poisson a quasi-Poisson con el mismo predictor y enlace?',
+ ['Los coeficientes y los valores ajustados son los mismos; los errores estándar se multiplican por √φ̂','Cambian los coeficientes pero no los errores estándar','Cambian los coeficientes, los ajustados y los errores','Se obtiene una verosimilitud mayor y un AIC menor'],
+ ['φ se cancela en las ecuaciones de estimación (β̂ igual), pero Var(Y) = φμ agranda los errores estándar en √φ̂: aquí 1,335.','Es justo lo contrario.','Los ajustados no cambian: la media se modela igual.','Quasi-Poisson no tiene verosimilitud: logLik y AIC dan NA.']],
+['¿Por qué quasi-Poisson no puede compararse con el AIC o el BIC?',
+ ['Porque no es una distribución de probabilidad: solo hay quasi-verosimilitud (logLik y AIC dan NA)','Porque tiene más parámetros que Poisson','Porque el AIC solo vale para modelos Normales','Porque sus coeficientes son distintos de los de Poisson'],
+ ['Se especifica solo media y varianza (μ, φμ), sin distribución completa, así que no existe ℓ; solo la quasi-log-verosimilitud Σ(y ln μ − μ)/φ.','El número de parámetros no es el motivo.','El AIC vale para cualquier modelo con verosimilitud.','Los coeficientes son los mismos que en Poisson.']],
+['En la binomial negativa del Tema 5, Var(Y) = μ + μ²/θ. ¿Qué ocurre cuando θ → ∞?',
+ ['Converge a Poisson (Var = μ)','La varianza se hace infinita','Converge a la Normal','Converge a la Gamma'],
+ ['El término μ²/θ desaparece y queda Var = μ: Poisson. θ pequeño implica mucha sobredispersión (aquí θ̂ = 0,75).','Es lo contrario: θ → 0 es la sobredispersión extrema.','No converge a la Normal.','La Gamma es la mezcla de las tasas, no el límite de la NB.']],
+['En el ajuste real, Poisson tiene AIC 153 560 y la binomial negativa 152 930, pero sus RMSE fuera de muestra son casi idénticos. ¿Por qué?',
+ ['La NB modela mejor la distribución (la varianza), pero la media estimada, con el mismo enlace y covariables, es casi la misma','Porque el RMSE no sirve para modelos de conteo','Porque el AIC solo mide dentro de muestra y el RMSE no depende de nada','Porque la NB tiene tantos parámetros como Poisson'],
+ ['Los coeficientes de la NB y de Poisson son casi iguales, luego las predicciones de la media también. La NB gana en verosimilitud y AIC porque ajusta la varianza.','El RMSE sí sirve; solo evalúa la media predicha.','El AIC penaliza parámetros; el RMSE mide el error de la media.','La NB tiene un parámetro más (θ).']],
+['¿Por qué la binomial negativa no cumple exactamente Σμ̂ = Σy?',
+ ['Porque el enlace log no es su enlace canónico (sí lo es en Poisson)','Porque tiene un parámetro θ','Porque no tiene intercepto','Porque el offset lo impide'],
+ ['La propiedad de equilibrio es del enlace canónico. La NB con θ fijo es de la familia exponencial pero con otro enlace canónico; con log solo se cumple aproximadamente (aquí 18 611 frente a 18 491).','Que tenga θ no es la causa.','Tiene intercepto.','El offset no impide el equilibrio: Poisson con offset lo cumple.']],
+['En el script de Ridge para conteos, el bucle llama a optim sin pasar offset y las predicciones no suman log(Exposure). ¿Qué consecuencia tiene?',
+ ['El modelo ignora la exposición: modela siniestros por póliza en lugar de tasa por año expuesto','Ninguna: el offset solo afecta a los errores estándar','Se penaliza el intercepto','Los coeficientes salen siempre cero'],
+ ['Sin offset, una póliza de tres meses cuenta igual que una de un año y el modelo no estima la tasa. El offset debe ir en el coste y en las predicciones.','El offset cambia la media, no solo los errores estándar.','El intercepto no se penaliza en ningún caso.','Los coeficientes no son cero: simplemente estiman otra cosa.']],
+['En esta cartera (≈ 475 000 filas de entrenamiento y 3 variables), ¿qué λ de Ridge se espera que minimice el error fuera de muestra?',
+ ['El más pequeño de la rejilla: con tantos datos y pocas variables no hay sobreajuste','El más grande, para encoger al máximo','Uno intermedio, siempre','No depende de λ'],
+ ['Con muchísimas observaciones por parámetro la varianza es mínima y el sesgo de la penalización solo empeora el error; es lo que se obtiene con los datos reales.','Con λ muy grande todos los coeficientes tienden a 0 y el ajuste es peor.','La curva en U existe cuando hay sobreajuste; aquí no.','Sí depende: cada λ cambia los coeficientes.']]
 ]}
 ];
 

@@ -220,7 +220,7 @@ print(list(fit.random_effects.items())[:3])    # BLUP: medias a posteriori encog
                 id: 'idea',
                 title: 'Idea clave',
                 blocks: [
-                    { type: 'guide', text: 'Guía de estudio completa de los Temas 1 a 4: diagramas de flujo de cada método, laboratorios interactivos, todo el código explicado en R y Python, preguntas posibles resueltas y tarjetas de repaso. Examen: 25 de noviembre de 2026.' },
+                    { type: 'guide', text: 'Guía de estudio completa de los Temas 1 a 5: diagramas de flujo de cada método, laboratorios interactivos, todo el código explicado en R y Python, preguntas posibles resueltas y tarjetas de repaso. Examen: 25 de noviembre de 2026.' },
                     { type: 'p', text: 'Un ordenador solo produce uniformes $U(0,1)$ de forma determinista. Todo lo demás se obtiene <b>transformándolas</b>: invirtiendo una función de distribución, aceptando o rechazando candidatos o mezclándolas con álgebra matricial. Sobre ese motor se construye el análisis de riesgo (Monte Carlo, VaR, TVaR) y los modelos de regresión que se validan fuera de muestra.' },
                     { type: 'list', title: 'Tema 1 · Simular', items: [
                         '<b>Uniformes</b>: generador congruencial $z_i=(az_{i-1}+c)\\bmod m$ y condiciones de Hull–Dobell.',
@@ -239,6 +239,13 @@ print(list(fit.random_effects.items())[:3])    # BLUP: medias a posteriori encog
                         'Con logit e intercepto, $\\sum\\hat p_i=\\sum y_i$ dentro de muestra; fuera de muestra la diferencia mide la calibración.',
                         'Medidas: deviance, pseudo-R² (McFadden), test de razón de verosimilitudes, AIC/BIC; clasificación: matriz de confusión, Youden y AUC.',
                         'Ridge binomial con <code>optim</code> (intercepto sin penalizar) y ejercicio de mortalidad con tres enlaces frente a PASEM.'
+                    ] },
+                    { type: 'list', title: 'Tema 5 · GLM de conteo', items: [
+                        'Poisson con enlace log y <code>offset(log(Exposure))</code>: $\\mu_i=E_ie^{x_i^\\top\\beta}$; $e^\\beta$ multiplica la tasa. Con log, $\\sum\\hat\\mu=\\sum y$.',
+                        'Dispersión: $\\hat\\phi_P=X^2/(n-p)$ es el fiable ($\\hat\\phi_D$ engaña con ceros). Quasi-Poisson: mismos $\\hat\\beta$, errores estándar $\\times\\sqrt{\\hat\\phi}$, sin AIC.',
+                        'Binomial negativa: $\\operatorname{Var}=\\mu+\\mu^2/\\theta$; verosimilitud propia (AIC/BIC); gana en AIC pero la media predicha es casi la de Poisson.',
+                        'Ridge de conteos con offset en el coste y en las predicciones; con ~475 000 filas y 3 variables el mejor $\\lambda$ es el más pequeño.',
+                        'SMOTE: solo para clasificar, en train; descalibra las probabilidades (hay que recalibrar el intercepto) y no mejora el AUC.'
                     ] }
                 ]
             },
@@ -258,7 +265,9 @@ print(list(fit.random_effects.items())[:3])    # BLUP: medias a posteriori encog
                     { type: 'formula', label: 'Elastic Net', tex: '\\min\\ \\mathrm{SSE}+\\lambda\\Big[(1-\\alpha)\\sum\\beta_j^2+\\alpha\\sum|\\beta_j|\\Big]' },
                     { type: 'formula', label: 'Inversas de los enlaces binomiales', tex: '\\text{logit: }\\tfrac{e^\\eta}{1+e^\\eta},\\quad \\text{probit: }\\Phi(\\eta),\\quad \\text{cloglog: }1-e^{-e^{\\eta}}' },
                     { type: 'formula', label: 'Log-verosimilitud binomial y Ridge', tex: '\\ell=\\sum\\big[y_i\\ln p_i+(1-y_i)\\ln(1-p_i)\\big],\\qquad \\min\\ -\\ell+\\lambda\\sum_{j\\ge1}\\beta_j^2' },
-                    { type: 'formula', label: 'Pseudo-R² y razón de verosimilitudes', tex: 'R^2_{McF}=1-\\tfrac{\\ell_1}{\\ell_0},\\qquad LR=2(\\ell_{1}-\\ell_{0})\\sim\\chi^2_{q}' }
+                    { type: 'formula', label: 'Pseudo-R² y razón de verosimilitudes', tex: 'R^2_{McF}=1-\\tfrac{\\ell_1}{\\ell_0},\\qquad LR=2(\\ell_{1}-\\ell_{0})\\sim\\chi^2_{q}' },
+                    { type: 'formula', label: 'Poisson con offset y dispersión', tex: '\\ln\\mu_i=\\ln E_i+x_i^\\top\\beta,\\qquad \\hat\\phi_P=\\frac{\\sum (y_i-\\hat\\mu_i)^2/\\hat\\mu_i}{n-p}' },
+                    { type: 'formula', label: 'Binomial negativa', tex: '\\operatorname{Var}(Y)=\\mu+\\frac{\\mu^2}{\\theta},\\qquad P(Y=y)=\\frac{\\Gamma(y+\\theta)}{\\Gamma(\\theta)y!}\\Big(\\frac{\\theta}{\\theta+\\mu}\\Big)^\\theta\\Big(\\frac{\\mu}{\\theta+\\mu}\\Big)^y' }
                 ]
             },
             {
