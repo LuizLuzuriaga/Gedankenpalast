@@ -220,7 +220,7 @@ print(list(fit.random_effects.items())[:3])    # BLUP: medias a posteriori encog
                 id: 'idea',
                 title: 'Idea clave',
                 blocks: [
-                    { type: 'guide', text: 'Guía de estudio completa de los Temas 1 a 3: diagramas de flujo de cada método, laboratorios interactivos, todo el código explicado en R y Python, preguntas posibles resueltas y tarjetas de repaso. Examen: 25 de noviembre de 2026.' },
+                    { type: 'guide', text: 'Guía de estudio completa de los Temas 1 a 4: diagramas de flujo de cada método, laboratorios interactivos, todo el código explicado en R y Python, preguntas posibles resueltas y tarjetas de repaso. Examen: 25 de noviembre de 2026.' },
                     { type: 'p', text: 'Un ordenador solo produce uniformes $U(0,1)$ de forma determinista. Todo lo demás se obtiene <b>transformándolas</b>: invirtiendo una función de distribución, aceptando o rechazando candidatos o mezclándolas con álgebra matricial. Sobre ese motor se construye el análisis de riesgo (Monte Carlo, VaR, TVaR) y los modelos de regresión que se validan fuera de muestra.' },
                     { type: 'list', title: 'Tema 1 · Simular', items: [
                         '<b>Uniformes</b>: generador congruencial $z_i=(az_{i-1}+c)\\bmod m$ y condiciones de Hull–Dobell.',
@@ -230,7 +230,15 @@ print(list(fit.random_effects.items())[:3])    # BLUP: medias a posteriori encog
                     ] },
                     { type: 'list', title: 'Temas 2 y 3 · Modelar', items: [
                         'Preprocesamiento (NA, dummies, transformaciones), OLS, AIC/BIC, stepwise y validación cruzada.',
-                        'Regularización: Ridge ($\\ell_2$), LASSO ($\\ell_1$, anula coeficientes) y Elastic Net; $\\lambda$ por CV con <code>lambda.min</code> o <code>lambda.1se</code>.'
+                        'Regularización: Ridge ($\\ell_2$), LASSO ($\\ell_1$, anula coeficientes) y Elastic Net; $\\lambda$ por CV con <code>lambda.min</code> o <code>lambda.1se</code>.',
+                        'Ejercicio de Credit: Ridge, LASSO y Elastic Net con verosimilitud gaussiana, MAPE dentro y fuera de muestra.'
+                    ] },
+                    { type: 'list', title: 'Tema 4 · GLM de respuesta binaria', items: [
+                        'GLM = distribución + predictor lineal $\\eta$ + enlace. Binaria: Binomial; conteos: Poisson (log); importes positivos: Gamma (log); simétrica: Normal (identidad).',
+                        'Enlaces binomiales: logit (odds ratio $e^\\beta$), probit ($\\Phi(\\eta)$, $\\beta_{logit}\\approx1{,}6\\beta_{probit}$) y cloglog (asimétrico, eventos raros).',
+                        'Con logit e intercepto, $\\sum\\hat p_i=\\sum y_i$ dentro de muestra; fuera de muestra la diferencia mide la calibración.',
+                        'Medidas: deviance, pseudo-R² (McFadden), test de razón de verosimilitudes, AIC/BIC; clasificación: matriz de confusión, Youden y AUC.',
+                        'Ridge binomial con <code>optim</code> (intercepto sin penalizar) y ejercicio de mortalidad con tres enlaces frente a PASEM.'
                     ] }
                 ]
             },
@@ -247,7 +255,10 @@ print(list(fit.random_effects.items())[:3])    # BLUP: medias a posteriori encog
                     { type: 'formula', label: 'OLS y criterios de información', tex: '\\hat\\beta=(X^\\top X)^{-1}X^\\top Y,\\quad \\mathrm{AIC}=-2\\ell+2p,\\quad \\mathrm{BIC}=-2\\ell+p\\ln n' },
                     { type: 'formula', label: 'Ridge', tex: '\\min\\ \\mathrm{SSE}+\\lambda\\sum\\beta_j^2\\ \\Rightarrow\\ \\hat\\beta=(X^\\top X+\\lambda I)^{-1}X^\\top Y' },
                     { type: 'formula', label: 'LASSO y umbralización suave', tex: '\\min\\ \\mathrm{SSE}+\\lambda\\sum|\\beta_j|,\\qquad S_\\gamma(z)=\\operatorname{sign}(z)(|z|-\\gamma)_+' },
-                    { type: 'formula', label: 'Elastic Net', tex: '\\min\\ \\mathrm{SSE}+\\lambda\\Big[(1-\\alpha)\\sum\\beta_j^2+\\alpha\\sum|\\beta_j|\\Big]' }
+                    { type: 'formula', label: 'Elastic Net', tex: '\\min\\ \\mathrm{SSE}+\\lambda\\Big[(1-\\alpha)\\sum\\beta_j^2+\\alpha\\sum|\\beta_j|\\Big]' },
+                    { type: 'formula', label: 'Inversas de los enlaces binomiales', tex: '\\text{logit: }\\tfrac{e^\\eta}{1+e^\\eta},\\quad \\text{probit: }\\Phi(\\eta),\\quad \\text{cloglog: }1-e^{-e^{\\eta}}' },
+                    { type: 'formula', label: 'Log-verosimilitud binomial y Ridge', tex: '\\ell=\\sum\\big[y_i\\ln p_i+(1-y_i)\\ln(1-p_i)\\big],\\qquad \\min\\ -\\ell+\\lambda\\sum_{j\\ge1}\\beta_j^2' },
+                    { type: 'formula', label: 'Pseudo-R² y razón de verosimilitudes', tex: 'R^2_{McF}=1-\\tfrac{\\ell_1}{\\ell_0},\\qquad LR=2(\\ell_{grande}-\\ell_{pequeño})\\sim\\chi^2_{q}' }
                 ]
             },
             {

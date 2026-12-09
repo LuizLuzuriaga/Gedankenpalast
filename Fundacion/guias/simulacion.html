@@ -263,6 +263,7 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
     <a href="#t1">Tema 1 · Simular</a>
     <a href="#t2">Tema 2 · Regresión</a>
     <a href="#t3">Tema 3 · Regularización</a>
+    <a href="#t4">Tema 4 · GLM binario</a>
     <a href="#preguntas">Preguntas posibles</a>
     <a href="#trampas">Trampas del código</a>
     <a href="#tarjetas">Tarjetas</a>
@@ -275,7 +276,7 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
 <header class="hero">
   <div class="eyebrow">Máster CC. Actuariales y Financieras · UAH · Prof. David Atance del Olmo</div>
   <h1>Simulación y modelos para el análisis de datos actuariales y financieros</h1>
-  <p class="lede">Guía de estudio de los Temas 1, 2 y 3: cómo fabricar números aleatorios y variables con la distribución que queramos (incluso correlacionadas), cómo ajustar y validar una regresión lineal y cómo regularla con Ridge, LASSO y Elastic Net. Cada método lleva su diagrama de flujo, un laboratorio que puedes mover, el código R del curso y la explicación de cada línea.</p>
+  <p class="lede">Guía de estudio de los Temas 1, 2, 3 y 4: cómo fabricar números aleatorios y variables con la distribución que queramos (incluso correlacionadas), cómo ajustar y validar una regresión lineal y cómo regularla con Ridge, LASSO y Elastic Net. Cada método lleva su diagrama de flujo, un laboratorio que puedes mover, el código R del curso y la explicación de cada línea.</p>
   <div class="hero-meta">
     <span class="chip" id="examChip">Examen · 25 de noviembre de 2026 · <b id="examLeft">…</b></span>
     <span class="src">Código y diapositivas: <b>David Atance del Olmo</b>, CC BY-NC-SA 4.0</span>
@@ -320,6 +321,14 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
       <tr><td><a href="#t3-enet">3.4 Elastic Net</a></td><td>Mezcla \(\alpha\), efecto de grupo</td><td>Tema 3. ElasticNet_*.R</td><td>14</td></tr>
       <tr><td><a href="#t3-sel">3.5 Selección</a></td><td><code>lambda.min</code> frente a <code>lambda.1se</code>, qué modelo elegir</td><td>Tema 3. *_glmnet.R</td><td>15</td></tr>
       <tr><td><a href="#t3-mano">3.6 A mano con optim</a></td><td>Ridge, LASSO y Elastic Net con varias variables: coste penalizado, MAPE dentro y fuera de muestra</td><td>Tema 3. *_VariasVariable.R · *_1variable.R</td><td>14</td></tr>
+      <tr><td><a href="#t3-ejer">3.7 Ejercicio Credit</a></td><td>Ridge, LASSO y Elastic Net con verosimilitud gaussiana; MAPE dentro y fuera</td><td>Tema 3. EjercicioTema3.R</td><td>Test 3</td></tr>
+      <tr><td><a href="#t4-glm">4.1 Componentes de un GLM</a></td><td>Distribución, predictor lineal y enlace; cómo reconocer la familia por el histograma</td><td>Tema 4</td><td>Test 3</td></tr>
+      <tr><td><a href="#t4-bin">4.2 Modelo binomial</a></td><td>Verosimilitud de Bernoulli, \(\sum\hat p=\sum y\)</td><td>Tema 4</td><td>16</td></tr>
+      <tr><td><a href="#t4-links">4.3 Logit, probit y cloglog</a></td><td>Pasar de enlace a probabilidad, interpretación, offset, step</td><td>Tema 4</td><td>16, 17</td></tr>
+      <tr><td><a href="#t4-med">4.4 Medidas de ajuste</a></td><td>Deviance, pseudo-R², test de razón de verosimilitudes, AIC/BIC</td><td>Tema 4</td><td>Test 3</td></tr>
+      <tr><td><a href="#t4-roc">4.5 Umbral y ROC</a></td><td>Matriz de confusión, Youden, AUC</td><td>Tema 4</td><td>17</td></tr>
+      <tr><td><a href="#t4-ridge">4.6 Ridge binomial</a></td><td>Coste penalizado con optim, errores dentro y fuera de muestra</td><td>Tema 4</td><td>18</td></tr>
+      <tr><td><a href="#t4-ejer">4.7 Ejercicio mortalidad</a></td><td>Tres enlaces, AIC/BIC, log q<sub>x</sub> frente a PASEM</td><td>Tema 4. EjercicioTema4.R</td><td>18</td></tr>
     </tbody>
   </table></div>
   <div class="callout key" id="examen">
@@ -3590,6 +3599,926 @@ print({"OLS_in": mape_ols_in, "OLS_out": mape_ols_out,
       <li><b>LASSO y Elastic Net</b> repiten el mismo bucle cambiando solo la función de coste (tabla anterior). En el de Elastic Net hay además un bucle externo sobre \(\alpha\), y se compara el mejor \((\alpha,\lambda)\) con Ridge y LASSO.</li>
     </ol>
   </div>
+
+  <!-- ---------- 3.7 -->
+  <div class="sub" id="t3-ejer">
+    <h3>3.7 Ejercicio del Tema 3: Credit con Ridge, LASSO y Elastic Net por máxima verosimilitud</h3>
+    <p>El ejercicio (<code>EjercicioTema3.R</code>) trabaja con la base <code>Credit</code> (tarjetas de crédito, ISLR) y obliga a reutilizar las funciones «a mano» del apartado 3.6, pero ahora con <b>verosimilitud gaussiana</b> en vez de SSE. Es lo que conecta el Tema 3 con el 4: se minimiza una log-verosimilitud negativa más una penalización. El profesor no ha publicado solución; lo que sigue es una <b>propuesta de resolución</b> («complemento»).</p>
+    <div class="callout key">
+      <h4>Cuatro cosas que el enunciado no dice</h4>
+      <p><b>1. La respuesta es \(\log(\text{Income})\), no \(\text{Income}\).</b> La columna <code>logIncome</code> no existe en la base: hay que crearla, y <code>Income</code> no puede entrar entre los predictores. <b>2. «Variable MarcaVehiculo» es un resto de otro ejercicio.</b> En <code>Credit</code> los factores son <code>Own</code>, <code>Student</code>, <code>Married</code> y <code>Region</code> (3 niveles → 2 dummies). <b>3. Las líneas con nombres de variables sueltas</b> (<code>Income</code>, <code>Limit</code>…) dan «objeto no encontrado» si se ejecuta el script entero: son una lista, no código. <b>4. <code>Limit</code> y <code>Rating</code> están casi perfectamente correlacionadas</b>; esa multicolinealidad es la razón de que Ridge y Elastic Net tengan sentido aquí.</p>
+    </div>
+    <div class="card"><span class="tag">Función de coste de los tres scripts (con \(\sigma\))</span>
+      <div class="math">\[ -\ell(\beta,\sigma)+\frac{\lambda}{2\sigma^2}P(\beta),\qquad -\ell=-\sum_i\ln\phi\!\Big(\frac{y_i-\mu_i}{\sigma}\Big)+n\ln\sigma,\quad P_{Ridge}=\sum\beta_j^2,\ P_{LASSO}=\sum|\beta_j|,\ P_{EN}=\alpha\sum|\beta_j|+(1-\alpha)\sum\beta_j^2 \]</div>
+      <p class="note">Los parámetros son <code>c(betas, sigma)</code>: se estiman a la vez los coeficientes y la desviación típica. La función centra \(y\) y estandariza \(x\) (por eso no hay intercepto), y devuelve <code>1e10</code> si \(\sigma\le0\) para que el optimizador no vaya a valores inválidos. La penalización se divide por \(2\sigma^2\): al estimar \(\sigma\), el \(\lambda\) no es comparable con el de <code>glmnet</code>.</p>
+    </div>
+    <div class="codepair" data-file="EjercicioTema3.R · apartados 1 y 2: descriptivo, dummies y OLS" data-src="complemento">
+<script type="text/x-r">
+load(file = "Tema3_Credit.RData")                       # data.frame Credit (Income en miles de dólares)
+sum(is.na(Credit)); sum(duplicated(Credit))
+
+# APARTADO 1. Descriptivo
+num <- c("Income", "Limit", "Rating", "Cards", "Age", "Education", "Balance")
+summary(Credit)
+sapply(Credit[, num], function(v) c(media = mean(v), sd = sd(v), min = min(v), max = max(v)))
+par(mfrow = c(3, 3))
+for (v in num) hist(Credit[[v]], breaks = 20, col = "lightblue", main = v, xlab = v)
+par(mfrow = c(1, 1))
+round(cor(Credit[, num]), 2)                            # Limit y Rating: correlación casi 1
+
+# Dummies (k-1): Own, Student, Married (referencia "No") y Region (referencia "East")
+Credit$Own_Yes      <- ifelse(Credit$Own == "Yes", 1, 0)
+Credit$Student_Yes  <- ifelse(Credit$Student == "Yes", 1, 0)
+Credit$Married_Yes  <- ifelse(Credit$Married == "Yes", 1, 0)
+Credit$Region_South <- ifelse(Credit$Region == "South", 1, 0)
+Credit$Region_West  <- ifelse(Credit$Region == "West", 1, 0)
+Credit$logIncome    <- log(Credit$Income)               # variable respuesta
+datos <- Credit[, c("logIncome", "Limit", "Rating", "Cards", "Age", "Education", "Balance",
+                    "Own_Yes", "Student_Yes", "Married_Yes", "Region_South", "Region_West")]
+
+# APARTADO 2. Partición 80/20 y OLS
+set.seed(301026)
+idx <- sample(1:nrow(datos), size = round(0.80 * nrow(datos)))
+train <- datos[idx, ]; test <- datos[-idx, ]
+ols <- lm(logIncome ~ ., data = train)
+summary(ols)                                            # significativas: p-valor < 0,05
+
+mape <- function(y, yhat) 100 * mean(abs((y - yhat) / y))
+c(AIC = AIC(ols), BIC = BIC(ols))                       # penalizadas: solo dentro de muestra
+c(MAPE_in  = mape(train$logIncome, fitted(ols)),        # no penalizada: dentro...
+  MAPE_out = mape(test$logIncome, predict(ols, newdata = test)))   # ...y fuera de muestra
+</script>
+<script type="text/x-py">
+import numpy as np
+import pandas as pd
+import pyreadr
+import matplotlib.pyplot as plt
+import statsmodels.api as sm
+
+Credit = pyreadr.read_r("Tema3_Credit.RData")["Credit"]                       # DataFrame Credit (Income en miles de dólares)
+print(Credit.isna().sum().sum(), Credit.duplicated().sum())
+
+# APARTADO 1. Descriptivo
+num = ["Income", "Limit", "Rating", "Cards", "Age", "Education", "Balance"]
+print(Credit[num].describe().T[["mean", "std", "min", "max"]])
+Credit[num].hist(bins=20, figsize=(10, 7)); plt.show()
+print(Credit[num].corr().round(2))                                            # Limit y Rating: correlación casi 1
+
+# Dummies (k-1): Own, Student, Married (referencia "No") y Region (referencia "East")
+for v in ["Own", "Student", "Married"]:
+    Credit[v + "_Yes"] = (Credit[v].astype(str) == "Yes").astype(int)
+for r in ["South", "West"]:
+    Credit["Region_" + r] = (Credit["Region"].astype(str) == r).astype(int)
+Credit["logIncome"] = np.log(Credit["Income"])                                # variable respuesta
+datos = Credit[["logIncome", "Limit", "Rating", "Cards", "Age", "Education", "Balance",
+                "Own_Yes", "Student_Yes", "Married_Yes", "Region_South", "Region_West"]]
+
+# APARTADO 2. Partición 80/20 y OLS
+rng = np.random.default_rng(301026)                                           # no reproduce el sample() de R
+idx = rng.permutation(len(datos)); n_tr = round(0.80 * len(datos))
+train, test = datos.iloc[idx[:n_tr]], datos.iloc[idx[n_tr:]]
+Xtr, Xte = sm.add_constant(train.drop(columns="logIncome")), sm.add_constant(test.drop(columns="logIncome"))
+ols = sm.OLS(train["logIncome"], Xtr).fit()
+print(ols.summary())                                                          # significativas: p-valor < 0,05
+
+mape = lambda y, yhat: 100 * np.mean(np.abs((y - yhat) / y))
+print("AIC", ols.aic, "BIC", ols.bic)                                         # penalizadas: solo dentro de muestra
+print("MAPE_in", mape(train["logIncome"], ols.fittedvalues),                  # no penalizada: dentro...
+      "MAPE_out", mape(test["logIncome"], ols.predict(Xte)))                  # ...y fuera de muestra
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Significativas.</b> En el <code>summary(lm)</code> se miran los p-valores del test t (\(p&lt;0{,}05\)). Con <code>Limit</code> y <code>Rating</code> casi iguales, los errores estándar se inflan y ninguna de las dos puede salir significativa aunque juntas expliquen mucho: es el síntoma típico de la multicolinealidad.</li>
+      <li><b>Penalizada y no penalizada.</b> AIC/BIC (penalizan \(p\)) se calculan <b>solo dentro de muestra</b>: fuera de muestra no tiene sentido penalizar parámetros que no se han vuelto a estimar. Fuera de muestra se repite la no penalizada (MAPE, RMSE…). Eso es lo que significa «repita el proceso con solo la que corresponda».</li>
+      <li><b>MAPE sobre \(\log\)Income.</b> Como \(\log(\text{Income})&gt;0\) en esta base (Income &gt; 1 mil dólares), el MAPE está bien definido. Si se prefiere interpretar en dólares hay que deshacer el logaritmo con <code>exp()</code> antes de calcularlo.</li>
+    </ol>
+
+    <h4>Apartados 3 a 5. Ridge, LASSO y Elastic Net con la verosimilitud gaussiana</h4>
+    <div class="codepair" data-file="EjercicioTema3.R · apartados 3, 4 y 5: funciones del profesor y bucles" data-src="complemento">
+<script type="text/x-r">
+# Funciones del enunciado (verosimilitud gaussiana penalizada); params = c(betas, sigma)
+f_loglik_ridge <- function(params, x, y, lambda) {
+  x <- as.matrix(x); p <- ncol(x)
+  betas <- params[1:p]; sigma <- params[p + 1]
+  if (sigma <= 0) return(1e10)
+  x_c <- scale(x, center = TRUE, scale = TRUE); y_c <- y - mean(y)
+  mu <- x_c %*% betas
+  nll <- -sum(dnorm(y_c, mean = mu, sd = sigma, log = TRUE))
+  nll + (lambda / (2 * sigma^2)) * sum(betas^2)
+}
+f_loglik_lasso <- function(params, x, y, lambda) {
+  x <- as.matrix(x); p <- ncol(x)
+  betas <- params[1:p]; sigma <- params[p + 1]
+  if (sigma <= 0) return(1e10)
+  x_c <- scale(x, center = TRUE, scale = TRUE); y_c <- y - mean(y)
+  mu <- x_c %*% betas
+  nll <- -sum(dnorm(y_c, mean = mu, sd = sigma, log = TRUE))
+  nll + (lambda / (2 * sigma^2)) * sum(abs(betas))
+}
+f_loglik_elasticnet <- function(params, x, y, lambda, alpha) {
+  x <- as.matrix(x); p <- ncol(x)
+  betas <- params[1:p]; sigma <- params[p + 1]
+  if (sigma <= 0) return(1e10)
+  x_c <- scale(x, center = TRUE, scale = TRUE); y_c <- y - mean(y)
+  mu <- x_c %*% betas
+  nll <- -sum(dnorm(y_c, mean = mu, sd = sigma, log = TRUE))
+  nll + (lambda / (2 * sigma^2)) * (alpha * sum(abs(betas)) + (1 - alpha) * sum(betas^2))
+}
+
+vars <- setdiff(names(train), "logIncome")
+X_tr <- as.matrix(train[, vars]); y_tr <- train$logIncome
+X_te <- as.matrix(test[, vars]);  y_te <- test$logIncome
+p <- ncol(X_tr); x_mean <- colMeans(X_tr); x_sd <- apply(X_tr, 2, sd)
+grid_lambda <- seq(0, 50, length.out = 20)
+
+# Ajusta un lambda y devuelve (b0, betas en escala original, MAPE dentro y fuera)
+ajusta <- function(fn, lambda, method, ...) {
+  opt <- optim(par = c(rep(0, p), sd(y_tr)), fn = fn, x = X_tr, y = y_tr, lambda = lambda, ...,
+               method = method, control = list(maxit = 5000))
+  b  <- opt$par[1:p] / x_sd                              # deshacer la estandarización
+  b0 <- mean(y_tr) - sum(b * x_mean)
+  c(b0, b, mape(y_tr, b0 + X_tr %*% b), mape(y_te, b0 + X_te %*% b))
+}
+nombres <- c("b0", vars, "MAPE_in", "MAPE_out")
+
+# 3. Ridge (BFGS: función derivable)
+res_ridge <- t(sapply(grid_lambda, function(l) ajusta(f_loglik_ridge, l, "BFGS")))
+colnames(res_ridge) <- nombres
+i_r <- which.min(res_ridge[, "MAPE_out"]); grid_lambda[i_r]    # a) lambda con mejor MAPE fuera de muestra
+
+# 4. LASSO (Nelder-Mead: |beta| no es derivable en 0)
+res_lasso <- t(sapply(grid_lambda, function(l) ajusta(f_loglik_lasso, l, "Nelder-Mead")))
+colnames(res_lasso) <- nombres
+i_l <- which.min(res_lasso[, "MAPE_out"])
+
+# 5. Elastic Net: rejilla de alpha x lambda
+alphas <- c(0, 0.25, 0.5, 0.75, 1)
+res_en <- lapply(alphas, function(a) {
+  r <- t(sapply(grid_lambda, function(l) ajusta(f_loglik_elasticnet, l, "Nelder-Mead", alpha = a)))
+  colnames(r) <- nombres; r })
+mejor_en <- sapply(res_en, function(r) min(r[, "MAPE_out"]))
+a_best <- which.min(mejor_en); i_e <- which.min(res_en[[a_best]][, "MAPE_out"])
+c(alpha = alphas[a_best], lambda = grid_lambda[i_e])
+
+# b) y c) Comparación de coeficientes y MAPE
+rbind(OLS = c(coef(ols), NA, NA), Ridge = res_ridge[i_r, ], LASSO = res_lasso[i_l, ], ElasticNet = res_en[[a_best]][i_e, ])
+round(rbind(Ridge = res_ridge[i_r, c("MAPE_in", "MAPE_out")], LASSO = res_lasso[i_l, c("MAPE_in", "MAPE_out")],
+            ElasticNet = res_en[[a_best]][i_e, c("MAPE_in", "MAPE_out")]), 3)
+</script>
+<script type="text/x-py">
+from scipy.optimize import minimize
+from scipy.stats import norm
+
+def f_loglik(params, Z, yc, lam, alpha, tipo):
+    """Verosimilitud gaussiana negativa + lambda/(2 sigma^2) * penalización. params = (betas, sigma)."""
+    betas, sigma = params[:-1], params[-1]
+    if sigma <= 0:
+        return 1e10
+    nll = -np.sum(norm.logpdf(yc, loc=Z @ betas, scale=sigma))
+    l1, l2 = np.sum(np.abs(betas)), np.sum(betas ** 2)
+    pen = {"ridge": l2, "lasso": l1, "enet": alpha * l1 + (1 - alpha) * l2}[tipo]
+    return nll + lam / (2 * sigma ** 2) * pen
+
+vars_ = [c for c in train.columns if c != "logIncome"]
+X_tr, y_tr = train[vars_].to_numpy(float), train["logIncome"].to_numpy(float)
+X_te, y_te = test[vars_].to_numpy(float), test["logIncome"].to_numpy(float)
+p = X_tr.shape[1]; x_mean, x_sd = X_tr.mean(axis=0), X_tr.std(axis=0, ddof=1)
+Z_tr, yc = (X_tr - x_mean) / x_sd, y_tr - y_tr.mean()                         # lo que hace la función de R por dentro
+grid_lambda = np.linspace(0, 50, 20)
+
+def ajusta(tipo, lam, alpha=0.0, method="BFGS"):
+    opt = minimize(f_loglik, x0=np.r_[np.zeros(p), y_tr.std(ddof=1)], args=(Z_tr, yc, lam, alpha, tipo),
+                   method=method, options={"maxiter": 5000})
+    b = opt.x[:p] / x_sd                                                      # deshacer la estandarización
+    b0 = y_tr.mean() - b @ x_mean
+    return np.r_[b0, b, mape(y_tr, b0 + X_tr @ b), mape(y_te, b0 + X_te @ b)]
+cols = ["b0"] + vars_ + ["MAPE_in", "MAPE_out"]
+
+# 3. Ridge (BFGS)   4. LASSO (Nelder-Mead)   5. Elastic Net (rejilla de alpha x lambda)
+res_ridge = pd.DataFrame([ajusta("ridge", l) for l in grid_lambda], columns=cols)
+res_lasso = pd.DataFrame([ajusta("lasso", l, method="Nelder-Mead") for l in grid_lambda], columns=cols)
+alphas = [0, 0.25, 0.5, 0.75, 1]
+res_en = {a: pd.DataFrame([ajusta("enet", l, a, "Nelder-Mead") for l in grid_lambda], columns=cols) for a in alphas}
+a_best = min(alphas, key=lambda a: res_en[a]["MAPE_out"].min())
+i_r, i_l, i_e = res_ridge["MAPE_out"].idxmin(), res_lasso["MAPE_out"].idxmin(), res_en[a_best]["MAPE_out"].idxmin()
+print("lambda ridge", grid_lambda[i_r], "lambda lasso", grid_lambda[i_l], "alpha / lambda EN", a_best, grid_lambda[i_e])
+
+# b) y c) Comparación de coeficientes y MAPE
+comp = pd.DataFrame({"OLS": ols.params.rename({"const": "b0"}), "Ridge": res_ridge.loc[i_r, cols[:-2]],
+                     "LASSO": res_lasso.loc[i_l, cols[:-2]], "ElasticNet": res_en[a_best].loc[i_e, cols[:-2]]})
+print(comp.round(3))
+print(pd.DataFrame({"Ridge": res_ridge.loc[i_r, ["MAPE_in", "MAPE_out"]], "LASSO": res_lasso.loc[i_l, ["MAPE_in", "MAPE_out"]],
+                    "ElasticNet": res_en[a_best].loc[i_e, ["MAPE_in", "MAPE_out"]]}).round(3))
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Cuatro modelos, una tabla.</b> Para cada método se elige el \(\lambda\) (y el \(\alpha\) en Elastic Net) con menor MAPE <i>fuera</i> de muestra y se compara con OLS: coeficientes (¿cuáles se encogen o llegan a 0?) y MAPE dentro y fuera.</li>
+      <li><b>\(\lambda=0\) es el extremo sin penalización</b> (máxima verosimilitud): coincide con OLS salvo el optimizador. La rejilla va de 0 a 50 con 20 valores.</li>
+      <li><b>Optimizador.</b> Ridge es derivable (BFGS). LASSO y Elastic Net no lo son en 0, así que se usa Nelder–Mead, que con 12 parámetros es lento y poco preciso: de ahí <code>maxit = 5000</code> y que los coeficientes de LASSO no sean exactamente 0 sino muy pequeños.</li>
+      <li><b>Qué se espera en <code>Credit</code>.</b> Ridge reparte el efecto entre <code>Limit</code> y <code>Rating</code>; LASSO tiende a quedarse con una y anular la otra; Elastic Net, con \(\alpha\) intermedio, las mantiene juntas. Es la lectura habitual de esta multicolinealidad, a confirmar con la salida.</li>
+      <li><b>d) ¿Cuál elegir y por qué?</b> A igual MAPE fuera de muestra, el más sencillo y estable: menos variables (LASSO/Elastic Net) si se busca interpretabilidad, Ridge si todas aportan algo y la multicolinealidad es el problema. Hay que justificarlo con números (MAPE, nº de coeficientes anulados) y recordar que el test se ha usado para elegir \(\lambda\): para una evaluación limpia haría falta validación cruzada.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================== TEMA 4 -->
+<section id="t4">
+  <div class="sec-head"><div class="eyebrow">Tema 4</div><h2>Modelos GLM de respuesta binaria</h2></div>
+  <p class="note">Idea: cuando la respuesta es un 0/1 (¿hay siniestro?, ¿fallece?, ¿impaga?) no se predice un valor sino una <b>probabilidad</b>. Se mantiene un predictor lineal \(\eta=x^\top\beta\) y se le pasa por una <b>función de enlace</b> que lo convierte en un número entre 0 y 1. Los coeficientes ya no se obtienen con una fórmula cerrada sino maximizando la verosimilitud, y el ajuste se mide con deviance, pseudo-\(R^2\), matriz de confusión y curva ROC.</p>
+  <figure class="fig" data-fig="t4flujo">
+    <div class="tl-scroll"></div>
+    <figcaption>Del dato binario a la decisión: distribución Bernoulli, predictor lineal y enlace; luego medidas de ajuste, umbral de clasificación y ROC.</figcaption>
+  </figure>
+
+  <!-- ---------- 4.1 -->
+  <div class="sub" id="t4-glm">
+    <h3>4.1 Del modelo lineal al GLM</h3>
+    <p>La regresión lineal es adecuada cuando \(Y\) se aproxima por una Normal. En seguros y finanzas muchas respuestas no lo son: binarias (siniestro sí/no), conteos (nº de siniestros), importes positivos (coste) o tiempos. Un <b>GLM</b> (modelo lineal generalizado) permite elegir la distribución de \(Y\) y relacionar su media con las covariables en una escala adecuada.</p>
+    <div class="card"><span class="tag">Los tres componentes de un GLM</span>
+      <div class="math">\[ \underbrace{Y_i\sim\text{Binomial, Poisson, Gamma}\dots}_{\text{distribución}}\qquad \underbrace{\eta_i=\beta_0+\beta_1x_{i1}+\dots+\beta_px_{ip}}_{\text{predictor lineal}}\qquad \underbrace{g(\mu_i)=\eta_i}_{\text{enlace}} \]</div>
+      <p class="note">El enlace \(g\) conecta la <b>media</b> \(\mu_i=E[Y_i]\) con \(\eta_i\) y garantiza que la predicción respete el rango natural de \(Y\): probabilidades en \((0,1)\), conteos y costes positivos.</p>
+    </div>
+    <div class="tbl"><table class="plain mini">
+      <thead><tr><th>Tipo de variable respuesta</th><th>Distribución</th><th>Enlace habitual</th><th>Pasar de enlace a media</th></tr></thead>
+      <tbody>
+        <tr><td>Continua, simétrica, en \(\mathbb R\)</td><td>Normal</td><td>Identidad: \(g(\mu)=\mu\)</td><td>\(\mu=\eta\)</td></tr>
+        <tr><td>Binaria 0/1 (probabilidad)</td><td>Binomial / Bernoulli</td><td>Logit: \(g(p)=\ln\frac{p}{1-p}\)</td><td>\(p=\dfrac{e^\eta}{1+e^\eta}\)</td></tr>
+        <tr><td>Binaria 0/1</td><td>Binomial</td><td>Probit: \(g(p)=\Phi^{-1}(p)\)</td><td>\(p=\Phi(\eta)\)</td></tr>
+        <tr><td>Binaria 0/1 (evento raro)</td><td>Binomial</td><td>cloglog: \(g(p)=\ln[-\ln(1-p)]\)</td><td>\(p=1-e^{-e^{\eta}}\)</td></tr>
+        <tr><td>Conteo \(0,1,2,\dots\) (nº de siniestros)</td><td>Poisson (o Binomial Negativa)</td><td>Logaritmo: \(g(\mu)=\ln\mu\)</td><td>\(\mu=e^\eta\)</td></tr>
+        <tr><td>Importe positivo asimétrico (coste)</td><td>Gamma (o Inverse Gaussian)</td><td>Logaritmo (o inverso \(1/\mu\))</td><td>\(\mu=e^\eta\)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout key">
+      <h4>Cómo reconocer la distribución a partir del histograma</h4>
+      <p>Mira primero <b>qué valores puede tomar</b> la variable y luego <b>su forma</b>: dos barras en 0 y 1 → Binomial (logit); barras en 0, 1, 2, 3… con cola a la derecha → Poisson (log); continua, positiva y con cola larga a la derecha → Gamma (log); continua, simétrica y en toda la recta → Normal (identidad). El laboratorio siguiente usa las variables de la base <code>dataCar</code>.</p>
+    </div>
+    <div class="lab" id="lab-hist">
+      <div class="lab-title">Laboratorio · ¿a qué distribución se ajusta cada histograma?</div>
+      <div class="ctl">
+        <label>Variable<select id="h_v">
+          <option value="clm">clm (siniestro sí/no)</option>
+          <option value="numclaims">numclaims (nº de siniestros)</option>
+          <option value="claimcst0">claimcst0 &gt; 0 (coste del siniestro)</option>
+          <option value="veh_value">veh_value (valor del vehículo)</option>
+          <option value="resid">residuos de un modelo lineal</option>
+        </select></label>
+        <label>Semilla<input id="h_s" type="number" value="7" step="1"></label>
+      </div>
+      <div class="stats" id="h_stats"></div>
+      <figure class="fig" id="h_fig"><div class="tl-scroll"></div><figcaption>Histograma simulado con el aspecto de cada variable. Pulsa «Variable» para ver las cinco formas típicas.</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ---------- 4.2 -->
+  <div class="sub" id="t4-bin">
+    <h3>4.2 El GLM binomial: verosimilitud y estimación</h3>
+    <p>¿Por qué no usar OLS con \(Y\in\{0,1\}\)? Porque (1) puede dar \(\hat p<0\) o \(\hat p>1\); (2) los errores no son Normales (la respuesta es Bernoulli); (3) hay heterocedasticidad: \(\operatorname{Var}(Y_i)=p_i(1-p_i)\) depende del nivel de probabilidad.</p>
+    <div class="card"><span class="tag">Modelo y log-verosimilitud</span>
+      <div class="math">\[ Y_i\sim\text{Bernoulli}(p_i),\quad g(p_i)=x_i^\top\beta,\quad \ell(\beta)=\sum_{i=1}^n\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big] \]</div>
+      <p class="note">Esta función vale para <b>los tres enlaces</b>: solo cambia cómo se calcula \(p_i\) a partir de \(\eta_i\). No hay solución cerrada: <code>glm()</code> la resuelve con IRLS (mínimos cuadrados reponderados iterativos) o Newton–Raphson. En el script se programa a mano como <code>loglik_binomial(pi_hat, yi)</code> y debe coincidir con <code>logLik(modelo)</code>.</p>
+    </div>
+    <div class="callout tip">
+      <h4>Propiedad que se pregunta: «suma de siniestros = suma de probabilidades estimadas»</h4>
+      <p>Con enlace <b>logit</b> (el enlace canónico) y con <b>término independiente</b>, las ecuaciones de puntuación incluyen \(\sum_i (y_i-\hat p_i)=0\): la suma de las probabilidades ajustadas dentro de muestra es <b>exactamente</b> el número de siniestros observados. Con <b>probit</b> y <b>cloglog</b> no se cumple de forma exacta (solo aproximada), porque las ecuaciones llevan un peso adicional. Tampoco se cumple sin intercepto, ni <b>fuera de muestra</b>: ahí \(\sum y_{test}-\sum\hat p_{test}\) es una medida de calibración (en el script de Ridge se guarda como <code>clm-out</code>).</p>
+    </div>
+    <div class="grid2">
+      <div class="callout tip"><h4>Qué se mantiene de los Temas 2 y 3</h4><p>Selección de variables (<code>step</code>), regularización (Ridge, LASSO, Elastic Net), interpretación de coeficientes, validación dentro y fuera de muestra.</p></div>
+      <div class="callout"><h4>Qué cambia</h4><p>El error ya no es el MSE sino la <b>log-verosimilitud</b> (o la deviance), y se añaden medidas de clasificación: matriz de confusión, ROC y AUC.</p></div>
+    </div>
+  </div>
+
+  <!-- ---------- 4.3 -->
+  <div class="sub" id="t4-links">
+    <h3>4.3 Los tres enlaces: logit, probit y cloglog</h3>
+    <div class="tbl"><table class="plain mini">
+      <thead><tr><th></th><th>Logit</th><th>Probit</th><th>cloglog</th></tr></thead>
+      <tbody>
+        <tr><td>Enlace \(g(p)\)</td><td>\(\ln\frac{p}{1-p}\)</td><td>\(\Phi^{-1}(p)\)</td><td>\(\ln[-\ln(1-p)]\)</td></tr>
+        <tr><td>Inversa \(p=g^{-1}(\eta)\)</td><td>\(\frac{e^\eta}{1+e^\eta}\) (<code>plogis</code>)</td><td>\(\Phi(\eta)\) (<code>pnorm</code>)</td><td>\(1-\exp(-e^\eta)\)</td></tr>
+        <tr><td>Simetría</td><td>Simétrico en \(p=0{,}5\)</td><td>Simétrico en \(p=0{,}5\)</td><td><b>Asimétrico</b></td></tr>
+        <tr><td>Interpretación de \(\beta_j\)</td><td>Efecto sobre el log-odds; \(e^{\beta_j}\) = <b>odds ratio</b></td><td>Efecto sobre la variable latente (puntuación Z); sin odds ratio</td><td>\(e^{\beta_j}\) = <b>razón de riesgos</b> (hazard ratio, riesgos proporcionales discretos)</td></tr>
+        <tr><td>Uso principal</td><td>Tarificación, fuga (churn), general</td><td>Econometría, elección discreta</td><td>Eventos raros, supervivencia</td></tr>
+      </tbody>
+    </table></div>
+    <div class="card"><span class="tag">Interpretación y equivalencias</span>
+      <ul class="tight">
+        <li><b>Odds ratio</b> (logit): si \(\hat\beta_{BonusMalus}=0{,}30\), entonces \(OR=e^{0{,}30}=1{,}35\): cada unidad más multiplica los odds de siniestro por 1,35 (+35 %). <code>exp(coef(modelo))</code>.</li>
+        <li><b>Probit</b> como variable latente: \(Y^*=x^\top\beta+\varepsilon,\ \varepsilon\sim N(0,1)\), con \(Y=1\) si \(Y^*&gt;0\). Entonces \(P(Y=1)=\Phi(x^\top\beta)\).</li>
+        <li><b>Escala</b>: la logística tiene varianza \(\pi^2/3\approx3{,}29\) y la Normal estándar 1, así que \(\hat\beta_{logit}\approx1{,}6\,\hat\beta_{probit}\).</li>
+        <li><b>Criterio práctico</b>: con probabilidades en la zona media (\(0{,}2&lt;p&lt;0{,}8\)) logit y probit dan prácticamente lo mismo; con eventos raros (\(p&lt;0{,}05\)) cloglog ajusta mejor las colas.</li>
+      </ul>
+    </div>
+    <div class="lab" id="lab-link">
+      <div class="lab-title">Laboratorio · de \(\eta\) a probabilidad con cada enlace</div>
+      <div class="ctl">
+        <label>\(\eta=x^\top\beta\) = <span class="val" id="k_ev">−2.0</span><input id="k_e" type="range" min="-6" max="6" step="0.1" value="-2"></label>
+      </div>
+      <div class="stats" id="k_stats"></div>
+      <figure class="fig" id="k_fig"><div class="tl-scroll"></div><figcaption>Probabilidad en función de \(\eta\). Logit y probit son simétricas y casi coinciden salvo el factor de escala; cloglog sube despacio por la izquierda y rápido por la derecha. La línea vertical es el \(\eta\) elegido.</figcaption></figure>
+    </div>
+    <p>Un ejemplo para comprobar el cálculo a mano que hace el script (<code>exp(xb)/(1+exp(xb))</code>, <code>pnorm(xb)</code>, <code>1-exp(-exp(xb))</code>): el resultado debe coincidir con <code>modelo$fitted.values[1]</code>.</p>
+
+    <h4>Preparar la base <code>dataCar</code> y dividir en entrenamiento y test</h4>
+    <p>Los tres scripts (<code>Tema4_Logit.R</code>, <code>Tema4_Probit.R</code>, <code>Tema4_cloglog.R</code>) empiezan igual: variable respuesta <code>clm</code> (1 = hubo siniestro), exposición <code>exposure</code>, y covariables del vehículo y del conductor que hay que convertir en dummies (\(k-1\) por factor).</p>
+    <div class="codepair" data-file="Tema4_Logit.R · preparación y partición (condensado)" data-src="curso">
+<script type="text/x-r">
+load(file = "Tema4Data.RData")                       # data.frame dataCar
+hist(dataCar$exposure, breaks = 20, col = "lightblue")   # exposición en (0, 1]
+table(dataCar$veh_body); table(dataCar$area); table(dataCar$agecat)
+
+# veh_body tiene 13 niveles: se agrupan en 4 y se dejan 3 dummies (referencia: Turismo)
+turismo        <- c("SEDAN", "HBACK", "STNWG")
+deportivo      <- c("COUPE", "CONVT", "RDSTR")
+comercial      <- c("UTE", "PANVN", "TRUCK")
+pasajeros_ocio <- c("MIBUS", "BUS", "HDTOP", "MCARA")
+dataCar$TipoVehiculo <- ifelse(dataCar$veh_body %in% turismo, "Turismo",
+                        ifelse(dataCar$veh_body %in% deportivo, "Deportivo",
+                        ifelse(dataCar$veh_body %in% comercial, "Comercial", "Pasajeros_Ocio")))
+dataCar$Veh_Deportivo      <- ifelse(dataCar$TipoVehiculo == "Deportivo", 1, 0)
+dataCar$Veh_Comercial      <- ifelse(dataCar$TipoVehiculo == "Comercial", 1, 0)
+dataCar$Veh_Pasajeros_Ocio <- ifelse(dataCar$TipoVehiculo == "Pasajeros_Ocio", 1, 0)
+
+dataCar$gender_M <- ifelse(dataCar$gender == "M", 1, 0)           # referencia: "F"
+dataCar$veh_age_1 <- ifelse(dataCar$veh_age == "1", 1, 0)         # referencia: "3"
+dataCar$veh_age_2 <- ifelse(dataCar$veh_age == "2", 1, 0)
+dataCar$veh_age_4 <- ifelse(dataCar$veh_age == "4", 1, 0)
+dataCar$area_A <- ifelse(dataCar$area == "A", 1, 0)               # referencia: "C"
+dataCar$area_B <- ifelse(dataCar$area == "B", 1, 0)
+dataCar$area_D <- ifelse(dataCar$area == "D", 1, 0)
+dataCar$area_E <- ifelse(dataCar$area == "E", 1, 0)
+dataCar$area_F <- ifelse(dataCar$area == "F", 1, 0)
+dataCar$agecat_1 <- ifelse(dataCar$agecat == "1", 1, 0)           # referencia: "4"
+dataCar$agecat_2 <- ifelse(dataCar$agecat == "2", 1, 0)
+dataCar$agecat_3 <- ifelse(dataCar$agecat == "3", 1, 0)
+dataCar$agecat_5 <- ifelse(dataCar$agecat == "5", 1, 0)
+dataCar$agecat_6 <- ifelse(dataCar$agecat == "6", 1, 0)
+dataCar[, c("TipoVehiculo", "veh_body", "gender", "veh_age", "area", "agecat")] <- NULL   # ya no hacen falta
+
+set.seed(2122026)
+n <- nrow(dataCar)
+train_idx <- sample(1:n, size = round(0.80 * n), replace = FALSE)
+train <- dataCar[train_idx, ]
+test  <- dataCar[-train_idx, ]
+sum(dataCar$clm) / n; mean(train$clm); mean(test$clm)   # frecuencia global de siniestros (≈ 6,8 %)
+</script>
+<script type="text/x-py">
+import numpy as np
+import pandas as pd
+import pyreadr
+
+dataCar = pyreadr.read_r("Tema4Data.RData")["dataCar"]          # DataFrame dataCar
+grupos = {"Turismo": ["SEDAN", "HBACK", "STNWG"], "Deportivo": ["COUPE", "CONVT", "RDSTR"],
+          "Comercial": ["UTE", "PANVN", "TRUCK"], "Pasajeros_Ocio": ["MIBUS", "BUS", "HDTOP", "MCARA"]}
+tipo = dataCar["veh_body"].astype(str).map({c: g for g, cs in grupos.items() for c in cs})
+for g in ["Deportivo", "Comercial", "Pasajeros_Ocio"]:             # referencia: Turismo
+    dataCar["Veh_" + g] = (tipo == g).astype(int)
+
+dataCar["gender_M"] = (dataCar["gender"].astype(str) == "M").astype(int)      # referencia: "F"
+veh_age = pd.to_numeric(dataCar["veh_age"].astype(str))
+agecat = pd.to_numeric(dataCar["agecat"].astype(str))
+for k in [1, 2, 4]:                                                           # referencia: 3
+    dataCar[f"veh_age_{k}"] = (veh_age == k).astype(int)
+for a in ["A", "B", "D", "E", "F"]:                                           # referencia: "C"
+    dataCar[f"area_{a}"] = (dataCar["area"].astype(str) == a).astype(int)
+for k in [1, 2, 3, 5, 6]:                                                     # referencia: 4
+    dataCar[f"agecat_{k}"] = (agecat == k).astype(int)
+dataCar = dataCar.drop(columns=["veh_body", "gender", "veh_age", "area", "agecat"])
+
+rng = np.random.default_rng(2122026)                                          # no reproduce el sample() de R, pero la partición es equivalente
+idx = rng.permutation(len(dataCar)); n_tr = round(0.80 * len(dataCar))
+train, test = dataCar.iloc[idx[:n_tr]], dataCar.iloc[idx[n_tr:]]
+print(dataCar["clm"].mean(), train["clm"].mean(), test["clm"].mean())        # frecuencia global de siniestros (≈ 6,8 %)
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Dummies \(k-1\).</b> Con intercepto, incluir las \(k\) columnas de un factor las haría sumar 1 (colinealidad perfecta). Las referencias son <i>Turismo</i>, <i>F</i>, antigüedad 3, área C y grupo de edad 4.</li>
+      <li><b>Agrupar antes de crear dummies.</b> Pasar de 13 carrocerías a 4 grupos reduce parámetros y evita niveles casi vacíos. La referencia se elige por ser el grupo mayoritario.</li>
+      <li><b>Quitar las originales.</b> Después de crear las dummies se eliminan las columnas categóricas para que <code>. - numclaims - claimcst0</code> (más abajo) no las incluya.</li>
+      <li><b>Frecuencia de siniestros.</b> Con eventos raros (≈ 6,8 %) conviene comprobar que train y test tienen una frecuencia parecida.</li>
+    </ol>
+
+    <h4>Ajustar los modelos y comprobar la probabilidad a mano</h4>
+    <div class="codepair" data-file="Tema4_Logit.R · modelos con glm() y selección con step()" data-src="curso">
+<script type="text/x-r">
+# Un modelo sencillo: constante + una variable
+mod1 <- glm(clm ~ 1 + gender_M, family = binomial(link = "logit"), data = train)
+summary(mod1)
+
+# Logit: p = exp(xb) / (1 + exp(xb)); debe coincidir con los valores ajustados de glm()
+xb <- mod1$coef[1] + mod1$coef[2] * train$gender_M[1]
+exp(xb) / (1 + exp(xb))
+mod1$fitted.values[1]
+
+# La log-verosimilitud binomial vale para logit, probit y cloglog
+loglik_binomial <- function(pi_hat, yi) {
+  eps <- 1e-15
+  pi_hat <- pmin(pmax(pi_hat, eps), 1 - eps)             # evita log(0)
+  sum(yi * log(pi_hat / (1 - pi_hat)) + log(1 - pi_hat))
+}
+loglik_binomial(pi_hat = mod1$fitted.values, yi = train$clm)
+logLik(mod1)                                             # el mismo número
+
+# Modelo con constante, modelo completo (sin las variables que son consecuencia del siniestro)
+fit_logit_cte      <- glm(clm ~ 1, family = binomial(link = "logit"), data = train)
+fit_logit_completo <- glm(clm ~ 1 + . - numclaims - claimcst0, family = binomial(link = "logit"), data = train)
+summary(fit_logit_completo)
+
+# Con offset(exposure): se suma tal cual al predictor lineal, su coeficiente no se estima
+fit_logit <- glm(clm ~ 1 + offset(exposure) + gender_M + veh_value,
+                 family = binomial(link = "logit"), data = train)
+xb <- fit_logit$coef[1] + fit_logit$coef[2] * train$gender_M[1] +
+      fit_logit$coef[3] * train$veh_value[1] + train$exposure[1]
+exp(xb) / (1 + exp(xb)); fit_logit$fitted.values[1]
+
+# Selección de variables por AIC
+logit_for  <- step(fit_logit_cte, scope = formula(fit_logit_completo), direction = "forward")
+logit_back <- step(fit_logit_completo, direction = "backward")
+summary(logit_for)
+
+# Probit y cloglog: solo cambia el enlace (y la inversa para la probabilidad a mano)
+fit_probit   <- glm(clm ~ 1 + offset(exposure) + gender_M + veh_value, family = binomial(link = "probit"),   data = train)
+fit_cloglog  <- glm(clm ~ 1 + offset(exposure) + gender_M + veh_value, family = binomial(link = "cloglog"), data = train)
+pnorm(xb)                                                # probit:  p = Phi(xb)
+1 - exp(-exp(xb))                                        # cloglog: p = 1 - exp(-exp(xb))
+</script>
+<script type="text/x-py">
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+from scipy.stats import norm
+
+B = sm.families.Binomial
+L = sm.families.links
+mod1 = smf.glm("clm ~ gender_M", data=train, family=B(link=L.Logit())).fit()
+print(mod1.summary())
+
+xb = mod1.params["Intercept"] + mod1.params["gender_M"] * train["gender_M"].iloc[0]
+print(1 / (1 + np.exp(-xb)), mod1.fittedvalues.iloc[0])                       # coinciden
+
+def loglik_binomial(p, y):
+    p = np.clip(p, 1e-15, 1 - 1e-15)                                          # evita log(0)
+    return np.sum(y * np.log(p / (1 - p)) + np.log(1 - p))
+print(loglik_binomial(mod1.fittedvalues, train["clm"]), mod1.llf)             # el mismo número
+
+xs = [c for c in train.columns if c not in ("clm", "numclaims", "claimcst0")]
+fit_cte = smf.glm("clm ~ 1", data=train, family=B(link=L.Logit())).fit()
+fit_comp = smf.glm("clm ~ " + " + ".join(xs), data=train, family=B(link=L.Logit())).fit()
+
+fit_logit = smf.glm("clm ~ gender_M + veh_value", data=train, offset=train["exposure"], family=B(link=L.Logit())).fit()
+xb = (fit_logit.params["Intercept"] + fit_logit.params["gender_M"] * train["gender_M"].iloc[0]
+      + fit_logit.params["veh_value"] * train["veh_value"].iloc[0] + train["exposure"].iloc[0])
+print(1 / (1 + np.exp(-xb)), fit_logit.fittedvalues.iloc[0])                  # el offset entra tal cual
+
+def step_aic(df, candidatos, link, forward=True):
+    """Selección por AIC como step() de R: forward desde la constante, backward desde el modelo completo."""
+    f = lambda vs: smf.glm("clm ~ " + (" + ".join(vs) if vs else "1"), data=df, family=B(link=link)).fit().aic
+    sel = [] if forward else list(candidatos)
+    mejor = f(sel)
+    while True:
+        pruebas = {c: f(sel + [c]) for c in candidatos if c not in sel} if forward else {c: f([v for v in sel if v != c]) for c in sel}
+        if not pruebas: break
+        c, aic = min(pruebas.items(), key=lambda kv: kv[1])
+        if aic >= mejor - 1e-9: break
+        sel = sel + [c] if forward else [v for v in sel if v != c]
+        mejor = aic
+    return sel
+vars_for = step_aic(train, xs, L.Logit(), forward=True)
+vars_back = step_aic(train, xs, L.Logit(), forward=False)
+logit_for = smf.glm("clm ~ " + " + ".join(vars_for), data=train, family=B(link=L.Logit())).fit()
+print(vars_for)
+
+fit_probit = smf.glm("clm ~ gender_M + veh_value", data=train, offset=train["exposure"], family=B(link=L.Probit())).fit()
+fit_cloglog = smf.glm("clm ~ gender_M + veh_value", data=train, offset=train["exposure"], family=B(link=L.CLogLog())).fit()
+print(norm.cdf(xb), 1 - np.exp(-np.exp(xb)))                                  # probit y cloglog "a mano"
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Comprobar a mano.</b> Calcular \(\hat p\) con \(g^{-1}(\hat\eta)\) y verlo igual a <code>fitted.values</code> es la forma de saber que se entiende el enlace: logit → <code>plogis</code>, probit → <code>pnorm</code>, cloglog → \(1-e^{-e^\eta}\).</li>
+      <li><b>Por qué se quitan <code>numclaims</code> y <code>claimcst0</code>.</b> Son una <i>consecuencia</i> del siniestro (si <code>clm=0</code> valen 0): incluirlas “predice” la respuesta con ella misma y arruina la estimación.</li>
+      <li><b><code>offset(exposure)</code>.</b> Es una variable de coeficiente fijo igual a 1: se suma al predictor lineal sin estimarse. Ojo: en el script se mete <code>exposure</code> tal cual, no <code>log(exposure)</code> (ver «Trampas»).</li>
+      <li><b><code>step()</code> con enlaces binomiales</b> decide por AIC, igual que en el Tema 2. Forward parte de la constante y backward del modelo completo; pueden acabar en modelos distintos.</li>
+      <li><b>Los tres enlaces comparten código.</b> Cambiar <code>link = "logit"</code> por <code>"probit"</code> o <code>"cloglog"</code> es lo único que difiere entre los tres scripts; las medidas y gráficos posteriores son las mismas.</li>
+    </ol>
+  </div>
+
+  <!-- ---------- 4.4 -->
+  <div class="sub" id="t4-med">
+    <h3>4.4 Medidas de ajuste del GLM binomial</h3>
+    <div class="grid2">
+      <div class="card"><span class="tag">Deviance</span>
+        <div class="math">\[ D=-2\,\ell(\hat\beta),\qquad D_0=-2\,\ell_0\ (\text{solo constante}) \]</div>
+        <p class="note">R muestra la <b>null deviance</b> (modelo sin covariables, \(p_i=\bar p\)) y la <b>residual deviance</b> (modelo ajustado). Si la residual es mucho menor que la null, las covariables explican algo. En datos 0/1 la deviance es \(-2\) veces la log-verosimilitud.</p></div>
+      <div class="card"><span class="tag">Pseudo-\(R^2\)</span>
+        <div class="math">\[ R^2_{McF}=1-\frac{\ell_1}{\ell_0},\quad R^2_{CS}=1-\Big(\frac{L_0}{L_1}\Big)^{2/n},\quad R^2_{Nag}=\frac{R^2_{CS}}{1-L_0^{2/n}} \]</div>
+        <p class="note">McFadden es el más usado: en modelos de elección discreta, valores entre 0,2 y 0,4 ya se consideran un ajuste excelente. Nagelkerke corrige Cox–Snell para que pueda llegar a 1.</p></div>
+    </div>
+    <div class="card"><span class="tag">Contraste de razón de verosimilitudes (<code>anova</code>)</span>
+      <div class="math">\[ LR=2\big(\ell_{full}-\ell_{reduced}\big)\ \sim\ \chi^2_{df}\quad\text{bajo }H_0:\beta_j=0 \]</div>
+      <p class="note"><code>anova(m0, m1, m2, test = "Chisq")</code> compara modelos <b>anidados</b> (cada uno contiene al anterior); \(df\) es la diferencia en nº de parámetros. Un p-valor pequeño indica que las variables añadidas mejoran significativamente el ajuste. No sirve para comparar modelos no anidados (para eso, AIC/BIC).</p>
+    </div>
+    <div class="codepair" data-file="Tema4_Logit.R · medidas de ajuste y test de razón de verosimilitudes" data-src="curso">
+<script type="text/x-r">
+# Medidas no penalizadas (cuanto más alta la logLik / más baja la deviance, mejor ajuste)
+logLik(mod1); logLik(fit_logit); logLik(logit_for); logLik(logit_back)
+deviance(mod1); deviance(fit_logit); deviance(logit_for); deviance(logit_back)
+
+# Medidas penalizadas por nº de parámetros (el script escribe aic(), pero la función de R es AIC())
+AIC(mod1); AIC(fit_logit); AIC(logit_for); AIC(logit_back)
+BIC(mod1); BIC(fit_logit); BIC(logit_for); BIC(logit_back)
+
+# Pseudo-R2 respecto al modelo con constante
+ll_0 <- as.numeric(logLik(fit_logit_cte))
+n_tr <- nrow(train)
+1 - logLik(logit_for) / ll_0                                   # McFadden
+1 - exp((2 / n_tr) * (ll_0 - logLik(logit_for)))               # Cox & Snell
+
+# Razón de verosimilitudes entre modelos anidados
+anova(fit_logit_cte, mod1, fit_logit, logit_for, test = "Chisq")
+</script>
+<script type="text/x-py">
+from scipy.stats import chi2
+
+modelos = {"mod1": mod1, "fit_logit": fit_logit, "logit_for": logit_for}
+for nombre, m in modelos.items():
+    print(nombre, m.llf, m.deviance, m.aic, m.bic_llf)                        # logLik, deviance, AIC, BIC
+
+ll0, n_tr = fit_cte.llf, len(train)
+mcfadden = 1 - logit_for.llf / ll0
+cox_snell = 1 - np.exp((2 / n_tr) * (ll0 - logit_for.llf))
+nagelkerke = cox_snell / (1 - np.exp((2 / n_tr) * ll0))
+print(mcfadden, cox_snell, nagelkerke)
+
+def lr_test(reducido, completo):
+    """Razón de verosimilitudes para modelos anidados: LR = 2(llf_full - llf_red) ~ chi2(df)."""
+    lr = 2 * (completo.llf - reducido.llf)
+    df = completo.df_model - reducido.df_model
+    return lr, df, chi2.sf(lr, df)
+print(lr_test(fit_cte, mod1), lr_test(mod1, logit_for))
+</script>
+</div>
+    <ol class="walk">
+      <li><b>AIC y BIC solo valen dentro de muestra.</b> Penalizan el número de parámetros con los datos usados para ajustar; para comparar fuera de muestra se usa la log-verosimilitud o deviance sobre el test.</li>
+      <li><b>Misma escala para comparar.</b> La logLik es negativa: más cercana a 0 = mejor. La deviance es \(-2\ell\): más baja = mejor.</li>
+      <li><b>Lectura del <code>anova</code>.</b> En el script, el sexo por sí solo no mejora de forma significativa el modelo con constante; la mejora importante llega al incorporar la exposición y el valor del vehículo.</li>
+      <li><b>Comparar enlaces.</b> Logit, probit y cloglog con las mismas covariables tienen el mismo número de parámetros, así que basta comparar su logLik/deviance (o AIC, que ordena igual).</li>
+    </ol>
+  </div>
+
+  <!-- ---------- 4.5 -->
+  <div class="sub" id="t4-roc">
+    <h3>4.5 Clasificación: matriz de confusión, umbral de Youden, curva ROC y AUC</h3>
+    <p>El modelo da una probabilidad \(\hat p_i\). Para decidir «siniestro / no siniestro» se fija un umbral \(c\): \(\hat Y_i=1\) si \(\hat p_i\ge c\). Con eventos raros, \(c=0{,}5\) clasifica casi todo como 0 (si la frecuencia es 6,8 %, casi ninguna póliza alcanza 0,5), así que hay que calibrar el umbral.</p>
+    <div class="tbl"><table class="plain mini">
+      <thead><tr><th></th><th>Observado \(Y=0\)</th><th>Observado \(Y=1\)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Predicho \(\hat Y=0\)</b></td><td>Verdaderos negativos (VN)</td><td>Falsos negativos (FN): siniestros no anticipados</td></tr>
+        <tr><td><b>Predicho \(\hat Y=1\)</b></td><td>Falsos positivos (FP): falsa alarma</td><td>Verdaderos positivos (VP)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="card"><span class="tag">Métricas derivadas</span>
+      <div class="math">\[ \text{Sensibilidad}=\frac{VP}{VP+FN},\quad \text{Especificidad}=\frac{VN}{VN+FP},\quad \text{Accuracy}=\frac{VP+VN}{n},\quad \text{Precisión (PPV)}=\frac{VP}{VP+FP} \]</div>
+      <p class="note"><b>Youden</b>: el umbral \(c^*\) que maximiza \(J=\text{Sensibilidad}+\text{Especificidad}-1\) (es lo que devuelve <code>coords(roc, "best", best.method = "youden")</code>). Se calcula con la muestra de <b>entrenamiento</b> y se aplica al test. <b>ROC</b>: curva (FPR, TPR) \(=(1-\text{Esp.},\text{Sens.})\) para todos los umbrales; el <b>AUC</b> la resume (0,5 = azar, 1 = perfecto) y es la probabilidad de que un siniestro reciba una \(\hat p\) mayor que una póliza sin siniestro elegidos al azar. No depende del umbral.</p>
+    </div>
+    <div class="lab" id="lab-roc">
+      <div class="lab-title">Laboratorio · umbral, matriz de confusión y ROC</div>
+      <div class="ctl">
+        <label>Frecuencia de siniestros = <span class="val" id="c_pv">6.8</span> %<input id="c_p" type="range" min="1" max="50" step="0.5" value="6.8"></label>
+        <label>Separación del modelo = <span class="val" id="c_dv">1.0</span><input id="c_d" type="range" min="0" max="3" step="0.1" value="1"></label>
+        <label>Umbral \(c\) = <span class="val" id="c_cv">0.068</span><input id="c_c" type="range" min="0.01" max="0.9" step="0.005" value="0.068"></label>
+      </div>
+      <div class="stats" id="c_stats"></div>
+      <figure class="fig" id="c_fig"><div class="tl-scroll"></div><figcaption>Curva ROC del modelo simulado (10 000 pólizas). El punto verde es el umbral elegido; el naranja, el de Youden. Con la frecuencia al 6,8 % y \(c=0{,}5\) la sensibilidad se hunde: es el problema del umbral por defecto.</figcaption></figure>
+    </div>
+    <div class="codepair" data-file="Tema4_Logit.R · umbral de Youden, matriz de confusión y ROC" data-src="curso">
+<script type="text/x-r">
+library(pROC)
+p_train <- fitted.values(logit_for)
+p_test  <- predict(logit_for, newdata = test, type = "response")
+
+# Umbral óptimo de Youden (con entrenamiento)
+roc_obj <- roc(response = train$clm, predictor = p_train, quiet = TRUE)
+c_opt <- coords(roc_obj, x = "best", best.method = "youden")$threshold
+train_pred <- ifelse(p_train >= c_opt, 1, 0)
+test_pred  <- ifelse(p_test  >= c_opt, 1, 0)
+
+# Filas = predicho, columnas = observado (0 primero)
+mc_test <- table(Predicho = factor(test_pred, levels = c(0, 1)), Observado = factor(test$clm, levels = c(0, 1)))
+VN <- mc_test[1, 1]; FN <- mc_test[1, 2]; FP <- mc_test[2, 1]; VP <- mc_test[2, 2]
+
+VP / (VP + FN)                 # sensibilidad: de cada 4 siniestros reales se detectan casi 3
+VN / (VN + FP)                 # especificidad
+(VP + VN) / nrow(test)         # accuracy
+VP / (VP + FP)                 # precisión (PPV); el script usa mc[1,1] en el denominador, que es VN (ver «Trampas»)
+
+# Curva ROC y AUC, dentro y fuera de muestra
+roc_train <- roc(train$clm, p_train, quiet = TRUE)
+roc_test  <- roc(test$clm,  p_test,  quiet = TRUE)
+auc(roc_train); auc(roc_test)
+plot(roc_test, col = "steelblue", lwd = 2, main = "Curva ROC out-of-sample"); abline(a = 0, b = 1, lty = 3)
+</script>
+<script type="text/x-py">
+from sklearn.metrics import roc_curve, roc_auc_score, confusion_matrix
+import matplotlib.pyplot as plt
+
+p_train = logit_for.fittedvalues
+p_test = logit_for.predict(test)
+
+fpr, tpr, thr = roc_curve(train["clm"], p_train)
+c_opt = thr[np.argmax(tpr - fpr)]                                  # Youden: máx. sensibilidad + especificidad - 1
+test_pred = (p_test >= c_opt).astype(int)
+
+VN, FP, FN, VP = confusion_matrix(test["clm"], test_pred, labels=[0, 1]).ravel()
+print("sensibilidad", VP / (VP + FN), "especificidad", VN / (VN + FP),
+      "accuracy", (VP + VN) / len(test), "precisión", VP / (VP + FP))
+
+print("AUC train", roc_auc_score(train["clm"], p_train), "AUC test", roc_auc_score(test["clm"], p_test))
+f2, t2, _ = roc_curve(test["clm"], p_test)
+plt.plot(f2, t2, lw=2); plt.plot([0, 1], [0, 1], "--", color="gray")
+plt.xlabel("1 - Especificidad"); plt.ylabel("Sensibilidad"); plt.title("Curva ROC out-of-sample"); plt.show()
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Por qué no 0,5.</b> Si el 6,8 % de las pólizas tienen siniestro, las \(\hat p\) se concentran cerca de 0,07. Con \(c=0{,}5\) casi todo se clasifica como «sin siniestro»: alta especificidad, sensibilidad casi nula.</li>
+      <li><b>Qué se obtiene con Youden.</b> Un compromiso: el modelo captura casi 3 de cada 4 siniestros reales a costa de identificar solo la mitad de las pólizas sin siniestro y de muchas falsas alarmas (la precisión es baja porque el evento es raro).</li>
+      <li><b>Orden de la tabla.</b> En R <code>table(Predicho, Observado)</code> pone el 0 primero: <code>[1,1]</code> = VN, <code>[1,2]</code> = FN, <code>[2,1]</code> = FP, <code>[2,2]</code> = VP. Leer mal la tabla invierte sensibilidad y precisión.</li>
+      <li><b>AUC dentro y fuera.</b> Se calcula con los \(\hat p\) y no depende del umbral. Si el AUC en test es parecido al de train, no hay sobreajuste.</li>
+    </ol>
+  </div>
+
+  <!-- ---------- 4.6 -->
+  <div class="sub" id="t4-ridge">
+    <h3>4.6 Regularización en el GLM binomial: Ridge «a mano» con <code>optim</code></h3>
+    <p>La filosofía es la del Tema 3: en vez de maximizar \(\ell(\beta)\) se maximiza \(\ell(\beta)-P(\beta)\), es decir, se <b>minimiza la log-verosimilitud negativa penalizada</b>. Con Ridge, \(P(\beta)=\lambda\sum_j\beta_j^2\), sin penalizar \(\beta_0\); LASSO usa \(\sum|\beta_j|\) y Elastic Net una mezcla.</p>
+    <div class="card"><span class="tag">Función de coste del script <code>Tema4_Ridge.R</code></span>
+      <div class="math">\[ \min_{\beta_0,\beta}\ -\sum_{i=1}^n\big[y_i\ln\hat p_i+(1-y_i)\ln(1-\hat p_i)\big]+\lambda\sum_{j=1}^p\beta_j^2,\qquad \hat p_i=g^{-1}(\beta_0+x_i^\top\beta) \]</div>
+      <p class="note">Las covariables se estandarizan dentro de la función (<code>scale</code>). No hay parámetro \(\sigma\): en la binomial la varianza ya está determinada por \(p(1-p)\). La función admite los tres enlaces con <code>binomial_type = "Logit" | "Probit" | "cloglog"</code>.</p>
+    </div>
+    <div class="codepair" data-file="Tema4_Ridge.R (condensado)" data-src="curso">
+<script type="text/x-r">
+f_loglik_ridge <- function(params, x, y, lambda, binomial_type = "Logit") {
+  x <- as.matrix(x); p <- ncol(x)
+  beta0 <- params[1]; betas <- params[2:(p + 1)]
+  x_c <- scale(x, center = TRUE, scale = TRUE)
+  eta <- as.vector(beta0 + x_c %*% betas)
+  pi_hat <- switch(binomial_type,
+    "Logit"   = plogis(eta),
+    "Probit"  = pnorm(eta),
+    "cloglog" = 1 - exp(-exp(pmin(eta, 3.5))))             # se acota eta para que exp(eta) no sea Inf
+  pi_hat <- pmin(pmax(pi_hat, 1e-15), 1 - 1e-15)
+  nll <- -sum(y * log(pi_hat) + (1 - y) * log(1 - pi_hat))  # log-verosimilitud negativa
+  nll + lambda * sum(betas^2)                               # sin penalizar beta0
+}
+
+vars_x <- c("veh_value", "gender_M")
+X_train <- as.matrix(train[, vars_x]); y_train <- train$clm
+X_test  <- as.matrix(test[, vars_x]);  y_test  <- test$clm
+p_vars <- ncol(X_train); x_mean <- colMeans(X_train); x_sd <- apply(X_train, 2, sd)
+
+grid_lambda <- 10^seq(-2, 3, length.out = 50)
+nombres <- c("NLL-in-ridge", "NLL-in", "Deviance-in", "Deviance-out", "clm-out", "ROC-out")
+betas   <- matrix(NA, length(grid_lambda), p_vars + 1)
+errores <- matrix(NA, length(grid_lambda), length(nombres), dimnames = list(NULL, nombres))
+
+for (i in seq_along(grid_lambda)) {
+  opt <- optim(par = rep(0, p_vars + 1), fn = f_loglik_ridge, x = X_train, y = y_train,
+               lambda = grid_lambda[i], binomial_type = "Logit", method = "BFGS")
+  b_orig  <- opt$par[2:(p_vars + 1)] / x_sd                 # deshacer la estandarización
+  b0_orig <- opt$par[1] - sum(b_orig * x_mean)
+  betas[i, ] <- c(b0_orig, b_orig)
+  pi_in  <- plogis(as.vector(b0_orig + X_train %*% b_orig))
+  pi_out <- plogis(as.vector(b0_orig + X_test  %*% b_orig))
+  errores[i, "NLL-in-ridge"] <- opt$value
+  errores[i, "NLL-in"]       <- -loglik_binomial(pi_in, y_train)
+  errores[i, "Deviance-in"]  <- 2 * errores[i, "NLL-in"]
+  errores[i, "Deviance-out"] <- -2 * loglik_binomial(pi_out, y_test)
+  errores[i, "clm-out"]      <- sum(y_test) - sum(pi_out)    # siniestros reales - esperados (el script escribe wape_out: no existe)
+  r <- rank(pi_out); n1 <- sum(y_test == 1); n0 <- sum(y_test == 0)
+  errores[i, "ROC-out"]      <- (sum(r[y_test == 1]) - n1 * (n1 + 1) / 2) / (n1 * n0)   # AUC de Mann–Whitney
+}
+which.min(errores[, "Deviance-out"])                        # lambda con menor deviance fuera de muestra
+which.max(errores[, "ROC-out"])                             # lambda con mayor AUC fuera de muestra
+matplot(log(grid_lambda), abs(betas[, -1]), type = "l", lwd = 2, lty = 1, xlab = "Log-lambda", ylab = "|betas|")
+</script>
+<script type="text/x-py">
+from scipy.optimize import minimize
+from scipy.special import expit
+from scipy.stats import norm, rankdata
+
+def f_loglik_ridge(params, X, y, lam, link="logit"):
+    b0, betas = params[0], params[1:]
+    eta = b0 + X @ betas                                          # X ya viene estandarizada
+    if link == "logit": p = expit(eta)
+    elif link == "probit": p = norm.cdf(eta)
+    else: p = 1 - np.exp(-np.exp(np.minimum(eta, 3.5)))           # cloglog, con eta acotado
+    p = np.clip(p, 1e-15, 1 - 1e-15)
+    return -np.sum(y * np.log(p) + (1 - y) * np.log(1 - p)) + lam * np.sum(betas ** 2)   # beta0 sin penalizar
+
+vars_x = ["veh_value", "gender_M"]
+X_tr, y_tr = train[vars_x].to_numpy(float), train["clm"].to_numpy(float)
+X_te, y_te = test[vars_x].to_numpy(float), test["clm"].to_numpy(float)
+x_mean, x_sd = X_tr.mean(axis=0), X_tr.std(axis=0, ddof=1)
+Z_tr = (X_tr - x_mean) / x_sd                                     # lo que hace scale() dentro de la función de R
+
+grid_lambda = 10 ** np.linspace(-2, 3, 50)
+betas = np.full((50, len(vars_x) + 1), np.nan); errores = np.full((50, 5), np.nan)
+for i, lam in enumerate(grid_lambda):
+    opt = minimize(f_loglik_ridge, x0=np.zeros(len(vars_x) + 1), args=(Z_tr, y_tr, lam, "logit"), method="BFGS")
+    b = opt.x[1:] / x_sd                                          # deshacer la estandarización
+    b0 = opt.x[0] - np.sum(b * x_mean)
+    betas[i] = np.r_[b0, b]
+    pi_in, pi_out = expit(b0 + X_tr @ b), expit(b0 + X_te @ b)
+    ll = lambda p, y: np.sum(y * np.log(np.clip(p, 1e-15, 1 - 1e-15)) + (1 - y) * np.log(np.clip(1 - p, 1e-15, 1)))
+    n1, n0 = y_te.sum(), (1 - y_te).sum()
+    auc = (rankdata(pi_out)[y_te == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)          # AUC de Mann–Whitney
+    errores[i] = [opt.fun, -2 * ll(pi_in, y_tr), -2 * ll(pi_out, y_te), y_te.sum() - pi_out.sum(), auc]
+print(np.argmin(errores[:, 2]) + 1, np.argmax(errores[:, 4]) + 1)                       # índices base 1, como R
+plt.plot(np.log(grid_lambda), np.abs(betas[:, 1:]), lw=2); plt.xlabel("Log-lambda"); plt.ylabel("|betas|"); plt.show()
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Al subir \(\lambda\)</b> los coeficientes se encogen hacia 0 y la deviance <i>dentro</i> de muestra empeora siempre; fuera de muestra suele mejorar hasta un \(\lambda\) intermedio y después empeora.</li>
+      <li><b>Tres criterios, tres \(\lambda\).</b> El que minimiza la deviance fuera de muestra, el que maximiza el AUC y el que hace \(|\sum y_{test}-\sum\hat p_{test}|\) más pequeño (calibración) no tienen por qué coincidir. El script compara los dos primeros con el GLM sin penalizar mediante la deviance y la curva ROC.</li>
+      <li><b>Deshacer la estandarización.</b> \(\beta_j=\beta_j^{std}/s_j\) y \(\beta_0=\beta_0^{std}-\sum\beta_j\bar x_j\): así los coeficientes y las predicciones vuelven a las unidades originales y se pueden comparar con <code>glm()</code>.</li>
+      <li><b>Elegir \(\lambda\) mirando el test</b> es válido para ilustrar pero no para evaluar: en un trabajo real, \(\lambda\) se fija con validación cruzada en entrenamiento.</li>
+    </ol>
+  </div>
+
+  <!-- ---------- 4.7 -->
+  <div class="sub" id="t4-ejer">
+    <h3>4.7 Ejercicio del Tema 4: mortalidad con tres enlaces y tablas PASEM</h3>
+    <p>El enunciado (<code>EjercicioTema4.R</code>) usa una cartera sintética de seguros de vida, <code>df_sintetico</code>, y las tablas <b>PASEM 2020</b> (<code>Tablas_DGS2020.txt</code>). El profesor no ha publicado solución, así que lo que sigue es <b>mi propuesta</b> de resolución con los criterios del tema (marcada como «complemento»), no la solución oficial.</p>
+    <div class="tbl"><table class="plain mini">
+      <thead><tr><th>Variable</th><th>Significado</th><th>Tratamiento sugerido</th></tr></thead>
+      <tbody>
+        <tr><td><code>Fallecimiento</code></td><td>Respuesta 0/1</td><td>Y del GLM binomial</td></tr>
+        <tr><td><code>Exposicion</code></td><td>Años de exposición al riesgo (0,05 a 1)</td><td><code>offset</code>; también denominador de \(q_x\)</td></tr>
+        <tr><td><code>antiguedad</code>, <code>ant0</code>, <code>ant1</code>, <code>ant2omas</code></td><td>Años de vigencia y sus tres dummies (suman 1)</td><td>Con intercepto hay que dejar fuera una dummy (<code>ant2omas</code>); <code>antiguedad</code> es la misma información</td></tr>
+        <tr><td><code>canal_venta</code></td><td>Agente / Banca / Online</td><td>2 dummies (referencia: Agente)</td></tr>
+        <tr><td><code>Age</code>, <code>SEXO</code></td><td>Edad actuarial y sexo (H/M)</td><td><code>Age</code> numérica; <code>SEXO_M</code> con referencia H</td></tr>
+        <tr><td><code>tamano_mun</code></td><td>Tamaño del municipio, ordinal 1 a 5</td><td>Numérica (ordinal) o 4 dummies</td></tr>
+        <tr><td><code>ingreso</code>, <code>ingreso_euros</code></td><td>Indicador de renta ≥ 1 850 € y la renta</td><td>El indicador se deduce de la renta: usar solo <code>ingreso_euros</code></td></tr>
+        <tr><td><code>fumasi</code>, <code>imc</code></td><td>Fumador (0/1) e índice de masa corporal</td><td>Numéricas</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout key">
+      <h4>Qué pide cada apartado</h4>
+      <p><b>1.</b> Partición 80/20 <b>estratificada</b> (<code>createDataPartition</code>) para que train y test tengan la misma proporción de fallecimientos. <b>2.</b> Crear dummies y quitar las redundantes. <b>3.</b> Tres GLM con <code>Age + SEXO + ingreso_euros + offset(Exposicion)</code> y enlaces logit, probit y cloglog. <b>4.</b> Compararlos dentro y fuera de muestra con AIC, BIC y deviance. <b>5.</b> Dibujar \(\log q_x\) frente a la edad: tasas brutas, tasas suavizadas con el GLM y tasas PASEM.</p>
+    </div>
+    <div class="codepair" data-file="Resolución propuesta · apartados 1 a 4" data-src="complemento">
+<script type="text/x-r">
+library(caret)                                          # createDataPartition
+load(file = "df_sinteticoTema4.RData")                  # data.frame df_sintetico
+
+# 1. Partición estratificada 80/20
+set.seed(2026)
+idx_train <- createDataPartition(df_sintetico$Fallecimiento, p = 0.80, list = FALSE)
+train <- df_sintetico[idx_train, ]
+test  <- df_sintetico[-idx_train, ]
+c(mean(train$Fallecimiento), mean(test$Fallecimiento))  # misma tasa de fallecimientos
+
+# 2. Dummies (k-1) y variables redundantes fuera
+prepara <- function(d) {
+  d$SEXO_M       <- ifelse(d$SEXO == "M", 1, 0)              # referencia: H
+  d$canal_Banca  <- ifelse(d$canal_venta == "Banca", 1, 0)   # referencia: Agente
+  d$canal_Online <- ifelse(d$canal_venta == "Online", 1, 0)
+  d[, c("SEXO", "canal_venta", "antiguedad", "ant2omas", "ingreso")] <- NULL
+  d
+}
+train <- prepara(train); test <- prepara(test)
+
+# 3. Tres GLM: mismas covariables, distinto enlace
+f <- Fallecimiento ~ Age + SEXO_M + ingreso_euros + offset(Exposicion)
+m_logit   <- glm(f, family = binomial(link = "logit"),   data = train)
+m_probit  <- glm(f, family = binomial(link = "probit"),  data = train)
+m_cloglog <- glm(f, family = binomial(link = "cloglog"), data = train)
+modelos <- list(logit = m_logit, probit = m_probit, cloglog = m_cloglog)
+
+# 4. AIC, BIC y deviance dentro y fuera de muestra
+ll_out <- function(m, d) {
+  p <- pmin(pmax(predict(m, newdata = d, type = "response"), 1e-15), 1 - 1e-15)
+  sum(d$Fallecimiento * log(p) + (1 - d$Fallecimiento) * log(1 - p))
+}
+k <- sapply(modelos, function(m) length(coef(m)))
+tabla <- data.frame(
+  AIC_in  = sapply(modelos, AIC),
+  BIC_in  = sapply(modelos, BIC),
+  Dev_in  = sapply(modelos, deviance),
+  Dev_out = sapply(modelos, function(m) -2 * ll_out(m, test)))
+tabla$AIC_out <- tabla$Dev_out + 2 * k                      # el mismo criterio sobre el test
+tabla$BIC_out <- tabla$Dev_out + k * log(nrow(test))
+round(tabla, 2)
+</script>
+<script type="text/x-py">
+import numpy as np
+import pandas as pd
+import pyreadr
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+from sklearn.model_selection import train_test_split
+
+df_sintetico = pyreadr.read_r("df_sinteticoTema4.RData")["df_sintetico"]
+
+# 1. Partición estratificada 80/20
+train, test = train_test_split(df_sintetico, test_size=0.20, stratify=df_sintetico["Fallecimiento"], random_state=2026)
+print(train["Fallecimiento"].mean(), test["Fallecimiento"].mean())              # misma tasa de fallecimientos
+
+# 2. Dummies (k-1) y variables redundantes fuera
+def prepara(d):
+    d = d.copy()
+    d["SEXO_M"] = (d["SEXO"].astype(str) == "M").astype(int)                    # referencia: H
+    d["canal_Banca"] = (d["canal_venta"].astype(str) == "Banca").astype(int)    # referencia: Agente
+    d["canal_Online"] = (d["canal_venta"].astype(str) == "Online").astype(int)
+    return d.drop(columns=["SEXO", "canal_venta", "antiguedad", "ant2omas", "ingreso"])
+train, test = prepara(train), prepara(test)
+
+# 3. Tres GLM: mismas covariables, distinto enlace
+B, L = sm.families.Binomial, sm.families.links
+f = "Fallecimiento ~ Age + SEXO_M + ingreso_euros"
+enlaces = {"logit": L.Logit(), "probit": L.Probit(), "cloglog": L.CLogLog()}
+modelos = {n: smf.glm(f, data=train, offset=train["Exposicion"], family=B(link=l)).fit() for n, l in enlaces.items()}
+
+# 4. AIC, BIC y deviance dentro y fuera de muestra
+def ll_out(m, d):
+    p = np.clip(m.predict(d, offset=d["Exposicion"]), 1e-15, 1 - 1e-15)
+    return np.sum(d["Fallecimiento"] * np.log(p) + (1 - d["Fallecimiento"]) * np.log(1 - p))
+filas = {}
+for n, m in modelos.items():
+    k = len(m.params); dev_out = -2 * ll_out(m, test)
+    filas[n] = {"AIC_in": m.aic, "BIC_in": m.bic_llf, "Dev_in": m.deviance, "Dev_out": dev_out,
+                "AIC_out": dev_out + 2 * k, "BIC_out": dev_out + k * np.log(len(test))}
+print(pd.DataFrame(filas).T.round(2))
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Estratificar.</b> Con eventos raros, una partición aleatoria simple puede dejar muy distinto el número de fallecimientos en train y test. <code>createDataPartition</code> (o <code>stratify=</code> en scikit-learn) reparte la respuesta por igual.</li>
+      <li><b>Colinealidad.</b> <code>ant0 + ant1 + ant2omas = 1</code> igual que el intercepto: se quita una. <code>ingreso</code> se deduce de <code>ingreso_euros</code> y <code>antiguedad</code> repite la información de las dummies: no se meten juntas.</li>
+      <li><b>Mismas covariables, distinto enlace.</b> Los tres modelos tienen el mismo número de parámetros, así que AIC, BIC y deviance ordenan igual; con probabilidades pequeñas (mortalidad) se esperan diferencias pequeñas, y cloglog tiende a ajustar mejor las colas.</li>
+      <li><b>Dentro y fuera de muestra.</b> AIC y BIC \(=-2\ell+\text{penalización}\) son medidas de entrenamiento; la versión «fuera» sustituye \(\ell\) por la log-verosimilitud sobre el test con los coeficientes ya estimados.</li>
+    </ol>
+
+    <h4>Apartado 5. \(\log q_x\): tasas brutas, suavizadas con el GLM y PASEM</h4>
+    <p>Dos formas de tasa bruta: \(q_x=D_x/n_x\) (fallecidos entre individuos) o \(q_x=D_x/\sum E_i\) (fallecidos entre <b>tiempo expuesto</b>). Con exposiciones menores de un año se usa la segunda. Entonces las \(q_x\) de la PASEM, que son anuales y distintas por sexo, hay que <b>ponderar por la exposición</b> de hombres y mujeres de cada edad para que sean comparables con la cartera.</p>
+    <div class="codepair" data-file="Resolución propuesta · apartado 5" data-src="complemento">
+<script type="text/x-r">
+pasem <- read.table("Tablas_DGS2020.txt", header = TRUE, sep = "")    # Age y 4 columnas (muj/hom, Gen/dec)
+todo <- prepara(df_sintetico)
+
+# Tasa bruta: fallecidos / tiempo expuesto, por edad
+bruta <- aggregate(cbind(Fallecimiento, Exposicion) ~ Age, data = todo, FUN = sum)
+bruta$qx_bruta <- bruta$Fallecimiento / bruta$Exposicion
+bruta <- bruta[bruta$qx_bruta > 0, ]                                  # log(0) = -Inf: edades sin fallecidos fuera
+
+# Tasa suavizada: probabilidad anual predicha por el GLM (exposición de un año completo)
+todo$q_glm <- predict(m_cloglog, newdata = transform(todo, Exposicion = 1), type = "response")
+suave <- aggregate(q_glm ~ Age, data = todo, FUN = mean)
+
+# PASEM ponderada por la exposición de hombres y mujeres de cada edad
+E <- aggregate(Exposicion ~ Age + SEXO_M, data = todo, FUN = sum)
+E <- reshape(E, idvar = "Age", timevar = "SEXO_M", direction = "wide")  # Exposicion.0 (H), Exposicion.1 (M)
+E[is.na(E)] <- 0
+base <- Reduce(function(a, b) merge(a, b, by = "Age"), list(bruta, suave, E, pasem))
+base$q_pasem <- (base$PASEM_2020_hom_Gen * base$Exposicion.0 + base$PASEM_2020_muj_Gen * base$Exposicion.1) /
+                (base$Exposicion.0 + base$Exposicion.1)                  # usa Gen o dec según indique el enunciado
+
+plot(base$Age, log(base$qx_bruta), pch = 16, xlab = "Edad", ylab = "log(qx)", main = "Mortalidad: cartera, GLM y PASEM")
+lines(base$Age, log(base$q_glm),   col = "red",  lwd = 2)
+lines(base$Age, log(base$q_pasem), col = "blue", lwd = 2, lty = 2)
+legend("topleft", c("Bruta", "GLM cloglog", "PASEM"), col = c("black", "red", "blue"), pch = c(16, NA, NA), lty = c(NA, 1, 2), lwd = 2, bty = "n")
+</script>
+<script type="text/x-py">
+import matplotlib.pyplot as plt
+
+pasem = pd.read_csv("Tablas_DGS2020.txt", sep=r"\s+")                         # Age y 4 columnas (muj/hom, Gen/dec)
+todo = prepara(df_sintetico)
+
+bruta = todo.groupby("Age")[["Fallecimiento", "Exposicion"]].sum()
+bruta["qx_bruta"] = bruta["Fallecimiento"] / bruta["Exposicion"]              # fallecidos / tiempo expuesto
+bruta = bruta[bruta["qx_bruta"] > 0]                                          # log(0) = -inf: edades sin fallecidos fuera
+
+todo["q_glm"] = modelos["cloglog"].predict(todo.assign(Exposicion=1.0), offset=np.ones(len(todo)))   # año completo
+suave = todo.groupby("Age")["q_glm"].mean()
+
+E = todo.pivot_table(index="Age", columns="SEXO_M", values="Exposicion", aggfunc="sum", fill_value=0)  # 0 = H, 1 = M
+base = bruta.join(suave).join(E.rename(columns={0: "E_hom", 1: "E_muj"})).join(pasem.set_index("Age"))
+base["q_pasem"] = (base["PASEM_2020_hom_Gen"] * base["E_hom"] + base["PASEM_2020_muj_Gen"] * base["E_muj"]) / (base["E_hom"] + base["E_muj"])
+
+plt.plot(base.index, np.log(base["qx_bruta"]), "o", label="Bruta")
+plt.plot(base.index, np.log(base["q_glm"]), "r-", lw=2, label="GLM cloglog")
+plt.plot(base.index, np.log(base["q_pasem"]), "b--", lw=2, label="PASEM")
+plt.xlabel("Edad"); plt.ylabel("log(qx)"); plt.legend(); plt.show()
+</script>
+</div>
+    <ol class="walk">
+      <li><b>Por qué \(\log q_x\).</b> La mortalidad crece de forma aproximadamente exponencial con la edad (ley de Gompertz), así que en escala logarítmica se ve casi una recta y las diferencias entre curvas son legibles.</li>
+      <li><b>Qué es cada curva.</b> Los puntos son datos sueltos y ruidosos; la línea del GLM es la versión <i>suavizada</i> (una sola forma funcional para todas las edades); PASEM es la tabla de referencia del sector. Si los puntos y el GLM quedan por debajo de PASEM, la cartera tiene menos mortalidad que la tabla (prudencia).</li>
+      <li><b>Exposición igual a 1.</b> Para obtener una probabilidad <i>anual</i> con el GLM se predice con <code>Exposicion = 1</code>; con exposiciones parciales la tasa bruta es fallecidos entre años-persona.</li>
+      <li><b>Cuidado con \(\log 0\).</b> En edades con pocos expuestos puede no haber ningún fallecido: \(q_x=0\) y \(\log q_x=-\infty\). Se omiten esas edades o se agrupan edades.</li>
+    </ol>
+    <div class="callout tip">
+      <h4>Alternativa más rigurosa para la exposición</h4>
+      <p>Con enlace <b>cloglog</b>, \(1-p=\exp(-E\,e^{x^\top\beta})\), es decir, \(\operatorname{cloglog}(p)=\ln E+x^\top\beta\): el término correcto es <code>offset(log(Exposicion))</code>, no <code>offset(Exposicion)</code>. Es el modelo de riesgos proporcionales en tiempo discreto y explica por qué cloglog es el enlace natural en mortalidad. El enunciado y los scripts usan <code>offset(Exposicion)</code> y así se resuelve aquí; si lo cambias, explica por qué.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ===================================================== PREGUNTAS -->
@@ -3705,6 +4634,22 @@ print({"OLS_in": mape_ols_in, "OLS_out": mape_ols_out,
     <p class="stmt">Tienes Capital, Capital asegurado y Valor del vehículo con correlaciones de 0,95. ¿Qué hace Ridge, LASSO y Elastic Net con ellas? ¿Qué eliges si quieres un scoring interpretable? ¿Y si \(p\gg n\)?</p>
     <p>Ridge: mantiene las tres con coeficientes pequeños y repartidos. LASSO: tiende a quedarse con una y anular las otras (inestable ante cambios de muestra). Elastic Net: las selecciona <b>en grupo</b> (efecto de grupo). Para un scoring con pocas variables y máxima interpretabilidad: LASSO (o Elastic Net con \(\alpha\) alto). Con \(p\gg n\): Elastic Net (o Ridge), porque LASSO elige como mucho \(n\) variables. Siempre: estandarizar, partir train/test, calibrar con CV y reportar el MSE de test.</p>
   </div>
+
+  <div class="q" id="q16"><span class="qn">PREGUNTA 16 · DEL ENLACE A LA PROBABILIDAD</span>
+    <p class="stmt">Un modelo binomial da \(\eta=-2\) para una póliza. Calcula la probabilidad estimada con enlace logit, probit y cloglog y explica por qué no coinciden.</p>
+    <div class="result">logit: \(e^{-2}/(1+e^{-2})=0{,}1353/1{,}1353=0{,}1192\) · probit: \(\Phi(-2)=0{,}0228\) · cloglog: \(1-\exp(-e^{-2})=1-\exp(-0{,}1353)=0{,}1266\)</div>
+    <p>Los coeficientes de cada enlace tienen otra escala (\(\beta_{logit}\approx1{,}6\,\beta_{probit}\)), así que el mismo \(\eta\) no significa lo mismo; solo tiene sentido comparar probabilidades de modelos ajustados con cada enlace. El cloglog es asimétrico: con \(\eta=0\) da 0,632 y no 0,5.</p>
+  </div>
+
+  <div class="q" id="q17"><span class="qn">PREGUNTA 17 · SUMA DE SINIESTROS Y UMBRAL</span>
+    <p class="stmt">¿Por qué en un logit con intercepto la suma de probabilidades estimadas iguala a la de siniestros, y qué pasa con la clasificación si la frecuencia es del 6,8 % y se usa el umbral 0,5?</p>
+    <p>Las ecuaciones de puntuación del enlace canónico son \(\sum(y_i-\hat p_i)x_i=0\); la de la columna de unos da \(\sum\hat p_i=\sum y_i\) (con probit y cloglog solo aproximadamente; fuera de muestra no hay garantía: la diferencia mide la calibración). Con eventos raros casi ninguna \(\hat p\) supera 0,5: sensibilidad casi nula, especificidad alta y accuracy engañosa. Se busca otro umbral, por ejemplo el de Youden (\(\max\ \text{sens}+\text{esp}-1\)).</p>
+  </div>
+
+  <div class="q" id="q18"><span class="qn">PREGUNTA 18 · RIDGE EN UN GLM BINOMIAL</span>
+    <p class="stmt">Escribe la función de coste de Ridge para la regresión logística y detalla cómo se recuperan los coeficientes en la escala original.</p>
+    <p>\(-\ell(\beta)+\lambda\sum_{j\ge1}\beta_j^2\), sin penalizar \(\beta_0\). Se estandarizan las variables dentro del ajuste; después \(\beta_j=\beta_j^{std}/s_j\) y \(\beta_0=\beta_0^{std}-\sum_j\beta_j\bar x_j\). Se optimiza con <code>optim(method="BFGS")</code>; \(\lambda\) se elige por error fuera de muestra (NLL, deviance o AUC), no dentro, donde siempre ganaría \(\lambda=0\).</p>
+  </div>
 </section>
 
 <!-- ===================================================== TRAMPAS -->
@@ -3727,6 +4672,12 @@ print({"OLS_in": mape_ols_in, "OLS_out": mape_ols_out,
       <tr><td>Tema 2 · validación</td><td>AIC/BIC no sirven para comparar fuera de muestra.</td><td>MSE/RMSE/MAE con hold-out o K-fold.</td></tr>
       <tr><td>Tema 3 · escalado</td><td>LASSO/Ridge dependen de la escala. <code>glmnet</code> estandariza internamente (<code>standardize=TRUE</code>) pero tú debes hacerlo si programas el algoritmo a mano.</td><td>Centrar y escalar \(X\) antes del descenso por coordenadas.</td></tr>
       <tr><td>Tema 3 · test</td><td>Elegir \(\lambda\) mirando el test es hacer trampa.</td><td>\(\lambda\) por CV en entrenamiento; test solo para la evaluación final.</td></tr>
+      <tr><td>Tema 3 · EjercicioTema3.R</td><td>La respuesta es <code>log(Income)</code> y no existe en la base; el nombre «MarcaVehiculo» no pertenece a <code>Credit</code>; las líneas con variables sueltas dan error.</td><td>Crear <code>logIncome</code>, quitarla de los predictores y revisar el enunciado antes de ejecutar.</td></tr>
+      <tr><td>Tema 4 · fuga de información</td><td><code>numclaims</code> y <code>claimcst0</code> valen 0 si no hay siniestro: son consecuencia de <code>clm</code>.</td><td>Excluirlas: <code>clm ~ 1 + . - numclaims - claimcst0</code>.</td></tr>
+      <tr><td>Tema 4 · offset</td><td><code>offset(exposure)</code> va con coeficiente fijo 1 y sin logaritmo en los scripts; con cloglog lo coherente es <code>log(E)</code>.</td><td>Usar el mismo offset al predecir y justificar la elección.</td></tr>
+      <tr><td>Tema 4 · Ridge binomial</td><td>El intercepto no se penaliza y al estandarizar hay que deshacer la transformación.</td><td>\(\beta=\beta^{std}/s\), \(\beta_0=\beta_0^{std}-\sum\beta_j\bar x_j\).</td></tr>
+      <tr><td>Tema 4 · clm-out</td><td>Medir el error de calibración como \(\sum y_{test}-\sum\hat p_{test}\); un nombre de variable mal escrito lo rompe.</td><td>Comprobar que usa el test y la \(\hat p\) fuera de muestra.</td></tr>
+      <tr><td>Tema 4 · umbral 0,5</td><td>Con eventos raros casi todo se clasifica como 0.</td><td>Umbral de Youden o el que maximice la métrica pedida.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -3765,6 +4716,13 @@ print({"OLS_in": mape_ols_in, "OLS_out": mape_ols_out,
     <details class="fc"><summary>¿Por qué hay que estandarizar en LASSO/Ridge?</summary><div class="ans"><p>La penalización depende de la escala de cada variable: sin estandarizar, las variables medidas en unidades pequeñas serían penalizadas de forma desigual.</p></div></details>
     <details class="fc"><summary><code>lambda.min</code> frente a <code>lambda.1se</code></summary><div class="ans"><p>min: error CV mínimo. 1se: el \(\lambda\) más grande con CV ≤ mínimo + 1 error estándar; modelo más simple con rendimiento equivalente.</p></div></details>
     <details class="fc"><summary>¿Cuándo Ridge, LASSO o Elastic Net?</summary><div class="ans"><p>Ridge: muchos predictores débiles y multicolinealidad. LASSO: pocos relevantes e interpretabilidad. Elastic Net: grupos correlacionados o \(p\gg n\).</p></div></details>
+
+    <details class="fc"><summary>Inversa de cada enlace binomial</summary><div class="ans"><div class="math">\[ \text{logit: } \tfrac{e^\eta}{1+e^\eta},\quad \text{probit: }\Phi(\eta),\quad \text{cloglog: }1-e^{-e^{\eta}} \]</div><p>Logit y probit son simétricos (η=0 → 0,5); cloglog no (η=0 → 0,632). \(\beta_{logit}\approx1{,}6\beta_{probit}\).</p></div></details>
+    <details class="fc"><summary>¿Qué distribución y enlace según el histograma?</summary><div class="ans"><p>Solo 0/1 → Binomial, logit. Conteos 0,1,2… → Poisson, log. Positiva y con cola a la derecha → Gamma, log. Simétrica en toda la recta → Normal, identidad.</p></div></details>
+    <details class="fc"><summary>Suma de siniestros = suma de probabilidades estimadas</summary><div class="ans"><p>Exacta dentro de muestra con logit e intercepto (\(\sum(y_i-\hat p_i)=0\)); aproximada con probit y cloglog; fuera de muestra la diferencia mide la calibración.</p></div></details>
+    <details class="fc"><summary>Odds ratio en un logit</summary><div class="ans"><p>\(OR=e^{\beta}\): los odds se multiplican por \(e^\beta\) por unidad de la variable (β=0,30 → 1,35).</p></div></details>
+    <details class="fc"><summary>Sensibilidad, especificidad, PPV, Youden y AUC</summary><div class="ans"><p>Sens = VP/(VP+FN); esp = VN/(VN+FP); PPV = VP/(VP+FP); Youden = sens+esp−1. AUC = probabilidad de ordenar bien un par (evento, no evento).</p></div></details>
+    <details class="fc"><summary>Deviance, McFadden y test de razón de verosimilitudes</summary><div class="ans"><p>Deviance = −2ℓ (modelo saturado en 0). McFadden = 1−ℓ₁/ℓ₀. LR = 2(ℓ_grande−ℓ_pequeño) ~ χ² con los parámetros de diferencia, solo para modelos anidados.</p></div></details>
   </div>
 </section>
 
@@ -4350,6 +5308,18 @@ const FIG = {
     ],
     edges: [{ a: 0, b: 1 }, { a: 0, b: 2 }, { a: 0, b: 3 }, { a: 1, b: 4 }, { a: 2, b: 5 }, { a: 3, b: 6 }]
   }),
+  t4flujo: () => flow({
+    aria: 'Componentes de un GLM binomial',
+    nodes: [
+      { t: 'Respuesta\n0 / 1', s: 'Bernoulli(p)', tone: 'f', col: 0, row: 1 },
+      { t: 'η = β₀ + xᵀβ', s: 'predictor lineal', tone: 'a', col: 1, row: 1 },
+      { t: 'Enlace logit', s: 'p = e^η/(1+e^η)', tone: 'p', col: 2, row: 0 },
+      { t: 'Enlace probit', s: 'p = Φ(η)', tone: 'p', col: 2, row: 1 },
+      { t: 'Enlace cloglog', s: 'p = 1−exp(−e^η)', tone: 'p', col: 2, row: 2 },
+      { t: 'Umbral c', s: 'matriz de confusión · ROC', tone: 'ok', col: 3, row: 1 }
+    ],
+    edges: [{ a: 0, b: 1 }, { a: 1, b: 2 }, { a: 1, b: 3 }, { a: 1, b: 4 }, { a: 2, b: 5 }, { a: 3, b: 5 }, { a: 4, b: 5 }]
+  }),
   biasvar: () => {
     const bias = (x) => 5 * Math.exp(-0.5 * x), vr = (x) => 0.018 * Math.pow(x, 2.1), noise = 1;
     const test = (x) => bias(x) + vr(x) + noise, train = (x) => Math.max(0.25, 1 + 4.4 * Math.exp(-0.42 * x) - 0.1 * x);
@@ -4763,9 +5733,133 @@ function mountCards() {
   $('#openAll').addEventListener('click', () => $$('#cards details').forEach(d => { d.open = true; }));
   $('#closeAll').addEventListener('click', () => $$('#cards details').forEach(d => { d.open = false; }));
 }
+/* ---------- Tema 4: qué distribución para cada histograma ---------- */
+function gammaSample(k, r) { // Marsaglia–Tsang (k >= 1; para k < 1 se usa el refuerzo estándar)
+  if (k < 1) return gammaSample(k + 1, r) * Math.pow(r(), 1 / k);
+  const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d);
+  for (;;) {
+    const x = gauss(r), v = Math.pow(1 + c * x, 3);
+    if (v <= 0) continue;
+    const u = r();
+    if (Math.log(u) < 0.5 * x * x + d - d * v + d * Math.log(v)) return d * v;
+  }
+}
+function poissonSample(lam, r) { const L = Math.exp(-lam); let k = 0, p = 1; do { k++; p *= r(); } while (p > L); return k - 1; }
+function labHist() {
+  const INFO = {
+    clm: { fam: 'Binomial (Bernoulli)', link: 'logit (o probit, cloglog)', why: 'Solo toma los valores 0 y 1: es un éxito/fracaso. Se modela la probabilidad de siniestro.', disc: true, lo: -0.5, hi: 1.5, xl: 'clm (0 = no, 1 = sí)' },
+    numclaims: { fam: 'Poisson (o Binomial Negativa)', link: 'logaritmo', why: 'Cuenta sucesos 0, 1, 2, 3… con cola a la derecha: se modela una frecuencia positiva.', disc: true, lo: -0.5, hi: 8.5, xl: 'nº de siniestros' },
+    claimcst0: { fam: 'Gamma (o Inverse Gaussian)', link: 'logaritmo', why: 'Continua, estrictamente positiva y muy asimétrica a la derecha (pocos siniestros muy caros). Se filtra claimcst0 &gt; 0.', disc: false, lo: 0, hi: 8000, xl: 'coste del siniestro ($)' },
+    veh_value: { fam: 'Gamma', link: 'logaritmo', why: 'Positiva, continua y con cola larga a la derecha (algunos vehículos muy caros).', disc: false, lo: 0, hi: 8, xl: 'valor del vehículo (decenas de miles $)' },
+    resid: { fam: 'Normal', link: 'identidad', why: 'Continua, simétrica y centrada, con valores en toda la recta real: es el caso de la regresión lineal.', disc: false, lo: -4, hi: 4, xl: 'residuo' }
+  };
+  function run() {
+    const v = $('#h_v').value, r = rng(Math.round(num('h_s'))), I = INFO[v], n = 6000, data = [];
+    for (let i = 0; i < n; i++) {
+      if (v === 'clm') data.push(r() < 0.068 ? 1 : 0);
+      else if (v === 'numclaims') data.push(Math.min(8, poissonSample(1.4, r)));
+      else if (v === 'claimcst0') data.push(gammaSample(1.3, r) * 1500);
+      else if (v === 'veh_value') data.push(gammaSample(2.2, r) * 0.6);
+      else data.push(gauss(r));
+    }
+    const bins = I.disc ? (v === 'clm' ? 2 : 9) : 28;
+    const H = histData(data, I.lo, I.hi, bins);
+    const ymax = Math.max(...H.dens) * 1.12;
+    const xt = I.disc ? (v === 'clm' ? [0, 1] : [0, 2, 4, 6, 8]) : undefined;
+    setFig('#h_fig', chart({ w: 520, h: 290, x: [I.lo, I.hi], y: [0, ymax], xl: I.xl, yl: 'densidad', xticks: xt, items: [{ k: 'hist', edges: H.edges, dens: H.dens, cls: 'f-a o50' }], aria: 'Histograma de ' + v }));
+    $('#h_stats').innerHTML = stat('Distribución', I.fam) + stat('Enlace', I.link) + stat('Media / varianza', `${fmt(mean(data), 2)} / ${fmt(variance(data), 2)}`) + stat('Por qué', I.why);
+  }
+  on(['h_v', 'h_s'], run);
+  run();
+}
+
+/* ---------- Tema 4: de eta a probabilidad con cada enlace ---------- */
+function labLink() {
+  const logit = (e) => 1 / (1 + Math.exp(-e)), cll = (e) => 1 - Math.exp(-Math.exp(e));
+  function run() {
+    const e = num('k_e'); $('#k_ev').textContent = fmt(e, 1);
+    const pl = logit(e), pp = Phi(e), pc = cll(e);
+    const c = (f) => curvePts(f, -6, 6, 240);
+    setFig('#k_fig', chart({
+      w: 520, h: 300, x: [-6, 6], y: [0, 1], xl: 'η = xᵀβ', yl: 'p', xticks: [-6, -4, -2, 0, 2, 4, 6], yticks: [0, 0.25, 0.5, 0.75, 1],
+      items: [
+        { k: 'hline', y: 0.5, cls: 's-w' },
+        { k: 'line', pts: c(logit), cls: 's-a' }, { k: 'line', pts: c(Phi), cls: 's-p' }, { k: 'line', pts: c(cll), cls: 's-ok' },
+        { k: 'vline', x: e, cls: 's-ink', dash: true },
+        { k: 'dot', p: [e, pl], cls: 'f-a', r: 4 }, { k: 'dot', p: [e, pp], cls: 'f-p', r: 4 }, { k: 'dot', p: [e, pc], cls: 'f-ok', r: 4 },
+        { k: 'text', x: -5.9, y: 0.93, t: 'logit', cls: 'tx-a' }, { k: 'text', x: -5.9, y: 0.86, t: 'probit', cls: 'tx-p' }, { k: 'text', x: -5.9, y: 0.79, t: 'cloglog', cls: 'tx-ok' }
+      ], aria: 'Funciones inversas de enlace'
+    }));
+    $('#k_stats').innerHTML = stat('logit  e^η/(1+e^η)', fmt(pl, 4)) + stat('probit  Φ(η)', fmt(pp, 4)) + stat('cloglog  1−exp(−e^η)', fmt(pc, 4)) +
+      stat('logit(η) ≈ probit(η/1,6)', `${fmt(pl, 4)} ≈ ${fmt(Phi(e / 1.6), 4)}`);
+  }
+  on(['k_e'], run);
+  run();
+}
+
+/* ---------- Tema 4: umbral, matriz de confusión y ROC ---------- */
+function labRoc() {
+  const N = 6000, r = rng(11), U = [], E = [];
+  for (let i = 0; i < N; i++) { U.push(r()); E.push(gauss(r)); }
+  const logit = (x) => 1 / (1 + Math.exp(-x));
+  function run() {
+    const prev = num('c_p') / 100, d = num('c_d'), c = num('c_c');
+    $('#c_pv').textContent = fmt(prev * 100, 1); $('#c_dv').textContent = fmt(d, 1); $('#c_cv').textContent = fmt(c, 3);
+    const y = U.map(u => (u < prev ? 1 : 0));
+    // intercepto a para que la probabilidad media del modelo coincida con la frecuencia observada
+    let lo = -12, hi = 6;
+    for (let k = 0; k < 40; k++) { const a = (lo + hi) / 2; const m = mean(y.map((yy, i) => logit(a + d * yy + E[i]))); if (m > prev) hi = a; else lo = a; }
+    const a0 = (lo + hi) / 2, p = y.map((yy, i) => logit(a0 + d * yy + E[i]));
+    const n1 = sum(y), n0 = N - n1;
+    const ord = p.map((_, i) => i).sort((i, j) => p[j] - p[i]);
+    let tp = 0, fp = 0, auc = 0, best = { J: -1, c: 0, f: 0, t: 0 }, prevF = 0, prevT = 0; const pts = [[0, 0]];
+    ord.forEach((i) => {
+      if (y[i] === 1) tp++; else fp++;
+      const f = fp / n0, t = tp / n1;
+      auc += (f - prevF) * (t + prevT) / 2; prevF = f; prevT = t; pts.push([f, t]);
+      if (t - f > best.J) best = { J: t - f, c: p[i], f, t };
+    });
+    let VP = 0, FP = 0, FN = 0, VN = 0;
+    y.forEach((yy, i) => { const pred = p[i] >= c ? 1 : 0; if (pred && yy) VP++; else if (pred && !yy) FP++; else if (!pred && yy) FN++; else VN++; });
+    const sens = VP / Math.max(1, VP + FN), esp = VN / Math.max(1, VN + FP), acc = (VP + VN) / N, ppv = VP / Math.max(1, VP + FP);
+    const step = Math.max(1, Math.floor(pts.length / 400));
+    const line = pts.filter((_, i) => i % step === 0 || i === pts.length - 1);
+    setFig('#c_fig', chart({
+      w: 440, h: 360, x: [0, 1], y: [0, 1], xl: '1 − especificidad (FPR)', yl: 'sensibilidad (TPR)', xticks: [0, 0.25, 0.5, 0.75, 1], yticks: [0, 0.25, 0.5, 0.75, 1],
+      items: [{ k: 'seg', a: [0, 0], b: [1, 1], cls: 's-w', dash: true }, { k: 'line', pts: line, cls: 's-a' },
+        { k: 'dot', p: [best.f, best.t], cls: 'f-p', r: 6 }, { k: 'dot', p: [1 - esp, sens], cls: 'f-ok', r: 5 },
+        { k: 'text', x: 0.97, y: 0.12, anchor: 'end', t: `AUC = ${fmt(auc, 3)}`, cls: 'tx-a' }], aria: 'Curva ROC'
+    }));
+    $('#c_stats').innerHTML = stat('VN / FN', `${VN} / ${FN}`) + stat('FP / VP', `${FP} / ${VP}`) +
+      stat('sensibilidad', fmt(sens, 3), sens < 0.15 ? 'bad' : 'ok') + stat('especificidad', fmt(esp, 3)) + stat('accuracy', fmt(acc, 3)) + stat('precisión (PPV)', fmt(ppv, 3)) +
+      stat('índice de Youden J', fmt(sens + esp - 1, 3)) + stat('umbral de Youden c*', fmt(best.c, 3)) + stat('AUC', fmt(auc, 3));
+  }
+  on(['c_p', 'c_d', 'c_c'], run);
+  run();
+}
+
+/* ---------- Histograma para las preguntas del test (se usa desde el script del cuestionario) ---------- */
+window.guiaHistFig = function (s) {
+  const r = rng(s.seed || 3), n = 5000, data = [];
+  for (let i = 0; i < n; i++) {
+    if (s.kind === 'bern') data.push(r() < s.p ? 1 : 0);
+    else if (s.kind === 'pois') data.push(Math.min(9, poissonSample(s.lam, r)));
+    else if (s.kind === 'gamma') data.push(gammaSample(s.k, r) * s.sc);
+    else data.push((s.mu || 0) + (s.sd || 1) * gauss(r));
+  }
+  let lo, hi, bins, xt;
+  if (s.kind === 'bern') { lo = -0.5; hi = 1.5; bins = 2; xt = [0, 1]; }
+  else if (s.kind === 'pois') { lo = -0.5; hi = 9.5; bins = 10; xt = [0, 2, 4, 6, 8]; }
+  else if (s.kind === 'gamma') { lo = 0; hi = quantile(data, 0.995); bins = 30; }
+  else { lo = (s.mu || 0) - 4 * (s.sd || 1); hi = (s.mu || 0) + 4 * (s.sd || 1); bins = 28; }
+  const H = histData(data, lo, hi, bins);
+  return chart({ w: 480, h: 250, x: [lo, hi], y: [0, Math.max(...H.dens) * 1.12], xl: 'valores de la variable Y', yl: 'densidad', xticks: xt,
+    items: [{ k: 'hist', edges: H.edges, dens: H.dens, cls: 'f-a o50' }], aria: 'Histograma de la variable Y' });
+};
+
 function init() {
   mountCode(); mountTimelines(); mountFigs(); countdown(); mountCards();
-  [labGcls, labInv, labTabla, labAr, labNor, labChol, labReg, labGeo, labPath].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
+  [labGcls, labInv, labTabla, labAr, labNor, labChol, labReg, labGeo, labPath, labHist, labLink, labRoc].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
 }
 init();
 
@@ -4898,6 +5992,79 @@ const TESTS = [
 ['¿Qué ocurre con el período máximo de un generador congruencial multiplicativo (c = 0) frente a un GCL mixto (c > 0)?',
  ['No puede alcanzar la longitud m: queda limitado a m - 1 (o m/4 si m es potencia de 2)','Aumenta hasta 2·m al eliminar c','Permite generar ceros sin detener la secuencia','Cumple automáticamente todas las condiciones de Hull y Dobell'],
  ['Con c = 0, el valor Z = 0 es un punto fijo absorbente (0 mod m = 0), así que se excluye el estado cero. El período máximo baja a m - 1 (m primo) o m/4 (m = 2^e).','Quitar c reduce los estados alcanzables: no se puede llegar a m ni a 2m.','Si apareciera un cero, todos los valores siguientes serían 0 y la secuencia se destruiría.','Hull y Dobell exigen mcd(c, m) = 1, y con c = 0 es mcd(0, m) = m ≠ 1.']]
+]},
+{ id: 't3', name: 'Test 3 · Temas 3 y 4', qs: [
+['Esta es la variable respuesta de un estudio de siniestralidad: dos barras, en 0 y en 1, con cerca del 93 % de las observaciones en 0. ¿Qué GLM le corresponde?',
+ ['Binomial (Bernoulli) con enlace logit, probit o cloglog','Poisson con enlace logaritmo','Normal con enlace identidad','Gamma con enlace logaritmo'],
+ ['Una variable que solo toma 0 y 1 es un éxito/fracaso: se modela la probabilidad de siniestro con una Binomial. El logit es el enlace habitual; probit y cloglog también son válidos.','Poisson es para conteos 0, 1, 2, 3…; aquí solo hay dos valores posibles.','La Normal necesita una variable continua que pueda tomar cualquier valor real; además, con 0/1 la varianza p(1−p) no es constante.','La Gamma es para variables continuas y positivas con cola larga, no para dos valores.'],
+ { kind: 'bern', p: 0.07, seed: 4 }],
+['El histograma muestra barras en 0, 1, 2, 3… que decrecen con una cola hacia la derecha (es el número de siniestros por póliza). ¿Qué distribución y qué enlace se usan?',
+ ['Poisson con enlace logaritmo','Binomial con enlace logit','Normal con enlace identidad','Gamma con enlace inverso'],
+ ['Un conteo de sucesos (0, 1, 2…) se modela con Poisson (o Binomial Negativa si hay sobredispersión) y el enlace logaritmo garantiza una media positiva: μ = exp(η).','La Binomial/logit modela una probabilidad de un único suceso 0/1, no un conteo de varios.','La Normal es continua y simétrica; un conteo es discreto y asimétrico, y la identidad podría predecir medias negativas.','La Gamma es continua; aquí la variable solo toma valores enteros.'],
+ { kind: 'pois', lam: 1.4, seed: 8 }],
+['El histograma es de un importe: continuo, siempre positivo y con cola larga hacia la derecha (pocos valores muy altos). ¿Qué GLM es el adecuado?',
+ ['Gamma con enlace logaritmo','Poisson con enlace logaritmo','Binomial con enlace logit','Normal con enlace identidad'],
+ ['Un importe positivo y asimétrico (coste de un siniestro) se modela con Gamma (o Inverse Gaussian) y enlace logaritmo para que la media sea siempre positiva.','Poisson es para conteos enteros; el importe es continuo.','La Binomial modela probabilidades de un suceso 0/1.','La Normal con identidad supone simetría y puede dar predicciones negativas; el histograma es claramente asimétrico.'],
+ { kind: 'gamma', k: 1.6, sc: 1000, seed: 5 }],
+['El histograma tiene forma de campana simétrica centrada en 0 y la variable puede tomar valores positivos y negativos. ¿Qué distribución y enlace corresponden?',
+ ['Normal con enlace identidad (regresión lineal)','Gamma con enlace logaritmo','Poisson con enlace logaritmo','Binomial con enlace probit'],
+ ['Una variable continua, simétrica y en toda la recta real es el caso de la Normal. El enlace identidad (μ = η) es la regresión lineal clásica.','La Gamma solo admite valores positivos y es asimétrica.','Poisson es para conteos no negativos.','La Binomial modela 0/1, no una variable continua.'],
+ { kind: 'norm', mu: 0, sd: 1, seed: 9 }],
+['Solo hay dos barras: 98 % de ceros y 2 % de unos (evento muy raro). Con el mismo predictor lineal, ¿qué enlace conviene considerar frente al logit?',
+ ['cloglog, porque es asimétrico y ajusta mejor las colas con probabilidades muy bajas','Identidad, porque asegura probabilidades entre 0 y 1','Probit, porque permite calcular odds ratios','Ninguno: con eventos raros no se puede usar un GLM binomial'],
+ ['Con frecuencias bajas (p < 0,05) el enlace complementary log-log da mejor ajuste en las colas; con probabilidades medias logit y probit son casi iguales.','La identidad no restringe la probabilidad a (0,1): es justo el problema de la regresión lineal con 0/1.','El odds ratio es propio del logit; el probit se interpreta con la variable latente.','El GLM binomial se usa precisamente para eventos raros (siniestro, fraude, impago).'],
+ { kind: 'bern', p: 0.02, seed: 6 }],
+['En un GLM binomial con enlace cloglog el predictor lineal estimado vale η = −2. ¿Qué probabilidad estima?',
+ ['p = 1 − exp(−e^η) ≈ 0,127','p = e^η/(1 + e^η) ≈ 0,119','p = Φ(η) ≈ 0,023','p = e^η ≈ 0,135'],
+ ['La inversa del enlace cloglog es p = 1 − exp(−exp(η)): e^(−2) = 0,1353 y 1 − exp(−0,1353) = 0,1266.','Esa es la inversa del logit, no del cloglog.','Esa es la inversa del probit (p = pnorm(η)).','e^η es la inversa del enlace logaritmo (Poisson/Gamma), que no acota a 1.']],
+['Con un predictor lineal η = 0, ¿qué enlace binomial NO da probabilidad 0,5?',
+ ['cloglog: 1 − exp(−1) ≈ 0,632','logit: 1/(1 + e^0) = 0,5','probit: Φ(0) = 0,5','Todos dan 0,5'],
+ ['El cloglog es asimétrico: con η = 0 da 1 − e^(−1) ≈ 0,632, no 0,5. Es la diferencia visible frente a los enlaces simétricos.','El logit es simétrico en p = 0,5: η = 0 ↔ p = 0,5.','El probit también es simétrico: Φ(0) = 0,5.','No: logit y probit sí, pero el cloglog no.']],
+['Un GLM Poisson con enlace logaritmo da η = 1,2 para una póliza. ¿Cuál es el número esperado de siniestros?',
+ ['μ = e^1,2 ≈ 3,32','μ = 1,2','μ = e^1,2/(1 + e^1,2) ≈ 0,77','μ = Φ(1,2) ≈ 0,88'],
+ ['Con enlace log, g(μ) = ln μ = η, luego μ = e^η = e^1,2 ≈ 3,32.','Eso sería el enlace identidad.','Esa es la inversa del logit, propia de probabilidades.','Esa es la inversa del probit, también propia de probabilidades.']],
+['¿Qué parejas distribución–enlace son las canónicas de un GLM?',
+ ['Normal–identidad, Binomial–logit, Poisson–logaritmo, Gamma–inverso','Normal–logit, Binomial–logaritmo, Poisson–identidad, Gamma–probit','Normal–logaritmo, Binomial–identidad, Poisson–logit, Gamma–cloglog','Cualquier distribución con cualquier enlace es canónica'],
+ ['El enlace canónico es el que hace que el parámetro natural de la familia exponencial coincida con η: identidad (Normal), logit (Binomial), logaritmo (Poisson) e inverso (Gamma).','Estas combinaciones mezclan enlaces que no corresponden a su distribución.','Eso asigna a cada distribución un enlace que no le corresponde y que ni siquiera respeta su rango.','No: «canónico» es un enlace concreto para cada familia; los demás son enlaces válidos, no canónicos.']],
+['En un GLM binomial con término independiente, ¿cuándo se cumple exactamente que la suma de las probabilidades estimadas es igual a la suma de siniestros observados (dentro de muestra)?',
+ ['Con enlace logit (el canónico), porque las ecuaciones de puntuación incluyen Σ(yᵢ − p̂ᵢ) = 0','Con cualquier enlace (logit, probit o cloglog)','Solo con cloglog','Siempre, también fuera de muestra'],
+ ['Con el enlace canónico (logit) las ecuaciones de puntuación son Σ(yᵢ − p̂ᵢ)xᵢ = 0; con intercepto, la primera da Σ p̂ᵢ = Σ yᵢ exactamente (también con offset y con Ridge sin penalizar el intercepto).','Con probit y cloglog las ecuaciones llevan un peso adicional y la igualdad es solo aproximada.','El cloglog no es canónico: es de los que no la cumplen de forma exacta.','Fuera de muestra no hay ninguna garantía: Σ y_test − Σ p̂_test es justamente una medida de calibración.']],
+['En el script de Ridge binomial se guarda clm-out = Σ y_test − Σ p̂_test. Si sale un valor grande y positivo, ¿qué indica?',
+ ['El modelo predice menos siniestros de los que ocurren (infraestima fuera de muestra)','El modelo predice más siniestros de los que ocurren (sobreestima)','El modelo está perfectamente calibrado','El AUC es muy alto'],
+ ['Σ y_test es el número real de siniestros y Σ p̂_test el esperado: si la diferencia es positiva, ocurren más de los que el modelo anticipa.','Sobreestimar daría una diferencia negativa (más esperados que reales).','Una calibración perfecta daría una diferencia próxima a 0.','El AUC mide discriminación (orden), no el nivel de las probabilidades; puede ser alto con mala calibración.']],
+['En un modelo logit, el coeficiente de BonusMalus es 0,30. ¿Cómo se interpreta?',
+ ['Cada unidad más multiplica los odds de siniestro por e^0,30 ≈ 1,35 (+35 % en los odds)','Cada unidad más suma 30 puntos porcentuales a la probabilidad','Cada unidad más multiplica la probabilidad por 1,30','Cada unidad más multiplica los odds por 0,30'],
+ ['El odds ratio es OR = e^β = e^0,30 ≈ 1,35: los odds se multiplican por 1,35, es decir, aumentan alrededor de un 35 %.','El efecto sobre la probabilidad no es constante: depende del nivel de p; el coeficiente actúa sobre el log-odds.','El 1,35 multiplica los odds, no la probabilidad.','Eso confunde β con e^β: el factor multiplicativo es e^0,30 y no 0,30.']],
+['¿Qué relación aproximada hay entre los coeficientes de un modelo logit y los de un probit con las mismas covariables?',
+ ['β logit ≈ 1,6 · β probit','β probit ≈ 1,6 · β logit','Son idénticos','β logit ≈ π · β probit'],
+ ['La logística tiene varianza π²/3 ≈ 3,29 y la Normal estándar 1; por eso la escala difiere en torno a 1,6 (√3,29 ≈ 1,8, y empíricamente ≈ 1,6): β logit ≈ 1,6 · β probit.','La relación va en sentido contrario: el logit es el que tiene coeficientes más grandes.','Dan probabilidades casi iguales, pero con coeficientes distintos por la distinta escala.','No es π: la relación empírica habitual es ≈ 1,6 (1,7 en algunos textos).']],
+['La frecuencia de siniestros es del 6,8 % y se clasifica con el umbral c = 0,5. ¿Qué ocurre?',
+ ['Casi todas las pólizas se predicen «sin siniestro»: especificidad muy alta y sensibilidad casi nula','La sensibilidad es cercana a 1','El AUC baja a 0,5','La accuracy es muy baja'],
+ ['Con eventos raros las probabilidades estimadas se concentran cerca de 0,07 y casi ninguna supera 0,5: casi todo se clasifica como 0.','Pasaría lo contrario: casi no se detectan siniestros.','El AUC no depende del umbral.','La accuracy sería alta (≈ 93 %) precisamente por clasificar todo como 0, aunque el modelo no detecte siniestros: por eso la accuracy engaña.']],
+['¿Cómo se interpreta un AUC de 0,85?',
+ ['Hay un 85 % de probabilidad de que un siniestro elegido al azar reciba una probabilidad estimada mayor que una póliza sin siniestro','El modelo acierta el 85 % de las pólizas con el umbral 0,5','El umbral óptimo es 0,85','La sensibilidad es 0,85 para cualquier umbral'],
+ ['El AUC es la probabilidad de ordenar bien un par (evento, no evento) elegido al azar; vale entre 0,5 (azar) y 1 (perfecto) y no depende del umbral.','Eso describiría la accuracy con un umbral concreto, no el AUC.','El umbral óptimo (Youden) es otra cosa y no tiene por qué parecerse al AUC.','La sensibilidad cambia con el umbral; el AUC resume todos los umbrales.']],
+['El modelo con una variable tiene log-verosimilitud ℓ₁ = −1200 y el modelo solo con constante, ℓ₀ = −1500. ¿Cuánto vale el pseudo-R² de McFadden?',
+ ['1 − (−1200)/(−1500) = 0,20','0,80','0,25','0,30'],
+ ['McFadden = 1 − ℓ₁/ℓ₀ = 1 − 1200/1500 = 1 − 0,8 = 0,20 (entre 0,2 y 0,4 ya se considera un buen ajuste).','0,80 es el cociente ℓ₁/ℓ₀ sin restarlo a 1.','0,25 sale de dividir al revés (1500/1200 − 1), que no es McFadden.','No resulta de ninguna fórmula de este cálculo.']],
+['En la matriz de confusión del test: VN = 6000, FP = 4000, FN = 300, VP = 700. ¿Cuánto vale la precisión (PPV)?',
+ ['VP/(VP + FP) = 700/4700 ≈ 0,149','VP/(VP + FN) = 0,70','(VP + VN)/n ≈ 0,609','VN/(VN + FP) = 0,60'],
+ ['La precisión (valor predictivo positivo) es VP/(VP + FP): de todas las pólizas marcadas como siniestro, ¿qué proporción lo es? Con eventos raros es baja (≈ 15 %).','Eso es la sensibilidad, VP/(VP + FN).','Eso es la accuracy (tasa de acierto global).','Eso es la especificidad, VN/(VN + FP).']],
+['En un GLM cloglog con exposición E menor de un año, 1 − p = exp(−E·e^{xᵀβ}). ¿Qué offset es coherente con ese modelo?',
+ ['offset(log(E)), con coeficiente fijo igual a 1','offset(E)','offset(1/E)','offset(exp(E))'],
+ ['Tomando cloglog: ln(−ln(1 − p)) = ln E + xᵀβ, luego la exposición entra como log(E) con coeficiente 1. Es el modelo de riesgos proporcionales en tiempo discreto.','Sumar E tal cual (como hacen los scripts) no corresponde a la proporcionalidad respecto a la exposición.','1/E invertiría la relación con la exposición.','exp(E) crece de forma desproporcionada y no deriva de la fórmula.']],
+['En la función de coste de Ridge para el GLM binomial se penaliza λΣβⱼ² pero no el intercepto β₀. ¿Por qué?',
+ ['Porque β₀ fija el nivel base de la probabilidad: encogerlo sesgaría las predicciones hacia p = 0,5 y rompería Σ p̂ = Σ y','Porque β₀ siempre vale 0 tras estandarizar','Porque el intercepto no entra en la verosimilitud','Porque con Ridge no hay intercepto'],
+ ['El intercepto recoge el nivel medio de la respuesta; penalizarlo la desplazaría artificialmente. Sin penalizarlo se conserva, con logit, la igualdad Σ p̂ᵢ = Σ yᵢ.','En el GLM binomial las variables se estandarizan, pero β₀ no se anula: su valor depende de la frecuencia de siniestros.','Sí entra: η = β₀ + xᵀβ.','El modelo con Ridge tiene intercepto; simplemente no se penaliza.']],
+['En la base Credit, Limit y Rating están casi perfectamente correlacionadas. ¿Qué cabe esperar al comparar los métodos de regularización?',
+ ['Ridge reparte el efecto entre ambas, LASSO tiende a quedarse con una y anular la otra, y Elastic Net suele mantenerlas juntas','LASSO conserva ambas con el mismo peso y Ridge anula una','OLS es más estable que Ridge','Elastic Net no puede incluir variables correlacionadas'],
+ ['Es el comportamiento típico: Ridge encoge sin anular, LASSO selecciona una del grupo y Elastic Net (con α intermedio) selecciona el grupo entero.','Justo al revés: Ridge no anula coeficientes y LASSO no reparte pesos entre variables casi idénticas.','Con multicolinealidad OLS es inestable (errores estándar enormes); por eso se regulariza.','Elastic Net está pensado precisamente para grupos de variables correlacionadas.']],
+['Al aumentar λ en un Ridge ajustado «a mano», ¿qué le pasa al error dentro de muestra?',
+ ['Empeora siempre (la penalización aleja el ajuste del óptimo sin penalizar)','Mejora siempre','No cambia','Mejora hasta un λ intermedio y luego empeora'],
+ ['Dentro de muestra el mínimo sin penalizar es λ = 0; cualquier λ > 0 aleja el ajuste, así que el error en entrenamiento aumenta de forma monótona.','Eso ocurre con el error fuera de muestra, no con el de entrenamiento.','Cambia: los coeficientes se encogen y el ajuste en entrenamiento empeora.','Esa forma (mejora y luego empeora) es la del error fuera de muestra.']],
+['En el script de logit se excluyen numclaims y claimcst0 del modelo (clm ~ 1 + . - numclaims - claimcst0). ¿Por qué?',
+ ['Porque son una consecuencia del siniestro (valen 0 si clm = 0): incluirlas «predice» la respuesta con ella misma','Porque tienen muchos valores ausentes','Porque son variables categóricas','Porque están correlacionadas con la edad del conductor'],
+ ['Son variables posteriores al evento: si no hay siniestro, valen 0. Meterlas es fuga de información y arruina la estimación y la interpretación.','No es una cuestión de datos ausentes.','Son numéricas, no categóricas.','La correlación con la edad no es el motivo.']]
 ]}
 ];
 
@@ -4922,7 +6089,7 @@ function render() {
   const hits = answers.filter(a => a === 0).length;
   let h = bar('<span class="qz-prog">Pregunta ' + (idx + 1) + ' de ' + n + ' · aciertos ' + hits + '</span>');
   h += '<div class="qz-track"><i style="width:' + (idx / n * 100) + '%"></i></div>';
-  h += '<div class="qz-card"><span class="qn">' + esc(cur.name.toUpperCase()) + ' · PREGUNTA ' + (idx + 1) + '</span><p class="stmt">' + esc(q[0]) + '</p><div class="qz-opts">';
+  h += '<div class="qz-card"><span class="qn">' + esc(cur.name.toUpperCase()) + ' · PREGUNTA ' + (idx + 1) + '</span><p class="stmt">' + esc(q[0]) + '</p>' + (q[3] && window.guiaHistFig ? '<div class="qz-fig">' + window.guiaHistFig(q[3]) + '</div>' : '') + '<div class="qz-opts">';
   ord.forEach((orig, pos) => {
     let cls = 'qz-opt';
     if (ans !== null) cls += ' show ' + (orig === 0 ? 'ok' : 'bad') + (orig === ans ? ' picked' : '');
