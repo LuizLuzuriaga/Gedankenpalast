@@ -3688,7 +3688,7 @@ print("MAPE_in", mape(train["logIncome"], ols.fittedvalues),                  # 
 </script>
 </div>
     <ol class="walk">
-      <li><b>Significativas.</b> En el <code>summary(lm)</code> se miran los p-valores del test t (\(p&lt;0{,}05\)). Con <code>Limit</code> y <code>Rating</code> casi iguales, los errores estándar se inflan y ninguna de las dos puede salir significativa aunque juntas expliquen mucho: es el síntoma típico de la multicolinealidad.</li>
+      <li><b>Significativas (salida real en R, semilla 301026, 320 filas de entrenamiento).</b> \(R^2=0{,}80\). Con \(p&lt;0{,}05\) salen <code>Limit</code> (\(p=0{,}0003\)), <code>Balance</code> y <code>Student_Yes</code> (ambas \(p&lt;2\cdot10^{-16}\)). <code>Rating</code> no (\(p=0{,}48\)) aunque su correlación con <code>Limit</code> es 0,997: la multicolinealidad infla los errores estándar y una de las dos «se esconde». El resto (Cards, Age, Education, Own, Married, Region) no es significativo.</li>
       <li><b>Penalizada y no penalizada.</b> AIC/BIC (penalizan \(p\)) se calculan <b>solo dentro de muestra</b>: fuera de muestra no tiene sentido penalizar parámetros que no se han vuelto a estimar. Fuera de muestra se repite la no penalizada (MAPE, RMSE…). Eso es lo que significa «repita el proceso con solo la que corresponda».</li>
       <li><b>MAPE sobre \(\log\)Income.</b> Como \(\log(\text{Income})&gt;0\) en esta base (Income &gt; 1 mil dólares), el MAPE está bien definido. Si se prefiere interpretar en dólares hay que deshacer el logaritmo con <code>exp()</code> antes de calcularlo.</li>
     </ol>
@@ -3814,9 +3814,9 @@ print(pd.DataFrame({"Ridge": res_ridge.loc[i_r, ["MAPE_in", "MAPE_out"]], "LASSO
     <ol class="walk">
       <li><b>Cuatro modelos, una tabla.</b> Para cada método se elige el \(\lambda\) (y el \(\alpha\) en Elastic Net) con menor MAPE <i>fuera</i> de muestra y se compara con OLS: coeficientes (¿cuáles se encogen o llegan a 0?) y MAPE dentro y fuera.</li>
       <li><b>\(\lambda=0\) es el extremo sin penalización</b> (máxima verosimilitud): coincide con OLS salvo el optimizador. La rejilla va de 0 a 50 con 20 valores.</li>
-      <li><b>Optimizador.</b> Ridge es derivable (BFGS). LASSO y Elastic Net no lo son en 0, así que se usa Nelder–Mead, que con 12 parámetros es lento y poco preciso: de ahí <code>maxit = 5000</code> y que los coeficientes de LASSO no sean exactamente 0 sino muy pequeños.</li>
-      <li><b>Qué se espera en <code>Credit</code>.</b> Ridge reparte el efecto entre <code>Limit</code> y <code>Rating</code>; LASSO tiende a quedarse con una y anular la otra; Elastic Net, con \(\alpha\) intermedio, las mantiene juntas. Es la lectura habitual de esta multicolinealidad, a confirmar con la salida.</li>
-      <li><b>d) ¿Cuál elegir y por qué?</b> A igual MAPE fuera de muestra, el más sencillo y estable: menos variables (LASSO/Elastic Net) si se busca interpretabilidad, Ridge si todas aportan algo y la multicolinealidad es el problema. Hay que justificarlo con números (MAPE, nº de coeficientes anulados) y recordar que el test se ha usado para elegir \(\lambda\): para una evaluación limpia haría falta validación cruzada.</li>
+      <li><b>Optimizador.</b> Ridge es derivable (BFGS). LASSO y Elastic Net no lo son en 0, así que se usa Nelder–Mead, que con 12 parámetros es lento y poco preciso: de ahí <code>maxit = 5000</code>. Se nota incluso con \(\lambda=0\): BFGS reproduce el OLS (MAPE fuera 8,416) y Nelder–Mead se queda en 8,429.</li>
+      <li><b>Qué sale con <code>Credit</code> (resultados reales).</b> En los tres métodos el \(\lambda\) con menor MAPE fuera de muestra es <b>0</b>, es decir, no penalizar. OLS tiene AIC 182,8, BIC 231,8, MAPE dentro 7,54 % y fuera 8,42 %. Al subir \(\lambda\) el error fuera de muestra solo empeora: con Ridge pasa de 8,42 % a 11,23 % en \(\lambda=50\) y con LASSO a 13,07 %. A \(\lambda=50\) LASSO ya anula <code>Age</code>, <code>Education</code>, <code>Balance</code> y <code>Student_Yes</code>, justo las que más pesan en el modelo, de ahí el empeoramiento. En Elastic Net gana también \(\lambda=0\), así que el \(lpha\) no importa (el valor 0 es solo el primero de la rejilla).</li>
+      <li><b>d) ¿Cuál elegir y por qué?</b> Con estos datos la regularización no mejora: 320 observaciones y 11 predictores no sobreajustan, y la multicolinealidad entre <code>Limit</code> y <code>Rating</code> perjudica a los p-valores pero no a las predicciones. Se elegiría el modelo sin penalización (\(\lambda=0\), OLS), o el más sencillo si se prefiere interpretar (quitando las no significativas). Hay que justificarlo con los MAPE y recordar que el test se ha usado para elegir \(\lambda\): para una evaluación limpia haría falta validación cruzada.</li>
     </ol>
   </div>
 </section>
@@ -4099,6 +4099,11 @@ print(norm.cdf(xb), 1 - np.exp(-np.exp(xb)))                                  # 
       <li><b><code>step()</code> con enlaces binomiales</b> decide por AIC, igual que en el Tema 2. Forward parte de la constante y backward del modelo completo; pueden acabar en modelos distintos.</li>
       <li><b>Los tres enlaces comparten código.</b> Cambiar <code>link = "logit"</code> por <code>"probit"</code> o <code>"cloglog"</code> es lo único que difiere entre los tres scripts; las medidas y gráficos posteriores son las mismas.</li>
     </ol>
+
+    <div class="callout key">
+      <h4>Resultados con tus datos (R 4.5.2) · modelos de siniestralidad</h4>
+      <p>Cartera <code>dataCar</code>: 67 856 pólizas (54 285 en train y 13 571 en test), frecuencia de siniestro 6,81 % (6,87 % en train y 6,59 % en test). El modelo <code>clm ~ 1 + gender_M</code> da \(\hateta_{M}=-0{,}0057\) (\(p=0{,}87\)): el sexo no explica nada. En el modelo completo (sin <code>numclaims</code> ni <code>claimcst0</code>) destacan <code>exposure</code> (\(z=30{,}8\)), <code>agecat_1</code> (+0,30), <code>agecat_5</code> (−0,22), <code>agecat_6</code> (−0,20) y <code>veh_value</code>. Con <code>offset(exposure)</code> y <code>veh_value</code>: \(\hateta_{veh\_value}=0{,}061\), odds ratio \(e^{0{,}061}=1{,}063\). El <code>step</code> hacia delante deja 10 variables (AIC 26 094,9) y el backward llega a un AIC casi idéntico (26 095,0).</p><p><b>Comprobación de \(\sum\hat p=\sum y\):</b> en train \(\sum y=3\,729\) y el logit da \(\sum\hat p=3\,729\) exactos; probit da 3 741,8 y cloglog 3 737,0 (casi, pero no exactos). Fuera de muestra, con el modelo con selección, \(\sum y_{test}=895\) y \(\sum\hat p_{test}=932{,}9\): el modelo sobreestima unos 38 siniestros.</p>
+    </div>
   </div>
 
   <!-- ---------- 4.4 -->
@@ -4162,6 +4167,11 @@ print(lr_test(fit_cte, mod1), lr_test(mod1, logit_for))
       <li><b>Lectura del <code>anova</code>.</b> En el script, el sexo por sí solo no mejora de forma significativa el modelo con constante; la mejora importante llega al incorporar la exposición y el valor del vehículo.</li>
       <li><b>Comparar enlaces.</b> Logit, probit y cloglog con las mismas covariables tienen el mismo número de parámetros, así que basta comparar su logLik/deviance (o AIC, que ordena igual).</li>
     </ol>
+
+    <div class="callout key">
+      <h4>Resultados con tus datos (R 4.5.2) · medidas de ajuste</h4>
+      <p>Log-verosimilitud, deviance y AIC: nulo 27 169 (AIC 27 171), solo sexo 27 169 (AIC 27 173), con offset y <code>veh_value</code> 26 369 (AIC 26 375, BIC 26 402) y modelo con selección 26 073 (AIC 26 095, BIC 26 193). McFadden \(=0{,}040\) y Cox–Snell \(=0{,}020\): valores bajos, normales en siniestralidad. Test de razón de verosimilitudes (<code>anova</code>): añadir el sexo, \(\chi^2=0{,}03\) (\(p=0{,}87\), no aporta); pasar al modelo con offset y <code>veh_value</code>, \(\chi^2=800{,}1\) con 1 gl; y a los 8 parámetros más del modelo con selección, \(\chi^2=296{,}1\) (\(p&lt;2\cdot10^{-16}\)).</p>
+    </div>
   </div>
 
   <!-- ---------- 4.5 -->
@@ -4243,6 +4253,11 @@ plt.xlabel("1 - Especificidad"); plt.ylabel("Sensibilidad"); plt.title("Curva RO
       <li><b>Orden de la tabla.</b> En R <code>table(Predicho, Observado)</code> pone el 0 primero: <code>[1,1]</code> = VN, <code>[1,2]</code> = FN, <code>[2,1]</code> = FP, <code>[2,2]</code> = VP. Leer mal la tabla invierte sensibilidad y precisión.</li>
       <li><b>AUC dentro y fuera.</b> Se calcula con los \(\hat p\) y no depende del umbral. Si el AUC en test es parecido al de train, no hay sobreajuste.</li>
     </ol>
+
+    <div class="callout key">
+      <h4>Resultados con tus datos (R 4.5.2) · umbral y ROC</h4>
+      <p>Umbral de Youden \(c^*=0{,}0572\) (con 0,5 casi todo sería 0). Matriz en test: VN 6 352, FN 245, FP 6 324, VP 650. Sensibilidad 0,726, especificidad 0,501, accuracy 0,516 y precisión (PPV) 0,093: se detectan tres de cada cuatro siniestros a costa de muchas falsas alarmas, porque el modelo discrimina poco. AUC en train 0,662 y en test 0,654 (poco sobreajuste, pero capacidad de discriminación modesta).</p>
+    </div>
   </div>
 
   <!-- ---------- 4.6 -->
@@ -4341,6 +4356,11 @@ plt.plot(np.log(grid_lambda), np.abs(betas[:, 1:]), lw=2); plt.xlabel("Log-lambd
       <li><b>Deshacer la estandarización.</b> \(\beta_j=\beta_j^{std}/s_j\) y \(\beta_0=\beta_0^{std}-\sum\beta_j\bar x_j\): así los coeficientes y las predicciones vuelven a las unidades originales y se pueden comparar con <code>glm()</code>.</li>
       <li><b>Elegir \(\lambda\) mirando el test</b> es válido para ilustrar pero no para evaluar: en un trabajo real, \(\lambda\) se fija con validación cruzada en entrenamiento.</li>
     </ol>
+
+    <div class="callout key">
+      <h4>Resultados con tus datos (R 4.5.2) · Ridge binomial</h4>
+      <p>Con <code>veh_value</code> y <code>gender_M</code> y 50 valores de \(\lambda\) entre 0,01 y 1 000: el menor deviance fuera de muestra se da en \(\lambdapprox309\) y el mayor AUC fuera de muestra (0,535) en \(\lambdapprox75\). Las diferencias son minúsculas (deviance-out 6 594,56 con \(\lambda=0{,}01\) frente a 6 594,47 con \(\lambdapprox10\)): con dos variables y 54 000 observaciones la penalización apenas importa. Los coeficientes se encogen despacio (<code>veh_value</code> de 0,0587 a 0,0389 y <code>gender_M</code> de −0,0216 a −0,0102 cuando \(\lambda=1000\)). La calibración <code>clm-out</code> \(=\sum y_{test}-\sum\hat p_{test}\) es \(pprox-37{,}5\) en todo el rango (el modelo sobreestima unos 37 siniestros).</p>
+    </div>
   </div>
 
   <!-- ---------- 4.7 -->
@@ -4452,7 +4472,7 @@ print(pd.DataFrame(filas).T.round(2))
     <ol class="walk">
       <li><b>Estratificar.</b> Con eventos raros, una partición aleatoria simple puede dejar muy distinto el número de fallecimientos en train y test. <code>createDataPartition</code> (o <code>stratify=</code> en scikit-learn) reparte la respuesta por igual.</li>
       <li><b>Colinealidad.</b> <code>ant0 + ant1 + ant2omas = 1</code> igual que el intercepto: se quita una. <code>ingreso</code> se deduce de <code>ingreso_euros</code> y <code>antiguedad</code> repite la información de las dummies: no se meten juntas.</li>
-      <li><b>Mismas covariables, distinto enlace.</b> Los tres modelos tienen el mismo número de parámetros, así que AIC, BIC y deviance ordenan igual; con probabilidades pequeñas (mortalidad) se esperan diferencias pequeñas, y cloglog tiende a ajustar mejor las colas.</li>
+      <li><b>Mismas covariables, distinto enlace.</b> Los tres modelos tienen el mismo número de parámetros, así que AIC, BIC y deviance ordenan igual; con probabilidades pequeñas (mortalidad) se esperan diferencias pequeñas: en los datos reales logit y cloglog salen casi idénticos y el probit es peor (ver el cuadro de resultados al final).</li>
       <li><b>Dentro y fuera de muestra.</b> AIC y BIC \(=-2\ell+\text{penalización}\) son medidas de entrenamiento; la versión «fuera» sustituye \(\ell\) por la log-verosimilitud sobre el test con los coeficientes ya estimados.</li>
     </ol>
 
@@ -4517,6 +4537,11 @@ plt.xlabel("Edad"); plt.ylabel("log(qx)"); plt.legend(); plt.show()
     <div class="callout tip">
       <h4>Alternativa más rigurosa para la exposición</h4>
       <p>Con enlace <b>cloglog</b>, \(1-p=\exp(-E\,e^{x^\top\beta})\), es decir, \(\operatorname{cloglog}(p)=\ln E+x^\top\beta\): el término correcto es <code>offset(log(Exposicion))</code>, no <code>offset(Exposicion)</code>. Es el modelo de riesgos proporcionales en tiempo discreto y explica por qué cloglog es el enlace natural en mortalidad. El enunciado y los scripts usan <code>offset(Exposicion)</code> y así se resuelve aquí; si lo cambias, explica por qué.</p>
+    </div>
+
+    <div class="callout key">
+      <h4>Resultados con tus datos (R 4.5.2) · mortalidad</h4>
+      <p>La cartera tiene 112 933 pólizas y solo <b>24 fallecimientos</b> en 74 088 años de exposición (19 en train y 5 en test), repartidos en 18 edades (de 42 a 62 años): todo lo que sigue es muy inestable. Tabla de criterios (train / test): logit AIC 341,75 y BIC 379,39, deviance fuera de muestra 79,37; <b>cloglog es prácticamente idéntico</b> (AIC 341,75, BIC 379,40) y probit es peor (AIC 357,54; deviance-out 79,77). Con eventos tan raros, logit y cloglog coinciden; el probit tiene colas más ligeras y ajusta peor. Coeficientes del logit: Age \(+0{,}0957\), SEXO_M \(-1{,}33\) (menor mortalidad en mujeres), ingreso \(-3{,}6\cdot10^{-4}\) por euro.</p><p>En el gráfico de \(\log q_x\) las tasas brutas (por ejemplo 0,00033 a los 42 y 0,00082 a los 55) quedan por debajo de PASEM (0,00045 y 0,00239): la cartera muere menos que la tabla. La curva suavizada del GLM cloglog queda todavía más baja, entre el 25 % y el 37 % de PASEM, y por debajo de las tasas brutas: el efecto de usar <code>offset(Exposicion)</code> sin logaritmo con exposición 1. Es un buen motivo para el comentario del cuadro anterior (<code>offset(log(Exposicion))</code>).</p>
     </div>
   </div>
 </section>

@@ -258,7 +258,7 @@ print(list(fit.random_effects.items())[:3])    # BLUP: medias a posteriori encog
                     { type: 'formula', label: 'Elastic Net', tex: '\\min\\ \\mathrm{SSE}+\\lambda\\Big[(1-\\alpha)\\sum\\beta_j^2+\\alpha\\sum|\\beta_j|\\Big]' },
                     { type: 'formula', label: 'Inversas de los enlaces binomiales', tex: '\\text{logit: }\\tfrac{e^\\eta}{1+e^\\eta},\\quad \\text{probit: }\\Phi(\\eta),\\quad \\text{cloglog: }1-e^{-e^{\\eta}}' },
                     { type: 'formula', label: 'Log-verosimilitud binomial y Ridge', tex: '\\ell=\\sum\\big[y_i\\ln p_i+(1-y_i)\\ln(1-p_i)\\big],\\qquad \\min\\ -\\ell+\\lambda\\sum_{j\\ge1}\\beta_j^2' },
-                    { type: 'formula', label: 'Pseudo-R² y razón de verosimilitudes', tex: 'R^2_{McF}=1-\\tfrac{\\ell_1}{\\ell_0},\\qquad LR=2(\ell_{1}-\ell_{0})\\sim\\chi^2_{q}' }
+                    { type: 'formula', label: 'Pseudo-R² y razón de verosimilitudes', tex: 'R^2_{McF}=1-\\tfrac{\\ell_1}{\\ell_0},\\qquad LR=2(\\ell_{1}-\\ell_{0})\\sim\\chi^2_{q}' }
                 ]
             },
             {
