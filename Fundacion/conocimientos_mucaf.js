@@ -1404,15 +1404,17 @@ print(eq, 2 * eq, abs(2 * eq) < 1)` } }
             {
                 id: 'idea', title: 'Idea clave',
                 blocks: [
-                    { type: 'p', text: 'Del comportamiento ante el riesgo a la cola extrema: seis temas que van de la utilidad esperada al capital de solvencia. La siniestralidad total se describe póliza a póliza (modelo individual) o por frecuencia y severidad (modelo colectivo), se mide con VaR y TVaR, se extrapola en la cola con valores extremos y se agrega entre riesgos con cópulas.' },
-                    { type: 'guide', text: 'Guía de estudio con los seis temas explicados y, por cada uno, tres bloques de trabajos: preguntas de repaso (PDF en LaTeX), preguntas de debate (PDF en LaTeX) y el ejercicio práctico resuelto en Excel, Python (cuaderno .ipynb) y R, con todos los archivos descargables.' },
+                    { type: 'p', text: 'Del comportamiento ante el riesgo a la cola extrema: ocho temas que van de la utilidad esperada al capital de solvencia. La siniestralidad total se describe póliza a póliza (modelo individual) o por frecuencia y severidad (modelo colectivo), se mide con VaR y TVaR, se extrapola en la cola con valores extremos, se agrega entre riesgos con cópulas, se calcula con FFT y reaseguro, se proyecta con generadores de escenarios y se vigila en el tiempo con la teoría de la ruina.' },
+                    { type: 'guide', text: 'Guía de estudio con los ocho temas explicados y, por cada uno, tres bloques de trabajos: preguntas de repaso (PDF en LaTeX), preguntas de debate (PDF en LaTeX) y el ejercicio práctico resuelto en Excel, Python (cuaderno .ipynb) y R, con todos los archivos descargables.' },
                     { type: 'list', title: 'El programa', items: [
                         '<b>Tema 1. Utilidad y decisiones bajo riesgo</b>: Arrow-Pratt, CARA/CRRA, equivalente cierto, prima de riesgo y reaseguro óptimo.',
                         '<b>Tema 2. Modelo individual</b>: media, varianza y asimetría de la suma de pólizas; Normal, Gamma trasladada y Normal Power frente a la distribución exacta.',
                         '<b>Tema 3. Modelo colectivo</b>: Poisson y Binomial Negativa, severidades Gamma, Log-normal y Pareto, recursión de Panjer y FFT.',
                         '<b>Tema 4. Medidas coherentes</b>: axiomas de Artzner, VaR frente a TVaR, subaditividad, asignación de Euler y Solvencia II frente a Basilea.',
                         '<b>Tema 5. Valores extremos</b>: POT y GPD, elección del umbral, niveles de retorno, SCR anual y capas de reaseguro.',
-                        '<b>Tema 6. Dependencia con cópulas</b>: Sklar, Clayton, Gumbel, Frank, Gaussiana y t, dependencia de cola, ajuste, cuatro módulos de SCR y Solvencia II como cópula Gaussiana.'
+                        '<b>Tema 6. Dependencia con cópulas</b>: Sklar, Clayton, Gumbel, Frank, Gaussiana y t, dependencia de cola, ajuste, cuatro módulos de SCR y Solvencia II como cópula Gaussiana.',
+                        '<b>Tema 7. Convolución avanzada, ESG y estrés</b>: FFT y aliasing, reaseguro Stop-Loss y XL por capital liberado, Vasicek bajo Q y P, opción de rescate y reverse stress.',
+                        '<b>Tema 8. Teoría de la ruina</b>: proceso de Cramér–Lundberg, coeficiente de ajuste, cota de Lundberg, colas pesadas y Capital de Frontera frente al SCR.'
                     ] }
                 ]
             },
@@ -1420,7 +1422,7 @@ print(eq, 2 * eq, abs(2 * eq) < 1)` } }
                 id: 'fuentes', title: 'Fuentes',
                 blocks: [
                     { type: 'sources', items: [
-                        'Matemática Actuarial de la Estabilidad y Solvencia de la Actividad Aseguradora (MUCAF, Universidad de Alcalá). Transparencias de los Temas 1 a 6 y notas de clase. Prof. Hugo González Riera.'
+                        'Matemática Actuarial de la Estabilidad y Solvencia de la Actividad Aseguradora (MUCAF, Universidad de Alcalá). Transparencias de los Temas 1 a 8 y notas de clase. Prof. Hugo González Riera.'
                     ] }
                 ]
             }

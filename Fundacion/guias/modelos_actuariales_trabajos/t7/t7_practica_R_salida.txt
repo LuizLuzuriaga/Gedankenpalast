@@ -1,0 +1,77 @@
+Caso base (m=32.768, h=50, m*h = 1,64 M):
+    VaR   media      sd    TVaR 
+1180050 1080000   38187 1192640 
+momentos exactos: E = 1080000  sd = 38184;  Normal VaR 99,5% = 1178355
+
+Experimento de aliasing (VaR 99,5% segun h y m):
+       h     m  mh_M     VaR error_pct
+[1,]  50  8192 0.410  360650   -69.438
+[2,]  50 16384 0.819  360850   -69.421
+[3,]  50 32768 1.638 1180050     0.000
+[4,]  50 65536 3.277 1180050     0.000
+[5,]  25 32768 0.819  360850   -69.421
+[6,] 100 16384 1.638 1180100     0.004
+[7,] 200  8192 1.638 1180200     0.013
+[8,] 400  4096 1.638 1180000    -0.004
+
+Subdesbordamiento de Panjer: exp(-745) = 4.940656e-324  exp(-1200) = 0 
+
+Cartera heterogenea (k euros): E = 4500 (exacta 4500)  sigma = 1243.5 (exacta 1243.5)  VaR99,5 = 8100  TVaR = 8588  asimetria = 0.34  Normal VaR = 7703
+
+Stop-Loss D=1,1M: VaR ret = 1100000 (-6.78%)  E ced = 7331  capital = 27332
+XL d=2.000: VaR ret = 1131650 (-4.10%)  E ret = 1039146  sd = 35388  capital = 92504
+
+Coste-beneficio (carga 25%, coste del capital 6%):
+               lib      ced sobreprecio  ahorro     neto por_euro
+Stop-Loss 72718.58  7331.42     1832.86 4363.11  2530.26    39.68
+XL         7546.67 40853.33    10213.33  452.80 -9760.53     0.74
+
+Estres de siniestralidad:
+                    VaR dVaR_pct  capital  VaR_SL  VaR_XL
+Base            1180050      0.0 100050.2 1100000 1131650
+Severidad +10%  1298050     10.0 110050.2 1100000 1224050
+Frecuencia +10% 1292850      9.6 104850.2 1100000 1240000
+Ambas           1422150     20.5 115350.2 1100000 1341300
+
+b = f_inf + sigma^2/(2a^2) = 0.03723  (3,72%);  P(0,1)=0.9756 P(0,5)=0.8569 P(0,10)=0.7171
+Vasicek frente al mercado en T=1,5,10 (%): -0.12 1.26 3.03 
+b_P = 3.06%
+AR(1): a_hat = 0.51  b_P_hat = 3.50% (diapositiva: 0,51 | 3,50%)
+
+Test de martingala (plazo | mercado | Vasicek cerrada | DF medio RN):
+     plazos                     
+[1,]      1 0.9756 0.9745 0.9745
+[2,]      5 0.8569 0.8677 0.8689
+[3,]     10 0.7171 0.7388 0.7384
+
+Efecto embudo (tipo corto %, RN) percentiles 5/50/95:
+    [,1] [,2] [,3] [,4] [,5]
+5%  1.01 0.50 0.45 0.47 0.53
+50% 2.68 2.87 3.15 3.35 3.53
+95% 4.28 5.18 5.90 6.27 6.42
+
+Tipo medio RN frente a RW (%) a 1, 5, 10 anios:
+   [,1] [,2] [,3]
+RN 2.67 3.17 3.52
+RW 2.58 2.82 3.00
+null device 
+          1 
+
+BEL dinamico = 93.09 (q medio 5.98%) | estatico q_base = 91.42 | estatico mismo q medio = 92.59
+efecto volumen = +1.16  efecto timing = +0.51  opcion total = +1.67 M euros
+
+Delta BEL frente a la base (M euros) y %:
+                    dBEL   pct
+Tipos -100 pb       7.24  7.77
+Tipos +100 pb      -5.51 -5.92
+Lapse x1,5          1.08  1.17
+Lapse x0,5         -1.35 -1.45
+Rescate masivo 40%  2.52  2.71
+SCR de rescate del modelo = 2.52 M euros
+
+Reverse stress: delta BEL (%) segun el desplazamiento de la curva (pb):
+ -200  -150  -100   -50     0    50   100 
+17.15 12.28  7.77  3.67  0.00 -3.19 -5.92 
+desplazamiento que eleva el BEL un 10% = -125 pb
+null device 
+          1 

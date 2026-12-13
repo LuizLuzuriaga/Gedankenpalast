@@ -1,0 +1,304 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage[spanish]{babel}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{textcomp}
+\newcommand{\euro}{\texteuro}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\VaR}{\mathrm{VaR}}
+\newcommand{\TVaR}{\mathrm{TVaR}}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\addto\captionsspanish{\renewcommand{\figurename}{Figura}}
+\captionsetup{font=small,labelfont=bf}
+
+% Configuración de márgenes
+\geometry{left=2.5cm,right=2.5cm,top=3cm,bottom=3cm}
+
+% Configuración de encabezados y pies de página
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+
+% Configuración de interlineado
+\onehalfspacing
+\justifying
+
+% Configuración de hipervínculos
+\hypersetup{
+    hidelinks,
+    colorlinks=false
+}
+
+\begin{document}
+
+% Primera página (Título, Resumen y Abstract)
+\begin{titlepage}
+    \centering
+    \vspace*{0.1cm}
+    \huge\textbf{Tema 7: Preguntas de debate}\\
+    \vspace{1cm}
+    \small{Luiz Alberto Luzuriaga Izquierdo}\\
+    \vspace{0.1cm}
+    Facultad de ciencias económicas, empresariales y turismo. \\
+    \vspace{0.1cm}
+    Universidad de Alcalá de Henares. \\
+    \vspace{0.1cm}
+    Curso 2026-2027\\
+    \vspace{0.5cm}
+
+{\bfseries Resumen}
+
+\vspace{0.1cm}
+\noindent
+\begin{justify}
+Respuestas argumentadas a las diez preguntas de debate del tema. Tema 7 (Convoluci\'on avanzada, ESG y test de estr\'es): Stop-Loss y XL, contraparte, malla de la FFT, calibraci\'on del ESG, tipos negativos, rescate din\'amico y su mitigaci\'on.\\\\
+\vspace{0.1cm}
+\noindent
+\textbf{Palabras clave}: reaseguro, FFT, ESG, contraparte, rescate din\'amico, debate.
+\end{justify}
+\begin{center}
+    {\bfseries Abstract}
+\end{center}
+\vspace{0.1cm}
+\noindent
+\begin{justify}
+Class debate for Topic 7 of Actuarial Mathematics of Stability and Solvency of Insurance Activity: reinsurance design, counterparty risk, FFT grid, ESG calibration and surrender options.\\\\
+\vspace{0.1cm}
+\noindent
+\textbf{Keywords}: reinsurance, FFT, ESG, counterparty, surrender option, debate.
+\end{justify}
+
+\end{titlepage}
+
+% Índice
+\newpage\pagenumbering{gobble}
+\renewcommand{\contentsname}{Índice}
+\newgeometry{left=4cm, right=4cm, top=3cm, bottom=2.5cm}
+\tableofcontents
+
+\restoregeometry
+\newpage
+\numberwithin{equation}{section}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+
+\section{Tema 7: Convoluci\'on avanzada, ESG y test de estr\'es}
+\label{sec:tema7debate}
+\noindent
+Respuestas argumentadas a las diez preguntas de debate del tema. Material de referencia: diapositivas del Tema 7 (Prof. Hugo Gonz\'alez Riera). Las cifras proceden del taller (Excel, Python y R).
+
+\subsection{Debate 1 -- Stop-Loss frente a XL}
+
+\noindent\textbf{Enunciado.} \textquestiondown{}En qué circunstancias preferirías un Stop-Loss frente a un XL, considerando tanto el beneficio de capital como el coste de cálculo y de prima?
+
+\textbf{Stop-Loss} cuando el riesgo de solvencia está en la \emph{acumulación} (frecuencia, catástrofes, desviación de la siniestralidad total): fija el VaR retenido en $D$ (si $D<\mathrm{VaR}$), cede poca esperanza (7.331 \euro{}) y libera mucho capital (72.718 \euro{}) por poca prima (1.833 \euro{}): 39,7 \euro{} por euro. Cálculo trivial. Pero es lo más caro de colocar (el reasegurador asume la cola de la cartera completa y suele exigir tarifa, participación y límites) y tiene riesgo de base si $S$ no coincide con la cartera cubierta. 
+
+\textbf{XL} cuando el riesgo es de \emph{severidad} (siniestros individuales grandes, catastróficos de pocos eventos) y se quiere proteger cada evento. Con prioridad baja libera capital, pero cede mucha esperanza:   
+\begin{center}\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{d} & \textbf{VaR retenido} & \textbf{E cedida} & \textbf{Capital liberado} & \textbf{Liberado por \euro{} de sobreprecio} \\
+\midrule
+500 & 568.000 (-51,9 \%) & 552.943 & 59.107 & 0,43 \\
+1.000 & 901.450 & 247.012 & 31.588 & 0,51 \\
+2.000 & 1.131.650 & 40.853 & 7.547 & 0,74 \\
+3.000 & 1.172.600 & 5.954 & 1.496 & 1,01 \\
+5.000 & 1.179.900 & 106 & 44 & 1,67 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+ 
+
+En esta cartera (severidad Gamma con media 900 \euro{}, sin cola pesada y con $\lambda=1.200$, de modo que los siniestros individuales apenas importan), \textbf{el XL no es eficiente}: el riesgo está en la frecuencia. Con severidades de cola pesada (Pareto, Tema 5) o pocos siniestros, el XL gana. Coste de cálculo: el Stop-Loss es una regla cerrada; el XL exige recalcular con FFT (fracciones de segundo) y vigilar la malla. Criterio: elegir por capital liberado por euro de prima y por fuente del riesgo, no por el VaR.
+
+\subsection{Debate 2 -- Transferencia de riesgo con $D$ por encima del VaR}
+
+\noindent\textbf{Enunciado.} \textquestiondown{}Cómo demostrarías ante el supervisor que un contrato de reaseguro con una prioridad D muy alta (por encima del VaR 99,5 \%) sigue transfiriendo riesgo \guillemotleft{}genuino\guillemotright{} bajo Solvencia II?
+
+Con $D$ por encima del VaR el contrato \textbf{no recorta el VaR 99,5 \%} (con $D=1{,}3$ M\euro{}: VaR retenido = 1.180.050), y la probabilidad de que pague es ínfima ($P(S>1{,}3\,\mathrm{M€})\approx1{,}6\cdot10^{-8}$). Con el criterio del VaR, la transferencia sería nula. La demostración se apoya en la \textbf{distribución completa} antes y después (por eso la FFT): 
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Más allá del 99,5 \%}: comparar percentiles altos (99,9 \%; 99,95 \%) y el TVaR bruto y retenido; el Stop-Loss acota el TVaR en $D$.
+ \item \textbf{Esperanza y probabilidad cedidas}: $E[(S-D)^+]$ y $P(S>D)$ deben ser significativas; si ceden $\approx$ 0 y no hay probabilidad de recuperación relevante, el contrato es un seguro sobre un evento casi imposible: capital contable sin transferencia real (criterios de los arts. 208--215 del Reglamento Delegado 2015/35: transferencia efectiva, riesgo de base controlado, contraparte reconocida).
+ \item \textbf{Estrés}: bajo +10 \% de severidad y frecuencia el VaR bruto sube a 1.422.150 \euro{} y $D$ queda 22,7 \% por debajo: el contrato pasa a pagar. Si con estreses plausibles el contrato sigue sin pagar, no hay transferencia genuina.
+ \item \textbf{Otros contraprestaciones}: ausencia de cláusulas que limiten la cobertura real (reinstalaciones, tope de pagos, participación en beneficios), riesgo de base y de contraparte con su ajuste.
+\end{itemize}
+ 
+
+El supervisor busca que el efecto sobre el SCR sea \textbf{proporcional al riesgo realmente transferido}: se documenta con la distribución completa, el capital $\mathrm{VaR}-E$, los percentiles extremos, los estreses y la validación de la malla.
+
+\subsection{Debate 3 -- Riesgo de contrapartida del reasegurador}
+
+\noindent\textbf{Enunciado.} Si el reasegurador tiene una probabilidad de impago no despreciable, \textquestiondown{}cómo cambiaría tu valoración del beneficio de capital calculado en los Casos 1 y 2?
+
+Hay que distinguir \textbf{probabilidad de impago incondicional} y \textbf{en el escenario que importa} (riesgo de camino equivocado): el reasegurador paga cuando $S>D$, justo en las crisis donde es más probable que falle. Si el reasegurador falla con probabilidad $p_s$ cuando $S>D$, $S_{ret}=\min(S,D)+\mathbf 1_{impago}(S-D)^+$ y, para $x\ge D$, $P(S_{ret}>x)=p_s\,P(S>x)$: el VaR retenido pasa a ser $\max\{D,\mathrm{VaR}_{1-0{,}005/p_s}(S)\}$:   
+\begin{center}\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{$p_s$} & \textbf{VaR 99,5 \% retenido} & \textbf{Capital} & \textbf{Capital liberado} \\
+\midrule
+0 \% & 1.100.000 & 27.332 & 72.719 \\
+5 \% & 1.129.150 & 56.482 & 43.569 \\
+10 \% & 1.143.300 & 70.632 & 29.419 \\
+25 \% & 1.159.400 & 86.732 & 13.319 \\
+50 \% & 1.170.150 & 97.482 & 2.569 \\
+100 \% & 1.180.050 & 107.382 & -7.331 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+ 
+
+Con un 5 \% de probabilidad de impago \emph{en estrés}, se pierde el 40 \% del beneficio del Stop-Loss (de 72.719 a 43.569 \euro{}); con el 25 \%, el 82 \%. Con impago independiente (probabilidad pequeña y no ligada a la cola) casi no cambia el VaR 99,5 \%, pero sí el TVaR y el capital por contraparte. En el XL (7.547 \euro{} liberados) el beneficio es tan pequeño que cualquier recorte lo borra. Por tanto: (i) el SCR de contraparte del reasegurador (con su calidad crediticia y colaterales) se resta del beneficio; (ii) el beneficio de capital se calcula neto de la pérdida esperada por impago y de la contraparte; (iii) se diversifica entre reaseguradores y se piden garantías (depósitos, cartas de crédito). Esto lo recoge la ficha de riesgo de contraparte, fuera del alcance de la sesión.
+
+\subsection{Debate 4 -- El papel de la malla $(m,h)$ en el VaR retenido}
+
+\noindent\textbf{Enunciado.} \textquestiondown{}Qué papel juega la elección de la malla (m, h) del algoritmo FFT en la fiabilidad del VaR retenido calculado en el Caso 2?
+
+El mismo que en el caso bruto, con matiz. El XL con $d=2.000$ retiene siniestros acotados, pero el VaR retenido de la \textbf{suma} sigue en torno a 1,13 M\euro{}: la malla debe cubrir $m\cdot h\ge1{,}3\times1{,}13$ M\euro{} $\approx$ 1,47 M\euro{}. Resultados del Caso 2 según la malla:   
+\begin{center}\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{$h$} & \textbf{$m$} & \textbf{$m\cdot h$ (M\euro{})} & \textbf{VaR retenido XL} \\
+\midrule
+50 & 32.768 & 1,64 & 1.131.650 \\
+100 & 16.384 & 1,64 & 1.131.700 \\
+200 & 8.192 & 1,64 & 1.132.000 \\
+400 & 4.096 & 1,64 & 1.132.400 \\
+50 & 16.384 & 0,82 & \textbf{312.450} \\
+50 & 8.192 & 0,41 & \textbf{312.450} \\
+100 & 8.192 & 0,82 & \textbf{312.500} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+ 
+
+Con $m\cdot h<$ cuantil buscado, la cola se enrolla y el VaR cae un 72 \% (a 312.450 \euro{}): un error que el contrato parecería \guillemotleft{}ahorrar\guillemotright{} capital y se vería como una mejora enorme del reaseguro. Con $m\cdot h=1{,}64$ M\euro{} el VaR es estable y el error crece solo con $h$ (+0,07 \% con $h=400$): el VaR es un punto de la malla, error $\approx h$. Reglas: (1) $m\cdot h\ge1{,}3\,\mathrm{VaR}$ bruto (no el retenido); (2) elegir $h$ por el error tolerado; (3) validar con los momentos exactos ($E=1.039.128$, SD 35.384 en el XL) y con una malla de referencia ($m=131.072$, $h=25$); (4) repetir con los estreses, porque al subir $\lambda$ o $\theta$ el VaR sube y la malla puede quedar corta.
+
+\subsection{Debate 5 -- Calibrar el ESG sin swaptions}
+
+\noindent\textbf{Enunciado.} \textquestiondown{}Qué riesgos de modelo asumiría una aseguradora que calibrara su ESG únicamente a la curva de tipos, sin usar volatilidades de swaptions?
+
+La curva de tipos fija el \textbf{nivel} ($f_\infty$, $b_Q$) pero casi no identifica la \textbf{volatilidad}: $\sigma$ y $a$ son prácticamente libres. Sin swaptions, la aseguradora elegiría $\sigma$ por juicio, y el valor de cualquier opción o garantía depende de ella. Con la misma curva y $f_\infty=3{,}5\%$ (el nivel $b_Q$ cambia con $\sigma$ por la convexidad):  
+\begin{center}\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{$\sigma$} & \textbf{$b_Q$} & \textbf{BEL dinámico} & \textbf{Coste de la opción de rescate} & \textbf{Put ATM sobre $P(1,5)$} \\
+\midrule
+0,5 \% & 3,556 \% & 92,56 M\euro{} & 0,85 M\euro{} & 48 pb \\
+1,0 \% & 3,723 \% & 93,11 M\euro{} & 1,66 M\euro{} & 97 pb \\
+1,5 \% & 4,000 \% & 93,74 M\euro{} & 2,73 M\euro{} & 145 pb \\
+\bottomrule
+\end{tabularx}
+\end{center}
+ 
+
+El coste de la opción de rescate se triplica de $\sigma=0{,}5$ a $1{,}5\%$ y el put se multiplica por 3: el riesgo de modelo es de primer orden en el BEL de productos con garantías. Además: el ESG puede \textbf{subestimar el riesgo de cola} de las opciones financieras (\guillemotleft{}parámetros insesgados en apariencia pero mal ajustados a la volatilidad\guillemotright{}); los validadores no podrán contrastar el modelo con precios de mercado de opciones (solo con bonos); y la prueba de martingala se pasa por construcción (en Hull--White) sin que eso demuestre que las opciones estén bien valoradas. Remedio: calibrar $a,\sigma$ a la superficie de swaptions (varios vencimientos y \emph{strikes}), contrastar con precios de caps/floors y sensibilidad documentada.
+
+\subsection{Debate 6 -- Modelo de tipos con tipos negativos}
+
+\noindent\textbf{Enunciado.} En un entorno de tipos de interés negativos, \textquestiondown{}qué modelo elegirías entre Vasicek, Hull--White y CIR, y por qué?
+
+\textbf{Elegiría Hull--White} (o su versión con desplazamiento), por dos razones: (1) reproduce \textbf{exactamente} la curva inicial ---también la parte negativa--- por construcción ($\theta(t)$); (2) \textbf{admite tipos negativos}, que en ese entorno son la realidad observada, no un defecto. Su $\sigma$ se calibra a swaptions (cotizadas en volatilidad normal o de Bachelier en estos entornos). 
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Vasicek} también permite tipos negativos, pero no encaja la curva (+3,0 \% a 10 años en la práctica): inservible para valorar.
+ \item \textbf{CIR} \emph{nunca} da tipos negativos: con tipos de mercado negativos no puede replicar la curva ni los precios de opciones; solo funciona con una versión desplazada (CIR++), a costa de complejidad (condición de Feller, calibración).
+\end{itemize}
+ 
+
+Simulación (r$_0$ = 0,2 \%, $a=0{,}15$, $\sigma=1\%$, $b=1\%$, 10 años): con Vasicek/HW el \textbf{91 \%} de las trayectorias toca algún tipo negativo y el percentil 5 del tipo a 10 años es -2,1 \%; un CIR con $\sigma_{CIR}=0{,}10\sqrt r$ no baja de 0 y pasa el 6,7 \% de los pasos pegado a cero (con $2ab=0{,}003<\sigma^2=0{,}01$: no cumple Feller). Cuidado: con $\sigma$ constante, Hull--White puede generar tipos muy negativos poco plausibles en las colas; en un escenario negativo extremo se acompaña de límites o de un modelo normal desplazado. Y recordar que la garantía de Vida con tipo mínimo cobra valor justamente cuando los tipos son negativos o bajos.
+
+\subsection{Debate 7 -- Risk-Neutral frente a Real-World para el Consejo}
+
+\noindent\textbf{Enunciado.} \textquestiondown{}Cómo comunicarías a un Consejo de Administración no técnico la diferencia entre una proyección Risk-Neutral y una Real-World, sin recurrir a las fórmulas matemáticas?
+
+\textbf{Dos mapas para dos viajes.} Risk-Neutral es una \emph{tasación}: pregunta \guillemotleft{}\textquestiondown{}cuánto vale hoy este compromiso al precio al que lo compraría o vendería el mercado?\guillemotright{}. Para eso se simula un mundo ficticio en el que todos los activos rinden lo mismo que el libre de riesgo, porque así los precios simulados coinciden con los de hoy y no hay posibilidad de arbitraje. Real-World es una \emph{previsión}: \guillemotleft{}\textquestiondown{}qué es razonable esperar que pase?\guillemotright{}, con el rendimiento extra que el mercado paga por asumir riesgo. 
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Para qué sirve cada una.} Valorar el BEL, con garantías y opciones, exige el mapa de precios (RN): es lo que haría un tercero al comprar la cartera. Proyectar capital y solvencia a futuro (ORSA) exige el mapa de lo esperable (RW).
+ \item \textbf{Una cifra que lo resume.} En nuestro ejemplo, el tipo medio a 10 años es 3,52 \% en RN y 3,00 \% en RW: \guillemotleft{}el mercado paga por adelantado una prima de 0,5 puntos por el riesgo de tipos; si proyectáramos la solvencia con el mapa de precios, seríamos demasiado optimistas con las rentabilidades\guillemotright{}.
+ \item \textbf{Qué no hacer.} Mezclarlos: valorar con RW rompe la coherencia con los precios de mercado; proyectar con RN sesga las medias.
+ \item \textbf{Preguntas para el Consejo:} \textquestiondown{}para qué decisión se usa este número?; \textquestiondown{}con qué calibración?; \textquestiondown{}cuánto cambia el resultado si se estresa la calibración?; \textquestiondown{}quién valida?
+\end{itemize}
+
+\subsection{Debate 8 -- Volumen y timing del rescate din\'amico}
+
+\noindent\textbf{Enunciado.} \textquestiondown{}Por qué el lapse dinámico aumenta el BEL aunque cada rescate se paga al valor de la cuenta? Distingue el efecto volumen del efecto timing.
+
+Porque el valor de rescate (la cuenta, que crece al tipo garantizado) \textbf{no se ajusta al mercado}: cuando $r>g$ el asegurado cobra $VC_t$ mientras que la garantía pendiente vale $VC_t(1+g)^{T-t}P(t,T)<VC_t$. Rescatar le transfiere valor (opción tipo \emph{put}): cada rescate cuesta dinero a la aseguradora aunque se pague \guillemotleft{}el valor de la cuenta\guillemotright{}. 
+\begin{center}\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Modelo de rescate} & \textbf{BEL (M\euro{})} & \textbf{q medio} & \textbf{Efecto} \\
+\midrule
+Estático (3 \%) & 91,43 & 3,00 \% & --- \\
+Estático con el mismo q medio & 92,59 & 5,98 \% & +1,16 \emph{volumen} \\
+Dinámico & 93,10 & 5,98 \% & +0,51 \emph{timing} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+ 
+
+\textbf{Volumen}: el lapse dinámico tiene un $q$ medio mayor (5,98 \% frente a 3 \%): más pólizas cobran la cuenta antes del vencimiento. \textbf{Timing}: a igual volumen, los rescates se concentran en los \emph{escenarios con $r>g+m$}, es decir, justo cuando el valor de rescate excede al de la garantía pendiente; en los escenarios de tipos bajos nadie rescata y la garantía permanece en dinero. Lo que separa el estático del dinámico a igual $q$ medio es la correlación entre rescatar y estar \guillemotleft{}in the money\guillemotright{}: es el \textbf{coste real de la opción}, 0,51 M\euro{} ($\approx$ 0,5 \% del BEL). Lo informan el informe de reservas y el ORSA.
+
+\subsection{Debate 9 -- Calibraci\'on de $k$ y $m$}
+
+\noindent\textbf{Enunciado.} \textquestiondown{}Cómo calibrarías en la práctica los parámetros k y m del modelo de rescate dinámico a partir de la experiencia histórica de una cartera real?
+
+Se parte de $q_t=\min\{q_{base}+k\max(r_t-g-m,0),q_{max}\}$ y de la \textbf{experiencia de rescates} por año, póliza y diferencial $r_t-g$ de la propia cartera (y del mercado si hay pocos datos). 
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Datos:} tasa de rescate por cohorte y año de póliza, tipo de mercado o de reinversión relevante, tipo garantizado de cada póliza, penalizaciones, fiscalidad, canal y características del tomador. Se separa el rescate estructural ($q_{base}$) del sensible a los tipos.
+ \item \textbf{Estimación:} regresión (o modelo lineal generalizado con enlace logit) de $q$ sobre $(r-g)^+$ con un parámetro de quiebre: $q_{base}$ es la ordenada en periodos con $r\le g+m$; $k$ la pendiente por encima; $m$ el umbral donde cambia la pendiente (se busca por máxima verosimilitud o validación cruzada). Con 400 observaciones sintéticas generadas con $k=3$ y $q_{base}=3\%$ la regresión recupera $\hat k=2{,}99$ y $\hat q_{base}=3{,}02\%$; con datos reales la incertidumbre es mucho mayor.
+ \item \textbf{Dificultades:} poca variación de $r-g$ en la historia (apenas hubo diferenciales > 2 pp en Europa), inercia del asegurado, efectos fiscales y de campaña comercial, censura (las pólizas ya rescatadas); se complementa con juicio experto y con datos de mercado o reaseguradores.
+ \item \textbf{Validación y gobierno:} backtesting sobre cohortes no usadas, análisis de sensibilidad del BEL a $k$ y $m$ (±50 \%), documentación y revisión anual; los valores resultantes alimentan el lapse stress de la fórmula estándar (±50 \%, masivo 40 \%).
+\end{enumerate}
+
+\subsection{Debate 10 -- Estrategias para mitigar el coste del rescate}
+
+\noindent\textbf{Enunciado.} \textquestiondown{}Qué estrategias de gestión (producto, ALM, reaseguro) podría usar una aseguradora para mitigar el coste de esta opción de rescate?
+
+Coste de partida: +1,67 M\euro{} sobre el rescate estático ($\approx$ 1,8 \% del BEL); el choque de tipos -100 pb eleva el BEL +7,3 M\euro{} y el masivo 40 \% +2,5 M\euro{}. 
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Producto:} penalizaciones por rescate anticipado (o ajuste de valor de mercado, MVA) que acerquen el valor de rescate al de la garantía pendiente (elimina el put, pero es sensible comercial y regulatoriamente); tipo garantizado menor o variable; garantías por tramos; participación en beneficios discrecional; condiciones de rescate parcial o diferido.
+ \item \textbf{ALM:} casar duración y flujos de activos con los de las prestaciones (\emph{duration/cash-flow matching}); mantener activos líquidos para atender rescates sin vender a pérdida; \textbf{cobertura financiera} del put con opciones sobre tipos (swaptions, floors/caps) que pagan cuando $r>g+m$; \emph{dynamic hedging} de la sensibilidad a tipos; gestión de la reinversión.
+ \item \textbf{Reaseguro:} reaseguro financiero o de longevidad/\emph{lapse} (coberturas de caída masiva, \emph{stop-loss} sobre el resultado de rescates); cesión de una parte del riesgo de tipo; ojo con la contraparte (Debate 3) y con que el reasegurador aplica su propia prima de riesgo.
+ \item \textbf{Gobierno:} acciones de gestión realistas y documentadas en el ORSA, límites de apetito (p. ej. coste de la opción < X \% del BEL), seguimiento del diferencial $r-g$ y revisión de $k$ y $m$.
+\end{itemize}
+ 
+
+Hay que sopesar coste y beneficio: un MVA reduce el coste de la opción pero puede dañar la competitividad; la cobertura tiene coste y riesgo de base. Se elige por \textbf{coste de la opción reducido por euro de coste de la medida}, igual que el capital liberado por euro de sobreprecio del reaseguro.
+
+\subsubsection*{Referencias}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Klugman, S. A., Panjer, H. H. y Willmot, G. E. \emph{Loss Models: From Data to Decisions}. Wiley.
+\item W\"uthrich, M. V. y Merz, M. \emph{Financial Modeling, Actuarial Valuation and Solvency in Insurance}. Springer.
+\item Vasicek, O. (1977). An equilibrium characterization of the term structure. \emph{Journal of Financial Economics}.
+\item Hull, J. y White, A. (1990). Pricing interest-rate-derivative securities. \emph{Review of Financial Studies}.
+\item Cox, J. C., Ingersoll, J. E. y Ross, S. A. (1985). A theory of the term structure of interest rates. \emph{Econometrica}.
+\item Brigo, D. y Mercurio, F. \emph{Interest Rate Models: Theory and Practice}. Springer.
+\item EIOPA. \emph{Technical documentation of the risk-free interest rate term structure}.
+\item Directiva 2009/138/CE (Solvencia II), NIIF 17 y Reglamento Delegado (UE) 2015/35.
+\end{itemize}
+
+\end{document}

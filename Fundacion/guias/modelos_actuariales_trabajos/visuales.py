@@ -318,6 +318,88 @@ const e1=2*p*Math.cos(ph),e3=2*p*Math.cos(ph+2*Math.PI/3),e2=-e1-e3;ev=[e1,e2,e3
 const ok=ev[2]>=-1e-9;return {cat:['λ₁','λ₂','λ₃'],bars:ev.map(v=>({h:v,c:v<-1e-9?'bad':'acc'})),yl:'autovalor',out:ok?'Matriz válida (semidefinida positiva).':`<b>¡No es una matriz de correlación válida!</b> Autovalor negativo ${ev[2].toFixed(2)}: hay que corregirla (matriz más cercana de Higham).`}""",
     "Con (0,9; 0,9; −0,9) sale un autovalor −0,8: no se puede simular ni agregar así.")
 
+# ============================== TEMA 7 ==============================
+add("t7", 1, "La distribución agregada completa de la cartera de Auto", "Poisson(λ) de siniestros Gamma(2, θ): se calcula con FFT y se marcan la media, el VaR 99,5 % y el TVaR.",
+    [sl("lam", "siniestros/año λ", 100, 2000, 1200, 50), sl("th", "escala θ (€)", 200, 800, 450, 10)],
+    r"""const h=200,m=8192,g=aggS(P.lam,P.th,h,m),r=sumS(g,h,.995),lo=r.mu-5*r.sd,hi=r.mu+6*r.sd,bars=[];for(let i=0;i<m;i++){const x=i*h;if(x>=lo&&x<=hi)bars.push({x,h:g[i]/h,w:h*.9,c:x>=r.VaR?'bad':'acc'})}
+return {x:[lo,hi],bars,vl:[{x:r.mu,label:'E(S)',c:'pres'},{x:r.VaR,label:'VaR 99,5 %',c:'bad'}],xl:'siniestralidad total S (€)',yl:'densidad',out:`E(S) = ${r.mu.toFixed(0)} · desviación = ${r.sd.toFixed(0)} · VaR 99,5 % = <b>${r.VaR.toFixed(0)}</b> · TVaR = ${r.TVaR.toFixed(0)} · capital VaR − E = ${(r.VaR-r.mu).toFixed(0)} €`}""",
+    "Con λ=1.200 y θ=450 sale el VaR ≈ 1,18 M€ (la malla h=200 introduce un error de ~h). Con pocos siniestros la cola es más gruesa respecto a la media.")
+add("t7", 2, "Por qué Panjer se rompe con λ grande", "El primer valor de la recursión es g₀ = e^(−λ). En doble precisión, a partir de λ ≈ 745 vale exactamente 0 y toda la recursión devuelve ceros.",
+    [sl("lam", "frecuencia esperada λ", 100, 1400, 1200, 10), sl("k", "bloques k (λ/k)", 1, 256, 1, 1)],
+    r"""const lb=P.lam/P.k,l10=x=>-x/Math.LN10;return {x:[0,1400],y:[-700,0],curves:[{pts:curve(x=>l10(x),1,1400,100),c:'acc'},{pts:[[0,-308],[1400,-308]],c:'bad',dash:[5,4],lw:1.5}],legend:[['log10 g₀ = −λ/ln10','acc'],['mínimo de la doble precisión (−308)','bad']],vl:[{x:745,label:'λ=745',c:'pres'},{x:P.lam,label:'tu λ',c:'ok'}],xl:'λ',yl:'log10 de g₀',
+out:`Con λ=${P.lam}: g₀ ≈ 10^${l10(P.lam).toFixed(0)} → ${l10(P.lam)<-323?'<b>0 en doble precisión: Panjer devuelve ceros</b>':'representable'} · dividiendo en k=${P.k} bloques, λ/k = ${lb.toFixed(2)}: g₀ ≈ 10^${l10(lb).toFixed(1)} → ${l10(lb)<-323?'sigue siendo 0':'OK (luego se combinan los k bloques con FFT)'}`}""",
+    "Solución 1: dividir λ en k bloques y combinar por FFT. Solución 2: usar directamente la FFT, que no tiene recursión inicial y tarda una fracción de segundo.")
+add("t7", 3, "Aliasing en directo: el rango m·h decide el VaR", "VaR 99,5 % por FFT con malla (m, h). Si m·h no cubre la cola, la masa se «enrolla» y el VaR se hunde.",
+    [sl("lm", "m = 2^k (k)", 10, 16, 14, 1), sl("h", "paso h (€)", 20, 400, 100, 10)],
+    r"""const m=Math.pow(2,P.lm),h=P.h,g=aggS(1200,450,h,m),r=sumS(g,h,.995),ref=1180000,lo=0,hi=Math.min(m*h,2.4e6),bars=[];for(let i=0;i<m;i+=Math.max(1,Math.floor(m/400))){const x=i*h;if(x<=hi)bars.push({x,h:g[i]/h*Math.max(1,Math.floor(m/400)),w:h*Math.max(1,Math.floor(m/400)),c:'acc'})}
+return {x:[0,hi],bars,vl:[{x:r.VaR,label:'VaR',c:'bad'},{x:ref,label:'VaR real 1,18M',c:'pres'}],xl:'S (€)',yl:'densidad',out:`m·h = ${(m*h/1e6).toFixed(2)} M€ · VaR por FFT = <b>${r.VaR.toFixed(0)}</b> € (${((r.VaR/ref-1)*100).toFixed(1)} % frente a 1.180.000) · regla m·h ≥ 1,3×VaR = 1,53 M€ → ${m*h>=1.53e6?'cumple':'<b>NO cumple: cola enrollada</b>'}`}""",
+    "Prueba m·h por debajo de 1,2 M€: el VaR cae a unos 0,36 M€ (−69 %). Lo que cuenta es el rango m·h, no m ni h por separado.")
+add("t7", 4, "Cartera heterogénea con pocas pólizas grandes", "Cuatro segmentos con sumas de 50 a 500 k€. Sube el número de grandes sumas (D) y observa cuánto subestima la cola la Normal.",
+    [sl("nD", "pólizas D (500 k€)", 50, 1500, 500, 50), sl("qD", "q de D (%)", .2, 2, 1, .1)],
+    r"""const seg=[[4000,.001,1],[3000,.002,2],[1500,.004,4],[P.nD,P.qD/100,10]],m=16384,fr=new Float64Array(m),fi=new Float64Array(m);
+for(let r=0;r<m;r++){let a=0,b=0;const ang=-2*Math.PI*r/m;seg.forEach(([n,q,c])=>{const zr=Math.cos(ang*c),zi=Math.sin(ang*c),ur=1-q+q*zr,ui=q*zi,mod=Math.hypot(ur,ui),ar=Math.atan2(ui,ur);a+=n*Math.log(mod);b+=n*ar});fr[r]=Math.exp(a)*Math.cos(b);fi[r]=Math.exp(a)*Math.sin(b)}
+fftc(fr,fi,true);const hk=50,g=fr,rr=sumS(g,hk,.995),mu=seg.reduce((s,[n,q,c])=>s+n*q*c*50,0),sd=Math.sqrt(seg.reduce((s,[n,q,c])=>s+n*q*(1-q)*Math.pow(c*50,2),0)),vn=mu+qn(.995)*sd,lo=mu-4*sd,hi=mu+6*sd,bars=[];
+for(let i=0;i<m;i++){const x=i*hk;if(x>=lo&&x<=hi)bars.push({x,h:g[i]/hk,w:hk*.9,c:x>=rr.VaR?'bad':'acc'})}
+return {x:[lo,hi],bars,curves:[{pts:curve(x=>Math.exp(-.5*Math.pow((x-mu)/sd,2))/(sd*2.5066),lo,hi,150),c:'pres'}],legend:[['FFT exacta','acc'],['Normal','pres']],vl:[{x:rr.VaR,label:'VaR FFT',c:'bad'},{x:vn,label:'VaR Normal',c:'ok'}],xl:'siniestralidad total (k€)',yl:'densidad',
+out:`E = ${mu.toFixed(0)} k€ · σ = ${sd.toFixed(0)} · VaR 99,5 %: FFT <b>${rr.VaR.toFixed(0)}</b> · Normal ${vn.toFixed(0)} (${((vn/rr.VaR-1)*100).toFixed(1)} %) · asimetría = ${(()=>{let s3=0;for(let i=0;i<m;i++)s3+=Math.pow(i*hk-mu,3)*g[i];return (s3/Math.pow(sd,3)).toFixed(2)})()}`}""",
+    "Con 500 pólizas de 500 k€ y q=1 % la FFT da 8.100 k€ frente a 7.703 de la Normal (−4,9 %): pocas pólizas grandes hacen la cola más gruesa.")
+add("t7", 5, "Stop-Loss frente a XL en el capital de la cartera de Auto", "Elige la prioridad del Stop-Loss (D) y la del XL (d). Se calcula el capital VaR−E retenido y el capital liberado por euro de sobreprecio (carga 25 %).",
+    [sl("D", "Stop-Loss D (M€)", .9, 1.3, 1.1, .02), sl("d", "XL d (€)", 500, 6000, 2000, 100), sl("c", "carga del reasegurador (%)", 5, 50, 25, 1)],
+    r"""const h=200,m=8192,g=aggS(1200,450,h,m),b=sumS(g,h,.995),D=P.D*1e6,E=b.mu;let ced=0;for(let i=0;i<m;i++){const x=i*h;if(x>D)ced+=(x-D)*g[i]}
+const capSin=b.VaR-E,capSL=Math.min(b.VaR,D)-(E-ced),gx=aggS(1200,450,h,m,P.d),x=sumS(gx,h,.995),capXL=x.VaR-x.mu,libSL=capSin-capSL,libXL=capSin-capXL,cedXL=E-x.mu,ca=P.c/100;
+return {cat:['Sin reaseguro','Stop-Loss','XL'],bars:[{h:capSin,c:'mut'},{h:capSL,c:'acc'},{h:capXL,c:'pres'}],yl:'capital VaR − E (€)',
+out:`Capital liberado: SL <b>${libSL.toFixed(0)}</b> € (cede ${ced.toFixed(0)}, sobreprecio ${(ca*ced).toFixed(0)}) → ${(libSL/Math.max(ca*ced,1)).toFixed(1)} € por € · XL <b>${libXL.toFixed(0)}</b> € (cede ${cedXL.toFixed(0)}, sobreprecio ${(ca*cedXL).toFixed(0)}) → ${(libXL/Math.max(ca*cedXL,1)).toFixed(2)} € por €`}""",
+    "El Stop-Loss libera mucho capital por euro pagado; el XL con prioridad cercana a la severidad media cede mucha esperanza y libera poco. Con h=200 los valores difieren unos euros de la FFT con h=50.")
+add("t7", 6, "¿Cuánto capital libera cada euro de sobreprecio según la prioridad del XL?", "Capital liberado por € de sobreprecio de un XL con prioridad d. La línea es el Stop-Loss de 1,1 M€. Por debajo de 1 el contrato no se paga solo.",
+    [sl("c", "carga del reasegurador (%)", 5, 50, 25, 1)],
+    r"""const h=200,m=8192,g=aggS(1200,450,h,m),b=sumS(g,h,.995),ca=P.c/100,capSin=b.VaR-b.mu;let ced=0;for(let i=0;i<m;i++){const x=i*h;if(x>1.1e6)ced+=(x-1.1e6)*g[i]}
+const sl=(capSin-(1.1e6-(b.mu-ced)))/(ca*ced),pts=[];[500,750,1000,1500,2000,3000,4000,6000].forEach(d=>{const gx=aggS(1200,450,h,m,d),x=sumS(gx,h,.995);pts.push([d,(capSin-(x.VaR-x.mu))/(ca*(b.mu-x.mu))])});
+return {x:[500,6000],curves:[{pts,c:'acc'},{pts:[[500,sl],[6000,sl]],c:'bad',dash:[5,4]},{pts:[[500,1],[6000,1]],c:'mut',dash:[2,3],lw:1}],legend:[['XL: liberado por € de sobreprecio','acc'],['Stop-Loss D=1,1 M€','bad'],['umbral 1 (se paga solo)','mut']],xl:'prioridad d del XL (€)',yl:'€ de capital liberado por € de prima',
+out:`Stop-Loss: ${sl.toFixed(1)} € por € · XL d=2.000: ${pts[4][1].toFixed(2)} · el XL solo supera 1 con prioridades altas (que apenas protegen)`}""",
+    "La carga del 25 % y el coste del capital del 6 % hacen que, con esta severidad poco pesada, el XL no sea competitivo frente al Stop-Loss.")
+add("t7", 7, "Efecto embudo: Risk-Neutral frente a Real-World", "Se simulan 400 trayectorias de Vasicek con los mismos shocks bajo Q y bajo P. Con λ>0 los tipos esperados del mundo real quedan por debajo de los de la curva.",
+    [sl("lam", "precio del riesgo λ", 0, .3, .1, .01), sl("sg", "volatilidad σ", .002, .02, .01, .001), BTN],
+    r"""const a=.15,r0=.025,bQ=.0372+(P.sg*P.sg-1e-4)/(2*a*a),bP=bQ-P.lam*P.sg/a,n=400,dt=1/12,T=120;const Z=Array.from({length:n},()=>Array.from({length:T},()=>rn()));
+const sim=b=>{const R=[];for(let i=0;i<n;i++){let r=r0;const p=[r];for(let t=0;t<T;t++){r=r+a*(b-r)*dt+P.sg*Math.sqrt(dt)*Z[i][t];p.push(r)}R.push(p)}return R},RN=sim(bQ),RW=sim(bP);
+const q=(R,t,p)=>{const v=R.map(x=>x[t]).sort((a,b)=>a-b);return v[Math.floor(p*n)]*100},mean=(R,t)=>R.reduce((s,x)=>s+x[t],0)/n*100,ts=Array.from({length:61},(_,k)=>k*2);
+return {x:[0,10],curves:[{pts:ts.map(k=>[k/12,q(RN,k,.95)]),c:'bad',lw:1.5},{pts:ts.map(k=>[k/12,q(RN,k,.5)]),c:'mut',lw:1.5},{pts:ts.map(k=>[k/12,q(RN,k,.05)]),c:'acc',lw:1.5},{pts:ts.map(k=>[k/12,mean(RN,k)]),c:'pres'},{pts:ts.map(k=>[k/12,mean(RW,k)]),c:'ok',dash:[5,4]}],
+legend:[['p95 RN','bad'],['mediana RN','mut'],['p5 RN','acc'],['media RN','pres'],['media RW','ok']],xl:'años',yl:'tipo corto (%)',out:`b_Q = ${(bQ*100).toFixed(2)} % · b_P = ${(bP*100).toFixed(2)} % · tipo medio a 10 años: RN ${mean(RN,120).toFixed(2)} % frente a RW ${mean(RW,120).toFixed(2)} % (dif. ${(mean(RW,120)-mean(RN,120)).toFixed(2)} pp)`}""",
+    "La banda p5–p95 se ensancha con el horizonte (embudo). Poner λ=0 hace que RN y RW coincidan: la diferencia es solo la prima de riesgo.")
+add("t7", 8, "Vasicek frente a CIR con tipos bajos", "Cinco trayectorias de cada modelo a 10 años. Vasicek puede cruzar el cero; CIR (volatilidad ∝ √r) se queda en positivo.",
+    [sl("r0", "tipo inicial r₀ (%)", -.5, 3, .2, .1), sl("sg", "σ de Vasicek (%)", .3, 2, 1, .1), BTN],
+    r"""const a=.15,b=.01,dt=1/12,T=120,n=300,r0=P.r0/100,sg=P.sg/100,sc=.10;let negV=0,negC=0;const pv=[],pc=[];
+for(let i=0;i<n;i++){let v=r0,c=Math.max(r0,0),nv=false;const pa=[[0,v*100]],pb=[[0,c*100]];for(let t=1;t<=T;t++){const z=rn();v=v+a*(b-v)*dt+sg*Math.sqrt(dt)*z;c=Math.max(c+a*(b-c)*dt+sc*Math.sqrt(Math.max(c,0)*dt)*z,0);if(v<0)nv=true;pa.push([t/12,v*100]);pb.push([t/12,c*100])}if(nv)negV++;if(i<5){pv.push({pts:pa,c:'acc',lw:1.2});pc.push({pts:pb,c:'bad',lw:1.2})}}
+return {x:[0,10],curves:pv.concat(pc),hl:[{y:0,label:'0 %',c:'pres'}],legend:[['Vasicek','acc'],['CIR','bad']],xl:'años',yl:'tipo corto (%)',out:`Trayectorias de Vasicek que tocan tipos negativos: <b>${(100*negV/n).toFixed(0)} %</b> · CIR nunca baja de 0 (Feller: 2ab = ${(2*a*b).toFixed(4)} ${2*a*b>=sc*sc?'≥':'<'} σ² = ${(sc*sc).toFixed(4)})`}""",
+    "Con tipos de mercado negativos CIR no puede replicar la curva; Hull–White sí (admite negativos y ajusta la curva exacta).")
+add("t7", 9, "El ajuste de convexidad: por qué b no coincide con f∞", "b = f∞ + σ²/(2a²). La diferencia es mayor con más volatilidad y menos reversión (Jensen).",
+    [sl("fi", "forward largo f∞ (%)", 1, 5, 3.5, .1), sl("a", "reversión a", .05, .5, .15, .01), sl("sg", "volatilidad σ (%)", .2, 2, 1, .1)],
+    r"""const f=P.fi/100,a=P.a,s=P.sg/100,b=x=>f+x*x/(2*a*a);return {x:[.2,2],curves:[{pts:curve(x=>b(x/100)*100,.2,2,60),c:'acc'},{pts:[[.2,P.fi],[2,P.fi]],c:'mut',dash:[5,4]}],legend:[['b = f∞ + σ²/(2a²)','acc'],['f∞','mut']],vl:[{x:P.sg,label:'σ',c:'pres'}],xl:'σ (%)',yl:'nivel de reversión (%)',
+out:`b = <b>${(b(s)*100).toFixed(3)} %</b> frente a f∞ = ${P.fi.toFixed(2)} % → ajuste de convexidad ${((b(s)-f)*1e4).toFixed(1)} pb · con σ=1 %, a=0,15: 3,722 %`}""",
+    "Ignorar la convexidad sesgaría las valoraciones RN. Con σ=1 % y a=0,15 el ajuste es de 22 pb.")
+add("t7", 10, "Vasicek frente al mercado: ¿pasa la prueba de martingala?", "Desviación del precio de bono cupón cero de Vasicek frente a la curva (reconstruida con Nelson–Siegel). Hull–White la anula por construcción.",
+    [sl("a", "reversión a", .05, .5, .15, .01), sl("sg", "volatilidad σ (%)", .3, 2, 1, .1)],
+    r"""const ns=T=>{const b0=.03561169,b1=-.01368305,b2=.00923729,tau=3.24278528,x=T/tau;return b0+(b1+b2)*(1-Math.exp(-x))/x-b2*Math.exp(-x)},Pm=T=>Math.pow(1+ns(T),-T),sg=P.sg/100,a=P.a,fi=Math.log(Pm(29)/Pm(30)),bQ=fi+sg*sg/(2*a*a);
+const Pv=T=>{const B=(1-Math.exp(-a*T))/a;return Math.exp((B-T)*(bQ-sg*sg/(2*a*a))-sg*sg*B*B/(4*a)-B*.025)};const d=T=>100*(Pv(T)/Pm(T)-1);
+return {x:[1,30],curves:[{pts:curve(d,1,30,60),c:'bad'},{pts:[[1,0],[30,0]],c:'acc',dash:[5,4]}],legend:[['Vasicek / mercado − 1','bad'],['Hull–White (por construcción)','acc']],xl:'plazo (años)',yl:'desviación (%)',out:`Desviación a 1, 5 y 10 años: ${d(1).toFixed(2)} % · ${d(5).toFixed(2)} % · ${d(10).toFixed(2)} % (con a=0,15 y σ=1 %: −0,12 · +1,26 · +3,03) · b_Q = ${(bQ*100).toFixed(2)} %`}""",
+    "La desviación crece con el plazo: Vasicek con parámetros constantes no ajusta la curva; un validador rechazaría este ESG para valorar el BEL.")
+add("t7", 11, "El coste de la opción de rescate", "BEL de la póliza (10.000 escenarios RN en el material; aquí 2.000): estático, estático con el mismo q medio y dinámico. Mueve la sensibilidad k y la inercia m.",
+    [sl("k", "sensibilidad k", 0, 6, 3, .5), sl("m", "inercia m (%)", 0, 2, .5, .1), BTN],
+    r"""const a=.15,bQ=.03723,r0=.025,dt=1/12,n=2000,N0=10000,g=.02,qb=.03,qmax=.4,k=P.k,mm=P.m/100,VC=t=>10000*Math.pow(1+g,t);
+const R=[];for(let i=0;i<n;i++){let r=r0;const p=[r];for(let t=0;t<120;t++){r=r+a*(bQ-r)*dt+.01*Math.sqrt(dt)*rn();p.push(r)}R.push(p)}
+const bel=(modo,qf)=>{let tot=0,qm=0;for(let i=0;i<n;i++){let df=1,dfa=[];for(let t=0;t<120;t++){df*=Math.exp(-dt*R[i][t]);dfa.push(df)}let v=N0,vp=0;for(let t=1;t<=10;t++){const rt=R[i][12*t],q=modo==='d'?Math.min(qb+k*Math.max(rt-g-mm,0),qmax):qf;vp+=v*q*VC(t)*dfa[12*t-1];v*=1-q;qm+=q/10}vp+=v*VC(10)*dfa[119];tot+=vp}return [tot/n/1e6,qm/n]};
+const e0=bel('s',qb),d=bel('d'),e1=bel('s',d[1]);
+return {cat:['Estático q=3 %','Estático mismo q medio','Dinámico'],bars:[{h:e0[0],c:'mut'},{h:e1[0],c:'acc'},{h:d[0],c:'bad'}],y:[88,Math.max(d[0],e1[0])+1.5],yl:'BEL (M€)',
+out:`q medio dinámico = ${(100*d[1]).toFixed(2)} % · volumen = <b>${(e1[0]-e0[0]).toFixed(2)}</b> M€ · timing (coste de la opción) = <b>${(d[0]-e1[0]).toFixed(2)}</b> M€ · opción total = ${(d[0]-e0[0]).toFixed(2)} M€`}""",
+    "Con k=0 no hay opción (dinámico = estático). Con k grande los rescates se concentran cuando los tipos superan a la garantía: sube el timing.")
+add("t7", 12, "Test de estrés de la póliza y reverse stress", "Desplazamiento paralelo de tipos y choque de rescate sobre el BEL. La curva muestra el Δ BEL según el desplazamiento; la línea marca el umbral del +10 %.",
+    [sl("sh", "desplazamiento de tipos (pb)", -200, 100, -100, 25), sl("mu", "multiplicador de rescate", .5, 2, 1, .25), sl("ma", "rescate masivo año 1 (%)", 0, 60, 0, 5)],
+    r"""window.__z7=window.__z7||Array.from({length:2000},()=>Array.from({length:120},()=>rn()));const Z=window.__z7,a=.15,bQ=.03723,r0=.025,dt=1/12,n=2000,N0=10000,g=.02,qb=.03,k=3,mm=.005,qmax=.4,VC=t=>10000*Math.pow(1+g,t);
+const bel=(sh,mult,mas)=>{let tot=0;for(let i=0;i<n;i++){let r=r0+sh,df=1,rs=[r],dfa=[];for(let t=0;t<120;t++){df*=Math.exp(-dt*r);dfa.push(df);r=r+a*(bQ+sh-r)*dt+.01*Math.sqrt(dt)*Z[i][t];rs.push(r)}let v=N0,vp=0;for(let t=1;t<=10;t++){let q=Math.min(Math.min(qb+k*Math.max(rs[12*t]-g-mm,0),qmax)*mult,1);if(t==1)q=1-(1-q)*(1-mas);vp+=v*q*VC(t)*dfa[12*t-1];v*=1-q}vp+=v*VC(10)*dfa[119];tot+=vp}return tot/n/1e6};
+const base=bel(0,1,0),cur=bel(P.sh/1e4,P.mu,P.ma/100),sh=[-200,-150,-100,-50,0,50,100],pts=sh.map(s=>[s,100*(bel(s/1e4,1,0)/base-1)]);
+return {x:[-200,100],curves:[{pts,c:'acc'},{pts:[[-200,10],[100,10]],c:'bad',dash:[5,4]}],legend:[['Δ BEL según el desplazamiento (%)','acc'],['umbral +10 %','bad']],vl:[{x:P.sh,label:'tu choque',c:'pres'}],xl:'desplazamiento de la curva (pb)',yl:'Δ BEL (%)',
+out:`BEL base = ${base.toFixed(2)} M€ · con tu choque = <b>${cur.toFixed(2)}</b> M€ (${(cur-base>=0?'+':'')}${(cur-base).toFixed(2)} M€, ${(100*(cur/base-1)).toFixed(1)} %) · ΔBEL con −100 pb ≈ +7,3 M€ y rescate masivo 40 % ≈ +2,5 M€`}""",
+    "La bajada de tipos es el peor choque: sube el valor de la garantía y reduce los rescates. El reverse stress busca el desplazamiento (≈ −125 pb) que eleva el BEL un 10 %.")
+
 # ============================== TEMA 8 ==============================
 add("t8", 1, "La foto frente a la película: saldo final o ruina durante el año", "4.000 años simulados (λ=100, μ=1.000 €). Histograma del superávit a fin de año; la ruina es haber estado por debajo de 0 en CUALQUIER instante.",
     [sl("u", "capital inicial u", 2000, 30000, 10000, 1000), sl("th", "recargo θ", .05, .4, .2, .01), BTN],

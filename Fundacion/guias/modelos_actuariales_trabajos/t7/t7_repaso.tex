@@ -1,0 +1,179 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage[spanish]{babel}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{textcomp}
+\newcommand{\euro}{\texteuro}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\VaR}{\mathrm{VaR}}
+\newcommand{\TVaR}{\mathrm{TVaR}}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\addto\captionsspanish{\renewcommand{\figurename}{Figura}}
+\captionsetup{font=small,labelfont=bf}
+
+% Configuración de márgenes
+\geometry{left=2.5cm,right=2.5cm,top=3cm,bottom=3cm}
+
+% Configuración de encabezados y pies de página
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+
+% Configuración de interlineado
+\onehalfspacing
+\justifying
+
+% Configuración de hipervínculos
+\hypersetup{
+    hidelinks,
+    colorlinks=false
+}
+
+\begin{document}
+
+% Primera página (Título, Resumen y Abstract)
+\begin{titlepage}
+    \centering
+    \vspace*{0.1cm}
+    \huge\textbf{Tema 7: Preguntas de repaso}\\
+    \vspace{1cm}
+    \small{Luiz Alberto Luzuriaga Izquierdo}\\
+    \vspace{0.1cm}
+    Facultad de ciencias económicas, empresariales y turismo. \\
+    \vspace{0.1cm}
+    Universidad de Alcalá de Henares. \\
+    \vspace{0.1cm}
+    Curso 2026-2027\\
+    \vspace{0.5cm}
+
+{\bfseries Resumen}
+
+\vspace{0.1cm}
+\noindent
+\begin{justify}
+Respuestas razonadas a las tres preguntas de repaso del tema. Tema 7 (Convoluci\'on avanzada, ESG y test de estr\'es): FFT frente a reaseguro, calibraci\'on de Vasicek bajo Q y P y choques de tipos y rescates.\\\\
+\vspace{0.1cm}
+\noindent
+\textbf{Palabras clave}: FFT, reaseguro, ESG, Vasicek, rescate, test de estr\'es, preguntas de repaso.
+\end{justify}
+\begin{center}
+    {\bfseries Abstract}
+\end{center}
+\vspace{0.1cm}
+\noindent
+\begin{justify}
+Class work for Topic 7 of Actuarial Mathematics of Stability and Solvency of Insurance Activity: review questions on FFT, reinsurance, economic scenario generators and stress tests.\\\\
+\vspace{0.1cm}
+\noindent
+\textbf{Keywords}: FFT, reinsurance, ESG, Vasicek, surrender, stress test, review questions.
+\end{justify}
+
+\end{titlepage}
+
+% Índice
+\newpage\pagenumbering{gobble}
+\renewcommand{\contentsname}{Índice}
+\newgeometry{left=4cm, right=4cm, top=3cm, bottom=2.5cm}
+\tableofcontents
+
+\restoregeometry
+\newpage
+\numberwithin{equation}{section}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+
+\section{Tema 7: Convoluci\'on avanzada, ESG y test de estr\'es}
+\label{sec:tema7repaso}
+\noindent
+Respuestas razonadas a las tres preguntas de repaso del tema. Material de referencia: diapositivas del Tema 7 (Prof. Hugo Gonz\'alez Riera). Las cifras proceden del taller (Excel, Python y R).
+
+\subsection{Pregunta 1 -- Por qu\'e la FFT eval\'ua el XL y el Stop-Loss no la necesita}
+
+\noindent\textbf{Enunciado.} Explica por qué la FFT permite evaluar el XL sobre el VaR mientras que el Stop-Loss no la necesita, y por qué comparar VaR contra VaR no basta para decidir entre ambos contratos.
+
+\textbf{Por qué el Stop-Loss no necesita la FFT.} $S_{ret}=\min(S,D)$ es una función no decreciente de $S$, y los cuantiles conmutan con transformaciones no decrecientes: $\mathrm{VaR}_p(S_{ret})=\min(\mathrm{VaR}_p(S),D)$. Basta el VaR bruto (1.180.050 \euro{}) y una regla cerrada: con $D=1{,}1$ M\euro{}, 1.100.000 \euro{} (-6,78 \%). 
+
+\textbf{Por qué el XL sí.} El XL actúa sobre cada siniestro antes de agregar: $X_{ret,i}=\min(X_i,d)$ cambia la \emph{forma} de la severidad y $S_{ret}=\sum X_{ret,i}$ \textbf{no es una función de $S$}: no hay regla para su cuantil. Hay que recalcular la distribución agregada con la severidad censurada (la masa por encima de $d$ se acumula en $d$) y volver a aplicar la FFT: VaR retenido 1.131.650 \euro{} (-4,10 \%), $E(S_{ret})=1.039.147$, SD 35.388, TVaR 1.143.248 (-4,1 \%). 
+
+\textbf{Por qué VaR contra VaR no basta.} Ceder esperanza baja el VaR sin bajar el capital. El capital es $\mathrm{VaR}-E$:     
+\begin{center}\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{} & \textbf{Stop-Loss D=1,1 M\euro{}} & \textbf{XL d=2.000 \euro{}} \\
+\midrule
+Reducción del VaR & 80.050 \euro{} (-6,78 \%) & 48.400 \euro{} (-4,10 \%) \\
+Esperanza cedida & 7.331 \euro{} & 40.853 \euro{} \\
+Parte de la caída del VaR que es esperanza & 9 \% & \textbf{84 \%} \\
+Capital liberado & 72.718 \euro{} & 7.547 \euro{} \\
+Sobreprecio (carga 25 \%) & 1.833 \euro{} & 10.213 \euro{} \\
+Capital liberado por \euro{} de sobreprecio & \textbf{39,7} & \textbf{0,74} \\
+Ahorro del coste del capital (6 \%) - sobreprecio & +2.530 \euro{} & -9.760 \euro{} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+ 
+
+El VaR mostraría un -6,8 \% frente a -4,1 \%, ventaja moderada al Stop-Loss; el capital por euro de prima la amplía a 40 frente a 0,7. Y con otras prioridades el XL no mejora: con $d=500$ el VaR baja un 52 \% pero se ceden 553.000 \euro{} de esperanza (liberado/\euro{} = 0,43); solo con $d\ge3.000$ se \guillemotleft{}paga solo\guillemotright{} (1,01), cuando apenas protege (-0,63 \%). La decisión se toma por capital liberado, prima pagada, riesgo de contraparte y de base, no por la caída del VaR.
+
+\subsection{Pregunta 2 -- Calibrar Vasicek bajo $Q$ y bajo $P$}
+
+\noindent\textbf{Enunciado.} Explica la diferencia entre calibrar Vasicek bajo Q y bajo P: \textquestiondown{}qué datos usa cada una y cómo se relacionan $b_Q$ y $b_P$?
+
+\textbf{Bajo Q (Risk-Neutral, para valorar).} Datos: la curva libre de riesgo y las volatilidades de swaptions, es decir, el mercado de \emph{hoy}. $a$ y $\sigma$ salen de swaptions; $b_Q=f_\infty+\sigma^2/(2a^2)$: con $f_\infty=3{,}5\%$, $\sigma=1\%$, $a=0{,}15$: $b_Q=3{,}72\%$ (0,22 p.p. de ajuste de convexidad, por Jensen). Validación: martingala (media del DF simulado frente a $P(0,T)$). Objetivo: coherencia con precios, no previsión. No tiene incertidumbre estadística: el precio de mercado es el dato. 
+
+\textbf{Bajo P (Real-World, para proyectar).} Datos: serie histórica del tipo corto y juicio experto. Una AR(1) $r_{t+1}=\alpha+\beta r_t+\varepsilon$ da $\beta=e^{-a\Delta t}$, $b_P=\alpha/(1-\beta)$. Validación: \emph{backtesting} de percentiles. Con 30 años mensuales la estimación es muy ruidosa (en R, serie sintética con $a=0{,}15$ y $b_P=3{,}06\%$: $\hat a=0{,}51$, $\hat b_P=3{,}50\%$; en Python con otra semilla $\hat a=0{,}33$, $\hat b_P=4{,}06\%$), de ahí que $\lambda$ se fije por juicio experto. 
+
+\textbf{Relación.} La forma del modelo es la misma; cambia la tendencia por la prima de riesgo (de plazo) $\lambda$: $b_Q=b_P+\lambda\sigma/a$, es decir $b_P=b_Q-\lambda\sigma/a=3{,}72-0{,}67=3{,}06\%$ con $\lambda=0{,}10$. Con $\lambda>0$ los tipos esperados reales quedan por debajo de los de la curva: tipo medio a 1/5/10 años, RN 2,67/3,17/3,52 \% frente a RW 2,58/2,82/3,00 \% (-0,09/-0,35/-0,52 pp). Usar RN para proyectar sesgaría las medias; usar RW para valorar rompería la coherencia con los precios de mercado: BEL y ORSA se calibran por separado.
+
+\subsection{Pregunta 3 -- Bajada de tipos frente a rescate masivo y reverse stress}
+
+\noindent\textbf{Enunciado.} En la póliza de la Práctica 3, \textquestiondown{}por qué una bajada de 100 pb de tipos eleva el BEL más que un rescate masivo del 40 \%, y qué haría un reverse stress test con ese resultado?
+
+\textbf{Magnitudes.} BEL base 93,10 M\euro{}: tipos -100 pb \textbf{+7,3 M\euro{} (+7,8 \%)}; rescate masivo 40 \% en el año 1: +2,52 M\euro{} (+2,7 \%). Dos mecanismos: 
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Descuento.} La póliza promete $VC_{10}=10.000\cdot1{,}02^{10}$ por póliza; al bajar la curva 100 pb se descuentan pagos garantizados a menor tipo y el valor presente de \emph{todos} los flujos sube. Con rescate estático (mismo $q$ medio) el choque ya da +7,35 M\euro{}: es casi todo el efecto.
+ \item \textbf{Opción de rescate.} Con $r<g+m$ el término dinámico se anula: el $q$ medio cae de 5,97 \% a 4,40 \% y la garantía queda en dinero. Su efecto neto en este choque es pequeño (-0,10 M\euro{}), porque rescatar menos solo sube el BEL cuando el valor de la garantía supera al de la cuenta.
+\end{itemize}
+ 
+
+El rescate masivo es un choque de \textbf{una sola vez} (40 \% de las pólizas cobra $VC_1=10.200$ cuando la garantía pendiente vale menos, pérdida acotada), mientras que el desplazamiento de la curva afecta al valor de \textbf{toda la cartera restante durante 10 años}. Por eso el peor choque es la bajada de tipos y el SCR de rescate del modelo (máx(+1,08; 0; +2,52) = 2,52 M\euro{}) es menor que él. 
+
+\textbf{Reverse stress.} Invierte la pregunta: \textquestiondown{}qué desplazamiento eleva el BEL un 10 \%? Interpolando entre -100 pb (+7,8 \%) y -150 pb (+12,3 \%): $\approx$ \textbf{-125 pb} (tipo corto de 2,5 \% a $\approx$ 1,25 \%). La relación no es lineal (+100 pb solo baja el BEL -5,9 \%: convexidad de la garantía). Después se juzga si -125 pb es plausible a un año y se diseñan acciones (alargar duración de activos, \emph{caps/floors}, revisar tipos garantizados y participación en beneficios), conectando con el apetito de riesgo aprobado por el Consejo.
+
+\subsubsection*{Referencias}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Klugman, S. A., Panjer, H. H. y Willmot, G. E. \emph{Loss Models: From Data to Decisions}. Wiley.
+\item W\"uthrich, M. V. y Merz, M. \emph{Financial Modeling, Actuarial Valuation and Solvency in Insurance}. Springer.
+\item Vasicek, O. (1977). An equilibrium characterization of the term structure. \emph{Journal of Financial Economics}.
+\item Hull, J. y White, A. (1990). Pricing interest-rate-derivative securities. \emph{Review of Financial Studies}.
+\item Cox, J. C., Ingersoll, J. E. y Ross, S. A. (1985). A theory of the term structure of interest rates. \emph{Econometrica}.
+\item Brigo, D. y Mercurio, F. \emph{Interest Rate Models: Theory and Practice}. Springer.
+\item EIOPA. \emph{Technical documentation of the risk-free interest rate term structure}.
+\item Directiva 2009/138/CE (Solvencia II), NIIF 17 y Reglamento Delegado (UE) 2015/35.
+\end{itemize}
+
+\end{document}

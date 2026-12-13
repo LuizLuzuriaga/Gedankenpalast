@@ -117,7 +117,15 @@ const pois=l=>{if(l>30)return Math.max(0,Math.round(l+Math.sqrt(l)*rn()));const 
 function panjer(lam,r,S){const f=new Float64Array(S+1);for(let k=1;k<=S;k++)f[k]=(1-r)*Math.pow(r,k-1);const g=new Float64Array(S+1);g[0]=Math.exp(-lam);for(let s=1;s<=S;s++){let t=0;for(let k=1;k<=s;k++)t+=k*f[k]*g[s-k];g[s]=lam/s*t}return g}
 function tpdf(t,nu){return Math.exp(lg((nu+1)/2)-lg(nu/2))/Math.sqrt(nu*Math.PI)*Math.pow(1+t*t/nu,-(nu+1)/2)}
 function tcdf(x,nu){const a=Math.abs(x),n=200,h=a/n;let s=tpdf(0,nu)+tpdf(a,nu);for(let i=1;i<n;i++)s+=tpdf(i*h,nu)*(i%2?4:2);const I=s*h/3;return x<0?.5-I:.5+I}
-const H={Phi,qn,rn,rg,re,rch,lg,curve,pois,panjer,tcdf,hist,q99};
+
+function fftc(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+ for(let len=2;len<=n;len<<=1){const ang=2*Math.PI/len*(inv?1:-1),wr=Math.cos(ang),wi=Math.sin(ang),hl=len>>1;for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let j=0;j<hl;j++){const ur=re[i+j],ui=im[i+j],xr=re[i+j+hl],xi=im[i+j+hl],vr=xr*cr-xi*ci,vi=xr*ci+xi*cr;re[i+j]=ur+vr;im[i+j]=ui+vi;re[i+j+hl]=ur-vr;im[i+j+hl]=ui-vi;const nc=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=nc}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+function aggS(lam,th,h,m,d){const re=new Float64Array(m),im=new Float64Array(m);let prev=0;const F=x=>1-Math.exp(-x/th)*(1+x/th);for(let i=0;i<m;i++){const c=F((i+.5)*h);re[i]=c-prev;prev=c}
+ if(d!=null){const k=Math.ceil(d/h);let s=0;for(let i=k;i<m;i++){s+=re[i];re[i]=0}re[k]=s}
+ fftc(re,im,false);for(let i=0;i<m;i++){const a=lam*(re[i]-1),b=lam*im[i],e=Math.exp(a);re[i]=e*Math.cos(b);im[i]=e*Math.sin(b)}fftc(re,im,true);return re}
+function sumS(g,h,p){let c=0,v=g.length-1;for(let i=0;i<g.length;i++){c+=g[i];if(c>=p){v=i;break}}let mu=0,m2=0;for(let i=0;i<g.length;i++){mu+=i*h*g[i];m2+=i*i*h*h*g[i]}let sw=0,sp=0;for(let i=v;i<g.length;i++){sw+=i*h*g[i];sp+=g[i]}return {VaR:v*h,mu,sd:Math.sqrt(Math.max(0,m2-mu*mu)),TVaR:sw/Math.max(sp,1e-300)}}
+const H={Phi,qn,rn,rg,re,rch,lg,curve,pois,panjer,tcdf,hist,q99,fftc,aggS,sumS};
 function wrapTxt(t,m){const ws=t.split(' ');const L=[];let cur='';ws.forEach(w=>{if((cur+' '+w).trim().length>m){L.push(cur);cur=w}else cur=(cur+' '+w).trim()});L.push(cur);return L}
 function render(el,R){const c=C(),cv=el.querySelector('canvas'),{g,w,h}=setup(cv);const col=k=>c[k]||k;el.querySelector('.out').innerHTML=R.out||'';g.font='11px monospace';
  if(R.cat){const n=R.cat.length,ys=R.bars.map(b=>b.h),y0=R.y?R.y[0]:Math.min(0,...ys),ym=R.y?R.y[1]:Math.max(...ys,1e-9)*1.2;
@@ -132,7 +140,7 @@ function render(el,R){const c=C(),cv=el.querySelector('canvas'),{g,w,h}=setup(cv
  (R.hl||[]).forEach(l=>{g.strokeStyle=col(l.c||'mut');g.setLineDash([5,4]);g.beginPath();g.moveTo(40,sy(l.y));g.lineTo(w-10,sy(l.y));g.stroke();g.setLineDash([]);g.fillStyle=col(l.c||'mut');g.fillText(l.label||'',44,sy(l.y)-4)});
  (R.vl||[]).forEach(l=>{if(l.x>=x0&&l.x<=x1)vl(g,sx(l.x),h,col(l.c||'pres'),l.label||'')});
  (R.legend||[]).forEach((l,i)=>{g.fillStyle=col(l[1]);g.fillRect(w-230,14+i*14,10,3);g.fillStyle=c.ink;g.fillText(l[0],w-216,18+i*14)})}
-W.gen=(el,P)=>{const Q={};for(const k in P)Q[k]=(P[k]!==''&&!isNaN(+P[k]))?+P[k]:P[k];const code=el.querySelector('.calc').textContent;render(el,new Function('P','H','const {Phi,qn,rn,rg,re,rch,lg,curve,pois,panjer,tcdf,hist,q99}=H;'+code)(Q,H))};
+W.gen=(el,P)=>{const Q={};for(const k in P)Q[k]=(P[k]!==''&&!isNaN(+P[k]))?+P[k]:P[k];const code=el.querySelector('.calc').textContent;render(el,new Function('P','H','const {Phi,qn,rn,rg,re,rch,lg,curve,pois,panjer,tcdf,hist,q99,fftc,aggS,sumS}=H;'+code)(Q,H))};
 
 function init(el){const name=el.dataset.w,ctl=el.querySelectorAll('input,select');
  const run=()=>{const P={};ctl.forEach(i=>{P[i.name]=i.value;const sp=el.querySelector('.v[data-for="'+i.name+'"]');if(sp)sp.textContent=i.value});try{W[name](el,P)}catch(e){el.querySelector('.out').textContent='Error: '+e.message}};
@@ -233,6 +241,18 @@ DUMMY = {
 ("t6", 9): "Para probar ideas se generan pares de números que se «comportan» como la cópula elegida: es el laboratorio de simulación para cuantificar el efecto en el capital.",
 ("t6", 10): "Ajustar es hacer lo contrario: ante datos reales, preguntarse qué cópula los pudo generar y compararlas con una nota (AIC) que premia el buen ajuste y castiga la complicación.",
 ("t6", 11): "Con más de dos riesgos hay que escoger una estructura manejable: una matriz de correlaciones, un solo parámetro o «árboles» de pares (vines). Más flexible = más parámetros que estimar.",
+("t7", 1): "Esta sesión recorre el ciclo completo de una aseguradora: primero calcula cuánto pueden costar los siniestros en conjunto, luego mira cómo el reaseguro recorta ese riesgo, después simula la economía (los tipos de interés) y por último comprueba qué pasa si las cosas van mal.",
+("t7", 2): "La FFT es una forma muy rápida de combinar miles de siniestros posibles de golpe. Panjer hace lo mismo paso a paso, pero con muchos siniestros su primer número es tan pequeño que el ordenador lo redondea a cero y todo sale mal.",
+("t7", 3): "La FFT «da la vuelta» como un reloj: lo que se sale por el final de la malla reaparece al principio. Si la malla es demasiado corta, los siniestros enormes se mezclan con los pequeños y el capital sale muchísimo más bajo de lo real.",
+("t7", 4): "Si cada póliza tiene un importe distinto, no se suman una a una: se multiplican sus «recetas» de probabilidad y se invierte con la FFT. Con pocas pólizas grandes, la campana normal se queda corta en la cola.",
+("t7", 5): "Stop-Loss: el reasegurador paga todo lo que supere un tope de la pérdida total. XL: paga lo que cada siniestro supere por separado. El primero recorta la cola del conjunto; el segundo cambia los siniestros uno a uno.",
+("t7", 6): "El capital es lo que hace falta por encima de la pérdida esperada. Un contrato de reaseguro vale la pena si el capital que libera es mayor que lo que cuesta de más. El Stop-Loss libera unos 40 € por euro; el XL del ejemplo, menos de 1.",
+("t7", 7): "Un generador de escenarios es una máquina que inventa miles de futuros posibles para los tipos de interés. Hay dos versiones: la «del mercado» (para poner precio) y la «del mundo real» (para prever); se diferencian en la prima que paga el mercado por asumir riesgo.",
+("t7", 8): "Los modelos de tipos son recetas para que los tipos vuelvan a su media con altibajos. Vasicek es la más sencilla pero permite tipos negativos y no encaja con la curva de hoy; Hull–White sí encaja; CIR evita los negativos.",
+("t7", 9): "El tipo «al que volvería todo» no es exactamente el forward de largo plazo: hay que sumarle un pequeño ajuste por la volatilidad (convexidad). Con volatilidad 1 % y reversión 0,15 son 22 puntos básicos.",
+("t7", 10): "Para saber si el generador está bien, se compara el precio medio de los bonos simulados con los de verdad. Vasicek se desvía cada vez más con el plazo (3 % a 10 años); Hull–White se ajusta exactamente. También se ve el «embudo»: la incertidumbre crece con el tiempo.",
+("t7", 11): "El asegurado puede rescatar su póliza cuando le conviene. Si los tipos de mercado suben por encima del garantizado, rescata y reinvierte, y a la aseguradora le sale caro. El coste se descompone en cuántos rescatan (volumen) y cuándo (timing).",
+("t7", 12): "Un test de estrés pregunta «¿cuánto cambia el resultado si ocurre esto?». Un reverse stress pregunta al revés: «¿qué tiene que pasar para que el resultado sea inaceptable?». En la póliza, el peor golpe es una bajada fuerte de tipos.",
 ("t8", 1): "Los temas anteriores sacaban una foto de un año. La ruina graba la película: ¿hay algún momento, en cualquier día, en que el dinero de la aseguradora se acabe? Es la forma clásica de preguntarse «¿cuánto capital necesito para no quebrar?».",
 ("t8", 2): "El capital de la aseguradora es como el saldo de una cuenta: sube poco a poco con las primas que entran y baja de golpe con cada siniestro. La ruina es que el saldo baje de cero aunque luego se recupere.",
 ("t8", 3): "El recargo es el margen de ganancia sobre la prima pura. Con margen positivo el saldo tiende a subir, pero una mala racha todavía puede hundirlo; sin margen, tarde o temprano se arruina. Duplicar el negocio no cambia el riesgo final, solo lo acelera.",
