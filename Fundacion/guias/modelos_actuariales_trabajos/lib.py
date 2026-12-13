@@ -41,7 +41,18 @@ def save_outputs(nb, outdir, prefix):
     return out
 
 def compile_tex(tex):
+    """Compila con Tectonic si existe; si no, con MiKTeX (pdflatex, instalando paquetes que falten) en dos pasadas para el índice."""
+    import os, shutil
     tex = pathlib.Path(tex)
-    r = subprocess.run([TECTONIC, "-X", "compile", tex.name] if False else [TECTONIC, tex.name], cwd=tex.parent, capture_output=True, text=True)
-    print(r.stdout[-300:] if r.returncode == 0 else r.stdout[-2500:] + r.stderr[-2500:])
-    return r.returncode == 0
+    if os.path.exists(TECTONIC):
+        r = subprocess.run([TECTONIC, tex.name], cwd=tex.parent, capture_output=True, text=True)
+        print(r.stdout[-300:] if r.returncode == 0 else r.stdout[-2500:] + r.stderr[-2500:]); return r.returncode == 0
+    ok = True
+    for _ in range(2):
+        r = subprocess.run(["pdflatex", "--enable-installer", "-interaction=nonstopmode", "-halt-on-error", tex.name], cwd=tex.parent, capture_output=True, text=True, errors="replace")
+        ok = ok and r.returncode == 0
+        if r.returncode != 0: print(r.stdout[-2500:]); break
+    for ext in (".aux", ".log", ".toc", ".out"):
+        f = tex.with_suffix(ext)
+        if f.exists(): f.unlink()
+    return ok

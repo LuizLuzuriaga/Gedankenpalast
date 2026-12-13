@@ -1,0 +1,222 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage[spanish]{babel}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{textcomp}
+\newcommand{\euro}{\texteuro}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\VaR}{\mathrm{VaR}}
+\newcommand{\TVaR}{\mathrm{TVaR}}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\addto\captionsspanish{\renewcommand{\figurename}{Figura}}
+\captionsetup{font=small,labelfont=bf}
+
+% Configuración de márgenes
+\geometry{left=2.5cm,right=2.5cm,top=3cm,bottom=3cm}
+
+% Configuración de encabezados y pies de página
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+
+% Configuración de interlineado
+\onehalfspacing
+\justifying
+
+% Configuración de hipervínculos
+\hypersetup{
+    hidelinks,
+    colorlinks=false
+}
+
+\begin{document}
+
+% Primera página (Título, Resumen y Abstract)
+\begin{titlepage}
+    \centering
+    \vspace*{0.1cm}
+    \huge\textbf{Tema 8: Preguntas de repaso}\\
+    \vspace{1cm}
+    \small{Luiz Alberto Luzuriaga Izquierdo}\\
+    \vspace{0.1cm}
+    Facultad de ciencias económicas, empresariales y turismo. \\
+    \vspace{0.1cm}
+    Universidad de Alcalá de Henares. \\
+    \vspace{0.1cm}
+    Curso 2026-2027\\
+    \vspace{0.5cm}
+
+{\bfseries Resumen}
+
+\vspace{0.1cm}
+\noindent
+\begin{justify}
+Respuestas razonadas a las tres preguntas de repaso del tema. Tema 8 (Din\'amica del super\'avit y teor\'ia actuarial de la ruina): coeficiente de ajuste, desigualdad de Lundberg como cota y capital de frontera con colas pesadas.\\\\
+\vspace{0.1cm}
+\noindent
+\textbf{Palabras clave}: teor\'ia de la ruina, coeficiente de ajuste, desigualdad de Lundberg, capital de frontera, preguntas de repaso.
+\end{justify}
+\begin{center}
+    {\bfseries Abstract}
+\end{center}
+\vspace{0.1cm}
+\noindent
+\begin{justify}
+Class work for Topic 8 of Actuarial Mathematics of Stability and Solvency of Insurance Activity: review questions on ruin theory, the adjustment coefficient and the boundary capital.\\\\
+\vspace{0.1cm}
+\noindent
+\textbf{Keywords}: ruin theory, adjustment coefficient, Lundberg inequality, boundary capital, review questions.
+\end{justify}
+
+\end{titlepage}
+
+% Índice
+\newpage\pagenumbering{gobble}
+\renewcommand{\contentsname}{Índice}
+\newgeometry{left=4cm, right=4cm, top=3cm, bottom=2.5cm}
+\tableofcontents
+
+\restoregeometry
+\newpage
+\numberwithin{equation}{section}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+
+\section{Tema 8: Din\'amica del super\'avit y teor\'ia actuarial de la ruina}
+\label{sec:tema8repaso}
+\noindent
+Respuestas razonadas a las tres preguntas de repaso del tema. Material de referencia: diapositivas del Tema 8 (Prof. Hugo Gonz\'alez Riera). Las cifras proceden del taller (Excel, Python y R) sobre la cartera base: $\lambda=100$ siniestros/a\~no, $\mu=1.000$ \euro, $\theta=20\%$, $c=120.000$ \euro/a\~no.
+
+\subsection{Pregunta 1 -- Qu\'e mide el coeficiente de ajuste $R$}
+
+\noindent\textbf{Enunciado.} Explica con tus propias palabras qu\'e mide el coeficiente de ajuste $R$ y c\'omo se relaciona con el recargo de seguridad $\theta$ y con la pesadez de la cola de la severidad.
+
+\paragraph{Planteamiento.} $R$ es la velocidad exponencial con que cae la probabilidad de ruina al aumentar el capital; se interpreta, se relaciona con $\theta$ (derivada de $h$ en 0) y con la cola (v\'ia la generatriz $M_X$), y se comprueba con tres severidades de igual media.
+
+\subsubsection*{1. Definici\'on e interpretaci\'on}
+$R>0$ es la \'unica ra\'iz positiva de $\lambda[M_X(R)-1]=cR$, con $M_X(r)=E[e^{rX}]$. Se deduce exigiendo que $e^{-RU(t)}$ sea una \emph{martingala}: es el exponente que compensa exactamente la deriva de las primas con el riesgo de los siniestros. Se mide en 1/\euro{} y $1/R$ es la \emph{escala de capital}: cada $1/R$ euros adicionales dividen $\psi(u)$ por $e\approx2{,}7$ (con la cartera base, $1/R=6.000$ \euro). El capital para una seguridad dada es del orden de $\ln(1/\varepsilon)/R$: un solo n\'umero resume la robustez de la cartera.
+
+\subsubsection*{2. Relaci\'on con $\theta$}
+La funci\'on $h(r)=\lambda[M_X(r)-1]-cr$ es convexa, $h(0)=0$ y $h'(0)=-\theta\lambda\mu<0$. Cuanto mayor es $\theta$, m\'as profundo es el valle y antes vuelve a cortar el eje: $R$ crece. En la exponencial $R=\theta/[(1+\theta)\mu]$; de $\theta=10\%$ a $30\%$, $R$ pasa de $0{,}909\cdot10^{-4}$ a $2{,}308\cdot10^{-4}$ ($\times2{,}54$). Si $\theta\to0$, $R\to0$; si $\theta\le0$ no hay ra\'iz positiva y la ruina es segura. (La ra\'iz trivial $r=0$ se excluye al buscar $R$.)
+
+\subsubsection*{3. Relaci\'on con la cola}
+Con la misma media (1.000 \euro) y los mismos $\theta$:
+\begin{center}
+\small
+\begin{tabular}{lcrrrr}
+\toprule
+Severidad & CV$^2$ & $R$ ($\theta=10\%$) & $R$ ($\theta=20\%$) & $R$ ($\theta=30\%$) & Capital exacto\\
+\midrule
+Erlang-2 & 0,5 & 1,225 & 2,268 & 3,168 & 22.654 \euro\\
+Exponencial & 1 & 0,909 & 1,667 & 2,308 & 30.696 \euro\\
+Hiperexponencial & 3 & 0,439 & 0,781 & 1,055 & 64.589 \euro\\
+\bottomrule
+\end{tabular}
+\end{center}
+($R$ en unidades de $10^{-4}$ por \euro; capital para $\varepsilon=0{,}5\%$.) De CV$^2=1$ a $3$, $R$ se divide por $2{,}13$ y el capital se multiplica por $2{,}1$ ($2{,}85$ veces el de la Erlang-2). Si la cola es tan pesada que $M_X(r)=\infty$ para $r>0$ (Pareto, lognormal), $R$ no existe.
+
+\paragraph{Conclusi\'on.} $R$ sube con el margen de prima y baja con la variabilidad: es la palanca de tarifa ($\theta$) y de l\'imites de suscripci\'on (acotar la cola).
+
+\subsection{Pregunta 2 -- Por qu\'e la desigualdad de Lundberg es una cota}
+
+\noindent\textbf{Enunciado.} \textquestiondown Por qu\'e la desigualdad de Lundberg es una cota y no un valor exacto? \textquestiondown En qu\'e caso particular visto en esta sesi\'on coinciden ambos?
+
+\paragraph{Planteamiento.} Se demuestra la cota, se identifica exactamente lo que descarta (el d\'eficit en la ruina) y se contrasta con el caso exponencial, donde la probabilidad exacta es conocida.
+
+\subsubsection*{1. La cota y lo que pierde}
+Con $M(t)=e^{-RU(t)}$ martingala y $\tau$ el tiempo de ruina, el teorema de parada da $e^{-Ru}=E[M(\tau\wedge T)]\ge E[e^{-RU(\tau)};\tau\le T]$. Al ocurrir la ruina el superávit no cae justo a $0$, sino que salta por debajo: $U(\tau)<0$ y $e^{-RU(\tau)}>1$. Haciendo $T\to\infty$ se obtiene la identidad exacta
+\[
+\psi(u)=\frac{e^{-Ru}}{E\big[e^{-RU(\tau)}\mid\tau<\infty\big]},
+\]
+de modo que la cota $e^{-Ru}$ \emph{ignora el d\'eficit en la ruina}: ser\'ia exacta solo si el d\'eficit fuera nulo. Adem\'as descarta las trayectorias sin ruina, que aportan $\ge0$.
+
+\subsubsection*{2. El caso exponencial}
+Por la propiedad de falta de memoria, el d\'eficit es $\mathrm{Exp}(\mu)$ y $E[e^{R|U(\tau)|}]=1/(1-R\mu)=1+\theta$, luego $\psi(u)=e^{-Ru}/(1+\theta)$, exacta para todo $u$. Cota y exacta comparten el exponente $R$ y difieren en el factor constante $1+\theta=1{,}2$:
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+$u$ (\euro) & Cota & Exacta & Cota/exacta\\
+\midrule
+10.000 & 18,89\,\% & 15,74\,\% & 1,20\\
+30.000 & 0,674\,\% & 0,561\,\% & 1,20\\
+50.000 & 0,024\,\% & 0,020\,\% & 1,20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{3. \textquestiondown Cu\'ando coinciden?}
+Estrictamente, nunca con $\theta>0$: coincide la \emph{tasa} de decaimiento $R$, no el valor. El cociente $1+\theta$ tiende a 1 cuando $\theta\to0$ (cartera casi sin margen). En capital la diferencia es peque\~na: $\ln(1+\theta)/R=1.094$ \euro{} ($+3{,}6\%$) en el Caso 1; $+3{,}1\%$ con Erlang-2 y $+5{,}0\%$ con hiperexponencial, porque $u^*$ depende de $\ln\psi$: un error del 20\,\% en la probabilidad es solo un $3{,}6\%$ en capital.
+
+\paragraph{Conclusi\'on.} La cota es prudente y barata. Que la exponencial sea el \'unico caso de f\'ormula cerrada permite medir su sobreestimaci\'on: el 20\,\% en probabilidad y el 3,6\,\% en capital.
+
+\subsection{Pregunta 3 -- Severidad sin funci\'on generatriz finita}
+
+\noindent\textbf{Enunciado.} Si una aseguradora comprueba que su severidad no tiene funci\'on generatriz de momentos finita (cola extremadamente pesada), \textquestiondown qu\'e implicaciones tiene para el c\'alculo del Capital de Frontera y qu\'e alternativas metodol\'ogicas propondr\'ias?
+
+\paragraph{Planteamiento.} Sin $R$ no hay cota de Lundberg ni $u^*=-\ln\varepsilon/R$. Se cuantifica el efecto con severidades Pareto y se enumeran alternativas.
+
+\subsubsection*{1. Implicaci\'on}
+La ruina decae como una potencia, no como una exponencial, y el capital se dispara. Con media 1.000 \euro, $\theta=20\%$ y $\varepsilon=0{,}5\%$:
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Severidad & Capital asint\'otico & Capital num\'erico (PK) & Frente a la exponencial\\
+\midrule
+Exponencial & 30.696 \euro & 30.696 \euro & $1\times$\\
+Pareto $\alpha=3$ & 61.246 \euro & 89.316 \euro & $2{,}9\times$\\
+Pareto $\alpha=2$ & 999.000 \euro & 1.058.938 \euro & $34{,}5\times$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con 60.000 \euro{} la ruina es $0{,}0038\%$ con cola exponencial, $0{,}52\%$ con Pareto 3 (asint\'otica) y $8{,}2\%$ con Pareto 2. La asint\'otica es optimista a capitales moderados: con 61.200 \euro{} la ruina num\'erica en Pareto 3 es $1{,}45\%$, no $0{,}5\%$.
+
+\subsubsection*{2. Alternativas}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Aproximaci\'on subexponencial} $\psi(u)\sim\frac1\theta\frac1\mu\int_u^\infty P(X>x)\,dx$, solo asint\'otica.
+\item \textbf{Pollaczek--Khinchine num\'erico}: alturas de escalera discretizadas y recursi\'on de Panjer con $N$ geom\'etrica, con cota inferior y superior que controlan la discretizaci\'on (89.316 \euro{} y 1,06 M\euro).
+\item \textbf{Simulaci\'on} con reducci\'on de varianza y ruina a horizonte finito $\psi(u,T)$, mucho menos sensible a la cola lejana.
+\item \textbf{Acotar la cola con reaseguro de exceso de p\'erdida}: $\min(X,M)$ vuelve a tener generatriz finita y restablece $R$ (con retenci\'on de 2.000 \euro, $R\approx2{,}35\cdot10^{-4}$).
+\item \textbf{EVT (Tema 5)}: cuerpo ajustado m\'as GPD en la cola, con intervalos de $\hat\xi$ (si $\hat\xi\ge1$ ni siquiera existe la media).
+\item Contraste con el VaR/TVaR anual del modelo interno y con l\'imites de p\'oliza.
+\end{enumerate}
+\paragraph{Conclusi\'on.} Con cola pesada un \'unico n\'umero $R$ no basta: el capital se calcula num\'ericamente y la cola se gestiona (retenci\'on, l\'imites, reaseguro) antes que se capitaliza.
+
+\subsubsection*{Referencias}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Lundberg, F. (1903). \emph{Approximerad Framst\"allning av Sannolikhetsfunktionen}. Almqvist \& Wiksell, Uppsala.
+\item Cram\'er, H. (1930). On the mathematical theory of risk. \emph{Skandia Jubilee Volume}, Estocolmo.
+\item Asmussen, S. y Albrecher, H. (2010). \emph{Ruin Probabilities}, 2.\textordfeminine{} ed. World Scientific.
+\item Klugman, S. A., Panjer, H. H. y Willmot, G. E. (2019). \emph{Loss Models: From Data to Decisions}, 5.\textordfeminine{} ed. Wiley.
+\item Gerber, H. U. (1979). \emph{An Introduction to Mathematical Risk Theory}. S.S. Huebner Foundation.
+\item Rolski, T., Schmidli, H., Schmidt, V. y Teugels, J. (1999). \emph{Stochastic Processes for Insurance and Finance}. Wiley.
+\item Mikosch, T. (2009). \emph{Non-Life Insurance Mathematics}, 2.\textordfeminine{} ed. Springer.
+\item Directiva 2009/138/CE (Solvencia II) y Reglamento Delegado (UE) 2015/35.
+\end{itemize}
+
+\end{document}

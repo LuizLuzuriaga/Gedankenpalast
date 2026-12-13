@@ -11,6 +11,7 @@ CSS = """
 .viz .ctl select, .viz .ctl button { background: var(--bg); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; padding: 3px 6px; font-family: var(--font-data); }
 .viz canvas { width: 100%; max-width: 760px; height: 300px; display: block; background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; }
 .viz .out { font-family: var(--font-data); font-size: 12.5px; color: var(--ok); margin-top: 6px; line-height: 1.6; }
+.viz script, .viz .calc { display: none !important; }
 .viz .read { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
 """
 
@@ -232,4 +233,16 @@ DUMMY = {
 ("t6", 9): "Para probar ideas se generan pares de números que se «comportan» como la cópula elegida: es el laboratorio de simulación para cuantificar el efecto en el capital.",
 ("t6", 10): "Ajustar es hacer lo contrario: ante datos reales, preguntarse qué cópula los pudo generar y compararlas con una nota (AIC) que premia el buen ajuste y castiga la complicación.",
 ("t6", 11): "Con más de dos riesgos hay que escoger una estructura manejable: una matriz de correlaciones, un solo parámetro o «árboles» de pares (vines). Más flexible = más parámetros que estimar.",
+("t8", 1): "Los temas anteriores sacaban una foto de un año. La ruina graba la película: ¿hay algún momento, en cualquier día, en que el dinero de la aseguradora se acabe? Es la forma clásica de preguntarse «¿cuánto capital necesito para no quebrar?».",
+("t8", 2): "El capital de la aseguradora es como el saldo de una cuenta: sube poco a poco con las primas que entran y baja de golpe con cada siniestro. La ruina es que el saldo baje de cero aunque luego se recupere.",
+("t8", 3): "El recargo es el margen de ganancia sobre la prima pura. Con margen positivo el saldo tiende a subir, pero una mala racha todavía puede hundirlo; sin margen, tarde o temprano se arruina. Duplicar el negocio no cambia el riesgo final, solo lo acelera.",
+("t8", 4): "R es la «velocidad de seguridad» de la cartera: cada vez que añades 1/R euros de capital, la probabilidad de ruina se divide por 2,7. Cuanto más margen y siniestros más regulares, más grande es R y menos capital hace falta.",
+("t8", 5): "Aunque no sepas exactamente la probabilidad de ruina, siempre sabes que es menor que e^(−R·u). Es un techo fácil y seguro, igual que decir «como mucho será esto».",
+("t8", 6): "Imagina que miras el punto más bajo que ha tocado el saldo. La ruina es que ese mínimo caiga más abajo que tu capital inicial. La fórmula de Pollaczek–Khinchine suma esas caídas escalón a escalón; con siniestros exponenciales sale una fórmula cerrada.",
+("t8", 7): "El techo de Lundberg es un poco pesimista: se pasa un 20 % en probabilidad. Cramér corrige esa diferencia con una constante C, y para capitales grandes acierta casi exacto.",
+("t8", 8): "Si puede haber siniestros gigantes (Pareto), la ruina deja de caer rápido: pasa de ser «una escalera hacia abajo» a una cuesta suave. Entonces no hay R ni techo de Lundberg y el capital necesario se dispara.",
+("t8", 9): "El Capital de Frontera es la respuesta a «¿cuánto dinero inicial necesito para que la ruina sea menor que mi límite?». Se despeja de la cota: u = −ln(ε)/R. Cada vez que divides el límite entre 10, sumas lo mismo de capital.",
+("t8", 10): "Dos casos para entenderlo con números: cuánto cuesta una nueva línea de negocio y qué pasa con el capital si el precio es agresivo o prudente. Cobrar más barato exige mucho más colchón y deja poco margen para equivocarse.",
+("t8", 11): "Se puede cambiar el modelo con reaseguro (te quedas solo una parte del siniestro), con inversión del capital, con dividendos o con tiempos de llegada distintos. Cada extensión mueve R y, con él, el capital.",
+("t8", 12): "Cuando la fórmula es difícil, se hace el experimento: se simulan miles de «vidas» de la aseguradora y se cuenta cuántas se arruinan. Cuantas más simulaciones, más fino es el resultado.",
 }

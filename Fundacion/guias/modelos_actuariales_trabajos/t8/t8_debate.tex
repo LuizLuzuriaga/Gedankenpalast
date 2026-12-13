@@ -1,0 +1,261 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage[spanish]{babel}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{textcomp}
+\newcommand{\euro}{\texteuro}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\VaR}{\mathrm{VaR}}
+\newcommand{\TVaR}{\mathrm{TVaR}}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\addto\captionsspanish{\renewcommand{\figurename}{Figura}}
+\captionsetup{font=small,labelfont=bf}
+
+% Configuración de márgenes
+\geometry{left=2.5cm,right=2.5cm,top=3cm,bottom=3cm}
+
+% Configuración de encabezados y pies de página
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+
+% Configuración de interlineado
+\onehalfspacing
+\justifying
+
+% Configuración de hipervínculos
+\hypersetup{
+    hidelinks,
+    colorlinks=false
+}
+
+\begin{document}
+
+% Primera página (Título, Resumen y Abstract)
+\begin{titlepage}
+    \centering
+    \vspace*{0.1cm}
+    \huge\textbf{Tema 8: Preguntas de debate}\\
+    \vspace{1cm}
+    \small{Luiz Alberto Luzuriaga Izquierdo}\\
+    \vspace{0.1cm}
+    Facultad de ciencias económicas, empresariales y turismo. \\
+    \vspace{0.1cm}
+    Universidad de Alcalá de Henares. \\
+    \vspace{0.1cm}
+    Curso 2026-2027\\
+    \vspace{0.5cm}
+
+{\bfseries Resumen}
+
+\vspace{0.1cm}
+\noindent
+\begin{justify}
+Respuestas argumentadas a las cuatro preguntas de debate del tema. Tema 8 (Din\'amica del super\'avit y teor\'ia actuarial de la ruina): capital de frontera frente al SCR, tarifa agresiva frente a prudente, colas pesadas e inversi\'on del super\'avit.\\\\
+\vspace{0.1cm}
+\noindent
+\textbf{Palabras clave}: teor\'ia de la ruina, capital de frontera, SCR, tarifa, colas pesadas, debate.
+\end{justify}
+\begin{center}
+    {\bfseries Abstract}
+\end{center}
+\vspace{0.1cm}
+\noindent
+\begin{justify}
+Class debate for Topic 8 of Actuarial Mathematics of Stability and Solvency of Insurance Activity: boundary capital versus SCR, pricing strategy, heavy tails and investment of the surplus.\\\\
+\vspace{0.1cm}
+\noindent
+\textbf{Keywords}: ruin theory, boundary capital, SCR, pricing, heavy tails, debate.
+\end{justify}
+
+\end{titlepage}
+
+% Índice
+\newpage\pagenumbering{gobble}
+\renewcommand{\contentsname}{Índice}
+\newgeometry{left=4cm, right=4cm, top=3cm, bottom=2.5cm}
+\tableofcontents
+
+\restoregeometry
+\newpage
+\numberwithin{equation}{section}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+
+\section{Tema 8: Din\'amica del super\'avit y teor\'ia actuarial de la ruina}
+\label{sec:tema8debate}
+\noindent
+Respuestas argumentadas a las cuatro preguntas para el debate en clase. Material de referencia: diapositivas del Tema 8 (Prof. Hugo Gonz\'alez Riera). Las cifras proceden del taller (Excel, Python y R).
+
+\subsection{Debate 1 -- Capital de Frontera frente a SCR de Solvencia II}
+
+\noindent\textbf{Enunciado.} \textquestiondown Qu\'e relaci\'on existe conceptualmente entre el Capital de Frontera de la teor\'ia de la ruina y el SCR de Solvencia II? \textquestiondown Qu\'e diferencias de horizonte y supuestos hay entre ambos?
+
+\paragraph{Planteamiento.} Misma pregunta de negocio, distinto horizonte y distinta vigilancia. Se descompone el capital de la cartera base en sus fuentes.
+
+\subsubsection*{1. Relaci\'on y diferencias}
+Ambos responden a \emph{\textquestiondown cu\'anto capital hace falta para que la probabilidad de insolvencia sea suficientemente baja?}. El SCR (VaR 99,5\,\% a un a\~no de los fondos propios) es la versi\'on de horizonte corto del problema que $\psi(u)$ resuelve para toda la vida del negocio.
+\begin{center}
+\small
+\begin{tabular}{p{2.5cm}p{5.2cm}p{5.2cm}}
+\toprule
+ & Capital de Frontera $u^*$ & SCR\\
+\midrule
+Horizonte & Infinito (o $T$ largo), vigilancia continua & Un a\~no, sobre fondos propios\\
+Umbral & $\varepsilon$ del Consejo (0,5\,\% del ejemplo) & VaR 99,5\,\% fijado\\
+Modelo & $\lambda,\mu,\theta$ constantes & Balance econ\'omico y diversificaci\'on\\
+Activos & Ignorados & Modelizados (riesgo de mercado)\\
+Naturaleza & Garant\'ia matem\'atica (cota) & Cuantil estimado\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{2. La escalera del capital en la cartera base}
+\begin{center}
+\small
+\begin{tabular}{lr}
+\toprule
+Medida & Capital\\
+\midrule
+VaR 99,5\,\% de $S(1)$ menos primas (foto anual) & 19.202 \euro\\
+$\psi(u,1)\le0{,}5\%$ (ruina en el a\~no, vigilancia continua) & $\approx26.926$ \euro\\
+$\psi(u)\le0{,}5\%$ exacta (horizonte infinito) & 30.696 \euro\\
+Cota de Lundberg $u^*$ & 31.790 \euro\\
+\bottomrule
+\end{tabular}
+\end{center}
+Vigilar el superávit de forma continua durante el año exige un $40\%$ más que mirar solo el cierre (26.926 frente a 19.202); alargar a horizonte infinito suma un $14\%$ y la cota un $3{,}6\%$. Los 19.202 \euro{} no son el SCR (faltan mercado, diversificaci\'on y reaseguro): ilustran el VaR anual neto de primas.
+
+\paragraph{Conclusi\'on.} La teor\'ia de la ruina es el antecedente conceptual del SCR y su \emph{sanity check} anal\'itico: la diferencia de capital entre ambos se explica por el horizonte y por la vigilancia, no por un criterio distinto de prudencia.
+
+\subsection{Debate 2 -- Tarifa agresiva ($\theta=10\%$) frente a prudente ($30\%$)}
+
+\noindent\textbf{Enunciado.} En el Caso 2, \textquestiondown qu\'e otros factores (adem\'as del capital requerido) deber\'ia considerar el Consejo antes de optar por la tarifa agresiva ($\theta=10\%$)?
+
+\paragraph{Planteamiento.} El capital cuenta una parte; el riesgo de par\'ametros y el valor comercial cuentan m\'as.
+
+\subsubsection*{1. Lo que dice el capital}
+$\theta=10\%$: 57.233 \euro{} ($R=0{,}91\cdot10^{-4}$); $\theta=30\%$: 21.822 \euro{} ($R=2{,}31\cdot10^{-4}$); la agresiva exige $2{,}6$ veces m\'as capital (35.411 \euro{} m\'as). Al 6\,\% de coste de capital eso son $\approx2.125$ \euro/a\~no, muy por debajo de la diferencia de prima (20.000 \euro/a\~no): el capital no es el argumento principal.
+
+\subsubsection*{2. Riesgo de par\'ametros}
+Con el capital fijado en $u^*(\theta)$ y una severidad que sube un $s\%$:
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Alza & Agresiva: $\theta$ ef. & $\psi(u^*)$ & Prudente: $\theta$ ef. & $\psi(u^*)$\\
+\midrule
+0\,\% & 10,0\,\% & 0,50\,\% & 30,0\,\% & 0,50\,\%\\
+2,5\,\% & 7,3\,\% & 2,07\,\% & 26,8\,\% & 0,87\,\%\\
+5\,\% & 4,8\,\% & 8,01\,\% & 23,8\,\% & 1,48\,\%\\
+7,5\,\% & 2,3\,\% & 29,1\,\% & 20,9\,\% & 2,46\,\%\\
+10\,\% & 0\,\% & 100\,\% & 18,2\,\% & 4,00\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con 100 siniestros al a\~no la media estimada tiene un error t\'ipico de $1/\sqrt{100}=10\%$: \textbf{la incertidumbre de estimaci\'on de $\mu$ equivale al margen entero de la tarifa agresiva}.
+
+\subsubsection*{3. Otros factores}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Elasticidad de la demanda y cuota ganada: \textquestiondown cu\'anto volumen compensa perder 20.000 \euro/a\~no de margen esperado?
+\item Selecci\'on adversa: un precio bajo atrae a los peores riesgos.
+\item Riesgo de reservas, inflaci\'on, capacidad y coste del reaseguro, rating y restricciones regulatorias.
+\item Rentabilidad: el resultado t\'ecnico esperado por euro de capital es 17,5\,\% (agresiva) y 137,5\,\% (prudente), antes de gastos e impuestos.
+\end{itemize}
+\paragraph{Conclusi\'on.} La tarifa agresiva no deja colch\'on para el riesgo de modelo; solo es defendible si el volumen ganado lo compensa y se refuerza con reaseguro y vigilancia de la siniestralidad.
+
+\subsection{Debate 3 -- Capital de Frontera con cola muy pesada}
+
+\noindent\textbf{Enunciado.} \textquestiondown Qu\'e ocurre con el Capital de Frontera si la severidad es de cola muy pesada (Pareto, cuya generatriz es infinita y $R$ no existe)? \textquestiondown Qu\'e alternativas tendr\'ia el actuario?
+
+\paragraph{Planteamiento.} Se redefine $u^*=\psi^{-1}(\varepsilon)$, se calcula num\'ericamente y se ve c\'omo el reaseguro XL restablece $R$.
+
+\subsubsection*{1. Capital sin $R$}
+Con media 1.000 \euro, $\theta=20\%$, $\varepsilon=0{,}5\%$: Pareto $\alpha=3$ $\to$ 89.316 \euro{} (la asint\'otica da 61.246); Pareto $\alpha=2$ $\to$ 1,06 M\euro{} (asint\'otica 999.000); exponencial 30.696. Cada duplicaci\'on de capital reduce $\psi$ solo como $u^{-(\alpha-1)}$.
+
+\subsubsection*{2. Acotar la cola con reaseguro XL}
+Retenci\'on $M$ con recargo del reasegurador del $30\%$ (ilustrado con severidad exponencial):
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Retenci\'on & Margen esperado & $R$ ($10^{-4}$) & $u^*$ Lundberg & Cota con 31.000 \euro\\
+\midrule
+1.000 & 8.964 & 3,1 & 17.195 & 0,0\,\%\\
+2.000 & 15.940 & 2,3 & 22.555 & 0,07\,\%\\
+3.000 & 18.506 & 2,0 & 26.655 & 0,2\,\%\\
+5.000 & 19.798 & 1,7 & 30.443 & 0,5\,\%\\
+Sin reaseguro & 20.000 & 1,7 & 31.790 & 0,6\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con retenci\'on de 2.000 \euro{} el margen esperado baja de 20.000 a 15.940 \euro{} (coste 4.060 \euro/a\~no) y a cambio la cota con 31.000 \euro{} pasa de 0,570\,\% a 0,069\,\%.
+
+\subsubsection*{3. Otras alternativas}
+Pollaczek--Khinchine num\'erico con Panjer (con cotas inferior y superior), simulaci\'on a horizonte finito, EVT (cuerpo m\'as GPD con intervalos de $\hat\xi$) y contraste con el VaR/TVaR anual del modelo interno.
+
+\paragraph{Conclusi\'on.} Con cola pesada la cola es un riesgo de gesti\'on (retenci\'on, l\'imites, reaseguro) antes que de capital: el reaseguro XL convierte una cola sin $R$ en una cartera con capital de frontera finito, a costa de margen.
+
+\subsection{Debate 4 -- Inversi\'on del superávit}
+
+\noindent\textbf{Enunciado.} \textquestiondown C\'omo cambiar\'ia tu interpretaci\'on del Capital de Frontera si supieras que la aseguradora invierte su super\'avit en activos con rendimiento, en lugar de mantenerlo sin rentabilidad?
+
+\paragraph{Planteamiento.} Con rentabilidad determinista $\delta$, $dU=(\delta U+c)dt-dS$. Se simula a 30 a\~nos (40.000 trayectorias).
+
+\subsubsection*{1. Rentabilidad determinista}
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Capital & $\delta=0$ (exacta 15,74 / 2,97 / 0,56) & $\delta=2\%$ & $\delta=4\%$\\
+\midrule
+10.000 \euro & 15,68\,\% & 15,42\,\% & 15,15\,\%\\
+20.000 \euro & 3,01\,\% & 2,87\,\% & 2,76\,\%\\
+30.000 \euro & 0,63\,\% & 0,59\,\% & 0,54\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+La cota sigue siendo exponencial y $\psi$ baja: el capital de frontera cl\'asico es \emph{conservador}. Pero el efecto es modesto: la rentabilidad solo se aplica al capital libre ($\delta u=300$--$1.200$ \euro/a\~no frente a 20.000 \euro{} de margen t\'ecnico). Lo que pesa en ALM es el rendimiento de las provisiones t\'ecnicas (el flotante entre cobro y pago), que este modelo no recoge.
+
+\subsubsection*{2. Activos de riesgo}
+Con rentabilidad estoc\'astica el decaimiento de $\psi(u)$ pasa de exponencial a \emph{potencial}: la volatilidad del activo puede arruinar la cartera aunque los siniestros no lo hagan. El capital de frontera ya no se obtiene con $R$ y hay que simular el conjunto activo--pasivo (el riesgo de mercado del SCR).
+
+\paragraph{Conclusi\'on.} El Capital de Frontera cl\'asico es una cota para \guillemotleft{}capital sin rentabilidad\guillemotright{}: con activos seguros se relaja poco; con activos de riesgo puede ser insuficiente.
+
+\subsubsection*{Referencias}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Lundberg, F. (1903). \emph{Approximerad Framst\"allning av Sannolikhetsfunktionen}. Almqvist \& Wiksell, Uppsala.
+\item Cram\'er, H. (1930). On the mathematical theory of risk. \emph{Skandia Jubilee Volume}, Estocolmo.
+\item Asmussen, S. y Albrecher, H. (2010). \emph{Ruin Probabilities}, 2.\textordfeminine{} ed. World Scientific.
+\item Klugman, S. A., Panjer, H. H. y Willmot, G. E. (2019). \emph{Loss Models: From Data to Decisions}, 5.\textordfeminine{} ed. Wiley.
+\item Gerber, H. U. (1979). \emph{An Introduction to Mathematical Risk Theory}. S.S. Huebner Foundation.
+\item Rolski, T., Schmidli, H., Schmidt, V. y Teugels, J. (1999). \emph{Stochastic Processes for Insurance and Finance}. Wiley.
+\item Mikosch, T. (2009). \emph{Non-Life Insurance Mathematics}, 2.\textordfeminine{} ed. Springer.
+\item Directiva 2009/138/CE (Solvencia II) y Reglamento Delegado (UE) 2015/35.
+\end{itemize}
+
+\end{document}

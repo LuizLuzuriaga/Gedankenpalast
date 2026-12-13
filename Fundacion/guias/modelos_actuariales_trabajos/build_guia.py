@@ -79,7 +79,7 @@ def r_output(slug):
 
 # ---------- carga de temas ----------
 TEMAS = []
-for n in range(1, 7):
+for n in range(1, 9):
     try: TEMAS.append(importlib.import_module(f"content_t{n}").T)
     except ModuleNotFoundError: pass
 

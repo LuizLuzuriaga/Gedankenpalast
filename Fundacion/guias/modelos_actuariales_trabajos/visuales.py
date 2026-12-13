@@ -318,6 +318,98 @@ const e1=2*p*Math.cos(ph),e3=2*p*Math.cos(ph+2*Math.PI/3),e2=-e1-e3;ev=[e1,e2,e3
 const ok=ev[2]>=-1e-9;return {cat:['λ₁','λ₂','λ₃'],bars:ev.map(v=>({h:v,c:v<-1e-9?'bad':'acc'})),yl:'autovalor',out:ok?'Matriz válida (semidefinida positiva).':`<b>¡No es una matriz de correlación válida!</b> Autovalor negativo ${ev[2].toFixed(2)}: hay que corregirla (matriz más cercana de Higham).`}""",
     "Con (0,9; 0,9; −0,9) sale un autovalor −0,8: no se puede simular ni agregar así.")
 
+# ============================== TEMA 8 ==============================
+add("t8", 1, "La foto frente a la película: saldo final o ruina durante el año", "4.000 años simulados (λ=100, μ=1.000 €). Histograma del superávit a fin de año; la ruina es haber estado por debajo de 0 en CUALQUIER instante.",
+    [sl("u", "capital inicial u", 2000, 30000, 10000, 1000), sl("th", "recargo θ", .05, .4, .2, .01), BTN],
+    r"""const lam=100,mu=1000,c=(1+P.th)*lam*mu,N=4000;let ruin=0,fin=0;const fv=[];
+for(let i=0;i<N;i++){let t=0,S=0,r=false;for(;;){t+=re()/lam;if(t>1)break;S+=mu*re();if(P.u+c*t-S<0)r=true}const Uf=P.u+c-S;fv.push(Uf);if(Uf<0)fin++;if(r)ruin++}
+const lo=Math.min(...fv),hi=Math.max(...fv),b=hist(fv,lo,hi,40);
+return {x:[lo,hi],bars:b.map((v,i)=>({x:lo+(hi-lo)*(i+.5)/40,h:v,w:(hi-lo)/42,c:(lo+(hi-lo)*(i+.5)/40)<0?'bad':'acc'})),vl:[{x:0,label:'0',c:'pres'}],xl:'superávit a fin de año (€)',yl:'densidad',
+out:`Saldo final negativo: <b>${(100*fin/N).toFixed(2)} %</b> · ruina en algún momento del año: <b>${(100*ruin/N).toFixed(2)} %</b> → mirar solo el cierre se pierde ${(100*(ruin-fin)/N).toFixed(2)} puntos de ruina`}""",
+    "Hay trayectorias que se arruinan en medio del año y terminan en positivo: la ruina vigila todo el recorrido, el VaR anual solo el cierre.")
+add("t8", 2, "Trayectorias del superávit: sierra con tendencia", "Cinco años de la cartera: sube con las primas y cae a saltos con cada siniestro. Rojo = ruina (U<0 en algún instante).",
+    [sl("u", "capital inicial u", 2000, 30000, 8000, 1000), sl("th", "recargo θ", .02, .4, .2, .01), BTN],
+    r"""const lam=100,mu=1000,c=(1+P.th)*lam*mu,T=1,curves=[];let nr=0;
+for(let k=0;k<6;k++){let t=0,S=0,r=false;const pts=[[0,P.u]];for(;;){t+=re()/lam;if(t>T)break;pts.push([t,P.u+c*t-S]);S+=mu*re();const v=P.u+c*t-S;pts.push([t,v]);if(v<0)r=true}pts.push([T,P.u+c*T-S]);if(r)nr++;curves.push({pts,c:r?'bad':'acc',lw:1.5})}
+return {x:[0,T],curves,hl:[{y:0,label:'ruina',c:'pres'}],xl:'años',yl:'superávit (€)',out:`${nr} de 6 trayectorias entran en ruina durante el primer año (ψ(u) a horizonte infinito = ${(100*Math.exp(-P.th/((1+P.th)*1000)*P.u)/(1+P.th)).toFixed(1)} %)`}""",
+    "Cada barra hacia abajo es un siniestro; la pendiente es la prima. Con poco capital o poco recargo, una racha mala cruza el cero.")
+add("t8", 3, "Horizonte finito: ψ(u,T) sube hacia ψ(u)", "Se simula la proporción de trayectorias arruinadas antes de T. Con más λ el reloj va más deprisa (tiempo comprimido).",
+    [sl("u", "capital u", 3000, 40000, 10000, 1000), sl("lam", "siniestros/año λ", 20, 200, 100, 10), sl("th", "recargo θ", .05, .4, .2, .01), BTN],
+    r"""const mu=1000,c=(1+P.th)*P.lam*mu,N=3000,Tm=4,taus=[];
+for(let i=0;i<N;i++){let t=0,S=0,tau=Infinity;for(;;){t+=re()/P.lam;if(t>Tm)break;S+=mu*re();if(P.u+c*t-S<0){tau=t;break}}taus.push(tau)}
+const pts=curve(T=>taus.filter(x=>x<=T).length/N,.02,Tm,80),Rr=P.th/((1+P.th)*mu),psi=Math.exp(-Rr*P.u)/(1+P.th);
+return {x:[0,Tm],y:[0,Math.max(psi*1.1,pts[80][1]*1.1)],curves:[{pts,c:'acc'},{pts:[[0,psi],[Tm,psi]],c:'bad',dash:[5,4],lw:1.5}],legend:[['ψ̂(u,T) simulada','acc'],['ψ(u) exacta (T=∞)','bad']],xl:'horizonte T (años)',yl:'probabilidad',
+out:`ψ(u) exacta = ${(100*psi).toFixed(2)} % · ψ̂(u,4) = ${(100*pts[80][1]).toFixed(2)} % · ψ̂(u,1) = ${(100*pts[Math.round(80*(1-.02)/(Tm-.02))][1]).toFixed(2)} %`}""",
+    "ψ(u,T) crece con T y nunca supera ψ(u). Duplicar λ (con prima doble) comprime el tiempo: lo que ocurre en 2 años ocurre en 1.")
+add("t8", 4, "Encontrar R: dónde la curva h(r) vuelve a cortar el eje", "h(r)=λ[M_X(r)−1]−c·r. Empieza en 0, baja (h'(0)=−θλμ) y vuelve a cruzar en R>0.",
+    [sel("sev", "severidad", [("exp", "Exponencial (CV²=1)"), ("erl", "Erlang-2 (CV²=0,5)"), ("hip", "Hiperexp. (CV²=3)")]), sl("th", "recargo θ", .05, .4, .2, .01)],
+    r"""const lam=100,mu=1000,c=(1+P.th)*lam*mu;const M={exp:r=>1/(1-mu*r),erl:r=>Math.pow(1-500*r,-2),hip:r=>.8/(1-500*r)+.2/(1-3000*r)}[P.sev],rm={exp:1/mu,erl:1/500,hip:1/3000}[P.sev];
+const h=r=>lam*(M(r)-1)-c*r;let R=NaN;{let a=rm*1e-3,b=rm*(1-1e-9),prev=h(a),x=a;for(let i=1;i<=4000;i++){const r=rm*(1e-3+(1-1e-3-1e-9)*i/4000);const v=h(r);if(prev<0&&v>=0){let lo=r-rm/4000,hi=r;for(let k=0;k<60;k++){const m=(lo+hi)/2;if(h(m)<0)lo=m;else hi=m}R=(lo+hi)/2;break}prev=v}}
+const sc=1e4;return {x:[0,rm*sc*.98],y:[-15,40],curves:[{pts:curve(r=>h(r/sc),1e-9,rm*sc*.98,300).map(p=>[p[0],p[1]]),c:'acc'}],hl:[{y:0,label:'h = 0',c:'mut'}],vl:isNaN(R)?[]:[{x:R*sc,label:'R',c:'pres'}],xl:'r (·10⁻⁴ por €)',yl:'h(r)',
+out:`R = <b>${(R*1e4).toFixed(3)}·10⁻⁴</b> por € · escala de capital 1/R = ${(1/R).toFixed(0)} € · u* (ε=0,5 %) = ${(-Math.log(.005)/R).toFixed(0)} €`}""",
+    "Más recargo → la curva baja más y R crece. Una severidad más variable (hiperexponencial) corta antes del eje: R menor y más capital.")
+add("t8", 5, "Cota de Lundberg y probabilidad de ruina exacta", "Escala logarítmica: ambas decaen con la misma pendiente R; las separa el factor constante 1+θ.",
+    [sl("th", "recargo θ", .05, .4, .2, .01), sl("e", "límite ε (−log₁₀)", 1, 4, 2.3, .1)],
+    r"""const mu=1000,R=P.th/((1+P.th)*mu),L=u=>Math.max(-4,-R*u/Math.LN10),E=u=>Math.max(-4,Math.log10(Math.exp(-R*u)/(1+P.th))),eps=Math.pow(10,-P.e);
+const uL=-Math.log(eps)/R,uE=(1/R)*Math.log(1/(eps*(1+P.th)));
+return {x:[0,60000],y:[-4,0],curves:[{pts:curve(L,0,60000,100),c:'bad'},{pts:curve(E,0,60000,100),c:'acc'}],legend:[['cota de Lundberg','bad'],['ψ(u) exacta','acc']],hl:[{y:-P.e,label:'ε',c:'pres'}],xl:'capital inicial u (€)',yl:'log10 ψ(u)',
+out:`R = ${(R*1e4).toFixed(3)}·10⁻⁴ · cota: u* = <b>${uL.toFixed(0)}</b> € · exacto: u* = <b>${uE.toFixed(0)}</b> € · la cota exige solo un ${((uL/uE-1)*100).toFixed(1)} % más (ln(1+θ)/R = ${(Math.log(1+P.th)/R).toFixed(0)} €)`}""",
+    "Rectas paralelas: la cota sobreestima la probabilidad un 20 % (θ=20 %) pero apenas un 3,6 % del capital.")
+add("t8", 6, "Pollaczek–Khinchine: la ruina es la pérdida máxima M > u", "M = suma geométrica de alturas de escalera (aquí exponenciales). Se simulan 20.000 valores de M y se compara P(M>u) con ρ·e^(−Ru).",
+    [sl("th", "recargo θ", .05, .4, .2, .01), BTN],
+    r"""const mu=1000,rho=1/(1+P.th),R=P.th/((1+P.th)*mu),Ms=[];for(let i=0;i<20000;i++){let n=0;while(Math.random()<rho)n++;let m=0;for(let j=0;j<n;j++)m+=mu*re();Ms.push(m)}
+const L=v=>Math.log10(Math.max(v,1e-5)),emp=u=>Ms.filter(x=>x>u).length/Ms.length;
+return {x:[0,50000],y:[-4,0],curves:[{pts:curve(u=>L(emp(u)),0,50000,60),c:'acc'},{pts:curve(u=>L(rho*Math.exp(-R*u)),0,50000,100),c:'pres',dash:[5,4]}],legend:[['P(M>u) simulada','acc'],['ρ·e^(−Ru) exacta','pres']],xl:'capital u (€)',yl:'log10 ψ(u)',
+out:`ρ = 1/(1+θ) = ${rho.toFixed(3)} (prob. de un nuevo mínimo) · P(M>0) simulada = ${(100*emp(0)).toFixed(1)} % = ψ(0) = ρ`}""",
+    "ψ(0)=1/(1+θ): sin capital, la ruina ocurre con la probabilidad de que el superávit baje alguna vez de su nivel inicial.")
+add("t8", 7, "Cramér afina la cota: ψ(u) ≈ C·e^(−Ru)", "Para cada severidad: cota e^(−Ru) frente a la aproximación de Cramér C·e^(−Ru) (log10).",
+    [sel("sev", "severidad", [("exp", "Exponencial"), ("erl", "Erlang-2"), ("hip", "Hiperexponencial")]), sl("th", "recargo θ", .05, .4, .2, .01)],
+    r"""const lam=100,mu=1000,c=(1+P.th)*lam*mu;const M={exp:r=>1/(1-mu*r),erl:r=>Math.pow(1-500*r,-2),hip:r=>.8/(1-500*r)+.2/(1-3000*r)}[P.sev],D={exp:r=>mu/Math.pow(1-mu*r,2),erl:r=>1000*Math.pow(1-500*r,-3),hip:r=>.8*500/Math.pow(1-500*r,2)+.2*3000/Math.pow(1-3000*r,2)}[P.sev],rm={exp:1/mu,erl:1/500,hip:1/3000}[P.sev];
+const h=r=>lam*(M(r)-1)-c*r;let R=NaN,prev=h(rm*1e-3);for(let i=1;i<=4000;i++){const r=rm*(1e-3+(1-1e-3-1e-9)*i/4000),v=h(r);if(prev<0&&v>=0){let lo=r-rm/4000,hi=r;for(let k=0;k<60;k++){const m=(lo+hi)/2;if(h(m)<0)lo=m;else hi=m}R=(lo+hi)/2;break}prev=v}
+const C=P.th*mu/(D(R)-(1+P.th)*mu),L=u=>Math.max(-4,-R*u/Math.LN10),Cr=u=>Math.max(-4,Math.log10(C)-R*u/Math.LN10),eps=.005;
+return {x:[0,120000],y:[-4,0],curves:[{pts:curve(L,0,120000,100),c:'bad'},{pts:curve(Cr,0,120000,100),c:'acc'}],legend:[['cota e^(−Ru)','bad'],['Cramér C·e^(−Ru)','acc']],hl:[{y:Math.log10(eps),label:'ε=0,5 %',c:'pres'}],xl:'capital u (€)',yl:'log10 ψ(u)',
+out:`R = ${(R*1e4).toFixed(3)}·10⁻⁴ · C = <b>${C.toFixed(3)}</b> · u* cota = ${(-Math.log(eps)/R).toFixed(0)} € · u* Cramér = ${(Math.log(C/eps)/R).toFixed(0)} €`}""",
+    "Cramér es la misma recta desplazada hacia abajo en log C: casi coincide con el valor exacto para u grande, mientras la cota se queda por encima.")
+add("t8", 8, "Cola pesada: la ruina decae como potencia", "Probabilidad de ruina según el capital: exponencial (exacta) frente a la aproximación asintótica de una Pareto de media 1.000 €.",
+    [sl("al", "Pareto α", 1.5, 5, 3, .1), sl("th", "recargo θ", .1, .4, .2, .01)],
+    r"""const mu=1000,R=P.th/((1+P.th)*mu),s=mu*(P.al-1),L=v=>Math.log10(Math.max(1e-6,Math.min(1,v)));
+return {x:[0,300000],y:[-6,0],curves:[{pts:curve(u=>L(Math.exp(-R*u)/(1+P.th)),0,300000,150),c:'acc'},{pts:curve(u=>L(Math.pow(s/(s+u),P.al-1)/P.th),0,300000,150),c:'bad'}],legend:[['exponencial (exacta)','acc'],['Pareto (asintótica)','bad']],xl:'capital u (€)',yl:'log10 ψ(u)',
+out:`A u = 60.000 €: exponencial ${(100*Math.exp(-R*60000)/(1+P.th)).toExponential(1)} % · Pareto α=${P.al.toFixed(1)} ≈ ${(100*Math.min(1,Math.pow(s/(s+60000),P.al-1)/P.th)).toFixed(2)} % · la cola pesada necesita muchísimo más capital`}""",
+    "En escala logarítmica la exponencial es una recta que cae en picado; la Pareto es una curva que casi no baja: sin R no hay cota de Lundberg.")
+add("t8", 9, "El Capital de Frontera según tu apetito de riesgo ε", "u*(ε) = −ln(ε)/R (cota) y exacto. Más prudencia (ε pequeño) cuesta capital de forma logarítmica.",
+    [sl("th", "recargo θ", .05, .4, .2, .01), sl("mu", "severidad media μ (€)", 500, 2000, 1000, 100)],
+    r"""const R=P.th/((1+P.th)*P.mu),uL=e=>-Math.log(e)/R,uE=e=>(1/R)*Math.log(1/(e*(1+P.th)));
+return {x:[1,4],curves:[{pts:curve(x=>uL(Math.pow(10,-x)),1,4,60),c:'bad'},{pts:curve(x=>uE(Math.pow(10,-x)),1,4,60),c:'acc'}],legend:[['cota de Lundberg','bad'],['exacto','acc']],vl:[{x:-Math.log10(.005),label:'ε=0,5 %',c:'pres'}],xl:'−log10 ε  (1 = 10 %, 3 = 0,1 %)',yl:'capital u* (€)',
+out:`ε=0,5 %: u* cota = <b>${uL(.005).toFixed(0)}</b> € · exacto = <b>${uE(.005).toFixed(0)}</b> € · pasar de ε=1 % a 0,1 % suma ${(uE(.001)-uE(.01)).toFixed(0)} € (siempre ln(10)/R = ${(Math.LN10/R).toFixed(0)} € por cada factor 10)`}""",
+    "Cada vez que divides ε entre 10 el capital sube lo mismo: ln(10)/R. Ese incremento es el 'precio de un 9 más de seguridad'.")
+add("t8", 10, "Caso 2: precio frente a capital", "Capital de frontera exacto según el recargo (λ=100, μ=1.000 €). Marca tu tarifa y compara con la agresiva (10 %) y la prudente (30 %).",
+    [sl("th", "tu recargo θ", .05, .5, .2, .01), sl("e", "límite ε (%)", .1, 2, .5, .1)],
+    r"""const mu=1000,u=(t,e)=>(1+t)*mu/t*Math.log(1/(e*(1+t))),e=P.e/100;
+return {x:[.05,.5],curves:[{pts:curve(t=>u(t,e),.05,.5,100),c:'acc'}],vl:[{x:P.th,label:'tu θ',c:'pres'},{x:.1,label:'10 %',c:'bad'},{x:.3,label:'30 %',c:'ok'}],xl:'recargo θ',yl:'capital u* (€)',
+out:`Con ε=${P.e} %: θ=10 % → ${u(.1,e).toFixed(0)} € · θ=30 % → ${u(.3,e).toFixed(0)} € (${((u(.3,e)/u(.1,e)-1)*100).toFixed(1)} %) · tu θ=${P.th} → ${u(P.th,e).toFixed(0)} € · decreciente y convexa: cada punto de recargo ahorra menos`}""",
+    "Triplicar el recargo reduce el capital un 62 %, pero no linealmente: rendimientos decrecientes. El Consejo compara ese ahorro con el coste comercial de subir precio.")
+add("t8", 10, "¿Bastan 31.000 €? Estrés de la severidad con tarifa fija", "Prima fija de 120.000 €/año y capital 31.000 €. Si la severidad real es mayor de lo previsto, el recargo efectivo se come el margen.",
+    [sl("s", "alza de la severidad (%)", 0, 15, 0, 1), sl("u", "capital u (€)", 10000, 60000, 31000, 1000)],
+    r"""const lam=100,c=120000,m2=1000*(1+P.s/100),th=c/(lam*m2)-1,R=th>0?th/((1+th)*m2):0,pe=th>0?Math.exp(-R*P.u)/(1+th):1,pb=th>0?Math.exp(-R*P.u):1;
+return {cat:['ψ exacta','Cota de Lundberg','Límite ε = 0,5 %'],bars:[{h:100*pe,c:pe<=.005?'ok':'bad'},{h:100*pb,c:'pres'},{h:.5,c:'mut'}],yl:'% de probabilidad de ruina',
+out:`Recargo efectivo θ = <b>${(100*th).toFixed(2)} %</b> · ψ(${P.u}) = ${(100*pe).toFixed(3)} % ${pe<=.005?'(cumple el límite)':'(¡no cumple el 0,5 %!)'} · con 31.000 € y +10 % → 8,755 %`}""",
+    "Un +10 % de severidad convierte un 20 % de margen en un 9 %: los mismos 31.000 € dejan de bastar. El margen de θ protege del riesgo de modelo.")
+add("t8", 11, "Reaseguro de exceso de pérdida: coste y protección", "Retención M por siniestro, recargo del reasegurador 30 %. Se compara el margen esperado que queda con el capital (cota) que hace falta.",
+    [sl("M", "retención M (€)", 500, 8000, 2000, 100)],
+    r"""const lam=100,mu=1000,c=120000,b=1/mu;
+const calc=M=>{const ced=lam*mu*Math.exp(-M/mu),cn=c-1.3*ced,ret=lam*mu-ced;const mg=r=>Math.abs(r-b)<1e-12?1:b*(Math.exp((r-b)*M)-1)/(r-b)+Math.exp((r-b)*M);const h=r=>lam*(mg(r)-1)-cn*r;let prev=h(1e-7),R=NaN;for(let i=1;i<=4000;i++){const r=1e-7+(2e-3)*i/4000,v=h(r);if(prev<0&&v>=0){let lo=r-2e-3/4000,hi=r;for(let k=0;k<50;k++){const m=(lo+hi)/2;if(h(m)<0)lo=m;else hi=m}R=(lo+hi)/2;break}prev=v}return {mar:cn-ret,R,u:-Math.log(.005)/R}};
+const a=curve(M=>calc(M).mar/20000,500,8000,20),u=curve(M=>calc(M).u/31790,500,8000,20),k=calc(P.M);
+return {x:[500,8000],y:[0,1.1],curves:[{pts:a,c:'acc'},{pts:u,c:'bad'}],legend:[['margen esperado (÷20.000)','acc'],['capital u* por la cota (÷31.790)','bad']],vl:[{x:P.M,label:'M',c:'pres'}],xl:'retención M (€)',yl:'relativo a sin reaseguro',
+out:`M = ${P.M} €: margen esperado <b>${k.mar.toFixed(0)}</b> € (−${(20000-k.mar).toFixed(0)} €/año) · R = ${(k.R*1e4).toFixed(2)}·10⁻⁴ · u* (cota) = <b>${k.u.toFixed(0)}</b> € (−${(31790-k.u).toFixed(0)} €)`}""",
+    "Retener menos baja el capital necesario pero se come el margen: el reasegurador cobra recargo. Se busca la M donde el capital liberado compensa lo que se cede.")
+add("t8", 12, "Monte Carlo en directo: la estimación y su error", "Se simulan N trayectorias (T = 5 años) y se estima ψ̂(u,5). El error típico baja como 1/√N.",
+    [sl("u", "capital u (€)", 5000, 30000, 10000, 1000), sl("n", "trayectorias N", 500, 5000, 2000, 500), BTN],
+    r"""const lam=100,mu=1000,c=120000,T=5,taus=[];for(let i=0;i<P.n;i++){let t=0,S=0;for(;;){t+=re()/lam;if(t>T)break;S+=mu*re();if(P.u+c*t-S<0){taus.push(t);break}}}
+const ph=taus.length/P.n,se=Math.sqrt(ph*(1-ph)/P.n),R=.2/(1.2*mu),ex=Math.exp(-R*P.u)/1.2,b=hist(taus,0,T,25);
+return {x:[0,T],bars:b.map((v,i)=>({x:T*(i+.5)/25,h:v,w:T/27,c:'acc'})),vl:[],xl:'tiempo de ruina (años) de las trayectorias arruinadas',yl:'densidad',
+out:`ψ̂(${P.u},5) = <b>${(100*ph).toFixed(2)} %</b> ± ${(196*se).toFixed(2)} pp (IC 95 %) · ψ(u) exacta = ${(100*ex).toFixed(2)} % · ${taus.length} de ${P.n} trayectorias arruinadas`}""",
+    "Pulsa «Resimular»: cada vez sale una estimación algo distinta. Con más trayectorias el intervalo se estrecha; la ruina se concentra al principio si hay poco capital.")
+
 def html(v):
     tid, idx, title, sub, controls, code, read = v
     return (f'<div class="viz" data-w="gen"><h4>{title}</h4><p class="vsub">{sub}</p><div class="ctl">{"".join(controls)}</div><canvas></canvas><div class="out"></div>'
