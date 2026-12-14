@@ -1600,7 +1600,7 @@ html { scroll-behavior: smooth; }
 
   <div class="sub" id="t1-excel">
     <h3>La calculadora</h3>
-    <p>Se rellenan las celdas amarillas (listas desplegables para la renta, el sexo, la frecuencia, el momento del pago, la clase de interés y la tabla). Al lado de cada dato y de cada resultado aparece la fórmula en la que interviene, y los cuadros con flecha explican qué hacer. El botón <b>Calcular</b> da el valor de la renta elegida, las siete rentas con los mismos datos y las comprobaciones de clase; los datos que la renta no usa (la persona \(y\), la duración \(n\)) se ven en gris.</p>
+    <p>Se rellenan las celdas amarillas (listas desplegables para la renta, el sexo, la frecuencia, el momento del pago, la clase de interés y la tabla). Al lado de los datos y del resultado hay notas cortas, y los cuadros con flecha explican qué hacer. El botón <b>Calcular</b> da el valor de la renta elegida, las siete rentas con los mismos datos y las comprobaciones de clase; los datos que la renta no usa (la persona \(y\), la duración \(n\)) se ven en gris.</p>
     <figure class="tl"><img class="t1-img" src="psc_trabajos/t1_calculadora.png" alt="Hoja Calculadora del libro de Excel" loading="lazy">
       <figcaption>Hoja Calculadora con el ejemplo de partida: renta vitalicia mensual prepagable, \(x=65\) hombre, \(i=4\,\%\) efectivo, PER2020_Col_1er.orden de 2023.</figcaption></figure>
     <figure class="tl"><img class="t1-img" src="psc_trabajos/t1_flujos_reversible.png" alt="Hoja Flujos de la renta reversible" loading="lazy">
@@ -1929,72 +1929,55 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
 <span class="k">\end</span>{document}</pre></div></details>
     <details class="fc" id="t1-vba"><summary>Código VBA del módulo Rentas (Rentas.bas)</summary>
       <div class="ans"><div class="tools"><button type="button" data-copiar="t1-bas">Copiar</button> <a href="psc_trabajos/Rentas.bas" download><button type="button">Descargar .bas</button></a> <a href="psc_trabajos/Trabajo1_CalculadoraRentas_PSC.xlsm" download><button type="button">Descargar el Excel</button></a></div>
+      <p class="note">Este listado añade un tope de 1.500 pagos en las temporales (la capacidad de la hoja Flujos). Las macros guardadas dentro del .xlsm todavía no lo tienen: hay que importar el módulo en Excel. El aviso de datos cambiados va aparte, en <a href="psc_trabajos/Calculadora_evento.bas" download>el código de la hoja Calculadora</a>.</p>
       <pre class="codigo" id="t1-bas"><span class="k">Attribute</span> VB_Name = <span class="s">"Rentas"</span>
-<span class="c">'==========================================================================</span>
-<span class="c">'  CALCULADORA DE RENTAS ACTUARIALES</span>
-<span class="c">'  Previsión Social Complementaria - MUCAF 2026-27 - Actividad 1</span>
-<span class="c">'  Mario Espinosa, Luiz Luzuriaga y Mario Torralba</span>
+<span class="c">' Calculadora de rentas - Trabajo 1 de Prevision (MUCAF 26/27)</span>
+<span class="c">' Mario Espinosa, Luiz Luzuriaga, Mario Torralba</span>
 <span class="c">'</span>
-<span class="c">'  Valor actual esperado (VAE) de una renta de 1 al año pagada en m pagos</span>
-<span class="c">'  de 1/m (m = 1, 2, 4 o 12), prepagable o pospagable:</span>
-<span class="c">'</span>
-<span class="c">'        VAE = suma de  (1/m) * v^k * (probabilidad de que se haga el pago k)</span>
-<span class="c">'</span>
-<span class="c">'  El pago k se hace en t = k/m años y se descuenta con v^k = (1 + i_m)^(-k),</span>
-<span class="c">'  siendo i_m el tipo de interés de un subperiodo. Se paga si sigue vivo</span>
-<span class="c">'  quien tiene que estarlo:</span>
-<span class="c">'</span>
-<span class="c">'     vitalicia y temporal ............... tpx</span>
-<span class="c">'     conjunta ........................... tpx * tpy</span>
-<span class="c">'     último superviviente ............... tpx + tpy - tpx * tpy</span>
-<span class="c">'     reversible (a y, tras fallecer x) .. (1 - tpx) * tpy</span>
-<span class="c">'</span>
-<span class="c">'  con tpx = l(x+t) / l(x) y fallecimientos repartidos de manera uniforme</span>
-<span class="c">'  dentro de cada año de edad: l(a + f) = l(a) - f * d(a).</span>
-<span class="c">'==========================================================================</span>
+<span class="c">' Valor de cada renta = suma de (1/m) * v^k * prob. de cobrar el pago k</span>
+<span class="c">' La probabilidad depende de la renta (ver el Select Case en ValorRenta)</span>
+<span class="c">' Fallecimientos uniformes dentro del año.</span>
+
 <span class="k">Option</span> <span class="k">Explicit</span>
 
-<span class="k">Private</span> <span class="k">Const</span> OMEGA <span class="k">As</span> <span class="k">Integer</span> = 120        <span class="c">' última edad de las tablas PER2020</span>
-<span class="k">Private</span> <span class="k">Const</span> ANIO_BASE <span class="k">As</span> <span class="k">Integer</span> = 2012   <span class="c">' año base de las tasas q</span>
-<span class="k">Private</span> <span class="k">Const</span> MAX_FILAS <span class="k">As</span> <span class="k">Long</span> = 1500      <span class="c">' filas que se limpian en la hoja Flujos</span>
+<span class="k">Private</span> <span class="k">Const</span> OMEGA <span class="k">As</span> <span class="k">Integer</span> = 120   <span class="c">' edad limite de las tablas</span>
+<span class="k">Private</span> <span class="k">Const</span> ANIO_BASE <span class="k">As</span> <span class="k">Integer</span> = 2012  <span class="c">' las q son del 2012</span>
+<span class="k">Private</span> <span class="k">Const</span> MAX_FILAS <span class="k">As</span> <span class="k">Long</span> = 1500  <span class="c">' tope de la hoja Flujos</span>
 
-<span class="c">' Las siete rentas, en el orden de la lista desplegable</span>
+<span class="c">' mismo orden que el desplegable</span>
 <span class="k">Private</span> <span class="k">Const</span> VITALICIA = 1, TEMPORAL = 2, CONJUNTA = 3, TEMPORAL_CONJUNTA = 4
 <span class="k">Private</span> <span class="k">Const</span> ULTIMO_SUPERVIVIENTE = 5, TEMPORAL_ULTIMO = 6, REVERSIBLE = 7
 
-<span class="c">' Datos que se rellenan en la hoja Calculadora</span>
+<span class="c">' lo que se mete en la hoja</span>
 <span class="k">Private</span> <span class="k">Type</span> DatosRenta
-    tipo <span class="k">As</span> <span class="k">Integer</span>          <span class="c">' renta elegida (1 a 7)</span>
-    x <span class="k">As</span> <span class="k">Double</span>              <span class="c">' edad de x (puede tener decimales)</span>
-    sexoX <span class="k">As</span> <span class="k">String</span>          <span class="c">' "Hombre" o "Mujer"</span>
+    tipo <span class="k">As</span> <span class="k">Integer</span>          <span class="c">' 1 a 7</span>
+    x <span class="k">As</span> <span class="k">Double</span>
+    sexoX <span class="k">As</span> <span class="k">String</span>
     y <span class="k">As</span> <span class="k">Double</span>
     sexoY <span class="k">As</span> <span class="k">String</span>
-    hayY <span class="k">As</span> <span class="k">Boolean</span>          <span class="c">' True si la edad y el sexo de y son válidos</span>
-    n <span class="k">As</span> <span class="k">Double</span>              <span class="c">' duración de las temporales, en años</span>
-    hayN <span class="k">As</span> <span class="k">Boolean</span>          <span class="c">' True si n es válida (n*m pagos enteros)</span>
+    hayY <span class="k">As</span> <span class="k">Boolean</span>          <span class="c">' hay datos de y</span>
+    n <span class="k">As</span> <span class="k">Double</span>              <span class="c">' años</span>
+    hayN <span class="k">As</span> <span class="k">Boolean</span>
     m <span class="k">As</span> <span class="k">Integer</span>             <span class="c">' pagos al año</span>
     prepagable <span class="k">As</span> <span class="k">Boolean</span>
-    iSub <span class="k">As</span> <span class="k">Double</span>           <span class="c">' tipo de interés de cada subperiodo (i_m)</span>
-    cuantia <span class="k">As</span> <span class="k">Double</span>        <span class="c">' importe anual de la renta</span>
-    tabla <span class="k">As</span> <span class="k">Integer</span>         <span class="c">' 1 a 4, en el orden de la lista de tablas</span>
-    anio <span class="k">As</span> <span class="k">Integer</span>          <span class="c">' año T con el que se aplica la tabla</span>
-    generacional <span class="k">As</span> <span class="k">Boolean</span>  <span class="c">' True: el año de la tasa avanza con la edad</span>
+    iSub <span class="k">As</span> <span class="k">Double</span>           <span class="c">' i_m</span>
+    cuantia <span class="k">As</span> <span class="k">Double</span>
+    tabla <span class="k">As</span> <span class="k">Integer</span>         <span class="c">' 1 a 4</span>
+    anio <span class="k">As</span> <span class="k">Integer</span>
+    generacional <span class="k">As</span> <span class="k">Boolean</span>
 <span class="k">End</span> <span class="k">Type</span>
 
-<span class="c">' Tabla elegida, ya preparada para calcular (columna 1 mujer, 2 hombre)</span>
+<span class="c">' tabla cargada: columna 1 mujer, 2 hombre</span>
 <span class="k">Private</span> qBase(0 <span class="k">To</span> OMEGA, 1 <span class="k">To</span> 2) <span class="k">As</span> <span class="k">Double</span>
 <span class="k">Private</span> lambda(0 <span class="k">To</span> OMEGA, 1 <span class="k">To</span> 2) <span class="k">As</span> <span class="k">Double</span>
 
-<span class="c">' Pagos de la última renta calculada, para la hoja Flujos</span>
+<span class="c">' para la hoja Flujos</span>
 <span class="k">Private</span> flujos() <span class="k">As</span> <span class="k">Variant</span>
 <span class="k">Private</span> nFlujos <span class="k">As</span> <span class="k">Long</span>
 
+<span class="c">' === botones ===</span>
 
-<span class="c">'--------------------------------------------------------------------------</span>
-<span class="c">'  BOTONES</span>
-<span class="c">'--------------------------------------------------------------------------</span>
-
-<span class="c">' Botón "Calcular": la renta elegida, sus pagos y la tabla de las siete rentas</span>
+<span class="c">' boton Calcular</span>
 <span class="k">Public</span> <span class="k">Sub</span> Calcular()
     <span class="k">Dim</span> d <span class="k">As</span> DatosRenta, hc <span class="k">As</span> <span class="k">Worksheet</span>, valor <span class="k">As</span> <span class="k">Double</span>
 
@@ -2002,7 +1985,7 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     Application.ScreenUpdating = <span class="k">False</span>
     CargarTabla d
 
-    valor = ValorRenta(d, <span class="k">True</span>)      <span class="c">' True: guarda los pagos para la hoja Flujos</span>
+    valor = ValorRenta(d, <span class="k">True</span>)   <span class="c">' True = guarda los pagos</span>
 
     <span class="k">Set</span> hc = ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>)
     hc.<span class="k">Range</span>(<span class="s">"ResValor"</span>).Value = valor
@@ -2013,10 +1996,11 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
 
     EscribirFlujos d
     RellenarSieteRentas d
+    hc.<span class="k">Range</span>(<span class="s">"F14"</span>).ClearContents   <span class="c">' quita el aviso</span>
     Application.ScreenUpdating = <span class="k">True</span>
 <span class="k">End</span> <span class="k">Sub</span>
 
-<span class="c">' Botón "Restablecer el ejemplo": vuelve a los datos de partida y calcula</span>
+<span class="c">' volver al ejemplo</span>
 <span class="k">Public</span> <span class="k">Sub</span> RestablecerEjemplo()
     <span class="k">With</span> ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>)
         .<span class="k">Range</span>(<span class="s">"RentaElegida"</span>).Value = Lista(<span class="s">"ListaRentas"</span>).Cells(1).Value
@@ -2047,12 +2031,9 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>).<span class="k">Range</span>(<span class="s">"RentaElegida"</span>).<span class="k">Select</span>
 <span class="k">End</span> <span class="k">Sub</span>
 
+<span class="c">' === calculo ===</span>
 
-<span class="c">'--------------------------------------------------------------------------</span>
-<span class="c">'  CÁLCULO</span>
-<span class="c">'--------------------------------------------------------------------------</span>
-
-<span class="c">' Valor actual esperado de la renta de 1 al año (pagos de 1/m)</span>
+<span class="c">' VAE de 1 euro al año</span>
 <span class="k">Private</span> <span class="k">Function</span> ValorRenta(d <span class="k">As</span> DatosRenta, <span class="k">Optional</span> guardar <span class="k">As</span> <span class="k">Boolean</span> = <span class="k">False</span>) <span class="k">As</span> <span class="k">Double</span>
     <span class="k">Dim</span> lx() <span class="k">As</span> <span class="k">Double</span>, ly() <span class="k">As</span> <span class="k">Double</span>, dosVidas <span class="k">As</span> <span class="k">Boolean</span>
     <span class="k">Dim</span> k <span class="k">As</span> <span class="k">Long</span>, kIni <span class="k">As</span> <span class="k">Long</span>, kFin <span class="k">As</span> <span class="k">Long</span>, edadMin <span class="k">As</span> <span class="k">Double</span>
@@ -2062,19 +2043,19 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     lx = Supervivientes(d, d.x, d.sexoX)
     <span class="k">If</span> dosVidas <span class="k">Then</span> ly = Supervivientes(d, d.y, d.sexoY)
 
-    <span class="c">' Prepagable: primer pago hoy (k = 0). Pospagable: al final del primer subperiodo (k = 1).</span>
+    <span class="c">' prepagable empieza en k=0, pospagable en k=1</span>
     <span class="k">If</span> d.prepagable <span class="k">Then</span> kIni = 0 <span class="k">Else</span> kIni = 1
 
     <span class="k">If</span> EsTemporal(d.tipo) <span class="k">Then</span>
-        kFin = kIni + CLng(d.n * d.m) - 1                <span class="c">' n*m pagos</span>
+        kFin = kIni + CLng(d.n * d.m) - 1   <span class="c">' n*m pagos</span>
     <span class="k">Else</span>
-        edadMin = d.x                                     <span class="c">' vitalicia: hasta que la persona más</span>
-        <span class="k">If</span> dosVidas <span class="k">And</span> d.y &lt; d.x <span class="k">Then</span> edadMin = d.y      <span class="c">' joven llega a OMEGA + 1 (no vive nadie)</span>
+        edadMin = d.x   <span class="c">' vitalicia: hasta que</span>
+        <span class="k">If</span> dosVidas <span class="k">And</span> d.y &lt; d.x <span class="k">Then</span> edadMin = d.y   <span class="c">' no quede nadie</span>
         kFin = Int((OMEGA + 1 - edadMin) * d.m + 0.000001)
     <span class="k">End</span> <span class="k">If</span>
 
     nFlujos = 0
-    <span class="k">If</span> kFin &lt; kIni <span class="k">Then</span> <span class="k">Exit</span> <span class="k">Function</span>                     <span class="c">' ningún pago posible</span>
+    <span class="k">If</span> kFin &lt; kIni <span class="k">Then</span> <span class="k">Exit</span> <span class="k">Function</span>
     <span class="k">If</span> guardar <span class="k">Then</span> <span class="k">ReDim</span> flujos(1 <span class="k">To</span> kFin - kIni + 1, 1 <span class="k">To</span> 10)
 
     <span class="k">For</span> k = kIni <span class="k">To</span> kFin
@@ -2112,9 +2093,8 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     ValorRenta = suma
 <span class="k">End</span> <span class="k">Function</span>
 
-<span class="c">' Supervivientes l(a) de una persona desde su edad entera hasta OMEGA + 1.</span>
-<span class="c">' Empieza en 1 porque solo se usan cocientes l(x+t)/l(x).</span>
-<span class="c">' Con la tabla generacional, la tasa de la edad a se toma del año T + (a - edad inicial).</span>
+<span class="c">' l(x) a partir de la edad entera (arranca en 1, total luego se divide)</span>
+<span class="c">' en generacional cada edad usa su año</span>
 <span class="k">Private</span> <span class="k">Function</span> Supervivientes(d <span class="k">As</span> DatosRenta, edad <span class="k">As</span> <span class="k">Double</span>, sexo <span class="k">As</span> <span class="k">String</span>) <span class="k">As</span> <span class="k">Double</span>()
     <span class="k">Dim</span> l() <span class="k">As</span> <span class="k">Double</span>, a <span class="k">As</span> <span class="k">Integer</span>, a0 <span class="k">As</span> <span class="k">Integer</span>, anio <span class="k">As</span> <span class="k">Integer</span>
 
@@ -2129,7 +2109,7 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     Supervivientes = l
 <span class="k">End</span> <span class="k">Function</span>
 
-<span class="c">' q(x, T) = q base 2012 * exp(-lambda * (T - 2012))   (Resolución de la DGSFP de 17/12/2020)</span>
+<span class="c">' q del año T con la lambda de mejora (resolucion DGSFP)</span>
 <span class="k">Private</span> <span class="k">Function</span> TasaMortalidad(edad <span class="k">As</span> <span class="k">Integer</span>, sexo <span class="k">As</span> <span class="k">String</span>, anio <span class="k">As</span> <span class="k">Integer</span>) <span class="k">As</span> <span class="k">Double</span>
     <span class="k">Dim</span> s <span class="k">As</span> <span class="k">Integer</span>
     <span class="k">If</span> sexo = <span class="s">"Mujer"</span> <span class="k">Then</span> s = 1 <span class="k">Else</span> s = 2
@@ -2137,27 +2117,26 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     <span class="k">If</span> TasaMortalidad &gt; 1 <span class="k">Then</span> TasaMortalidad = 1
 <span class="k">End</span> <span class="k">Function</span>
 
-<span class="c">' Probabilidad de que alguien de edad 'edad' viva t años más: l(edad + t) / l(edad)</span>
+<span class="c">' tpx</span>
 <span class="k">Private</span> <span class="k">Function</span> ProbVivir(l() <span class="k">As</span> <span class="k">Double</span>, edad <span class="k">As</span> <span class="k">Double</span>, t <span class="k">As</span> <span class="k">Double</span>) <span class="k">As</span> <span class="k">Double</span>
     ProbVivir = LEdad(l, edad + t) / LEdad(l, edad)
 <span class="k">End</span> <span class="k">Function</span>
 
-<span class="c">' l en una edad con decimales, con distribución uniforme de fallecimientos en el año:</span>
-<span class="c">' l(a + f) = l(a) - f * (l(a) - l(a + 1)),  0 &lt;= f &lt; 1</span>
+<span class="c">' edades con decimales: interpolacion lineal (uniforme)</span>
 <span class="k">Private</span> <span class="k">Function</span> LEdad(l() <span class="k">As</span> <span class="k">Double</span>, edad <span class="k">As</span> <span class="k">Double</span>) <span class="k">As</span> <span class="k">Double</span>
     <span class="k">Dim</span> a <span class="k">As</span> <span class="k">Integer</span>, f <span class="k">As</span> <span class="k">Double</span>
-    <span class="k">If</span> edad &gt;= OMEGA + 1 <span class="k">Then</span> <span class="k">Exit</span> <span class="k">Function</span>          <span class="c">' fuera de la tabla: nadie vive</span>
+    <span class="k">If</span> edad &gt;= OMEGA + 1 <span class="k">Then</span> <span class="k">Exit</span> <span class="k">Function</span>   <span class="c">' fuera de tabla</span>
     a = Int(edad)
     f = edad - a
     LEdad = l(a) - f * (l(a) - l(a + 1))
 <span class="k">End</span> <span class="k">Function</span>
 
-<span class="c">' Copia la tabla elegida de la hoja "Tablas PER2020" (las q vienen en tanto por mil)</span>
+<span class="c">' carga la tabla elegida, ojo que las q van en por mil</span>
 <span class="k">Private</span> <span class="k">Sub</span> CargarTabla(d <span class="k">As</span> DatosRenta)
     <span class="k">Dim</span> datos <span class="k">As</span> <span class="k">Variant</span>, edad <span class="k">As</span> <span class="k">Integer</span>, col <span class="k">As</span> <span class="k">Integer</span>
 
     datos = ThisWorkbook.Worksheets(<span class="s">"Tablas PER2020"</span>).<span class="k">Range</span>(<span class="s">"TablasPER"</span>).Value
-    col = 2 + 4 * (d.tabla - 1)      <span class="c">' q mujer, lambda mujer, q hombre, lambda hombre</span>
+    col = 2 + 4 * (d.tabla - 1)
     <span class="k">For</span> edad = 0 <span class="k">To</span> OMEGA
         qBase(edad, 1) = datos(edad + 1, col) / 1000
         lambda(edad, 1) = datos(edad + 1, col + 1)
@@ -2170,12 +2149,9 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     EsTemporal = (tipo = TEMPORAL <span class="k">Or</span> tipo = TEMPORAL_CONJUNTA <span class="k">Or</span> tipo = TEMPORAL_ULTIMO)
 <span class="k">End</span> <span class="k">Function</span>
 
+<span class="c">' === leer los datos ===</span>
 
-<span class="c">'--------------------------------------------------------------------------</span>
-<span class="c">'  LECTURA DE LOS DATOS</span>
-<span class="c">'--------------------------------------------------------------------------</span>
-
-<span class="c">' Lee y comprueba los datos. Si falta algo avisa, marca la celda y devuelve False.</span>
+<span class="c">' si algo esta mal avisa y devuelve False</span>
 <span class="k">Private</span> <span class="k">Function</span> LeerDatos(d <span class="k">As</span> DatosRenta) <span class="k">As</span> <span class="k">Boolean</span>
     <span class="k">Dim</span> hc <span class="k">As</span> <span class="k">Worksheet</span>, pos <span class="k">As</span> <span class="k">Variant</span>, i <span class="k">As</span> <span class="k">Double</span>, anio <span class="k">As</span> <span class="k">Double</span>
     <span class="k">Set</span> hc = ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>)
@@ -2188,7 +2164,7 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     d.sexoX = hc.<span class="k">Range</span>(<span class="s">"SexoX"</span>).Value
     <span class="k">If</span> d.sexoX &lt;&gt; <span class="s">"Hombre"</span> <span class="k">And</span> d.sexoX &lt;&gt; <span class="s">"Mujer"</span> <span class="k">Then</span> Aviso <span class="s">"Indica el sexo de x."</span>, <span class="s">"SexoX"</span>: <span class="k">Exit</span> <span class="k">Function</span>
 
-    <span class="c">' y solo es obligatoria en las rentas de dos vidas; si está bien se usa también en la tabla de las siete</span>
+    <span class="c">' y solo hace falta en las de dos cabezas</span>
     d.sexoY = hc.<span class="k">Range</span>(<span class="s">"SexoY"</span>).Value
     d.hayY = LeerNumero(<span class="s">"EdadY"</span>, 0, OMEGA, d.y) <span class="k">And</span> (d.sexoY = <span class="s">"Hombre"</span> <span class="k">Or</span> d.sexoY = <span class="s">"Mujer"</span>)
     <span class="k">If</span> d.tipo &gt;= CONJUNTA <span class="k">And</span> <span class="k">Not</span> d.hayY <span class="k">Then</span> Aviso <span class="s">"Es una renta de dos vidas: indica la edad (0 a 120) y el sexo de y."</span>, <span class="s">"EdadY"</span>: <span class="k">Exit</span> <span class="k">Function</span>
@@ -2201,20 +2177,27 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
         <span class="k">Case</span> <span class="k">Else</span>: Aviso <span class="s">"Elige la frecuencia de los pagos."</span>, <span class="s">"Frecuencia"</span>: <span class="k">Exit</span> <span class="k">Function</span>
     <span class="k">End</span> <span class="k">Select</span>
 
-    <span class="c">' n solo es obligatoria en las temporales, y n*m tiene que ser un número entero de pagos</span>
+    <span class="c">' n solo en las temporales (n*m tiene que ser entero)</span>
     d.hayN = LeerNumero(<span class="s">"Duracion"</span>, 0.0001, 200, d.n)
     <span class="k">If</span> d.hayN <span class="k">Then</span> d.hayN = (Abs(d.n * d.m - Round(d.n * d.m)) &lt; 0.000001)
     <span class="k">If</span> EsTemporal(d.tipo) <span class="k">And</span> <span class="k">Not</span> d.hayN <span class="k">Then</span> Aviso <span class="s">"La duración n debe ser positiva y dar un número entero de pagos "</span> &amp; _
         <span class="s">"(con pagos trimestrales vale n = 10,25; n = 10,1 no)."</span>, <span class="s">"Duracion"</span>: <span class="k">Exit</span> <span class="k">Function</span>
 
+    <span class="c">' que quepan en la hoja Flujos</span>
+    <span class="k">If</span> EsTemporal(d.tipo) <span class="k">And</span> d.n * d.m + 1 &gt; MAX_FILAS <span class="k">Then</span>
+        Aviso <span class="s">"Con n = "</span> &amp; d.n &amp; <span class="s">" años y "</span> &amp; d.m &amp; <span class="s">" pagos al año hay "</span> &amp; Format(d.n * d.m + 1, <span class="s">"#,##0"</span>) &amp; _
+            <span class="s">" pagos, y la hoja Flujos solo recoge "</span> &amp; Format(MAX_FILAS, <span class="s">"#,##0"</span>) &amp; <span class="s">". Reduce la duración o la frecuencia."</span>, <span class="s">"Duracion"</span>
+        <span class="k">Exit</span> <span class="k">Function</span>
+    <span class="k">End</span> <span class="k">If</span>
+
     d.prepagable = (hc.<span class="k">Range</span>(<span class="s">"MomentoPago"</span>).Value = <span class="s">"Prepagable"</span>)
 
-    <span class="c">' Tipo de interés de cada subperiodo</span>
+    <span class="c">' interes del subperiodo</span>
     <span class="k">If</span> <span class="k">Not</span> LeerNumero(<span class="s">"Interes"</span>, -0.5, 1, i) <span class="k">Then</span> Aviso <span class="s">"Escribe el tipo de interés anual (por ejemplo, 4 %)."</span>, <span class="s">"Interes"</span>: <span class="k">Exit</span> <span class="k">Function</span>
     <span class="k">If</span> hc.<span class="k">Range</span>(<span class="s">"TipoInteres"</span>).Value = <span class="s">"Nominal"</span> <span class="k">Then</span>
-        d.iSub = i / d.m                     <span class="c">' nominal i(m):  i_m = i(m) / m</span>
+        d.iSub = i / d.m   <span class="c">' nominal</span>
     <span class="k">Else</span>
-        d.iSub = (1 + i) ^ (1 / d.m) - 1     <span class="c">' efectivo i:    (1 + i_m)^m = 1 + i</span>
+        d.iSub = (1 + i) ^ (1 / d.m) - 1   <span class="c">' efectivo</span>
     <span class="k">End</span> <span class="k">If</span>
 
     <span class="k">If</span> <span class="k">Not</span> LeerNumero(<span class="s">"Cuantia"</span>, 0, 1E+15, d.cuantia) <span class="k">Then</span> Aviso <span class="s">"Escribe la cuantía anual de la renta."</span>, <span class="s">"Cuantia"</span>: <span class="k">Exit</span> <span class="k">Function</span>
@@ -2229,7 +2212,7 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     LeerDatos = <span class="k">True</span>
 <span class="k">End</span> <span class="k">Function</span>
 
-<span class="c">' Lee un número de la hoja y comprueba que está entre minimo y maximo</span>
+<span class="c">' numero entre minimo y maximo</span>
 <span class="k">Private</span> <span class="k">Function</span> LeerNumero(nombre <span class="k">As</span> <span class="k">String</span>, minimo <span class="k">As</span> <span class="k">Double</span>, maximo <span class="k">As</span> <span class="k">Double</span>, valor <span class="k">As</span> <span class="k">Double</span>) <span class="k">As</span> <span class="k">Boolean</span>
     <span class="k">Dim</span> c <span class="k">As</span> <span class="k">Range</span>
     <span class="k">Set</span> c = ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>).<span class="k">Range</span>(nombre)
@@ -2249,12 +2232,9 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>).<span class="k">Range</span>(celda).<span class="k">Select</span>
 <span class="k">End</span> <span class="k">Sub</span>
 
+<span class="c">' === escribir en las hojas ===</span>
 
-<span class="c">'--------------------------------------------------------------------------</span>
-<span class="c">'  RESULTADOS EN LAS HOJAS</span>
-<span class="c">'--------------------------------------------------------------------------</span>
-
-<span class="c">' Pago a pago de la renta calculada</span>
+<span class="c">' un pago por fila</span>
 <span class="k">Private</span> <span class="k">Sub</span> EscribirFlujos(d <span class="k">As</span> DatosRenta)
     <span class="k">Dim</span> hf <span class="k">As</span> <span class="k">Worksheet</span>
     <span class="k">Set</span> hf = ThisWorkbook.Worksheets(<span class="s">"Flujos"</span>)
@@ -2265,6 +2245,7 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     <span class="k">End</span> <span class="k">With</span>
     hf.<span class="k">Range</span>(<span class="s">"FlujosDescripcion"</span>).Value = Descripcion(d)
     <span class="k">If</span> nFlujos = 0 <span class="k">Then</span> <span class="k">Exit</span> <span class="k">Sub</span>
+    <span class="k">If</span> nFlujos &gt; MAX_FILAS <span class="k">Then</span> <span class="k">Exit</span> <span class="k">Sub</span>   <span class="c">' por si acaso</span>
 
     <span class="k">With</span> hf.<span class="k">Range</span>(<span class="s">"FlujosInicio"</span>).Resize(nFlujos, 10)
         .Value = flujos
@@ -2273,7 +2254,7 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     <span class="k">End</span> <span class="k">With</span>
 <span class="k">End</span> <span class="k">Sub</span>
 
-<span class="c">' Las siete rentas con los mismos datos y las comprobaciones de clase</span>
+<span class="c">' tabla de las 7 rentas + comprobaciones</span>
 <span class="k">Private</span> <span class="k">Sub</span> RellenarSieteRentas(d <span class="k">As</span> DatosRenta)
     <span class="k">Dim</span> hc <span class="k">As</span> <span class="k">Worksheet</span>, e <span class="k">As</span> DatosRenta, r <span class="k">As</span> <span class="k">Integer</span>
     <span class="k">Dim</span> pre(1 <span class="k">To</span> 7) <span class="k">As</span> <span class="k">Double</span>, pos(1 <span class="k">To</span> 7) <span class="k">As</span> <span class="k">Double</span>, ay <span class="k">As</span> <span class="k">Double</span>
@@ -2283,7 +2264,7 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     <span class="k">For</span> r = 1 <span class="k">To</span> 7
         e.tipo = r
         <span class="k">If</span> (r &gt;= CONJUNTA <span class="k">And</span> <span class="k">Not</span> d.hayY) <span class="k">Or</span> (EsTemporal(r) <span class="k">And</span> <span class="k">Not</span> d.hayN) <span class="k">Then</span>
-            hc.<span class="k">Range</span>(<span class="s">"SietePre"</span>).Cells(r).Value = <span class="s">"-"</span>          <span class="c">' faltan los datos de y o la n</span>
+            hc.<span class="k">Range</span>(<span class="s">"SietePre"</span>).Cells(r).Value = <span class="s">"-"</span>   <span class="c">' faltan datos</span>
             hc.<span class="k">Range</span>(<span class="s">"SietePos"</span>).Cells(r).Value = <span class="s">"-"</span>
             hc.<span class="k">Range</span>(<span class="s">"SieteCuantia"</span>).Cells(r).Value = <span class="s">"-"</span>
         <span class="k">Else</span>
@@ -2295,11 +2276,11 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
         <span class="k">End</span> <span class="k">If</span>
     <span class="k">Next</span> r
 
-    <span class="c">' Relaciones de clase: ä(último superv.) = äx + äy - äxy ;  ä(x|y) = äy - äxy ;  äx - ax = 1/m</span>
+    <span class="c">' comprobaciones con las formulas de clase</span>
     <span class="k">If</span> d.hayY <span class="k">Then</span>
         e = d
         e.tipo = VITALICIA: e.prepagable = <span class="k">True</span>
-        e.x = d.y: e.sexoX = d.sexoY                           <span class="c">' vitalicia de y</span>
+        e.x = d.y: e.sexoX = d.sexoY   <span class="c">' vitalicia de y</span>
         ay = ValorRenta(e)
         Comprobar 1, pre(ULTIMO_SUPERVIVIENTE) - (pre(VITALICIA) + ay - pre(CONJUNTA)), 0
         Comprobar 2, pre(REVERSIBLE) - (ay - pre(CONJUNTA)), 0
@@ -2321,7 +2302,7 @@ Una sola expresión, la suma de los pagos ponderados por su probabilidad y desco
     <span class="k">End</span> <span class="k">With</span>
 <span class="k">End</span> <span class="k">Sub</span>
 
-<span class="c">' Frase que resume la renta calculada</span>
+<span class="c">' texto resumen</span>
 <span class="k">Private</span> <span class="k">Function</span> Descripcion(d <span class="k">As</span> DatosRenta) <span class="k">As</span> <span class="k">String</span>
     <span class="k">Dim</span> s <span class="k">As</span> <span class="k">String</span>
     s = Lista(<span class="s">"ListaRentas"</span>).Cells(d.tipo).Value &amp; <span class="s">", "</span> &amp; <span class="k">IIf</span>(d.prepagable, <span class="s">"prepagable"</span>, <span class="s">"pospagable"</span>) &amp; _
