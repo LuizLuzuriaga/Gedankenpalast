@@ -12,6 +12,7 @@
 \usepackage{mathtools}
 \usepackage{float}
 \usepackage{tabularx}
+\usepackage{array}
 \usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage{ragged2e}
@@ -86,7 +87,7 @@
 \vspace{0.1cm}
 \noindent
 \begin{justify}
-Se presenta un programa en VBA, integrado en un libro de Excel, que calcula el valor actual esperado de las siete rentas del enunciado: vitalicia, temporal, vitalicia y temporal conjuntas, vitalicia y temporal de último superviviente y vitalicia reversible. Admite pagos anuales, semestrales, trimestrales o mensuales, prepagables o pospagables, tipo de interés efectivo o nominal, edades con decimales y las tablas PER2020, con distribución uniforme de los fallecimientos y vidas independientes. Se exponen las expresiones que calcula, la estructura del programa y su validación frente a un modelo independiente en Python, las relaciones vistas en clase y la relación exacta entre rentas fraccionadas y anuales.
+Se presenta un programa en VBA, integrado en un libro de Excel, que calcula el valor actual esperado de las siete rentas del enunciado: vitalicia, temporal, vitalicia y temporal conjuntas, vitalicia y temporal de último superviviente y vitalicia reversible. Admite pagos anuales, semestrales, trimestrales o mensuales, prepagables o pospagables, tipo de interés efectivo o nominal, edades con decimales y las tablas PER2020, con distribución uniforme de los fallecimientos y vidas independientes. Se exponen las expresiones que calcula, la estructura del programa y su validación con las relaciones vistas en clase y con la relación exacta entre rentas fraccionadas y anuales.
 \\\\
 \vspace{0.1cm}
 \noindent
@@ -98,7 +99,7 @@ Se presenta un programa en VBA, integrado en un libro de Excel, que calcula el v
 \vspace{0.1cm}
 \noindent
 \begin{justify}
-We present a VBA program, embedded in an Excel workbook, that computes the expected present value of the seven annuities of the assignment: whole life, temporary, joint life, temporary joint life, last survivor, temporary last survivor and reversionary. It handles annual, semi-annual, quarterly or monthly payments in advance or in arrears, effective or nominal interest, fractional ages and the PER2020 tables, under uniform distribution of deaths and independent lives. We describe the formulas, the program and its validation against an independent Python model and the relations seen in class.\\\\
+We present a VBA program, embedded in an Excel workbook, that computes the expected present value of the seven annuities of the assignment: whole life, temporary, joint life, temporary joint life, last survivor, temporary last survivor and reversionary. It handles annual, semi-annual, quarterly or monthly payments in advance or in arrears, effective or nominal interest, fractional ages and the PER2020 tables, under uniform distribution of deaths and independent lives. We describe the formulas, the program and its validation with the relations seen in class and the exact link between fractional and annual annuities.\\\\
 \vspace{0.1cm}
 \noindent
 \textbf{Keywords}: life annuities, expected present value, fractional annuities, multiple life annuities, PER2020, VBA.
@@ -128,104 +129,104 @@ Todas las rentas se calculan con la misma suma. El pago $k$ vence en $t=k/m$, va
 En las temporales hay $nm$ pagos (hasta $k=nm-1$ si es prepagable o $k=nm$ si es pospagable); en las vitalicias la suma llega hasta que el más joven cumpliría 121 años, edad a la que la tabla ya no deja a nadie vivo.
 
 \begin{figure}[!htb]\centering
-\begin{tikzpicture}[x=1.3cm,y=0.58cm,font=\small]
-  \fill[pamarillo] (-0.3,0.55) rectangle (6.25,2.65);
-  \foreach \lab/\yy in {Pago prepagable/2.1,Pago pospagable/1.15,$t$/-0.75,Prob.\ $P_k$/-1.65,V.A./-2.55}
-    \node[anchor=east,font=\small\bfseries] at (-0.4,\yy) {\lab};
-  \draw[-{Latex[length=2.2mm]}] (-0.3,0) -- (9.2,0);
+\begin{tikzpicture}[x=1.28cm,y=0.68cm,font=\small]
+  \fill[pamarillo,rounded corners=2pt] (-0.35,0.45) rectangle (6.35,2.95);
+  \foreach \lab/\yy in {Pago prepagable/2.3,Pago pospagable/1.1,$t$/-0.65,Prob.\ $P_k$/-1.55,Descuento/-2.45}
+    \node[anchor=east,font=\small\bfseries] at (-0.45,\yy) {\lab};
+  \draw[-{Latex[length=2.2mm]}] (-0.35,0) -- (9.2,0);
   \foreach \xx/\tt/\pp/\vv in {0/0/1/1,1/{\frac1m}/{\tp{1/m}{x}}/{v^{1/m}},2/{\frac2m}/{\tp{2/m}{x}}/{v^{2/m}},4.6/{n-\frac1m}/{\tp{n-1/m}{x}}/{v^{n-1/m}},6/{n}/{\tp{n}{x}}/{v^{n}},8.3/{\omega-x}/{0}/{}}
     {\draw (\xx,0.12) -- (\xx,-0.12);
-     \node at (\xx,-0.75) {$\tt$};
-     \node at (\xx,-1.65) {$\pp$};
-     \node at (\xx,-2.55) {$\vv$};}
-  \foreach \xx in {0,1,2,4.6} \node at (\xx,2.1) {$\frac1m$};
-  \node at (6,2.1) {\color{black!40}$\frac1m$};
-  \foreach \xx in {1,2,4.6,6} \node at (\xx,1.15) {$\frac1m$};
-  \node at (0,1.15) {--};
-  \foreach \yy in {2.1,1.15,-0.75,-1.65,-2.55} \node at (3.3,\yy) {$\cdots$};
-  \draw[decorate,decoration={brace,amplitude=4pt}] (-0.3,2.8) -- node[above=3pt,font=\footnotesize]{temporal: $nm$ pagos} (6.25,2.8);
-  \draw[-{Latex[length=1.6mm]},densely dashed] (6.25,1.6) -- node[above,font=\footnotesize]{vitalicia: sigue} (8.3,1.6);
+     \node at (\xx,-0.65) {$\tt$};
+     \node at (\xx,-1.55) {$\pp$};
+     \node at (\xx,-2.45) {$\vv$};}
+  \foreach \xx in {0,1,2,4.6} \node at (\xx,2.3) {$\frac1m$};
+  \foreach \xx in {1,2,4.6,6} \node at (\xx,1.1) {$\frac1m$};
+  \node[black!50] at (6,2.3) {--};
+  \node[black!50] at (0,1.1) {--};
+  \foreach \yy in {2.3,1.1,-0.65,-1.55,-2.45} \node at (3.3,\yy) {$\cdots$};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (-0.35,3.1) -- node[above=3pt,font=\footnotesize]{temporal: $nm$ pagos en cada caso} (6.35,3.1);
+  \draw[-{Latex[length=1.6mm]},densely dashed] (6.35,1.7) -- node[above,font=\footnotesize]{vitalicia: sigue} (8.55,1.7);
 \end{tikzpicture}
-\caption{Línea temporal de una renta fraccionada de una vida. El pago de $t=0$ solo existe en la prepagable y el de $t=n$ solo en la temporal pospagable (en gris, el que la prepagable ya no paga).}\label{fig:linea}
+\caption{Línea temporal de una renta fraccionada de una vida. El pago de $t=0$ solo existe en la prepagable y el de $t=n$, solo en la pospagable. El descuento es $v^t$ y $\omega$, la edad límite de la tabla.}\label{fig:linea}
 \end{figure}
 
-La Tabla~\ref{tab:rentas} da la probabilidad $P_k$ de cada renta, que es lo único que cambia de una a otra en el programa, y las relaciones vistas en clase que sirven de comprobación ($t=k/m$). Por ejemplo, la conjunta prepagable es $\pre{xy}=\sum_{k\ge0}\frac1m v^{k/m}\,\tp{k/m}{x}\,\tp{k/m}{y}$, la expresión de la diapositiva 38 con pagos fraccionados.
+La Tabla~\ref{tab:rentas} da la fórmula de cada renta: lo único que cambia de una a otra es la probabilidad del pago (la de la vida conjunta con pagos fraccionados es la de la diapositiva 39).
 
 \begin{table}[!htb]\centering\footnotesize
-\caption{Probabilidad de cobrar el pago $k$ y relaciones entre las rentas.}\label{tab:rentas}
-\renewcommand{\arraystretch}{1.55}\setlength{\tabcolsep}{4pt}
+\caption{Fórmula actuarial de cada renta y la instrucción de \texttt{ValorRenta} que la calcula ($t=k/m$, $w_k=v^{k/m}/m$; fórmulas prepagables).}\label{tab:rentas}
+\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{llll}\toprule
-Renta & Se paga si & $P_k$ & Relación\\\midrule
-Vitalicia $\pre{x}$ & vive $x$ & $\tp{t}{x}$ & $\pre{x}-\pos{x}=\frac1m$\\
-Temporal $\pre{x:\angl{n}}$ & vive $x$ y $t<n$ & $\tp{t}{x}$ & $\pre{x:\angl{n}}-\pos{x:\angl{n}}=\frac{1-v^{n}\tp{n}{x}}{m}$\\
-Conjunta $\pre{xy}$ & viven los dos & $\tp{t}{x}\,\tp{t}{y}$ & $\pre{xy}-\pos{xy}=\frac1m$\\
-Temporal conjunta $\pre{xy:\angl{n}}$ & viven los dos y $t<n$ & $\tp{t}{x}\,\tp{t}{y}$ & $\pre{xy:\angl{n}}-\pos{xy:\angl{n}}=\frac{1-v^{n}\tp{n}{xy}}{m}$\\
-Último superviviente $\pre{\xyls}$ & vive alguno & $\tp{t}{x}+\tp{t}{y}-\tp{t}{x}\tp{t}{y}$ & $\pre{\xyls}=\pre{x}+\pre{y}-\pre{xy}$\\
-Temp.\ últ.\ superv.\ $\pre{\xyls:\angl{n}}$ & vive alguno y $t<n$ & $\tp{t}{x}+\tp{t}{y}-\tp{t}{x}\tp{t}{y}$ & $\pre{\xyls:\angl{n}}=\pre{x:\angl{n}}+\pre{y:\angl{n}}-\pre{xy:\angl{n}}$\\
-Reversible $\pre{x|y}$ & ha muerto $x$ y vive $y$ & $(1-\tp{t}{x})\,\tp{t}{y}$ & $\pre{x|y}=\pre{y}-\pre{xy}=\pos{x|y}$\\\bottomrule
+Renta & Fórmula actuarial & En VBA (\texttt{Select Case d.tipo}) & Pagos\\\midrule
+Vitalicia & $\pre{x}=\sum_{k\ge0}w_k\,\tp{t}{x}$ & \texttt{prob = px} & todos\\
+Temporal & $\pre{x:\angl{n}}=\sum_{k=0}^{nm-1}\!w_k\,\tp{t}{x}$ & \texttt{prob = px} & $nm$\\
+Vitalicia conjunta & $\pre{xy}=\sum_{k\ge0}w_k\,\tp{t}{x}\,\tp{t}{y}$ & \texttt{prob = px * py} & todos\\
+Temporal conjunta & $\pre{xy:\angl{n}}=\sum_{k=0}^{nm-1}\!w_k\,\tp{t}{x}\,\tp{t}{y}$ & \texttt{prob = px * py} & $nm$\\
+Último superviviente & $\pre{\xyls}=\sum_{k\ge0}w_k\,(\tp{t}{x}+\tp{t}{y}-\tp{t}{x}\tp{t}{y})$ & \texttt{prob = px + py - px * py} & todos\\
+Temp.\ últ.\ superv. & $\pre{\xyls:\angl{n}}=\sum_{k=0}^{nm-1}\!w_k\,(\tp{t}{x}+\tp{t}{y}-\tp{t}{x}\tp{t}{y})$ & \texttt{prob = px + py - px * py} & $nm$\\
+Reversible & $\pre{x|y}=\sum_{k\ge0}w_k\,(1-\tp{t}{x})\,\tp{t}{y}$ & \texttt{prob = (1 - px) * py} & todos\\
+\bottomrule
 \end{tabular}
 \end{table}
+
+La pospagable usa la misma probabilidad empezando en $k=1$. Las relaciones de clase que sirven de comprobación son $\pre{x}-\pos{x}=\frac1m$ (igual para $xy$), $\pre{x:\angl{n}}-\pos{x:\angl{n}}=\frac{1-v^{n}\tp{n}{x}}{m}$, $\pre{\xyls}=\pre{x}+\pre{y}-\pre{xy}$ y $\pre{x|y}=\pre{y}-\pre{xy}$.
 
 En la reversible, prepagable y pospagable coinciden porque solo se distinguen en el pago de $t=0$, y en ese momento $x$ está vivo. La Figura~\ref{fig:dosvidas} muestra qué paga cada renta de dos vidas en una misma trayectoria.
 
 \begin{figure}[!htb]\centering
-\begin{tikzpicture}[x=1.2cm,y=0.48cm,font=\small]
+\begin{tikzpicture}[x=1.2cm,y=0.55cm,font=\small]
   \def\Tx{3.6}\def\Ty{6.4}
+  \fill[pamarillo] (0,0) rectangle (\Tx,6.3);
+  \fill[pverde!45] (\Tx,0) rectangle (\Ty,6.3);
+  \node[font=\footnotesize] at (1.8,6.8) {viven los dos};
+  \node[font=\footnotesize] at (5.0,6.8) {solo vive $y$};
+  \node[font=\footnotesize] at (7.4,6.8) {ninguno};
   \draw[-{Latex[length=2.2mm]}] (0,0) -- (8.3,0) node[right] {$t$};
   \foreach \xx/\lab in {0/0,\Tx/T_x,\Ty/T_y} {\draw (\xx,0.12) -- (\xx,-0.12); \node[below] at (\xx,-0.1) {$\lab$};}
-  \foreach \lab/\yy in {vive $x$/5.4,vive $y$/4.5,conjunta/3.3,últ.\ superviviente/2.4,reversible/1.5}
+  \foreach \lab/\yy in {vive $x$/5.6,vive $y$/4.6,conjunta/3.3,últ.\ superviviente/2.2,reversible/1.1}
     \node[anchor=east] at (-0.3,\yy) {\lab};
-  \draw[line width=3pt,pazul] (0,5.4) -- (\Tx,5.4); \node at (\Tx,5.4) {\large$\times$};
-  \draw[line width=3pt,pnaranja] (0,4.5) -- (\Ty,4.5); \node at (\Ty,4.5) {\large$\times$};
-  \foreach \xx in {0,0.4,...,3.4} \fill (\xx,3.3) circle (1.6pt);
-  \foreach \xx in {0,0.4,...,6.2} \fill (\xx,2.4) circle (1.6pt);
-  \foreach \xx in {3.6,4.0,...,6.2} \fill (\xx,1.5) circle (1.6pt);
-  \draw[densely dotted,black!50] (\Tx,0) -- (\Tx,5.4) (\Ty,0) -- (\Ty,4.5);
+  \draw[line width=3.5pt,pazul!80!black] (0,5.6) -- (\Tx,5.6); \node at (\Tx,5.6) {\large$\times$};
+  \draw[line width=3.5pt,pnaranja] (0,4.6) -- (\Ty,4.6); \node at (\Ty,4.6) {\large$\times$};
+  \foreach \xx in {0,0.4,...,3.4} \fill (\xx,3.3) circle (1.7pt);
+  \foreach \xx in {0,0.4,...,6.2} \fill (\xx,2.2) circle (1.7pt);
+  \foreach \xx in {3.6,4.0,...,6.2} \fill (\xx,1.1) circle (1.7pt);
+  \draw[densely dotted,black!60] (\Tx,0) -- (\Tx,5.6) (\Ty,0) -- (\Ty,4.6);
   \node[anchor=west,font=\footnotesize] at (6.6,3.3) {hasta la primera muerte};
-  \node[anchor=west,font=\footnotesize] at (6.6,2.4) {hasta la segunda};
-  \node[anchor=west,font=\footnotesize] at (6.6,1.5) {entre las dos};
+  \node[anchor=west,font=\footnotesize] at (6.6,2.2) {hasta la segunda};
+  \node[anchor=west,font=\footnotesize] at (6.6,1.1) {entre las dos};
 \end{tikzpicture}
 \caption{Pagos de las rentas de dos vidas en una trayectoria con $T_x<T_y$ (cada punto, un pago de $1/m$). Si $y$ falleciera antes que $x$, la reversible no pagaría nada; las temporales cortan además en $t=n$.}\label{fig:dosvidas}
 \end{figure}
 
 \section{El programa}
-El libro \texttt{Trabajo1\_CalculadoraRentas\_PSC.xlsm} tiene tres hojas. En \textit{Calculadora} se rellenan las celdas amarillas con listas desplegables (renta, edades y sexos, $n$, frecuencia, momento del pago, interés, cuantía y tabla); junto a cada dato y resultado figura la fórmula en la que interviene, y unos cuadros con flecha indican qué hacer. El botón \textit{Calcular} da el valor de la renta elegida, la tabla de las siete rentas con los mismos datos y las comprobaciones de la Tabla~\ref{tab:rentas}. \textit{Flujos} detalla cada pago ($k$, $t$, $\tp{t}{x}$, $\tp{t}{y}$, $P_k$, $v^{k/m}$ y su valor actual) con un gráfico de $P_k$, y \textit{Tablas PER2020} guarda las $q^{2012}$ y las $\lambda$ de las cuatro tablas.
+El libro \texttt{Trabajo1\_CalculadoraRentas\_PSC.xlsm} tiene tres hojas. En \textit{Calculadora} se rellenan las celdas amarillas con listas desplegables (renta, edades y sexos, $n$, frecuencia, momento del pago, interés, cuantía y tabla); junto a los datos y al resultado hay notas breves, y unos cuadros con flecha indican qué hacer. El botón \textit{Calcular} da el valor de la renta elegida, la tabla de las siete rentas con los mismos datos y las comprobaciones de clase. \textit{Flujos} detalla cada pago ($k$, $t$, $\tp{t}{x}$, $\tp{t}{y}$, $P_k$, $v^{k/m}$ y su valor actual) con un gráfico de $P_k$, y \textit{Tablas PER2020} guarda las $q^{2012}$ y las $\lambda$ de las cuatro tablas.
 
-El código es un único módulo, \texttt{Rentas} (Tabla~\ref{tab:vba}), que lee la hoja por nombres de rango (\texttt{EdadX}, \texttt{Interes}, \texttt{ResValor}\dots) en vez de direcciones de celda. Su núcleo es el bucle de \texttt{ValorRenta}, que traduce la ecuación~\eqref{eq:vae}:
-\begin{lstlisting}[language=VBA]
-For k = kIni To kFin
-    t = k / d.m
-    px = ProbVivir(lx, d.x, t)
-    If dosVidas Then py = ProbVivir(ly, d.y, t)
-    Select Case d.tipo
-        Case VITALICIA, TEMPORAL:                   prob = px
-        Case CONJUNTA, TEMPORAL_CONJUNTA:           prob = px * py
-        Case ULTIMO_SUPERVIVIENTE, TEMPORAL_ULTIMO: prob = px + py - px * py
-        Case REVERSIBLE:                            prob = (1 - px) * py
-    End Select
-    v = (1 + d.iSub) ^ (-k)
-    suma = suma + (1 / d.m) * v * prob
-Next k
-\end{lstlisting}
+El cálculo está en un único módulo, \texttt{Rentas}, que lee la hoja por nombres de rango (\texttt{EdadX}, \texttt{Interes}\dots); la hoja \textit{Calculadora} solo añade un aviso si se cambia un dato sin recalcular, y las temporales admiten hasta 1500 pagos, los que caben en la hoja \textit{Flujos}: con pagos mensuales son unos 124 años de duración, más que cualquier caso real. El botón llama a \texttt{LeerDatos}, \texttt{CargarTabla} y \texttt{ValorRenta}; \texttt{RellenarSieteRentas} repite este último cambiando \texttt{d.tipo} y \texttt{Comprobar} evalúa las relaciones. La Tabla~\ref{tab:vba} enlaza cada expresión con su instrucción.
 
 \begin{table}[!htb]\centering\footnotesize
-\caption{Procedimientos del módulo \texttt{Rentas}.}\label{tab:vba}
-\begin{spacing}{1.1}
-\begin{tabularx}{\textwidth}{lX}\toprule
-Procedimiento & Qué hace\\\midrule
-\texttt{Calcular} (botón) & Lee los datos, calcula la renta elegida y escribe el resultado, los flujos y las siete rentas.\\
-\texttt{LeerDatos}, \texttt{LeerNumero} & Validan los datos (edades de 0 a 120, $nm$ entero\dots), avisan señalando la celda y obtienen $i_m$.\\
-\texttt{CargarTabla}, \texttt{TasaMortalidad} & Toman la tabla elegida y calculan $q_x^{T}=q_x^{2012}e^{-\lambda_x(T-2012)}$.\\
-\texttt{Supervivientes}, \texttt{LEdad}, \texttt{ProbVivir} & Construyen $l_a$, interpolan $l_{a+f}=l_a-f\,d_a$ y devuelven $\tp{t}{x}=l_{x+t}/l_x$.\\
-\texttt{ValorRenta} & Suma $\frac1m v^{k/m}P_k$ con el bucle anterior y guarda cada pago para \textit{Flujos}.\\
-\texttt{RellenarSieteRentas}, \texttt{Comprobar} & Calculan las siete rentas, prepagables y pospagables, y las relaciones de la Tabla~\ref{tab:rentas}.\\
-\texttt{RestablecerEjemplo}, \texttt{VerFlujos} & Botones auxiliares: vuelven al ejemplo y cambian de hoja.\\\bottomrule
-\end{tabularx}
-\end{spacing}
+\caption{Cómo se escribe en el módulo \texttt{Rentas} cada expresión actuarial.}\label{tab:vba}
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}l>{\scriptsize}l>{\scriptsize}l@{}}\toprule
+Expresión actuarial & \footnotesize Instrucción en VBA & Procedimiento\\\midrule
+$q_x^{T}=q_x^{2012}e^{-\lambda_x(T-2012)}$ & \texttt{qBase(edad, s) * Exp(-lambda(edad, s) * (anio - ANIO\_BASE))} & \texttt{TasaMortalidad}\\
+$l_{a+1}=l_a(1-q_a)$ & \texttt{l(a + 1) = l(a) * (1 - TasaMortalidad(a, sexo, anio))} & \texttt{Supervivientes}\\
+Generacional: $T+a-\lfloor x\rfloor$ & \texttt{anio = d.anio + (a - a0)} & \texttt{Supervivientes}\\
+$l_{a+f}=l_a-f\,(l_a-l_{a+1})$ & \texttt{l(a) - f * (l(a) - l(a + 1))} & \texttt{LEdad}\\
+$\tp{t}{x}=l_{x+t}/l_x$ & \texttt{LEdad(l, edad + t) / LEdad(l, edad)} & \texttt{ProbVivir}\\
+Efectivo: $i_m=(1+i)^{1/m}-1$ & \texttt{d.iSub = (1 + i) \textasciicircum{} (1 / d.m) - 1} & \texttt{LeerDatos}\\
+Nominal: $i_m=i^{(m)}/m$ & \texttt{d.iSub = i / d.m} & \texttt{LeerDatos}\\
+Primer pago $k=0$ o $k=1$ & \texttt{If d.prepagable Then kIni = 0 Else kIni = 1} & \texttt{ValorRenta}\\
+Temporal: $nm$ pagos & \texttt{kFin = kIni + CLng(d.n * d.m) - 1} & \texttt{ValorRenta}\\
+Vitalicia: hasta los 121 & \texttt{kFin = Int((OMEGA + 1 - edadMin) * d.m + 0.000001)} & \texttt{ValorRenta}\\
+$t=k/m$ & \texttt{t = k / d.m} & \texttt{ValorRenta}\\
+$v^{k/m}=(1+i_m)^{-k}$ & \texttt{v = (1 + d.iSub) \textasciicircum{} (-k)} & \texttt{ValorRenta}\\
+$\sum_k\frac1m\,v^{k/m}P_k$ & \texttt{suma = suma + (1 / d.m) * v * prob} & \texttt{ValorRenta}\\
+Cuantía: $C\cdot$VAE & \texttt{hc.Range(\textquotedbl{}ResCuantia\textquotedbl{}).Value = valor * d.cuantia} & \texttt{Calcular}\\
+\bottomrule
+\end{tabular}
 \end{table}
 
 \section{Proceso de elaboración y validación}
-Partimos de la hoja \textit{RentaVitalicia\_Calculadora} de clase: replicamos su cálculo, separamos las tablas, diseñamos la hoja de datos con nombres de rango y listas, y escribimos el módulo para las siete rentas a la vez (una sola suma con distinta $P_k$). Para comprobarlo programamos el mismo modelo en Python, sin compartir código, y ejecutamos \textit{Calcular} en 50 casos al azar: las siete rentas, $m=1,2,4,12$, prepagable y pospagable, interés efectivo y nominal, edades con decimales, las cuatro tablas, año fijo y generacional, y casos límite como $x=120$. La mayor diferencia fue de $4\cdot10^{-14}$, y todas las relaciones de la Tabla~\ref{tab:rentas} dieron cero.
+Partimos de la hoja \textit{RentaVitalicia\_Calculadora} de clase: replicamos su cálculo, separamos las tablas, diseñamos la hoja de datos con nombres de rango y listas, y escribimos el módulo para las siete rentas a la vez (una sola suma con distinta $P_k$). Para comprobarlo, la propia hoja \textit{Calculadora} evalúa en cada cálculo tres de las relaciones de clase (último superviviente, reversible y $\pre{x}-\pos{x}=1/m$), que se cumplen.
 
 Además, con edad entera, interés efectivo y tabla fija, la distribución uniforme implica la relación exacta $\pre{x}=\alpha(m)\,\ddot a_x-\beta(m)$, con $\alpha(m)=\frac{i\,d}{i^{(m)}d^{(m)}}$ y $\beta(m)=\frac{i-i^{(m)}}{i^{(m)}d^{(m)}}$, que la suma del programa cumple con diez decimales (Tabla~\ref{tab:valid}). Al replicar la hoja de clase vimos que su columna \textit{vk} eleva el tipo del subperiodo al tiempo en años, $(1+i_m)^{-t}$, en lugar de al número de subperiodos, $(1+i_m)^{-k}=(1+i_m)^{-mt}$: con pagos anuales coincide con nuestro cálculo, pero con pagos fraccionados descuenta de menos.
 
@@ -258,6 +259,6 @@ Reversible & 3,414647 & 3,414647 & 40.975,76 \texteuro\\\bottomrule
 \end{table}
 
 \section{Conclusiones}
-Una sola expresión, la suma de los pagos ponderados por su probabilidad y descontados, basta para las siete rentas: solo cambia la probabilidad de cobrar cada pago, y así lo refleja el programa. La hipótesis de distribución uniforme permite trabajar con edades y pagos fraccionados sin aproximaciones, y las comprobaciones (el modelo en Python, las relaciones de clase y la fórmula con $\alpha(m)$ y $\beta(m)$) confirman los resultados. Con pagos fraccionados es importante descontar cada pago por el número de subperiodos transcurridos.
+Una sola expresión, la suma de los pagos ponderados por su probabilidad y descontados, basta para las siete rentas: solo cambia la probabilidad de cobrar cada pago, y así lo refleja el programa. La hipótesis de distribución uniforme permite trabajar con edades y pagos fraccionados sin aproximaciones, y las comprobaciones (las relaciones de clase y la fórmula con $\alpha(m)$ y $\beta(m)$) confirman los resultados. Con pagos fraccionados es importante descontar cada pago por el número de subperiodos transcurridos.
 
 \end{document}
