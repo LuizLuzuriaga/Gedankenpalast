@@ -63,6 +63,18 @@ th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom
 thead th { color: var(--title); font-weight: 600; border-bottom: 1px solid var(--accent); }
 tbody th { font-weight: 600; color: var(--ink); }
 .fuentes { font-size: 13px; color: var(--muted); }
+.sec a { color: var(--accent); }
+.subtoc { display: flex; flex-wrap: wrap; gap: 6px; }
+.subtoc a { font-size: 12px; color: var(--muted); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 2px 10px; }
+.subtoc a:hover { color: var(--accent); border-color: var(--accent); }
+.tema[id] { scroll-margin-top: 16px; }
+.caja p { font-size: 16px; }
+.calc { display: grid; gap: 10px 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.calc label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); min-width: 0; }
+.calc input { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 9px; }
+.calc input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.calcres { display: grid; gap: 12px; }
+.calcres .cifras b { font-size: 19px; }
 .ref { font-family: var(--font-data); font-size: 12px; color: var(--accent); }
 
 /* Desarrollo */
@@ -123,11 +135,11 @@ tbody th { font-weight: 600; color: var(--ink); }
     <div class="eyebrow">MUCAF · Derecho del seguro</div>
     <h1>Derecho del seguro</h1>
     <p class="lede">Resumen de los temas del curso (Francisco Sola, 2026/27) pensado para el examen: cada tema es un desplegable con lo que más se pregunta, las once preguntas de desarrollo del examen del 20 de enero de 2026 con su esquema de respuesta y el Examen 1, un test de 20 preguntas con la explicación de cada opción.</p>
-    <div class="stats"><span><b>9</b> temas desplegables</span><span><b>11</b> preguntas de desarrollo</span><span><b>20</b> preguntas de test (Examen 1)</span></div>
+    <div class="stats"><span><b>9</b> temas desplegables</span><span><b>11</b> preguntas de desarrollo</span><span><b>1</b> guía del trabajo (bonos catástrofe)</span><span><b>20</b> preguntas de test (Examen 1)</span></div>
   </header>
 
   <nav class="toc" aria-label="Índice">
-    <a href="#temas">1 · Temas</a><a href="#desarrollo">2 · Preguntas de desarrollo</a><a href="#examen1">3 · Examen 1</a>
+    <a href="#temas">1 · Temas</a><a href="#desarrollo">2 · Preguntas de desarrollo</a><a href="#trabajo">3 · Trabajo (bonos catástrofe)</a><a href="#examen1">4 · Examen 1</a>
   </nav>
 
   <section class="sec" id="temas">
@@ -506,8 +518,265 @@ tbody th { font-weight: 600; color: var(--ink); }
       <li>Requisitos reforzados de los IBIPs: conflictos de interés e incentivos, información sobre costes, registros. <b>Ventas cruzadas</b>: artículo 184 y Ley 5/2019, artículo 17.</li></ul></div></details>
   </section>
 
+  <section class="sec" id="trabajo">
+    <h2>3 · Trabajo en grupo: bonos catástrofe e ILS</h2>
+    <p>Tema elegido por el grupo, el nº 11 de la lista de exposiciones del curso: <b>«Bonos catástrofe y los ILS»</b>. Esta sección es una guía completa: qué son y cómo se relacionan, noticias curiosas para abrir o ilustrar la exposición, cómo hacer el trabajo paso a paso, qué buscar y dónde, y los documentos oficiales a citar.</p>
+    <nav class="subtoc" aria-label="Apartados del trabajo">
+      <a href="#t-concepto">Qué son</a><a href="#t-calc">Calculadora</a><a href="#t-juridico">Marco jurídico</a><a href="#t-noticias">Noticias curiosas</a><a href="#t-como">Cómo hacerlo</a><a href="#t-buscar">Qué buscar</a><a href="#t-fuentes">Documentos oficiales</a><a href="#t-glosario">Glosario</a>
+    </nav>
+
+    <details class="tema" open id="t-concepto">
+      <summary><span class="tn">1 · CONCEPTO</span><span class="tt">Qué son los ILS, qué es un bono catástrofe y qué los une</span><span class="tq">El género y la especie · cómo funciona paso a paso · tipos de activador</span></summary>
+      <div class="tbody">
+        <div class="aviso"><b>En una frase.</b> Los <b>ILS</b> (<i>insurance-linked securities</i>, «valores ligados a seguros») son <b>instrumentos financieros cuyo valor depende de un riesgo de seguro</b> (un huracán, un terremoto, la mortalidad…), no de la marcha de una empresa. El <b>bono catástrofe</b> (<i>cat bond</i>) es el ILS más conocido: un bono cuyo principal se pierde, total o parcialmente, si ocurre una catástrofe definida de antemano.</div>
+        <div class="dos">
+          <div class="caja"><h4>La unión entre ambos</h4><ul>
+            <li><b>Sí hay unión, y es de género y especie.</b> «ILS» es la <b>categoría general</b>; «bono catástrofe» es <b>un tipo</b> dentro de ella. Todo cat bond es un ILS, pero no todo ILS es un cat bond.</li>
+            <li>Los dos hacen lo mismo en esencia: <b>trasladar riesgo de seguro desde una aseguradora o reaseguradora al mercado de capitales</b> (los inversores), en lugar de dejarlo solo en el reaseguro tradicional.</li>
+            <li>Por eso a veces se usan como sinónimos en la prensa. En un trabajo conviene <b>distinguirlos</b>.</li>
+          </ul></div>
+          <div class="caja"><h4>Por qué existen</h4><ul>
+            <li>Las catástrofes son poco frecuentes pero enormes: un solo suceso puede exceder la capacidad de una aseguradora o de un reaseguro.</li>
+            <li>El mercado de capitales es mucho mayor que el de reaseguro. Los inversores lo valoran porque el riesgo de una catástrofe natural tiene <b>poca correlación</b> con bolsa y renta fija (diversifica).</li>
+            <li>El patrocinador se protege con colateral ya depositado, con lo que desaparece casi del todo el riesgo de que la contraparte no pague.</li>
+          </ul></div>
+        </div>
+        <div class="tabla"><table><caption>La familia ILS</caption><thead><tr><th>Instrumento</th><th>Qué es</th></tr></thead><tbody>
+          <tr><th>Bono catástrofe (<i>cat bond</i>)</th><td>Valor emitido por una entidad de propósito especial. El principal se pierde si ocurre el suceso definido. Colateralizado. Normalmente a 3 años. El más conocido y el de mayor volumen</td></tr>
+          <tr><th>Reaseguro colateralizado</th><td>Un reaseguro en el que el inversor o un fondo aporta el importe máximo a pagar por adelantado, sin emitir un valor negociable</td></tr>
+          <tr><th><i>Sidecar</i></th><td>Sociedad de propósito especial que asume una cuota de una cartera de la aseguradora, con capital de inversores y por un tiempo limitado</td></tr>
+          <tr><th><i>Industry loss warranty</i> (ILW)</th><td>Cobertura que paga cuando la pérdida de <b>todo el sector</b> supera un umbral, además de otra condición de la aseguradora. Se contrata como derivado o como reaseguro</td></tr>
+          <tr><th>ILS de vida y longevidad</th><td>Bonos o contratos ligados a mortalidad extrema (pandemia) o longevidad. Menos desarrollados</td></tr>
+          <tr><th>Fondos ILS</th><td>Vehículos de inversión que compran una cartera de estos instrumentos y se ofrecen a inversores institucionales y, a veces, minoristas</td></tr>
+        </tbody></table></div>
+
+        <h3>Cómo funciona un bono catástrofe, paso a paso</h3>
+        <ol class="pasos">
+          <li><b>El patrocinador</b> (aseguradora, reaseguradora, un Estado o un organismo) quiere cubrirse contra un suceso grave, por ejemplo un huracán en Florida.</li>
+          <li><b>Se crea una entidad de propósito especial</b> (SPV, en la normativa de seguros «entidad con cometido especial»), normalmente en Irlanda, Bermudas o Islas Caimán. Solo existe para esta operación.</li>
+          <li><b>La entidad emite los bonos</b> a inversores institucionales (fondos ILS, de pensiones, de inversión). Con ese dinero, la entidad <b>no corre riesgo de crédito</b>: lo guarda en una cuenta fiduciaria invertida en activos muy seguros.</li>
+          <li><b>A la vez, la entidad firma un contrato de reaseguro (o retrocesión) con el patrocinador</b>: si ocurre el suceso, la entidad le paga con el dinero de la cuenta. El patrocinador paga a la entidad una prima, que es el <b>diferencial</b> (<i>spread</i>) del bono.</li>
+          <li><b>Mientras no hay suceso</b> (lo normal): los inversores cobran un cupón (rentabilidad del colateral más el diferencial) y al vencimiento recuperan el principal.</li>
+          <li><b>Si se activa</b>: se paga al patrocinador parte o todo el dinero de la cuenta y los inversores pierden ese principal. Si no se activa por poco, hay <b>riesgo de base</b>: la aseguradora sufre pérdidas, pero el bono no paga.</li>
+        </ol>
+        <div class="tabla"><table><caption>Tipos de activador (<i>trigger</i>)</caption><thead><tr><th>Activador</th><th>Cuándo paga</th><th>Ventaja</th><th>Inconveniente</th></tr></thead><tbody>
+          <tr><th>Indemnizatorio</th><td>Según las pérdidas reales del patrocinador</td><td>Sin riesgo de base</td><td>Más opaco para el inversor; liquidación lenta; riesgo moral</td></tr>
+          <tr><th>Índice de pérdida del sector</th><td>Cuando la pérdida de todo el mercado (la publica un tercero, por ejemplo <i>PERILS</i> o <i>PCS</i>) supera un umbral</td><td>Transparente y más rápido</td><td>Riesgo de base</td></tr>
+          <tr><th>Paramétrico</th><td>Cuando un parámetro físico se cumple (presión del huracán y trayectoria, magnitud del terremoto)</td><td>Muy rápido y objetivo; útil para Estados</td><td>Mayor riesgo de base: puede pagar sin pérdida o no pagar con pérdida</td></tr>
+          <tr><th>Modelizado</th><td>Cuando un modelo de catástrofes, aplicado al suceso, da una pérdida sobre el umbral</td><td>Objetivo</td><td>Riesgo de modelo</td></tr>
+        </tbody></table></div>
+        <p>Dos ideas para la exposición: <b>el activador es el núcleo del diseño</b> (equilibra transparencia, rapidez y riesgo de base), y <b>el inversor no «asegura» a nadie en el sentido jurídico: compra un valor</b>, y el contrato de reaseguro está entre el patrocinador y la entidad.</p>
+      </div>
+    </details>
+
+    <details class="tema" id="t-calc">
+      <summary><span class="tn">2 · EJEMPLO NUMÉRICO</span><span class="tt">Calculadora de un bono catástrofe</span><span class="tq">Para el bloque de ejemplo de la exposición. Cifras ilustrativas</span></summary>
+      <div class="tbody">
+        <p>Cambia los datos y mira qué cobra el inversor, qué paga el patrocinador y cuánto compensa el riesgo. Las cifras por defecto son <b>inventadas para practicar</b>, no de un bono real.</p>
+        <div class="calc" id="calc">
+          <label>Principal (importe del bono, en millones)<input id="cPri" type="number" min="1" step="1" value="100"></label>
+          <label>Rentabilidad del colateral (% anual)<input id="cRef" type="number" min="0" step="0.1" value="4"></label>
+          <label>Diferencial o <i>spread</i> (% anual)<input id="cSpr" type="number" min="0" step="0.1" value="6"></label>
+          <label>Probabilidad anual de que salte (%)<input id="cPro" type="number" min="0" max="100" step="0.1" value="1.5"></label>
+          <label>Parte del principal que se pierde si salta (%)<input id="cSev" type="number" min="0" max="100" step="5" value="100"></label>
+          <label>Duración (años)<input id="cAnios" type="number" min="1" max="10" step="1" value="3"></label>
+        </div>
+        <div id="calcRes" class="calcres" aria-live="polite"></div>
+      </div>
+    </details>
+
+    <details class="tema" id="t-juridico">
+      <summary><span class="tn">3 · MARCO JURÍDICO</span><span class="tt">El núcleo del trabajo: qué norma encaja con cada pieza</span><span class="tq">Entidad con cometido especial · capital · naturaleza de los valores · reaseguro · Consorcio</span></summary>
+      <div class="tbody">
+        <p>Es lo que más valorará un profesor de derecho. Cada fila es una <b>pregunta jurídica</b> con una respuesta de partida. Confirma cada una en la norma antes de afirmarla; lo marcado «verificar» no lo he comprobado en el texto.</p>
+        <div class="tabla"><table><thead><tr><th>Pregunta</th><th>Respuesta de partida</th><th>Dónde mirar</th></tr></thead><tbody>
+          <tr><th>¿Qué es la entidad que emite el bono?</th><td>Una <b>entidad con cometido especial</b>: asume riesgos de aseguradoras o reaseguradoras y se financia con la emisión de valores u otro mecanismo, con sus obligaciones <b>totalmente respaldadas</b> por esos activos. Solvencia II la regula y exige <b>aprobación supervisora</b></td><td>Directiva 2009/138: definición (artículo 13) y aprobación (artículo 211 y siguientes), verificar. Reglamento Delegado 2015/35, artículos 318 a 327</td></tr>
+          <tr><th>¿Cómo se autoriza y quién la supervisa?</th><td>La autoriza el supervisor del Estado donde se establece. Si la aseguradora está en España y la entidad en Irlanda, intervienen dos supervisores: el del patrocinador reconoce el efecto de reducción del riesgo y el irlandés autoriza la entidad (verificar)</td><td>Informe final EIOPA-BoS-14-144 (procedimiento de aprobación e información)</td></tr>
+          <tr><th>¿Qué relación jurídica hay con el patrocinador?</th><td>Un <b>contrato de reaseguro</b> (o de retrocesión, si el patrocinador es una reaseguradora) entre la entidad y el patrocinador. No es un contrato de seguro con el consumidor</td><td>Ley 50/1980, de Contrato de Seguro: el reaseguro se rige por ella solo con carácter <b>dispositivo</b> (ámbito de aplicación); la libertad de pacto es amplia</td></tr>
+          <tr><th>¿Y con los inversores?</th><td>Una relación de <b>valores</b>: los bonos son valores negociables, normalmente colocados de forma privada entre inversores cualificados y admitidos a cotización en un mercado (por ejemplo, en Irlanda o Bermudas). Su regulación es la del derecho del mercado de valores, no la del contrato de seguro</td><td>Contrastar: Reglamento (UE) 2017/1129 (folleto) y Directiva 2014/65 (MiFID II). No lo he verificado para este caso</td></tr>
+          <tr><th>¿Por qué le sirve a la aseguradora para el capital?</th><td>Es una <b>técnica de reducción del riesgo</b>: si cumple los requisitos (colateral, calidad jurídica, riesgo de base), reduce el SCR de catástrofe. El riesgo de base y la calidad de la garantía limitan cuánto se reconoce</td><td>Reglamento Delegado 2015/35, capítulo de técnicas de reducción del riesgo (verificar artículos). Directiva, artículo 101 sobre el SCR (verificar)</td></tr>
+          <tr><th>¿Hay una ley española específica de ILS?</th><td>No he encontrado ninguna. Hay que <b>comprobarlo</b> en la Ley 20/2015 («cometido especial») y preguntar al profesor. Si no la hay, decirlo claramente es un buen punto del trabajo</td><td>BOE: texto consolidado de la Ley 20/2015 y del Real Decreto 1060/2015</td></tr>
+          <tr><th>¿Qué papel tiene el Consorcio de Compensación de Seguros?</th><td>Cubre los riesgos extraordinarios (inundación, terremoto…). Puede ceder o retroceder parte de sus riesgos en reaseguro. No encontré que haya emitido un bono catástrofe propio</td><td>Estatuto legal, RDLeg 7/2004; memorias anuales del Consorcio</td></tr>
+          <tr><th>¿Quién protege al inversor?</th><td>Su protección es la del inversor profesional. Riesgo principal: <b>riesgo de modelo</b> y de <b>capital atrapado</b> tras un suceso (si la liquidación tarda). No hay acción directa ni normas de consumidor</td><td>Documentos de oferta de un bono real; informes de EIOPA sobre estabilidad financiera</td></tr>
+        </tbody></table></div>
+        <p class="aviso">Frase para el pie de diapositiva: «La aseguradora se protege con un <b>reaseguro</b> (derecho de seguros) cuyo respaldo financiero se obtiene vendiendo <b>valores</b> (derecho del mercado de valores) a través de una <b>entidad con cometido especial</b> autorizada (Solvencia II)».</p>
+      </div>
+    </details>
+
+    <details class="tema" id="t-noticias">
+      <summary><span class="tn">4 · NOTICIAS Y CURIOSIDADES</span><span class="tt">Datos para abrir la exposición o ilustrar un punto</span><span class="tq">Cada una con su fuente. Las cifras de prensa especializada, a contrastar</span></summary>
+      <div class="tbody">
+        <div class="caja"><h4>1 · Nacieron de un huracán</h4><p>El huracán <i>Andrew</i> (1992) causó unos 15.500 millones de dólares de daños asegurados y llevó a la quiebra a ocho aseguradoras. Eso hizo ver que el reaseguro tradicional no bastaba y llevó a pensar en trasladar el riesgo a los mercados. Los primeros bonos son de mediados de los noventa: unas fuentes sitúan el primero en 1996, otras el mercado en 1997 (<a href="https://www.chicagofed.org/publications/chicago-fed-letter/2018/405" target="_blank" rel="noopener">Reserva Federal de Chicago</a>). La aseguradora USAA, con pérdidas por <i>Andrew</i> de unos 620 millones, fue pionera (<a href="https://www.nber.org/papers/w7287.pdf" target="_blank" rel="noopener">NBER</a>). Aon cuenta más de 600 bonos emitidos desde entonces.</p></div>
+        <div class="caja"><h4>2 · Récord en 2025</h4><p>Según Artemis, en 2025 se emitieron casi <b>25.000 millones de dólares</b> en bonos catástrofe (144A), un 45 % más que el récord anterior de 17.200 millones de 2024. El mercado vivo pasó de unos 49.500 millones a más de <b>61.300 millones</b> a finales de 2025 (Howden da la misma cifra). Las fuentes difieren a mitad de año porque cuentan operaciones distintas. Fuente: <a href="https://www.artemis.bm/news/catastrophe-bond-market-records-that-were-broken-in-2025/" target="_blank" rel="noopener">Artemis</a>. Es prensa especializada, no un organismo oficial: usarla como dato de mercado, citando la fecha.</p></div>
+        <div class="caja"><h4>3 · Jamaica cobró el 100 % en un mes</h4><p>El bono de 150 millones de dólares del <b>Banco Mundial</b> para Jamaica pagó íntegramente cuando el huracán <i>Melissa</i> (octubre de 2025) alcanzó los umbrales de presión y trayectoria. El pago llegó en unos 30 días, sin recurrir a endeudamiento de emergencia. Es el ejemplo de manual de un <b>activador paramétrico</b>. Curiosidad: con el huracán <i>Beryl</i> el bono no se activó por poco, porque no se alcanzó la presión requerida: es el <b>riesgo de base</b> en la vida real. Fuente oficial: <a href="https://www.worldbank.org/en/news/press-release/2025/11/07/hurricane-melissa-triggers-100-payout-of-150-million-world-bank-catastrophe-bond-for-jamaica" target="_blank" rel="noopener">nota de prensa del Banco Mundial</a>. Las fuentes no coinciden en la fecha de la nueva emisión de 2026: verificarla.</p></div>
+        <div class="caja"><h4>4 · Los «bonos pandemia» que no pagaron con el Ébola</h4><p>En 2017 el Banco Mundial emitió bonos ligados a pandemias. Fueron muy criticados: en el brote de Ébola de la República Democrática del Congo, un brote grave, <b>no pagaron</b>, porque los umbrales (por ejemplo, que el brote cruzara fronteras) eran difíciles de cumplir. El primer pago se activó en abril de 2020 por la COVID-19. Es un buen ejemplo de que <b>el diseño del activador decide todo</b>. Fuentes: <a href="https://www.nature.com/articles/d41586-019-02415-9.pdf" target="_blank" rel="noopener">Nature (2019)</a> y <a href="https://www.insurancejournal.com/news/international/2020/12/10/593490.htm" target="_blank" rel="noopener">Insurance Journal (2020)</a>. Las cifras exactas varían según la fuente: no las cites sin ir a los documentos del Banco Mundial.</p></div>
+        <div class="caja"><h4>5 · El huracán <i>Ian</i> y el «capital atrapado»</h4><p>En 2022, <i>Ian</i> puso en riesgo bonos por hasta 19.000 millones de dólares (estimación de Artemis). Los resultados fueron muy dispares: un bono de Integrity Re perdió el 100 % del principal y otros salieron intactos. Fitch advirtió de que la lentitud en la liquidación de siniestros puede dejar el dinero de los inversores <b>atrapado hasta cuatro años</b>. Fuentes: <a href="https://www.insurancejournal.com/news/southeast/2022/09/30/687598.htm" target="_blank" rel="noopener">Insurance Journal</a> y <a href="https://www.businessinsurance.com/hurricane-ian-losses-could-dampen-ils-market-cat-bonds-fitch/" target="_blank" rel="noopener">Business Insurance</a>.</p></div>
+        <div class="caja"><h4>6 · Y en España: Mapfre Re</h4><p>Mapfre Re estrenó los bonos catástrofe en <b>2024</b> con una operación de 125 millones de dólares contra huracanes de EE. UU. (activador por índice de pérdidas del sector) emitida por una entidad irlandesa, <b>Recoletos Re DAC</b>. En <b>2025</b> repitió con 125 millones de euros contra tormentas de viento europeas, ligada a las pérdidas que publica PERILS, con una franquicia de 4.000 millones. Hay una tercera, de 200 millones de dólares, para 2026. La prensa la presenta como la primera aseguradora española en emitir. Dos detalles: se emite <b>en Irlanda</b>, no en España, y no encontré ningún bono emitido por el Consorcio (comprobar en sus memorias). Fuentes: <a href="https://www.artemis.bm/deal-directory/recoletos-re-dac-series-2024-1/" target="_blank" rel="noopener">Artemis (2024)</a>, <a href="https://www.artemis.bm/deal-directory/recoletos-re-dac-series-2025-1/" target="_blank" rel="noopener">Artemis (2025)</a> y la <a href="https://www.mapfre.com/en/communicate/economy-communicate/mapfre-re-reinsurance-protection-catastrophe/" target="_blank" rel="noopener">nota de Mapfre</a>.</p></div>
+        <div class="caja"><h4>7 · Europa busca facilitar su emisión</h4><p>Un documento de debate del <b>BCE y EIOPA</b> (abril de 2023) calcula que solo cerca de una cuarta parte de las pérdidas por catástrofes climáticas en la UE están aseguradas. Propone, entre otras cosas, que los Estados abaraten la emisión de bonos catástrofe, y la unión de mercados de capitales como apoyo. Un documento de seguimiento de 2024 propone un esquema europeo público-privado de reaseguro. Fuentes oficiales: <a href="https://ecb.europa.eu/pub/pdf/other/ecb.policyoptions_EIOPA~c0adae58b7.hr.pdf" target="_blank" rel="noopener">documento del BCE y EIOPA</a> y la <a href="https://www.eiopa.europa.eu/what-do-about-europes-climate-insurance-gap-2023-04-24_en" target="_blank" rel="noopener">entrada de EIOPA</a>.</p></div>
+        <p class="fuentes">Para una noticia de última hora busca en Artemis (<i>artemis.bm</i>), Reinsurance News y la web de Swiss Re Capital Markets, que publica informes semestrales del mercado. Sirven como dato, pero en el trabajo la base jurídica debe ser oficial.</p>
+      </div>
+    </details>
+
+    <details class="tema" id="t-como">
+      <summary><span class="tn">5 · CÓMO HACERLO</span><span class="tt">Guía paso a paso, con calendario, esquema y errores a evitar</span><span class="tq">De la elección del tema a la exposición</span></summary>
+      <div class="tbody">
+        <ol class="pasos">
+          <li><b>Pregunta al profesor qué espera</b>: duración, si prefiere el enfoque jurídico o el financiero, si hay que entregar documento o solo diapositivas y cómo se evalúa. Es la decisión que más cambia el trabajo.</li>
+          <li><b>Fija una tesis propia.</b> Algo defendible en una frase, por ejemplo: «El ILS separa dos relaciones jurídicas: un reaseguro con el patrocinador y un valor con los inversores, y Solvencia II reconoce capital solo si la entidad con cometido especial está autorizada y respaldada». Todo el trabajo gira en torno a ella.</li>
+          <li><b>Reparte los bloques</b> (ver el esquema abajo) y <b>acordad una lista única de fuentes</b> en un documento compartido, con enlace y fecha de consulta. Evita citas duplicadas.</li>
+          <li><b>Lee primero lo oficial, luego lo demás.</b> Orden: Directiva y Reglamento Delegado, Ley 20/2015, informes de EIOPA e IAIS, y solo después prensa y datos de mercado.</li>
+          <li><b>Redacta el marco jurídico antes que las diapositivas.</b> Cada afirmación jurídica, con su artículo.</li>
+          <li><b>Prepara el ejemplo numérico</b> con la calculadora de arriba y <b>un caso real</b> (Jamaica, Mapfre Re).</li>
+          <li><b>Ensayad una vez completa</b>, con cronómetro, y preparad las respuestas a las preguntas de la lista de «Preguntas que puede hacer el profesor».</li>
+        </ol>
+        <div class="tabla"><table><caption>Calendario sugerido (4 semanas)</caption><thead><tr><th>Semana</th><th>Qué hacer</th></tr></thead><tbody>
+          <tr><th>1</th><td>Hablar con el profesor, fijar la tesis, repartir bloques y empezar a leer la normativa y los informes oficiales.</td></tr>
+          <tr><th>2</th><td>Terminar lecturas y redactar cada bloque en bruto. Resolver las dudas jurídicas marcadas «verificar».</td></tr>
+          <tr><th>3</th><td>Montar las diapositivas, el ejemplo numérico y el caso real. Revisar citas y coherencia.</td></tr>
+          <tr><th>4</th><td>Ensayo con cronómetro, ronda de preguntas entre vosotros y ajuste de tiempos.</td></tr>
+        </tbody></table></div>
+        <div class="tabla"><table><caption>Esquema de exposición (unos 15-20 minutos; ajustar al tiempo del profesor)</caption><thead><tr><th>Bloque</th><th>Contenido</th><th>Min.</th></tr></thead><tbody>
+          <tr><th>1. Problema</th><td>Catástrofes naturales, capacidad limitada del reaseguro tradicional y brecha de protección. Una noticia de gancho (Jamaica o el récord de 2025). Enlazar con riesgos extraordinarios y Consorcio.</td><td>2</td></tr>
+          <tr><th>2. Qué es un ILS y qué es un bono catástrofe</th><td>El género y la especie. La familia ILS. Ventaja para el inversor: baja correlación.</td><td>3</td></tr>
+          <tr><th>3. Cómo funciona</th><td>Esquema dibujado: patrocinador, entidad con cometido especial, inversores, cuenta fiduciaria, prima y cupón. Los seis pasos.</td><td>3</td></tr>
+          <tr><th>4. Activadores</th><td>Indemnizatorio, índice, paramétrico y modelizado. Riesgo de base.</td><td>2</td></tr>
+          <tr><th>5. Marco jurídico</th><td>El núcleo: tabla de preguntas jurídicas. Dos relaciones, reaseguro y valores. Autorización de la entidad. Capital en Solvencia II. LCS dispositiva.</td><td>5</td></tr>
+          <tr><th>6. España y Europa</th><td>Mapfre Re, el Consorcio, el debate de BCE y EIOPA.</td><td>2</td></tr>
+          <tr><th>7. Ejemplo</th><td>Calculadora: qué cobra el inversor y qué paga el patrocinador.</td><td>2</td></tr>
+          <tr><th>8. Conclusiones</th><td>Ventajas, riesgos y propuestas. Volver a la tesis.</td><td>1</td></tr>
+        </tbody></table></div>
+        <div class="dos">
+          <div class="caja"><h4>Reparto sugerido (grupo de tres)</h4><ul>
+            <li><b>A.</b> Bloques 1 a 4: concepto, funcionamiento, activadores y ejemplo numérico.</li>
+            <li><b>B.</b> Bloque 5: marco jurídico completo.</li>
+            <li><b>C.</b> Bloques 6 y 8: España y Europa, caso real, conclusiones y montaje de las diapositivas.</li>
+            <li>Todos: revisión final de citas y ensayo.</li>
+          </ul></div>
+          <div class="caja"><h4>Preguntas que el profesor puede hacer</h4><ul>
+            <li>¿Es un bono catástrofe un contrato de seguro? ¿Y un valor?</li>
+            <li>¿Por qué la aseguradora obtiene alivio de capital y cómo se mide?</li>
+            <li>¿Qué es el riesgo de base y cómo lo trata Solvencia II?</li>
+            <li>¿Quién autoriza la entidad con cometido especial?</li>
+            <li>¿Por qué se emiten en Irlanda y no en España?</li>
+            <li>¿Aplica la Ley de Contrato de Seguro? (Reaseguro: dispositiva.)</li>
+            <li>¿Qué pasa con el Consorcio y los riesgos extraordinarios?</li>
+          </ul></div>
+        </div>
+        <div class="dos">
+          <div class="caja"><h4>Errores frecuentes</h4><ul>
+            <li>Hacer un trabajo de finanzas sin base jurídica.</li>
+            <li>Confundir «ILS» y «bono catástrofe».</li>
+            <li>Decir que el inversor «asegura»: compra un valor.</li>
+            <li>Citar la prensa en lugar de la norma o del informe oficial.</li>
+            <li>Dar cifras de mercado sin fuente y fecha.</li>
+            <li>Citar un artículo sin haber abierto el texto consolidado.</li>
+          </ul></div>
+          <div class="caja"><h4>Diapositivas: consejos</h4><ul>
+            <li>Un mensaje por diapositiva; el esquema del flujo, dibujado.</li>
+            <li>La <b>norma exacta</b> (artículo incluido) en el pie de cada diapositiva jurídica.</li>
+            <li>La tesis, en la primera y en la última.</li>
+            <li>Lista de fuentes al final, con enlace y fecha de consulta.</li>
+            <li>No leer las diapositivas: llevan palabras clave.</li>
+          </ul></div>
+        </div>
+        <div class="caja"><h4>Cómo citar (modelo sencillo)</h4><ul>
+          <li><b>Norma</b>: Directiva 2009/138/CE del Parlamento Europeo y del Consejo, de 25 de noviembre de 2009, sobre el seguro de vida, el acceso a la actividad de seguro y de reaseguro y su ejercicio (Solvencia II), art. 211. EUR-Lex, consultado el [fecha].</li>
+          <li><b>Informe</b>: EIOPA (año). <i>Título</i>. Frankfurt: EIOPA. URL, consultado el [fecha].</li>
+          <li><b>Prensa o datos de mercado</b>: Autor o medio (fecha). «Título». URL, consultado el [fecha]. Indicar siempre que es fuente no oficial.</li>
+        </ul></div>
+      </div>
+    </details>
+
+    <details class="tema" id="t-buscar">
+      <summary><span class="tn">6 · QUÉ BUSCAR</span><span class="tt">Dónde buscar y con qué palabras</span><span class="tq">Bases oficiales, búsquedas útiles y qué extraer de cada fuente</span></summary>
+      <div class="tbody">
+        <div class="tabla"><table><caption>Dónde buscar</caption><thead><tr><th>Sitio</th><th>Qué encontrarás</th></tr></thead><tbody>
+          <tr><th>EUR-Lex (eur-lex.europa.eu)</th><td>Directiva 2009/138 y Reglamento Delegado 2015/35 en texto consolidado. Usar la búsqueda dentro del texto («cometido especial», «special purpose vehicle»)</td></tr>
+          <tr><th>BOE (boe.es)</th><td>Ley 20/2015, RD 1060/2015, Ley 50/1980 y Estatuto del Consorcio, siempre en versión consolidada</td></tr>
+          <tr><th>EIOPA (eiopa.europa.eu)</th><td>Biblioteca de documentos, informes de estabilidad financiera y documentos conjuntos con el BCE</td></tr>
+          <tr><th>IAIS (iais.org)</th><td>Documentos del supervisor internacional de seguros sobre titulización y reaseguro</td></tr>
+          <tr><th>Banco Mundial (worldbank.org)</th><td>Notas de prensa y estudios de casos de sus bonos catástrofe (Jamaica, México, Chile, bonos pandemia)</td></tr>
+          <tr><th>Dirección General de Seguros y Fondos de Pensiones (DGSFP)</th><td>Supervisor español: circulares, consultas y memorias</td></tr>
+          <tr><th>Consorcio de Compensación de Seguros</th><td>Memoria anual y su política de reaseguro</td></tr>
+          <tr><th>Artemis, Reinsurance News, Swiss Re Capital Markets, Aon</th><td>Datos de mercado y casos (no oficiales). Artemis tiene un directorio de operaciones con su estructura</td></tr>
+        </tbody></table></div>
+        <div class="dos">
+          <div class="caja"><h4>Búsquedas en español</h4><ul>
+            <li>«bonos catastróficos» Solvencia II entidad con cometido especial</li>
+            <li>titulización de riesgos de seguro Directiva 2009/138</li>
+            <li>reaseguro colateralizado regulación</li>
+            <li>Consorcio de Compensación de Seguros reaseguro riesgos extraordinarios</li>
+            <li>brecha de protección catástrofes naturales Europa</li>
+          </ul></div>
+          <div class="caja"><h4>Búsquedas en inglés</h4><ul>
+            <li>insurance-linked securities Solvency II special purpose vehicle</li>
+            <li>catastrophe bond regulatory treatment risk mitigation SCR</li>
+            <li>EIOPA catastrophe protection gap cat bonds</li>
+            <li>IAIS issues paper securitisation non-life</li>
+            <li>parametric cat bond basis risk</li>
+          </ul></div>
+        </div>
+        <div class="caja"><h4>Qué extraer de cada documento</h4><ul>
+          <li>De la <b>Directiva y el Reglamento Delegado</b>: definición de entidad con cometido especial, requisitos (respaldo total, garantías, estructura) y tratamiento del capital.</li>
+          <li>De la <b>Ley 20/2015</b>: si regula expresamente la entidad y qué órgano interviene.</li>
+          <li>De los <b>informes de EIOPA e IAIS</b>: riesgos para la estabilidad, tamaño del mercado, recomendaciones.</li>
+          <li>De <b>un bono real</b> (Banco Mundial, Mapfre Re): activador, importe, duración, quién calcula, dónde cotiza. Conviene leer su <i>term sheet</i> o ficha de la operación.</li>
+        </ul></div>
+      </div>
+    </details>
+
+    <details class="tema" id="t-fuentes">
+      <summary><span class="tn">7 · DOCUMENTOS OFICIALES</span><span class="tt">Documentos oficiales a citar</span><span class="tq">Enlaces a EUR-Lex, BOE, EIOPA, BCE, IAIS y Banco Mundial</span></summary>
+      <div class="tbody">
+        <p>Los enlaces los localicé en la web; los números de artículo marcados «verificar» conviene abrirlos y comprobarlos en el texto consolidado antes de citarlos.</p>
+        <div class="tabla"><table><caption>Normativa</caption><thead><tr><th>Documento</th><th>Para qué sirve en el trabajo</th></tr></thead><tbody>
+          <tr><td><a href="https://eur-lex.europa.eu/eli/dir/2009/138/2025-01-17" target="_blank" rel="noopener">Directiva 2009/138/CE (Solvencia II), texto consolidado en EUR-Lex</a></td><td>Base de las <b>entidades con cometido especial</b>: aprobación supervisora en el artículo 211 y siguientes (verificar) y su definición en el artículo 13 (verificar).</td></tr>
+          <tr><td>Reglamento Delegado (UE) 2015/35 de la Comisión (buscar «2015/35» en EUR-Lex)</td><td>Requisitos de las entidades con cometido especial: <b>artículos 318 a 327</b>. También su capítulo de técnicas de reducción del riesgo y riesgo de base (verificar los artículos).</td></tr>
+          <tr><td><a href="https://register.eiopa.europa.eu/Publications/Consultations/EIOPA-BoS-14-144_Final-Report-on-CP-14-008-ITS_SPV.pdf" target="_blank" rel="noopener">EIOPA-BoS-14-144: informe final sobre las normas técnicas de ejecución para las entidades con cometido especial</a></td><td>Procedimiento de aprobación supervisora y de información de estas entidades (Directiva, artículo 211, apartado 2).</td></tr>
+          <tr><td><a href="https://www.boe.es/eli/es/l/2015/07/14/20" target="_blank" rel="noopener">Ley 20/2015, de 14 de julio, de ordenación, supervisión y solvencia (BOE)</a></td><td>Transposición española de Solvencia II. Buscar en el texto consolidado «cometido especial» para citar el artículo exacto (verificar).</td></tr>
+          <tr><td><a href="https://www.boe.es/buscar/epub/2015/BOE-A-2015-13057-consolidado.epub" target="_blank" rel="noopener">Real Decreto 1060/2015, de 20 de noviembre (BOE, consolidado)</a></td><td>Reglamento de desarrollo de la Ley 20/2015.</td></tr>
+          <tr><td><a href="https://www.boe.es/eli/es/rdlg/2004/10/29/7" target="_blank" rel="noopener">Real Decreto Legislativo 7/2004: Estatuto legal del Consorcio de Compensación de Seguros (BOE)</a></td><td>Riesgos extraordinarios y capacidad del Consorcio de ceder o retroceder riesgos en reaseguro.</td></tr>
+          <tr><td><a href="https://www.boe.es/doue/2017/347/L00035-00080.pdf" target="_blank" rel="noopener">Reglamento (UE) 2017/2402 sobre titulización simple, transparente y normalizada</a></td><td>Marco general de titulización. Modifica además la Directiva 2009/138; comprobar si los ILS quedan dentro o fuera de su ámbito antes de afirmarlo.</td></tr>
+          <tr><td>Ley 50/1980, de Contrato de Seguro (BOE)</td><td>Solo para subrayar que el <b>reaseguro</b> se rige por ella con carácter dispositivo.</td></tr>
+        </tbody></table></div>
+        <div class="tabla"><table><caption>Informes de organismos oficiales</caption><thead><tr><th>Documento</th><th>Para qué sirve en el trabajo</th></tr></thead><tbody>
+          <tr><td><a href="https://ecb.europa.eu/pub/pdf/other/ecb.policyoptions_EIOPA~c0adae58b7.hr.pdf" target="_blank" rel="noopener">BCE y EIOPA: documento de debate sobre opciones de política para reducir la brecha de protección de seguros climáticos (abril de 2023)</a></td><td>El más útil para «España y Europa»: la brecha de protección, el papel de los bonos catástrofe y la propuesta de abaratar su emisión. Entrada de EIOPA: <a href="https://www.eiopa.europa.eu/what-do-about-europes-climate-insurance-gap-2023-04-24_en" target="_blank" rel="noopener">enlace</a>. Su seguimiento de 2024 propone un esquema público-privado europeo de reaseguro (buscar el título exacto en la web del BCE).</td></tr>
+          <tr><td><a href="https://iais.org/uploads/2022/01/Non_life_insurance_securitisation.pdf.pdf" target="_blank" rel="noopener">IAIS: Issues Paper on Non-Life Insurance Securitisation (octubre de 2003)</a></td><td>Documento clásico de supervisores sobre titulización de riesgos de no vida, con un anexo sobre <i>swaps</i> de riesgo catastrófico.</td></tr>
+          <tr><td><a href="https://iais.org/uploads/2022/01/Reinsurance_and_Financial_Stability__July_2012.pdf.pdf" target="_blank" rel="noopener">IAIS: Reinsurance and Financial Stability (julio de 2012)</a></td><td>Tiene una sección sobre ILS y su relación con la estabilidad financiera.</td></tr>
+          <tr><td><a href="https://www.eiopa.europa.eu/system/files/2021-07/financial-stabiliy-report-july-2021.pdf" target="_blank" rel="noopener">EIOPA: Financial Stability Report (julio de 2021)</a></td><td>Los informes de estabilidad financiera de EIOPA (también <a href="https://register.eiopa.europa.eu/Publications/Reports/EIOPA%20FSR%20December%202018.pdf" target="_blank" rel="noopener">diciembre de 2018</a> y <a href="https://eiopa.europa.eu/system/files/2022-06/financial_stability_report_june_2022.pdf" target="_blank" rel="noopener">junio de 2022</a>) comentan el mercado de bonos catástrofe. Buscar el capítulo de ILS o catástrofe.</td></tr>
+          <tr><td><a href="https://www.worldbank.org/en/news/press-release/2025/11/07/hurricane-melissa-triggers-100-payout-of-150-million-world-bank-catastrophe-bond-for-jamaica" target="_blank" rel="noopener">Banco Mundial: nota de prensa sobre el pago del bono de Jamaica (7 de noviembre de 2025)</a></td><td>Caso real de bono paramétrico, con fuente oficial.</td></tr>
+          <tr><td><a href="https://www.chicagofed.org/publications/chicago-fed-letter/2018/405" target="_blank" rel="noopener">Reserva Federal de Chicago, <i>Chicago Fed Letter</i> nº 405 (2018)</a></td><td>Origen del mercado de bonos catástrofe tras el huracán <i>Andrew</i>.</td></tr>
+        </tbody></table></div>
+        <p class="examen-nota">Pendiente de comprobar: no encontré un informe propio de EIOPA dedicado solo a los ILS, así que no citar «el informe de EIOPA sobre ILS» sin localizarlo. La prensa especializada (Artemis, Insurance Journal, Business Insurance) sirve como apoyo, pero no como fuente oficial. El tema 11 figura en «Temas para trabajos 26/27» con la nota «buscar».</p>
+      </div>
+    </details>
+
+    <details class="tema" id="t-glosario">
+      <summary><span class="tn">8 · GLOSARIO</span><span class="tt">Términos que conviene dominar</span><span class="tq">Para no tropezar en las preguntas</span></summary>
+      <div class="tbody">
+        <div class="tabla"><table><thead><tr><th>Término</th><th>Significado</th></tr></thead><tbody>
+          <tr><th>ILS</th><td>Valores o contratos ligados a un riesgo de seguro. Categoría general.</td></tr>
+          <tr><th>Bono catástrofe (<i>cat bond</i>)</th><td>ILS en forma de bono: el principal se pierde si ocurre el suceso definido.</td></tr>
+          <tr><th>Patrocinador (<i>sponsor</i>)</th><td>La aseguradora, reaseguradora o entidad pública que quiere cubrirse.</td></tr>
+          <tr><th>Entidad con cometido especial (SPV)</th><td>Sociedad creada solo para la operación; emite los bonos y firma el reaseguro.</td></tr>
+          <tr><th>Cuenta fiduciaria (<i>collateral</i>)</th><td>Cuenta donde se guarda el dinero de los inversores, en activos muy seguros, hasta el vencimiento o el pago.</td></tr>
+          <tr><th>Diferencial (<i>spread</i>)</th><td>Prima que paga el patrocinador. Es lo que remunera el riesgo asumido por el inversor.</td></tr>
+          <tr><th>Pérdida esperada</th><td>Probabilidad de pérdida por la parte del principal que se pierde.</td></tr>
+          <tr><th>Activador (<i>trigger</i>)</th><td>La condición que dispara el pago: indemnizatoria, índice, paramétrica o modelizada.</td></tr>
+          <tr><th>Riesgo de base</th><td>Diferencia entre la pérdida real del patrocinador y lo que paga el bono.</td></tr>
+          <tr><th>Retrocesión</th><td>Reaseguro del reaseguro: cuando el patrocinador es una reaseguradora.</td></tr>
+          <tr><th>Agente de cálculo / de modelización</th><td>Tercero que determina si se ha cumplido el activador (por ejemplo, una empresa de modelos de catástrofes).</td></tr>
+          <tr><th>PERILS, PCS</th><td>Organizaciones que publican estimaciones de pérdidas de catástrofes del sector, usadas como índice.</td></tr>
+          <tr><th>144A</th><td>Normativa de EE. UU. que permite colocar valores entre inversores institucionales sin registro completo; es el formato habitual del mercado.</td></tr>
+          <tr><th>Capital atrapado</th><td>Dinero de los inversores retenido mientras se liquida un siniestro, a veces durante años.</td></tr>
+          <tr><th>Brecha de protección</th><td>Parte de las pérdidas por catástrofes que no está asegurada.</td></tr>
+        </tbody></table></div>
+      </div>
+    </details>
+  </section>
+
   <section class="sec" id="examen1">
-    <h2>3 · Examen 1</h2>
+    <h2>4 · Examen 1</h2>
     <p>Convocatoria ordinaria del <b>20 de enero de 2026</b>, curso 2025/26: 20 preguntas de test, una sola opción válida, y las erróneas <b>no restan</b>. Elige una opción para ver la corrección y la razón de <b>cada</b> respuesta: por qué es correcta o por qué no lo es. Al terminar verás si apruebas (criterio de esta guía: al menos la mitad, 10 de 20).</p>
     <div id="quiz"></div>
   </section>
@@ -765,6 +1034,33 @@ function enlaza() {
   on('reiniciar', () => { resp.fill(null); cur = 0; fin = false; pinta(); });
 }
 pinta();
+
+/* Calculadora del bono catástrofe */
+(function () {
+  const ids = ['cPri', 'cRef', 'cSpr', 'cPro', 'cSev', 'cAnios'];
+  const n = (id) => Math.max(0, parseFloat($(id).value) || 0);
+  const f = (x, d = 2) => x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+  function calc() {
+    const pri = n('cPri'), ref = n('cRef') / 100, spr = n('cSpr') / 100, pro = Math.min(1, n('cPro') / 100), sev = Math.min(1, n('cSev') / 100), an = Math.max(1, n('cAnios'));
+    const cupon = pri * (ref + spr);
+    const primaPat = pri * spr;
+    const el = pro * sev;
+    const rent = ref + spr - el;
+    const mult = el > 0 ? spr / el : null;
+    const pSin = Math.pow(1 - pro, an);
+    const perdida = pri * sev;
+    $('calcRes').innerHTML =
+      '<div class="cifras"><div><b>' + f(cupon) + '</b><span>cupón anual al inversor (millones): colateral + diferencial</span></div>' +
+      '<div><b>' + f(primaPat) + '</b><span>prima anual que paga el patrocinador (el diferencial)</span></div>' +
+      '<div><b>' + f(el * 100) + ' %</b><span>pérdida esperada anual (probabilidad × parte perdida)</span></div>' +
+      '<div class="c"><b>' + f(rent * 100) + ' %</b><span>rentabilidad esperada anual del inversor</span></div>' +
+      '<div><b>' + (mult === null ? '—' : f(mult, 1) + '×') + '</b><span>diferencial entre pérdida esperada</span></div>' +
+      '<div><b>' + f(pSin * 100, 1) + ' %</b><span>probabilidad de que no salte en los ' + an + ' años</span></div></div>' +
+      '<p class="fuentes">Sin suceso: el inversor cobra el cupón cada año y recupera ' + f(pri) + ' al vencimiento. Si salta: pierde ' + f(perdida) + ' de principal, que va al patrocinador a través de la entidad con cometido especial. El diferencial sobre la pérdida esperada indica cuánto cobra el inversor por cada euro de pérdida que se espera. Es un cálculo simplificado (sin impuestos ni costes de la operación ni descuento).</p>';
+  }
+  ids.forEach((i) => $(i).addEventListener('input', calc));
+  calc();
+})();
 </script>
 </body>
 </html>
