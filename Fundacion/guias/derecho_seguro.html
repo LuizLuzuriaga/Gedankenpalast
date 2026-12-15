@@ -524,7 +524,7 @@ code { font-family: var(--font-data); font-size: .85em; color: var(--accent); }
     <h2>3 · Trabajo en grupo: bonos catástrofe e ILS</h2>
     <p>Tema elegido por el grupo, el nº 11 de la lista de exposiciones del curso: <b>«Bonos catástrofe y los ILS»</b>. Esta sección es una guía completa: qué son y cómo se relacionan, noticias curiosas para abrir o ilustrar la exposición, cómo hacer el trabajo paso a paso, qué buscar y dónde, y los documentos oficiales a citar.</p>
     <nav class="subtoc" aria-label="Apartados del trabajo">
-      <a href="#t-concepto">Qué son</a><a href="#t-calc">Calculadora</a><a href="#t-juridico">Marco jurídico</a><a href="#t-noticias">Noticias curiosas</a><a href="#t-como">Cómo hacerlo</a><a href="#t-buscar">Qué buscar</a><a href="#t-fuentes">Documentos oficiales</a><a href="#t-glosario">Glosario</a><a href="#t-prompt">Prompt maestro</a>
+      <a href="#t-concepto">Qué son</a><a href="#t-calc">Calculadora</a><a href="#t-juridico">Marco jurídico</a><a href="#t-noticias">Noticias curiosas</a><a href="#t-como">Cómo hacerlo</a><a href="#t-buscar">Qué buscar</a><a href="#t-fuentes">Documentos oficiales</a><a href="#t-glosario">Glosario</a><a href="#t-prompt">Prompt maestro</a><a href="#t-pptx">Presentación</a>
     </nav>
 
     <details class="tema" open id="t-concepto">
@@ -782,6 +782,13 @@ code { font-family: var(--font-data); font-size: .85em; color: var(--accent); }
         <div class="modo"><button class="btn pri" id="copiaPrompt">Copiar el prompt</button><span class="fuentes" id="copiaEstado" aria-live="polite"></span></div>
         <pre id="promptTxt" class="prompt" tabindex="0"></pre>
         <p class="examen-nota">Antes de exponer: revisa todo lo marcado «VERIFICAR» y «[por completar]». El prompt le pide a Claude que te devuelva esa lista al final.</p>
+      </div>
+    </details>
+    <details class="tema" id="t-pptx">
+      <summary><span class="tn">10 · PRESENTACIÓN</span><span class="tt">Presentación del trabajo (PowerPoint)</span><span class="tq">15 diapositivas · descargable · visor integrado</span></summary>
+      <div class="tbody">
+        <p><a class="btn pri" href="recursos/bonos_catastrofe_ils.pptx" download>Descargar presentación (.pptx)</a></p>
+        <div id="pptxVisor"><p class="fuentes">El visor se carga al abrir este apartado y necesita conexión (usa el visor de Office en línea). Si no aparece, usa el botón de descarga.</p></div>
       </div>
     </details>
   </section>
@@ -1084,6 +1091,20 @@ pinta();
       try { ok = document.execCommand('copy'); } catch (e2) {}
     }
     $('copiaEstado').textContent = ok ? 'Copiado.' : 'No se pudo copiar: selecciona el texto y copia con Ctrl+C.';
+  });
+})();
+/* Visor de la presentación */
+(function () {
+  const d = $('t-pptx');
+  d.addEventListener('toggle', () => {
+    if (!d.open || /^file:/.test(location.protocol) || $('pptxVisor').querySelector('iframe')) return;
+    const url = new URL('recursos/bonos_catastrofe_ils.pptx', location.href).href;
+    const f = document.createElement('iframe');
+    f.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(url);
+    f.title = 'Presentación: bonos catástrofe y los ILS';
+    f.style.cssText = 'width:100%;aspect-ratio:16/10;border:1px solid var(--rule);border-radius:10px;background:#fff';
+    f.allowFullscreen = true;
+    $('pptxVisor').appendChild(f);
   });
 })();
 </script>
