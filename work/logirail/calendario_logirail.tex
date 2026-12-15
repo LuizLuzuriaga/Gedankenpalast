@@ -1,0 +1,795 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfcalendar} % utilidades de calendario de pgf
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\pagestyle{empty}
+\newcommand{\fillcolor}[1]{\textcolor{black}{\colorbox{#1}{\rule{0pt}{8pt}\hspace{1.2cm}}}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Calendario de trabajo LogiRail (Renfe, Nuevos Ministerios)}\\[4pt]
+Del 25/12/2026 al 25/06/2027 · sábados, domingos y festivos (nacionales y Madrid)
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=-1.35cm]
+  \node[font=\bfseries\large, anchor=west] at (0,-0.6) {Diciembre 2026};
+  \node[font=\small\bfseries, text=black] at (0.5,0) {L};
+  \node[font=\small\bfseries, text=black] at (1.5,0) {M};
+  \node[font=\small\bfseries, text=black] at (2.5,0) {X};
+  \node[font=\small\bfseries, text=black] at (3.5,0) {J};
+  \node[font=\small\bfseries, text=black] at (4.5,0) {V};
+  \node[font=\small\bfseries, text=blue!60!black] at (5.5,0) {S};
+  \node[font=\small\bfseries, text=blue!60!black] at (6.5,0) {D};
+  \fill[gray!8] (1,1) rectangle (1.95,1.95);
+  \draw[gray!50] (1,1) rectangle (1.95,1.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (1.05,1.03) {1};
+  \fill[gray!8] (2,1) rectangle (2.95,1.95);
+  \draw[gray!50] (2,1) rectangle (2.95,1.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (2.05,1.03) {2};
+  \fill[gray!8] (3,1) rectangle (3.95,1.95);
+  \draw[gray!50] (3,1) rectangle (3.95,1.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (3.05,1.03) {3};
+  \fill[gray!8] (4,1) rectangle (4.95,1.95);
+  \draw[gray!50] (4,1) rectangle (4.95,1.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (4.05,1.03) {4};
+  \fill[gray!8] (5,1) rectangle (5.95,1.95);
+  \draw[gray!50] (5,1) rectangle (5.95,1.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (5.05,1.03) {5};
+  \fill[gray!8] (6,1) rectangle (6.95,1.95);
+  \draw[gray!50] (6,1) rectangle (6.95,1.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (6.05,1.03) {6};
+  \fill[gray!8] (0,2) rectangle (0.95,2.95);
+  \draw[gray!50] (0,2) rectangle (0.95,2.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (0.05,2.03) {7};
+  \fill[gray!8] (1,2) rectangle (1.95,2.95);
+  \draw[gray!50] (1,2) rectangle (1.95,2.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (1.05,2.03) {8};
+  \fill[gray!8] (2,2) rectangle (2.95,2.95);
+  \draw[gray!50] (2,2) rectangle (2.95,2.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (2.05,2.03) {9};
+  \fill[gray!8] (3,2) rectangle (3.95,2.95);
+  \draw[gray!50] (3,2) rectangle (3.95,2.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (3.05,2.03) {10};
+  \fill[gray!8] (4,2) rectangle (4.95,2.95);
+  \draw[gray!50] (4,2) rectangle (4.95,2.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (4.05,2.03) {11};
+  \fill[gray!8] (5,2) rectangle (5.95,2.95);
+  \draw[gray!50] (5,2) rectangle (5.95,2.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (5.05,2.03) {12};
+  \fill[gray!8] (6,2) rectangle (6.95,2.95);
+  \draw[gray!50] (6,2) rectangle (6.95,2.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (6.05,2.03) {13};
+  \fill[gray!8] (0,3) rectangle (0.95,3.95);
+  \draw[gray!50] (0,3) rectangle (0.95,3.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (0.05,3.03) {14};
+  \fill[gray!8] (1,3) rectangle (1.95,3.95);
+  \draw[gray!50] (1,3) rectangle (1.95,3.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (1.05,3.03) {15};
+  \fill[gray!8] (2,3) rectangle (2.95,3.95);
+  \draw[gray!50] (2,3) rectangle (2.95,3.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (2.05,3.03) {16};
+  \fill[gray!8] (3,3) rectangle (3.95,3.95);
+  \draw[gray!50] (3,3) rectangle (3.95,3.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (3.05,3.03) {17};
+  \fill[gray!8] (4,3) rectangle (4.95,3.95);
+  \draw[gray!50] (4,3) rectangle (4.95,3.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (4.05,3.03) {18};
+  \fill[gray!8] (5,3) rectangle (5.95,3.95);
+  \draw[gray!50] (5,3) rectangle (5.95,3.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (5.05,3.03) {19};
+  \fill[gray!8] (6,3) rectangle (6.95,3.95);
+  \draw[gray!50] (6,3) rectangle (6.95,3.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (6.05,3.03) {20};
+  \fill[gray!8] (0,4) rectangle (0.95,4.95);
+  \draw[gray!50] (0,4) rectangle (0.95,4.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (0.05,4.03) {21};
+  \fill[gray!8] (1,4) rectangle (1.95,4.95);
+  \draw[gray!50] (1,4) rectangle (1.95,4.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (1.05,4.03) {22};
+  \fill[gray!8] (2,4) rectangle (2.95,4.95);
+  \draw[gray!50] (2,4) rectangle (2.95,4.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (2.05,4.03) {23};
+  \fill[gray!8] (3,4) rectangle (3.95,4.95);
+  \draw[gray!50] (3,4) rectangle (3.95,4.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (3.05,4.03) {24};
+  \fill[red!30] (4,4) rectangle (4.95,4.95);
+  \draw[gray!50] (4,4) rectangle (4.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,4.03) {25};
+  \node[font=\tiny, anchor=south, text=black] at (4.5,4.9) {Navidad};
+  \fill[cyan!22] (5,4) rectangle (5.95,4.95);
+  \draw[gray!50] (5,4) rectangle (5.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,4.03) {26};
+  \fill[cyan!22] (6,4) rectangle (6.95,4.95);
+  \draw[gray!50] (6,4) rectangle (6.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,4.03) {27};
+  \fill[white] (0,5) rectangle (0.95,5.95);
+  \draw[gray!50] (0,5) rectangle (0.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,5.03) {28};
+  \fill[white] (1,5) rectangle (1.95,5.95);
+  \draw[gray!50] (1,5) rectangle (1.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,5.03) {29};
+  \fill[white] (2,5) rectangle (2.95,5.95);
+  \draw[gray!50] (2,5) rectangle (2.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,5.03) {30};
+  \fill[white] (3,5) rectangle (3.95,5.95);
+  \draw[gray!50] (3,5) rectangle (3.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,5.03) {31};
+\end{tikzpicture}
+\vspace{0.6cm}
+\begin{tikzpicture}[x=2.4cm,y=-1.35cm]
+  \node[font=\bfseries\large, anchor=west] at (0,-0.6) {Enero 2027};
+  \node[font=\small\bfseries, text=black] at (0.5,0) {L};
+  \node[font=\small\bfseries, text=black] at (1.5,0) {M};
+  \node[font=\small\bfseries, text=black] at (2.5,0) {X};
+  \node[font=\small\bfseries, text=black] at (3.5,0) {J};
+  \node[font=\small\bfseries, text=black] at (4.5,0) {V};
+  \node[font=\small\bfseries, text=blue!60!black] at (5.5,0) {S};
+  \node[font=\small\bfseries, text=blue!60!black] at (6.5,0) {D};
+  \fill[red!30] (4,1) rectangle (4.95,1.95);
+  \draw[gray!50] (4,1) rectangle (4.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,1.03) {1};
+  \node[font=\tiny, anchor=south, text=black] at (4.5,1.9) {Año Nuevo};
+  \fill[cyan!22] (5,1) rectangle (5.95,1.95);
+  \draw[gray!50] (5,1) rectangle (5.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,1.03) {2};
+  \fill[cyan!22] (6,1) rectangle (6.95,1.95);
+  \draw[gray!50] (6,1) rectangle (6.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,1.03) {3};
+  \fill[white] (0,2) rectangle (0.95,2.95);
+  \draw[gray!50] (0,2) rectangle (0.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,2.03) {4};
+  \fill[white] (1,2) rectangle (1.95,2.95);
+  \draw[gray!50] (1,2) rectangle (1.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,2.03) {5};
+  \fill[red!30] (2,2) rectangle (2.95,2.95);
+  \draw[gray!50] (2,2) rectangle (2.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,2.03) {6};
+  \node[font=\tiny, anchor=south, text=black] at (2.5,2.9) {Reyes};
+  \fill[white] (3,2) rectangle (3.95,2.95);
+  \draw[gray!50] (3,2) rectangle (3.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,2.03) {7};
+  \fill[white] (4,2) rectangle (4.95,2.95);
+  \draw[gray!50] (4,2) rectangle (4.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,2.03) {8};
+  \fill[cyan!22] (5,2) rectangle (5.95,2.95);
+  \draw[gray!50] (5,2) rectangle (5.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,2.03) {9};
+  \fill[cyan!22] (6,2) rectangle (6.95,2.95);
+  \draw[gray!50] (6,2) rectangle (6.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,2.03) {10};
+  \fill[white] (0,3) rectangle (0.95,3.95);
+  \draw[gray!50] (0,3) rectangle (0.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,3.03) {11};
+  \fill[white] (1,3) rectangle (1.95,3.95);
+  \draw[gray!50] (1,3) rectangle (1.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,3.03) {12};
+  \fill[white] (2,3) rectangle (2.95,3.95);
+  \draw[gray!50] (2,3) rectangle (2.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,3.03) {13};
+  \fill[white] (3,3) rectangle (3.95,3.95);
+  \draw[gray!50] (3,3) rectangle (3.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,3.03) {14};
+  \fill[white] (4,3) rectangle (4.95,3.95);
+  \draw[gray!50] (4,3) rectangle (4.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,3.03) {15};
+  \fill[cyan!22] (5,3) rectangle (5.95,3.95);
+  \draw[gray!50] (5,3) rectangle (5.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,3.03) {16};
+  \fill[cyan!22] (6,3) rectangle (6.95,3.95);
+  \draw[gray!50] (6,3) rectangle (6.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,3.03) {17};
+  \fill[white] (0,4) rectangle (0.95,4.95);
+  \draw[gray!50] (0,4) rectangle (0.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,4.03) {18};
+  \fill[white] (1,4) rectangle (1.95,4.95);
+  \draw[gray!50] (1,4) rectangle (1.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,4.03) {19};
+  \fill[white] (2,4) rectangle (2.95,4.95);
+  \draw[gray!50] (2,4) rectangle (2.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,4.03) {20};
+  \fill[white] (3,4) rectangle (3.95,4.95);
+  \draw[gray!50] (3,4) rectangle (3.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,4.03) {21};
+  \fill[white] (4,4) rectangle (4.95,4.95);
+  \draw[gray!50] (4,4) rectangle (4.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,4.03) {22};
+  \fill[cyan!22] (5,4) rectangle (5.95,4.95);
+  \draw[gray!50] (5,4) rectangle (5.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,4.03) {23};
+  \fill[cyan!22] (6,4) rectangle (6.95,4.95);
+  \draw[gray!50] (6,4) rectangle (6.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,4.03) {24};
+  \fill[white] (0,5) rectangle (0.95,5.95);
+  \draw[gray!50] (0,5) rectangle (0.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,5.03) {25};
+  \fill[white] (1,5) rectangle (1.95,5.95);
+  \draw[gray!50] (1,5) rectangle (1.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,5.03) {26};
+  \fill[white] (2,5) rectangle (2.95,5.95);
+  \draw[gray!50] (2,5) rectangle (2.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,5.03) {27};
+  \fill[white] (3,5) rectangle (3.95,5.95);
+  \draw[gray!50] (3,5) rectangle (3.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,5.03) {28};
+  \fill[white] (4,5) rectangle (4.95,5.95);
+  \draw[gray!50] (4,5) rectangle (4.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,5.03) {29};
+  \fill[cyan!22] (5,5) rectangle (5.95,5.95);
+  \draw[gray!50] (5,5) rectangle (5.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,5.03) {30};
+  \fill[cyan!22] (6,5) rectangle (6.95,5.95);
+  \draw[gray!50] (6,5) rectangle (6.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,5.03) {31};
+\end{tikzpicture}
+\end{center}
+\newpage
+\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=-1.35cm]
+  \node[font=\bfseries\large, anchor=west] at (0,-0.6) {Febrero 2027};
+  \node[font=\small\bfseries, text=black] at (0.5,0) {L};
+  \node[font=\small\bfseries, text=black] at (1.5,0) {M};
+  \node[font=\small\bfseries, text=black] at (2.5,0) {X};
+  \node[font=\small\bfseries, text=black] at (3.5,0) {J};
+  \node[font=\small\bfseries, text=black] at (4.5,0) {V};
+  \node[font=\small\bfseries, text=blue!60!black] at (5.5,0) {S};
+  \node[font=\small\bfseries, text=blue!60!black] at (6.5,0) {D};
+  \fill[white] (0,1) rectangle (0.95,1.95);
+  \draw[gray!50] (0,1) rectangle (0.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,1.03) {1};
+  \fill[white] (1,1) rectangle (1.95,1.95);
+  \draw[gray!50] (1,1) rectangle (1.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,1.03) {2};
+  \fill[white] (2,1) rectangle (2.95,1.95);
+  \draw[gray!50] (2,1) rectangle (2.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,1.03) {3};
+  \fill[white] (3,1) rectangle (3.95,1.95);
+  \draw[gray!50] (3,1) rectangle (3.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,1.03) {4};
+  \fill[white] (4,1) rectangle (4.95,1.95);
+  \draw[gray!50] (4,1) rectangle (4.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,1.03) {5};
+  \fill[cyan!22] (5,1) rectangle (5.95,1.95);
+  \draw[gray!50] (5,1) rectangle (5.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,1.03) {6};
+  \fill[cyan!22] (6,1) rectangle (6.95,1.95);
+  \draw[gray!50] (6,1) rectangle (6.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,1.03) {7};
+  \fill[white] (0,2) rectangle (0.95,2.95);
+  \draw[gray!50] (0,2) rectangle (0.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,2.03) {8};
+  \fill[white] (1,2) rectangle (1.95,2.95);
+  \draw[gray!50] (1,2) rectangle (1.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,2.03) {9};
+  \fill[white] (2,2) rectangle (2.95,2.95);
+  \draw[gray!50] (2,2) rectangle (2.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,2.03) {10};
+  \fill[white] (3,2) rectangle (3.95,2.95);
+  \draw[gray!50] (3,2) rectangle (3.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,2.03) {11};
+  \fill[white] (4,2) rectangle (4.95,2.95);
+  \draw[gray!50] (4,2) rectangle (4.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,2.03) {12};
+  \fill[cyan!22] (5,2) rectangle (5.95,2.95);
+  \draw[gray!50] (5,2) rectangle (5.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,2.03) {13};
+  \fill[cyan!22] (6,2) rectangle (6.95,2.95);
+  \draw[gray!50] (6,2) rectangle (6.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,2.03) {14};
+  \fill[white] (0,3) rectangle (0.95,3.95);
+  \draw[gray!50] (0,3) rectangle (0.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,3.03) {15};
+  \fill[white] (1,3) rectangle (1.95,3.95);
+  \draw[gray!50] (1,3) rectangle (1.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,3.03) {16};
+  \fill[white] (2,3) rectangle (2.95,3.95);
+  \draw[gray!50] (2,3) rectangle (2.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,3.03) {17};
+  \fill[white] (3,3) rectangle (3.95,3.95);
+  \draw[gray!50] (3,3) rectangle (3.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,3.03) {18};
+  \fill[white] (4,3) rectangle (4.95,3.95);
+  \draw[gray!50] (4,3) rectangle (4.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,3.03) {19};
+  \fill[cyan!22] (5,3) rectangle (5.95,3.95);
+  \draw[gray!50] (5,3) rectangle (5.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,3.03) {20};
+  \fill[cyan!22] (6,3) rectangle (6.95,3.95);
+  \draw[gray!50] (6,3) rectangle (6.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,3.03) {21};
+  \fill[white] (0,4) rectangle (0.95,4.95);
+  \draw[gray!50] (0,4) rectangle (0.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,4.03) {22};
+  \fill[white] (1,4) rectangle (1.95,4.95);
+  \draw[gray!50] (1,4) rectangle (1.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,4.03) {23};
+  \fill[white] (2,4) rectangle (2.95,4.95);
+  \draw[gray!50] (2,4) rectangle (2.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,4.03) {24};
+  \fill[white] (3,4) rectangle (3.95,4.95);
+  \draw[gray!50] (3,4) rectangle (3.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,4.03) {25};
+  \fill[white] (4,4) rectangle (4.95,4.95);
+  \draw[gray!50] (4,4) rectangle (4.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,4.03) {26};
+  \fill[cyan!22] (5,4) rectangle (5.95,4.95);
+  \draw[gray!50] (5,4) rectangle (5.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,4.03) {27};
+  \fill[cyan!22] (6,4) rectangle (6.95,4.95);
+  \draw[gray!50] (6,4) rectangle (6.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,4.03) {28};
+\end{tikzpicture}
+\vspace{0.6cm}
+\begin{tikzpicture}[x=2.4cm,y=-1.35cm]
+  \node[font=\bfseries\large, anchor=west] at (0,-0.6) {Marzo 2027};
+  \node[font=\small\bfseries, text=black] at (0.5,0) {L};
+  \node[font=\small\bfseries, text=black] at (1.5,0) {M};
+  \node[font=\small\bfseries, text=black] at (2.5,0) {X};
+  \node[font=\small\bfseries, text=black] at (3.5,0) {J};
+  \node[font=\small\bfseries, text=black] at (4.5,0) {V};
+  \node[font=\small\bfseries, text=blue!60!black] at (5.5,0) {S};
+  \node[font=\small\bfseries, text=blue!60!black] at (6.5,0) {D};
+  \fill[white] (0,1) rectangle (0.95,1.95);
+  \draw[gray!50] (0,1) rectangle (0.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,1.03) {1};
+  \fill[white] (1,1) rectangle (1.95,1.95);
+  \draw[gray!50] (1,1) rectangle (1.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,1.03) {2};
+  \fill[white] (2,1) rectangle (2.95,1.95);
+  \draw[gray!50] (2,1) rectangle (2.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,1.03) {3};
+  \fill[white] (3,1) rectangle (3.95,1.95);
+  \draw[gray!50] (3,1) rectangle (3.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,1.03) {4};
+  \fill[white] (4,1) rectangle (4.95,1.95);
+  \draw[gray!50] (4,1) rectangle (4.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,1.03) {5};
+  \fill[cyan!22] (5,1) rectangle (5.95,1.95);
+  \draw[gray!50] (5,1) rectangle (5.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,1.03) {6};
+  \fill[cyan!22] (6,1) rectangle (6.95,1.95);
+  \draw[gray!50] (6,1) rectangle (6.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,1.03) {7};
+  \fill[white] (0,2) rectangle (0.95,2.95);
+  \draw[gray!50] (0,2) rectangle (0.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,2.03) {8};
+  \fill[white] (1,2) rectangle (1.95,2.95);
+  \draw[gray!50] (1,2) rectangle (1.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,2.03) {9};
+  \fill[white] (2,2) rectangle (2.95,2.95);
+  \draw[gray!50] (2,2) rectangle (2.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,2.03) {10};
+  \fill[white] (3,2) rectangle (3.95,2.95);
+  \draw[gray!50] (3,2) rectangle (3.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,2.03) {11};
+  \fill[white] (4,2) rectangle (4.95,2.95);
+  \draw[gray!50] (4,2) rectangle (4.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,2.03) {12};
+  \fill[cyan!22] (5,2) rectangle (5.95,2.95);
+  \draw[gray!50] (5,2) rectangle (5.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,2.03) {13};
+  \fill[cyan!22] (6,2) rectangle (6.95,2.95);
+  \draw[gray!50] (6,2) rectangle (6.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,2.03) {14};
+  \fill[white] (0,3) rectangle (0.95,3.95);
+  \draw[gray!50] (0,3) rectangle (0.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,3.03) {15};
+  \fill[white] (1,3) rectangle (1.95,3.95);
+  \draw[gray!50] (1,3) rectangle (1.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,3.03) {16};
+  \fill[white] (2,3) rectangle (2.95,3.95);
+  \draw[gray!50] (2,3) rectangle (2.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,3.03) {17};
+  \fill[white] (3,3) rectangle (3.95,3.95);
+  \draw[gray!50] (3,3) rectangle (3.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,3.03) {18};
+  \fill[red!30] (4,3) rectangle (4.95,3.95);
+  \draw[gray!50] (4,3) rectangle (4.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,3.03) {19};
+  \node[font=\tiny, anchor=south, text=black] at (4.5,3.9) {S. José (M)};
+  \fill[cyan!22] (5,3) rectangle (5.95,3.95);
+  \draw[gray!50] (5,3) rectangle (5.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,3.03) {20};
+  \fill[cyan!22] (6,3) rectangle (6.95,3.95);
+  \draw[gray!50] (6,3) rectangle (6.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,3.03) {21};
+  \fill[white] (0,4) rectangle (0.95,4.95);
+  \draw[gray!50] (0,4) rectangle (0.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,4.03) {22};
+  \fill[white] (1,4) rectangle (1.95,4.95);
+  \draw[gray!50] (1,4) rectangle (1.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,4.03) {23};
+  \fill[white] (2,4) rectangle (2.95,4.95);
+  \draw[gray!50] (2,4) rectangle (2.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,4.03) {24};
+  \fill[red!30] (3,4) rectangle (3.95,4.95);
+  \draw[gray!50] (3,4) rectangle (3.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,4.03) {25};
+  \node[font=\tiny, anchor=south, text=black] at (3.5,4.9) {J. Santo (M)};
+  \fill[red!30] (4,4) rectangle (4.95,4.95);
+  \draw[gray!50] (4,4) rectangle (4.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,4.03) {26};
+  \node[font=\tiny, anchor=south, text=black] at (4.5,4.9) {V. Santo};
+  \fill[cyan!22] (5,4) rectangle (5.95,4.95);
+  \draw[gray!50] (5,4) rectangle (5.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,4.03) {27};
+  \fill[cyan!22] (6,4) rectangle (6.95,4.95);
+  \draw[gray!50] (6,4) rectangle (6.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,4.03) {28};
+  \fill[white] (0,5) rectangle (0.95,5.95);
+  \draw[gray!50] (0,5) rectangle (0.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,5.03) {29};
+  \fill[white] (1,5) rectangle (1.95,5.95);
+  \draw[gray!50] (1,5) rectangle (1.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,5.03) {30};
+  \fill[white] (2,5) rectangle (2.95,5.95);
+  \draw[gray!50] (2,5) rectangle (2.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,5.03) {31};
+\end{tikzpicture}
+\end{center}
+\newpage
+\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=-1.35cm]
+  \node[font=\bfseries\large, anchor=west] at (0,-0.6) {Abril 2027};
+  \node[font=\small\bfseries, text=black] at (0.5,0) {L};
+  \node[font=\small\bfseries, text=black] at (1.5,0) {M};
+  \node[font=\small\bfseries, text=black] at (2.5,0) {X};
+  \node[font=\small\bfseries, text=black] at (3.5,0) {J};
+  \node[font=\small\bfseries, text=black] at (4.5,0) {V};
+  \node[font=\small\bfseries, text=blue!60!black] at (5.5,0) {S};
+  \node[font=\small\bfseries, text=blue!60!black] at (6.5,0) {D};
+  \fill[white] (3,1) rectangle (3.95,1.95);
+  \draw[gray!50] (3,1) rectangle (3.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,1.03) {1};
+  \fill[white] (4,1) rectangle (4.95,1.95);
+  \draw[gray!50] (4,1) rectangle (4.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,1.03) {2};
+  \fill[cyan!22] (5,1) rectangle (5.95,1.95);
+  \draw[gray!50] (5,1) rectangle (5.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,1.03) {3};
+  \fill[cyan!22] (6,1) rectangle (6.95,1.95);
+  \draw[gray!50] (6,1) rectangle (6.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,1.03) {4};
+  \fill[white] (0,2) rectangle (0.95,2.95);
+  \draw[gray!50] (0,2) rectangle (0.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,2.03) {5};
+  \fill[white] (1,2) rectangle (1.95,2.95);
+  \draw[gray!50] (1,2) rectangle (1.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,2.03) {6};
+  \fill[white] (2,2) rectangle (2.95,2.95);
+  \draw[gray!50] (2,2) rectangle (2.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,2.03) {7};
+  \fill[white] (3,2) rectangle (3.95,2.95);
+  \draw[gray!50] (3,2) rectangle (3.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,2.03) {8};
+  \fill[white] (4,2) rectangle (4.95,2.95);
+  \draw[gray!50] (4,2) rectangle (4.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,2.03) {9};
+  \fill[cyan!22] (5,2) rectangle (5.95,2.95);
+  \draw[gray!50] (5,2) rectangle (5.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,2.03) {10};
+  \fill[cyan!22] (6,2) rectangle (6.95,2.95);
+  \draw[gray!50] (6,2) rectangle (6.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,2.03) {11};
+  \fill[white] (0,3) rectangle (0.95,3.95);
+  \draw[gray!50] (0,3) rectangle (0.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,3.03) {12};
+  \fill[white] (1,3) rectangle (1.95,3.95);
+  \draw[gray!50] (1,3) rectangle (1.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,3.03) {13};
+  \fill[white] (2,3) rectangle (2.95,3.95);
+  \draw[gray!50] (2,3) rectangle (2.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,3.03) {14};
+  \fill[white] (3,3) rectangle (3.95,3.95);
+  \draw[gray!50] (3,3) rectangle (3.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,3.03) {15};
+  \fill[white] (4,3) rectangle (4.95,3.95);
+  \draw[gray!50] (4,3) rectangle (4.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,3.03) {16};
+  \fill[cyan!22] (5,3) rectangle (5.95,3.95);
+  \draw[gray!50] (5,3) rectangle (5.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,3.03) {17};
+  \fill[cyan!22] (6,3) rectangle (6.95,3.95);
+  \draw[gray!50] (6,3) rectangle (6.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,3.03) {18};
+  \fill[white] (0,4) rectangle (0.95,4.95);
+  \draw[gray!50] (0,4) rectangle (0.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,4.03) {19};
+  \fill[white] (1,4) rectangle (1.95,4.95);
+  \draw[gray!50] (1,4) rectangle (1.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,4.03) {20};
+  \fill[white] (2,4) rectangle (2.95,4.95);
+  \draw[gray!50] (2,4) rectangle (2.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,4.03) {21};
+  \fill[white] (3,4) rectangle (3.95,4.95);
+  \draw[gray!50] (3,4) rectangle (3.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,4.03) {22};
+  \fill[white] (4,4) rectangle (4.95,4.95);
+  \draw[gray!50] (4,4) rectangle (4.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,4.03) {23};
+  \fill[cyan!22] (5,4) rectangle (5.95,4.95);
+  \draw[gray!50] (5,4) rectangle (5.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,4.03) {24};
+  \fill[cyan!22] (6,4) rectangle (6.95,4.95);
+  \draw[gray!50] (6,4) rectangle (6.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,4.03) {25};
+  \fill[white] (0,5) rectangle (0.95,5.95);
+  \draw[gray!50] (0,5) rectangle (0.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,5.03) {26};
+  \fill[white] (1,5) rectangle (1.95,5.95);
+  \draw[gray!50] (1,5) rectangle (1.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,5.03) {27};
+  \fill[white] (2,5) rectangle (2.95,5.95);
+  \draw[gray!50] (2,5) rectangle (2.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,5.03) {28};
+  \fill[white] (3,5) rectangle (3.95,5.95);
+  \draw[gray!50] (3,5) rectangle (3.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,5.03) {29};
+  \fill[white] (4,5) rectangle (4.95,5.95);
+  \draw[gray!50] (4,5) rectangle (4.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,5.03) {30};
+\end{tikzpicture}
+\vspace{0.6cm}
+\begin{tikzpicture}[x=2.4cm,y=-1.35cm]
+  \node[font=\bfseries\large, anchor=west] at (0,-0.6) {Mayo 2027};
+  \node[font=\small\bfseries, text=black] at (0.5,0) {L};
+  \node[font=\small\bfseries, text=black] at (1.5,0) {M};
+  \node[font=\small\bfseries, text=black] at (2.5,0) {X};
+  \node[font=\small\bfseries, text=black] at (3.5,0) {J};
+  \node[font=\small\bfseries, text=black] at (4.5,0) {V};
+  \node[font=\small\bfseries, text=blue!60!black] at (5.5,0) {S};
+  \node[font=\small\bfseries, text=blue!60!black] at (6.5,0) {D};
+  \fill[red!30] (5,1) rectangle (5.95,1.95);
+  \draw[gray!50] (5,1) rectangle (5.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,1.03) {1};
+  \node[font=\tiny, anchor=south, text=black] at (5.5,1.9) {Trabajo};
+  \fill[orange!45] (6,1) rectangle (6.95,1.95);
+  \draw[gray!50] (6,1) rectangle (6.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,1.03) {2};
+  \node[font=\tiny, anchor=south, text=black] at (6.5,1.9) {2 mayo (M?)};
+  \fill[white] (0,2) rectangle (0.95,2.95);
+  \draw[gray!50] (0,2) rectangle (0.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,2.03) {3};
+  \fill[white] (1,2) rectangle (1.95,2.95);
+  \draw[gray!50] (1,2) rectangle (1.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,2.03) {4};
+  \fill[white] (2,2) rectangle (2.95,2.95);
+  \draw[gray!50] (2,2) rectangle (2.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,2.03) {5};
+  \fill[white] (3,2) rectangle (3.95,2.95);
+  \draw[gray!50] (3,2) rectangle (3.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,2.03) {6};
+  \fill[white] (4,2) rectangle (4.95,2.95);
+  \draw[gray!50] (4,2) rectangle (4.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,2.03) {7};
+  \fill[cyan!22] (5,2) rectangle (5.95,2.95);
+  \draw[gray!50] (5,2) rectangle (5.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,2.03) {8};
+  \fill[cyan!22] (6,2) rectangle (6.95,2.95);
+  \draw[gray!50] (6,2) rectangle (6.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,2.03) {9};
+  \fill[white] (0,3) rectangle (0.95,3.95);
+  \draw[gray!50] (0,3) rectangle (0.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,3.03) {10};
+  \fill[white] (1,3) rectangle (1.95,3.95);
+  \draw[gray!50] (1,3) rectangle (1.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,3.03) {11};
+  \fill[white] (2,3) rectangle (2.95,3.95);
+  \draw[gray!50] (2,3) rectangle (2.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,3.03) {12};
+  \fill[white] (3,3) rectangle (3.95,3.95);
+  \draw[gray!50] (3,3) rectangle (3.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,3.03) {13};
+  \fill[white] (4,3) rectangle (4.95,3.95);
+  \draw[gray!50] (4,3) rectangle (4.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,3.03) {14};
+  \fill[orange!45] (5,3) rectangle (5.95,3.95);
+  \draw[gray!50] (5,3) rectangle (5.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,3.03) {15};
+  \node[font=\tiny, anchor=south, text=black] at (5.5,3.9) {S. Isidro (?)};
+  \fill[cyan!22] (6,3) rectangle (6.95,3.95);
+  \draw[gray!50] (6,3) rectangle (6.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,3.03) {16};
+  \fill[white] (0,4) rectangle (0.95,4.95);
+  \draw[gray!50] (0,4) rectangle (0.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,4.03) {17};
+  \fill[white] (1,4) rectangle (1.95,4.95);
+  \draw[gray!50] (1,4) rectangle (1.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,4.03) {18};
+  \fill[white] (2,4) rectangle (2.95,4.95);
+  \draw[gray!50] (2,4) rectangle (2.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,4.03) {19};
+  \fill[white] (3,4) rectangle (3.95,4.95);
+  \draw[gray!50] (3,4) rectangle (3.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,4.03) {20};
+  \fill[white] (4,4) rectangle (4.95,4.95);
+  \draw[gray!50] (4,4) rectangle (4.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,4.03) {21};
+  \fill[cyan!22] (5,4) rectangle (5.95,4.95);
+  \draw[gray!50] (5,4) rectangle (5.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,4.03) {22};
+  \fill[cyan!22] (6,4) rectangle (6.95,4.95);
+  \draw[gray!50] (6,4) rectangle (6.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,4.03) {23};
+  \fill[white] (0,5) rectangle (0.95,5.95);
+  \draw[gray!50] (0,5) rectangle (0.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,5.03) {24};
+  \fill[white] (1,5) rectangle (1.95,5.95);
+  \draw[gray!50] (1,5) rectangle (1.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,5.03) {25};
+  \fill[white] (2,5) rectangle (2.95,5.95);
+  \draw[gray!50] (2,5) rectangle (2.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,5.03) {26};
+  \fill[white] (3,5) rectangle (3.95,5.95);
+  \draw[gray!50] (3,5) rectangle (3.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,5.03) {27};
+  \fill[white] (4,5) rectangle (4.95,5.95);
+  \draw[gray!50] (4,5) rectangle (4.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,5.03) {28};
+  \fill[cyan!22] (5,5) rectangle (5.95,5.95);
+  \draw[gray!50] (5,5) rectangle (5.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,5.03) {29};
+  \fill[cyan!22] (6,5) rectangle (6.95,5.95);
+  \draw[gray!50] (6,5) rectangle (6.95,5.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,5.03) {30};
+  \fill[white] (0,6) rectangle (0.95,6.95);
+  \draw[gray!50] (0,6) rectangle (0.95,6.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,6.03) {31};
+\end{tikzpicture}
+\end{center}
+\newpage
+\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=-1.35cm]
+  \node[font=\bfseries\large, anchor=west] at (0,-0.6) {Junio 2027};
+  \node[font=\small\bfseries, text=black] at (0.5,0) {L};
+  \node[font=\small\bfseries, text=black] at (1.5,0) {M};
+  \node[font=\small\bfseries, text=black] at (2.5,0) {X};
+  \node[font=\small\bfseries, text=black] at (3.5,0) {J};
+  \node[font=\small\bfseries, text=black] at (4.5,0) {V};
+  \node[font=\small\bfseries, text=blue!60!black] at (5.5,0) {S};
+  \node[font=\small\bfseries, text=blue!60!black] at (6.5,0) {D};
+  \fill[white] (1,1) rectangle (1.95,1.95);
+  \draw[gray!50] (1,1) rectangle (1.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,1.03) {1};
+  \fill[white] (2,1) rectangle (2.95,1.95);
+  \draw[gray!50] (2,1) rectangle (2.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,1.03) {2};
+  \fill[white] (3,1) rectangle (3.95,1.95);
+  \draw[gray!50] (3,1) rectangle (3.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,1.03) {3};
+  \fill[white] (4,1) rectangle (4.95,1.95);
+  \draw[gray!50] (4,1) rectangle (4.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,1.03) {4};
+  \fill[cyan!22] (5,1) rectangle (5.95,1.95);
+  \draw[gray!50] (5,1) rectangle (5.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,1.03) {5};
+  \fill[cyan!22] (6,1) rectangle (6.95,1.95);
+  \draw[gray!50] (6,1) rectangle (6.95,1.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,1.03) {6};
+  \fill[white] (0,2) rectangle (0.95,2.95);
+  \draw[gray!50] (0,2) rectangle (0.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,2.03) {7};
+  \fill[white] (1,2) rectangle (1.95,2.95);
+  \draw[gray!50] (1,2) rectangle (1.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,2.03) {8};
+  \fill[white] (2,2) rectangle (2.95,2.95);
+  \draw[gray!50] (2,2) rectangle (2.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,2.03) {9};
+  \fill[white] (3,2) rectangle (3.95,2.95);
+  \draw[gray!50] (3,2) rectangle (3.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,2.03) {10};
+  \fill[white] (4,2) rectangle (4.95,2.95);
+  \draw[gray!50] (4,2) rectangle (4.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,2.03) {11};
+  \fill[cyan!22] (5,2) rectangle (5.95,2.95);
+  \draw[gray!50] (5,2) rectangle (5.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,2.03) {12};
+  \fill[cyan!22] (6,2) rectangle (6.95,2.95);
+  \draw[gray!50] (6,2) rectangle (6.95,2.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,2.03) {13};
+  \fill[white] (0,3) rectangle (0.95,3.95);
+  \draw[gray!50] (0,3) rectangle (0.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,3.03) {14};
+  \fill[white] (1,3) rectangle (1.95,3.95);
+  \draw[gray!50] (1,3) rectangle (1.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,3.03) {15};
+  \fill[white] (2,3) rectangle (2.95,3.95);
+  \draw[gray!50] (2,3) rectangle (2.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,3.03) {16};
+  \fill[white] (3,3) rectangle (3.95,3.95);
+  \draw[gray!50] (3,3) rectangle (3.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,3.03) {17};
+  \fill[white] (4,3) rectangle (4.95,3.95);
+  \draw[gray!50] (4,3) rectangle (4.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,3.03) {18};
+  \fill[cyan!22] (5,3) rectangle (5.95,3.95);
+  \draw[gray!50] (5,3) rectangle (5.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (5.05,3.03) {19};
+  \fill[cyan!22] (6,3) rectangle (6.95,3.95);
+  \draw[gray!50] (6,3) rectangle (6.95,3.95);
+  \node[font=\small, text=black, anchor=north west] at (6.05,3.03) {20};
+  \fill[white] (0,4) rectangle (0.95,4.95);
+  \draw[gray!50] (0,4) rectangle (0.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (0.05,4.03) {21};
+  \fill[white] (1,4) rectangle (1.95,4.95);
+  \draw[gray!50] (1,4) rectangle (1.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (1.05,4.03) {22};
+  \fill[white] (2,4) rectangle (2.95,4.95);
+  \draw[gray!50] (2,4) rectangle (2.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (2.05,4.03) {23};
+  \fill[white] (3,4) rectangle (3.95,4.95);
+  \draw[gray!50] (3,4) rectangle (3.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (3.05,4.03) {24};
+  \fill[white] (4,4) rectangle (4.95,4.95);
+  \draw[gray!50] (4,4) rectangle (4.95,4.95);
+  \node[font=\small, text=black, anchor=north west] at (4.05,4.03) {25};
+  \fill[gray!8] (5,4) rectangle (5.95,4.95);
+  \draw[gray!50] (5,4) rectangle (5.95,4.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (5.05,4.03) {26};
+  \fill[gray!8] (6,4) rectangle (6.95,4.95);
+  \draw[gray!50] (6,4) rectangle (6.95,4.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (6.05,4.03) {27};
+  \fill[gray!8] (0,5) rectangle (0.95,5.95);
+  \draw[gray!50] (0,5) rectangle (0.95,5.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (0.05,5.03) {28};
+  \fill[gray!8] (1,5) rectangle (1.95,5.95);
+  \draw[gray!50] (1,5) rectangle (1.95,5.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (1.05,5.03) {29};
+  \fill[gray!8] (2,5) rectangle (2.95,5.95);
+  \draw[gray!50] (2,5) rectangle (2.95,5.95);
+  \node[font=\small, text=gray!60, anchor=north west] at (2.05,5.03) {30};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\section*{Resumen}
+\begin{center}
+\begin{tabularx}{0.7\textwidth}{Xrr}
+\toprule
+Mes & Sáb.\,y\,dom. & Festivos entre semana \\
+\midrule
+Diciembre 2026 & 2 & 1 \\
+Enero 2027 & 10 & 2 \\
+Febrero 2027 & 8 & 0 \\
+Marzo 2027 & 8 & 3 \\
+Abril 2027 & 8 & 0 \\
+Mayo 2027 & 10 & 0 \\
+Junio 2027 & 6 & 0 \\
+\midrule
+\textbf{Total fines de semana} & \textbf{52} & \\
+\textbf{Festivos entre semana} & & \textbf{6} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{0.6cm}
+\noindent\textbf{Total días de trabajo (incluye 25/12 y 1 de mayo):} 58.
+
+\vspace{0.3cm}
+\noindent\textbf{Leyenda:}
+
+\begin{tabular}{@{}ll@{}}
+\fillcolor{cyan!22} & Sábado o domingo (trabajo)\\
+\fillcolor{red!30} & Festivo entre semana (trabajo, cobra extra)\\
+\fillcolor{orange!45} & Festivo pendiente de confirmar\\
+\fillcolor{gray!8} & Fuera del periodo de 6 meses
+\end{tabular}
+
+
+\vspace{0.3cm}
+\noindent Festivos pendientes de confirmar: 2 de mayo de 2027 (domingo, Madrid) y 15 de mayo de 2027 (sábado, San Isidro). Confírmalos en el decreto de Madrid y con LogiRail.
+
+\vspace{0.3cm}
+\noindent Fuentes: calendario laboral 2027 de Madrid y nacional (cuestioneslaborales.es, rtvc.es, timeout.es). Verificar en el BOE y BOCM antes de planificar.
+
+\end{document}

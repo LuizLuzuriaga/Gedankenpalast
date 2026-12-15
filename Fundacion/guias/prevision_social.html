@@ -1571,7 +1571,7 @@ html { scroll-behavior: smooth; }
       <figcaption>Renta fraccionada de una vida. El pago de \(t=0\) solo existe en la prepagable y el de \(t=n\) solo en la temporal pospagable. En las vitalicias la suma sigue hasta que la persona más joven cumpliría 121 años.</figcaption></figure>
     <div class="tbl"><table>
       <thead><tr><th>Renta</th><th>Se paga si</th><th>\(P_k\) con \(t=k/m\)</th><th>Relación (comprobación)</th></tr></thead>
-      <tbody><tr><td>Vitalicia \(\ddot a^{(m)}_x\)</td><td>vive \(x\)</td><td>\({}_tp_x\)</td><td>\(\ddot a^{(m)}_x-a^{(m)}_x=\tfrac1m\)</td></tr><tr><td>Temporal \(\ddot a^{(m)}_{x:\overline{n}|}\)</td><td>vive \(x\) y \(t&lt;n\)</td><td>\({}_tp_x\)</td><td>\(\ddot a^{(m)}_{x:\overline{n}|}-a^{(m)}_{x:\overline{n}|}=\tfrac{1-v^n\,{}_np_x}{m}\)</td></tr><tr><td>Vitalicia conjunta \(\ddot a^{(m)}_{xy}\)</td><td>viven los dos</td><td>\({}_tp_x\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{xy}-a^{(m)}_{xy}=\tfrac1m\)</td></tr><tr><td>Temporal conjunta \(\ddot a^{(m)}_{xy:\overline{n}|}\)</td><td>viven los dos y \(t&lt;n\)</td><td>\({}_tp_x\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{xy:\overline{n}|}-a^{(m)}_{xy:\overline{n}|}=\tfrac{1-v^n\,{}_np_{xy}}{m}\)</td></tr><tr><td>Último superviviente \(\ddot a^{(m)}_{\overline{xy}}\)</td><td>vive alguno</td><td>\({}_tp_x+{}_tp_y-{}_tp_x\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{\overline{xy}}=\ddot a^{(m)}_x+\ddot a^{(m)}_y-\ddot a^{(m)}_{xy}\)</td></tr><tr><td>Temporal de último superviviente \(\ddot a^{(m)}_{\overline{xy}:\overline{n}|}\)</td><td>vive alguno y \(t&lt;n\)</td><td>\({}_tp_x+{}_tp_y-{}_tp_x\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{\overline{xy}:\overline{n}|}=\ddot a^{(m)}_{x:\overline{n}|}+\ddot a^{(m)}_{y:\overline{n}|}-\ddot a^{(m)}_{xy:\overline{n}|}\)</td></tr><tr><td>Reversible \(\ddot a^{(m)}_{x|y}\)</td><td>ha muerto \(x\) y vive \(y\)</td><td>\((1-{}_tp_x)\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{x|y}=\ddot a^{(m)}_y-\ddot a^{(m)}_{xy}=a^{(m)}_{x|y}\)</td></tr></tbody></table></div>
+      <tbody><tr><td>Vitalicia \(\ddot a^{(m)}_x\)</td><td>vive \(x\)</td><td>\({}_tp_x\)</td><td>\(\ddot a^{(m)}_x-a^{(m)}_x=\tfrac1m\)</td></tr><tr><td>Temporal \(\ddot a^{(m)}_{x:\overline{n}|}\)</td><td>vive \(x\) y \(t&lt;n\) (pospagable: \(t\le n\))</td><td>\({}_tp_x\)</td><td>\(\ddot a^{(m)}_{x:\overline{n}|}-a^{(m)}_{x:\overline{n}|}=\tfrac{1-v^n\,{}_np_x}{m}\)</td></tr><tr><td>Vitalicia conjunta \(\ddot a^{(m)}_{xy}\)</td><td>viven los dos</td><td>\({}_tp_x\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{xy}-a^{(m)}_{xy}=\tfrac1m\)</td></tr><tr><td>Temporal conjunta \(\ddot a^{(m)}_{xy:\overline{n}|}\)</td><td>viven los dos y \(t&lt;n\) (pospagable: \(t\le n\))</td><td>\({}_tp_x\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{xy:\overline{n}|}-a^{(m)}_{xy:\overline{n}|}=\tfrac{1-v^n\,{}_np_{xy}}{m}\)</td></tr><tr><td>Último superviviente \(\ddot a^{(m)}_{\overline{xy}}\)</td><td>vive alguno</td><td>\({}_tp_x+{}_tp_y-{}_tp_x\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{\overline{xy}}=\ddot a^{(m)}_x+\ddot a^{(m)}_y-\ddot a^{(m)}_{xy}\)</td></tr><tr><td>Temporal de último superviviente \(\ddot a^{(m)}_{\overline{xy}:\overline{n}|}\)</td><td>vive alguno y \(t&lt;n\) (pospagable: \(t\le n\))</td><td>\({}_tp_x+{}_tp_y-{}_tp_x\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{\overline{xy}:\overline{n}|}=\ddot a^{(m)}_{x:\overline{n}|}+\ddot a^{(m)}_{y:\overline{n}|}-\ddot a^{(m)}_{xy:\overline{n}|}\)</td></tr><tr><td>Reversible \(\ddot a^{(m)}_{x|y}\)</td><td>ha muerto \(x\) y vive \(y\)</td><td>\((1-{}_tp_x)\,{}_tp_y\)</td><td>\(\ddot a^{(m)}_{x|y}=\ddot a^{(m)}_y-\ddot a^{(m)}_{xy}=a^{(m)}_{x|y}\)</td></tr></tbody></table></div>
     <figure class="tl"><div class="tl-scroll"><svg viewBox="0 0 800 200" width="800" role="img" aria-label="Pagos de las rentas de dos vidas">
   <text class="tl-l" x="160" y="28" text-anchor="end">vive x</text>
   <text class="tl-l" x="160" y="52" text-anchor="end">vive y</text>
@@ -1602,7 +1602,7 @@ html { scroll-behavior: smooth; }
 
   <div class="sub" id="t1-excel">
     <h3>La calculadora</h3>
-    <p>Se rellenan las celdas amarillas (listas desplegables para la renta, el sexo, la frecuencia, el momento del pago, la clase de interés y la tabla). Al lado de los datos y del resultado hay notas cortas, y los cuadros con flecha explican qué hacer. El botón <b>Calcular</b> da el valor de la renta elegida, las siete rentas con los mismos datos y las comprobaciones de clase; los datos que la renta no usa (la persona \(y\), la duración \(n\)) se ven en gris.</p>
+    <p>Se rellenan las celdas amarillas (listas desplegables para la renta, el sexo, la frecuencia, el momento del pago, la clase de interés y la tabla). Al lado de los datos y del resultado hay notas cortas, y los cuadros con flecha explican qué hacer. El botón <b>Calcular</b> da el valor de la renta elegida, las siete rentas con los mismos datos y las cuatro comprobaciones; los datos que la renta no usa (la persona \(y\), la duración \(n\)) se ven en gris.</p>
     <figure class="tl"><img class="t1-img" src="psc_trabajos/t1_calculadora.png" alt="Hoja Calculadora del libro de Excel" loading="lazy">
       <figcaption>Hoja Calculadora con el ejemplo de partida: renta vitalicia mensual prepagable, \(x=65\) hombre, \(i=4\,\%\) efectivo, PER2020_Col_1er.orden de 2023.</figcaption></figure>
     <figure class="tl"><img class="t1-img" src="psc_trabajos/t1_flujos_reversible.png" alt="Hoja Flujos de la renta reversible" loading="lazy">
@@ -1648,10 +1648,10 @@ html { scroll-behavior: smooth; }
 
   <div class="sub" id="t1-valid">
     <h3>Validación</h3>
-    <p>La hoja Calculadora comprueba en cada cálculo tres de las relaciones de la tabla anterior (último superviviente, reversible y \(\ddot a^{(m)}_x-a^{(m)}_x=1/m\)), que se cumplen. Estas relaciones confirman que las rentas encajan entre sí, pero se cumplen con cualquier descuento o tabla, así que no detectan un error en ellos. El descuento se contrasta aparte. Con edad entera, interés efectivo y tabla fija, la distribución uniforme da además la relación exacta \(\ddot a^{(m)}_x=\alpha(m)\,\ddot a_x-\beta(m)\), que el programa cumple con diez decimales.</p>
+    <p>La hoja Calculadora hace en cada cálculo cuatro comprobaciones. Tres son relaciones de la tabla anterior (último superviviente, reversible y \(\ddot a^{(m)}_x-a^{(m)}_x=1/m\)): se cumplen, pero con cualquier descuento o tabla, así que no detectan un error en ellos. La cuarta sí contrasta el descuento: con edad entera, la distribución uniforme da la relación exacta \(\ddot a^{(m)}_x=\alpha(m)\,\ddot a_x-\beta(m)\); la hoja calcula \(\ddot a_x\) con \(m=1\) y compara (con edad fraccionada no se evalúa). El programa la cumple con diez decimales.</p>
     <div class="tbl"><table><caption style="caption-side:top;text-align:left;font-size:13px;color:var(--muted)">\(\ddot a^{(m)}_{65}\), hombre, PER2020_Col_1er.orden de 2023, \(i=4\,\%\) efectivo</caption>
-      <thead><tr><th></th><th>m = 1</th><th>m = 2</th><th>m = 4</th><th>m = 12</th></tr></thead><tbody><tr><td>Programa (suma de los pagos)</td><td class='num'>14,929644</td><td class='num'>14,676128</td><td class='num'>14,550249</td><td class='num'>14,466656</td></tr><tr><td>\(\alpha(m)\,\ddot a_{65}-\beta(m)\)</td><td class='num'>14,929644</td><td class='num'>14,676128</td><td class='num'>14,550249</td><td class='num'>14,466656</td></tr><tr><td>Aproximación \(\ddot a_{65}-\frac{m-1}{2m}\)</td><td class='num'>14,929644</td><td class='num'>14,679644</td><td class='num'>14,554644</td><td class='num'>14,471311</td></tr><tr><td>Hoja de clase (exponente \(t\))</td><td class='num'>14,929644</td><td class='num'>18,171675</td><td class='num'>20,299498</td><td class='num'>21,959770</td></tr></tbody></table></div>
-    <div class="intu"><p><b>Sobre la hoja de clase.</b> Al replicarla vimos que su columna <i>vk</i> eleva el tipo del subperiodo al tiempo en años, \((1+i_m)^{-t}\), en lugar de al número de subperiodos, \((1+i_m)^{-k}=(1+i_m)^{-mt}\). Con pagos anuales coincide; con pagos fraccionados descuenta de menos (última fila).</p></div>
+      <thead><tr><th></th><th>m = 1</th><th>m = 2</th><th>m = 4</th><th>m = 12</th></tr></thead><tbody><tr><td>Programa (suma de los pagos)</td><td class='num'>14,929644</td><td class='num'>14,676128</td><td class='num'>14,550249</td><td class='num'>14,466656</td></tr><tr><td>Exacta: \(\alpha(m)\,\ddot a_{65}-\beta(m)\) (comprobación 4)</td><td class='num'>14,929644</td><td class='num'>14,676128</td><td class='num'>14,550249</td><td class='num'>14,466656</td></tr><tr><td>Aproximación usual: \(\ddot a_{65}-\frac{m-1}{2m}\)</td><td class='num'>14,929644</td><td class='num'>14,679644</td><td class='num'>14,554644</td><td class='num'>14,471311</td></tr><tr><td>Hoja de clase, columna <i>vk</i> (exponente \(t\))</td><td class='num'>14,929644</td><td class='num'>18,171675</td><td class='num'>20,299498</td><td class='num'>21,959770</td></tr></tbody></table></div>
+    <div class="intu"><p><b>Sobre la hoja de clase.</b> Al replicarla vimos que su columna <i>vk</i> (de la celda P7 hacia abajo, <code>=1/((1+$C$13)^M7)</code>) eleva el tipo del subperiodo (<code>C13</code>) al tiempo en años (columna <i>M</i>), \((1+i_m)^{-t}\), en lugar de al número de subperiodos, \((1+i_m)^{-k}=(1+i_m)^{-mt}\). Con pagos anuales coincide; con pagos fraccionados descuenta de menos (última fila).</p></div>
   </div>
 
   <div class="sub" id="t1-res">
@@ -1701,7 +1701,7 @@ html { scroll-behavior: smooth; }
 <span class="c">% Enunciado: recuadro y cursiva</span>
 <span class="k">\newcommand</span>{<span class="k">\enunciado</span>}[1]{<span class="k">\par</span><span class="k">\medskip</span><span class="k">\noindent</span><span class="k">\fbox</span>{<span class="k">\begin</span>{minipage}{<span class="k">\dimexpr</span><span class="k">\textwidth</span>-2<span class="k">\fboxsep</span>-2<span class="k">\fboxrule</span><span class="k">\relax</span>}<span class="k">\itshape</span> #1<span class="k">\end</span>{minipage}}<span class="k">\par</span><span class="k">\medskip</span>}
 <span class="c">% Notación actuarial</span>
-<span class="k">\newcommand</span>{<span class="k">\tp</span>}[2]{{}_{#1}p_{#2}}
+<span class="k">\newcommand</span>{<span class="k">\tp</span>}[2]{{}_{#1}<span class="k">\mkern</span>1mu p_{#2}}
 <span class="k">\newcommand</span>{<span class="k">\angl</span>}[1]{<span class="k">\overline</span>{#1}|}
 <span class="k">\newcommand</span>{<span class="k">\xyls</span>}{<span class="k">\overline</span>{xy}}
 <span class="k">\newcommand</span>{<span class="k">\pre</span>}[1]{<span class="k">\ddot</span> a^{(m)}_{#1}}
@@ -1824,7 +1824,7 @@ Con dos vidas, $P_k$ sale de $T_x$ y $T_y$ usando que son independientes; en la 
 <span class="k">\caption</span>{Línea temporal de una renta fraccionada de una vida. El pago de $t=0$ solo existe en la prepagable y el de $t=n$, solo en la pospagable. El descuento es $v^t$ y $<span class="k">\omega</span>$, la edad límite de la tabla.}<span class="k">\label</span>{fig:linea}
 <span class="k">\end</span>{figure}
 
-La Tabla~<span class="k">\ref</span>{tab:rentas} da la fórmula de cada renta: lo único que cambia de una a otra es la probabilidad del pago (la de la vida conjunta con pagos fraccionados es la de la diapositiva 39).
+La Tabla~<span class="k">\ref</span>{tab:rentas} da la fórmula de cada renta: lo único que cambia de una a otra es la probabilidad del pago (la de la vida conjunta con pagos fraccionados es la de la diapositiva 39). Sin barra, $xy$ es la vida conjunta (paga mientras viven los dos); con barra, $<span class="k">\xyls</span>$, el último superviviente (mientras vive alguno).
 
 <span class="k">\begin</span>{table}[!htb]<span class="k">\centering</span><span class="k">\footnotesize</span>
 <span class="k">\caption</span>{Fórmula actuarial de cada renta y la instrucción de <span class="k">\texttt</span>{ValorRenta} que la calcula ($t=k/m$, $w_k=v^{k/m}/m$; fórmulas prepagables).}<span class="k">\label</span>{tab:rentas}
@@ -1835,8 +1835,8 @@ Vitalicia &amp; $<span class="k">\pre</span>{x}=<span class="k">\sum</span>_{k<s
 Temporal &amp; $<span class="k">\pre</span>{x:<span class="k">\angl</span>{n}}=<span class="k">\sum</span>_{k=0}^{nm-1}\!w_k\,<span class="k">\tp</span>{t}{x}$ &amp; <span class="k">\texttt</span>{prob = px} &amp; $nm$\\
 Vitalicia conjunta &amp; $<span class="k">\pre</span>{xy}=<span class="k">\sum</span>_{k<span class="k">\ge</span>0}w_k\,<span class="k">\tp</span>{t}{x}\,<span class="k">\tp</span>{t}{y}$ &amp; <span class="k">\texttt</span>{prob = px * py} &amp; todos\\
 Temporal conjunta &amp; $<span class="k">\pre</span>{xy:<span class="k">\angl</span>{n}}=<span class="k">\sum</span>_{k=0}^{nm-1}\!w_k\,<span class="k">\tp</span>{t}{x}\,<span class="k">\tp</span>{t}{y}$ &amp; <span class="k">\texttt</span>{prob = px * py} &amp; $nm$\\
-Último superviviente &amp; $<span class="k">\pre</span>{<span class="k">\xyls</span>}=<span class="k">\sum</span>_{k<span class="k">\ge</span>0}w_k\,(<span class="k">\tp</span>{t}{x}+<span class="k">\tp</span>{t}{y}-<span class="k">\tp</span>{t}{x}<span class="k">\tp</span>{t}{y})$ &amp; <span class="k">\texttt</span>{prob = px + py - px * py} &amp; todos\\
-Temp.\ últ.\ superv. &amp; $<span class="k">\pre</span>{<span class="k">\xyls</span>:<span class="k">\angl</span>{n}}=<span class="k">\sum</span>_{k=0}^{nm-1}\!w_k\,(<span class="k">\tp</span>{t}{x}+<span class="k">\tp</span>{t}{y}-<span class="k">\tp</span>{t}{x}<span class="k">\tp</span>{t}{y})$ &amp; <span class="k">\texttt</span>{prob = px + py - px * py} &amp; $nm$\\
+Último superviviente &amp; $<span class="k">\pre</span>{<span class="k">\xyls</span>}=<span class="k">\sum</span>_{k<span class="k">\ge</span>0}w_k\,(<span class="k">\tp</span>{t}{x}+<span class="k">\tp</span>{t}{y}-<span class="k">\tp</span>{t}{x}\,<span class="k">\tp</span>{t}{y})$ &amp; <span class="k">\texttt</span>{prob = px + py - px * py} &amp; todos\\
+Temp.\ últ.\ superv. &amp; $<span class="k">\pre</span>{<span class="k">\xyls</span>:<span class="k">\angl</span>{n}}=<span class="k">\sum</span>_{k=0}^{nm-1}\!w_k\,(<span class="k">\tp</span>{t}{x}+<span class="k">\tp</span>{t}{y}-<span class="k">\tp</span>{t}{x}\,<span class="k">\tp</span>{t}{y})$ &amp; <span class="k">\texttt</span>{prob = px + py - px * py} &amp; $nm$\\
 Reversible &amp; $<span class="k">\pre</span>{x|y}=<span class="k">\sum</span>_{k<span class="k">\ge</span>0}w_k\,(1-<span class="k">\tp</span>{t}{x})\,<span class="k">\tp</span>{t}{y}$ &amp; <span class="k">\texttt</span>{prob = (1 - px) * py} &amp; todos\\
 <span class="k">\bottomrule</span>
 <span class="k">\end</span>{tabular}
@@ -1872,7 +1872,7 @@ En la reversible, prepagable y pospagable coinciden porque solo se distinguen en
 <span class="k">\end</span>{figure}
 
 <span class="k">\section</span>{El programa}
-El libro <span class="k">\texttt</span>{Trabajo1\_CalculadoraRentas\_PSC.xlsm} tiene tres hojas: <span class="k">\textit</span>{Calculadora} (datos en celdas amarillas, resultado, las siete rentas y las comprobaciones), <span class="k">\textit</span>{Flujos} (cada pago con su probabilidad y su valor actual, y un gráfico de $P_k$) y <span class="k">\textit</span>{Tablas PER2020}.
+El libro <span class="k">\texttt</span>{Trabajo1\_CalculadoraRentas\_PSC.xlsm} tiene cuatro hojas: <span class="k">\textit</span>{Calculadora} (datos en celdas amarillas, resultado, las siete rentas y cuatro comprobaciones), <span class="k">\textit</span>{Flujos} (cada pago con su probabilidad y su valor actual, y un gráfico de $P_k$), <span class="k">\textit</span>{Tablas PER2020} y <span class="k">\textit</span>{Listas}, oculta, que guarda los textos de los desplegables.
 
 El cálculo está en un único módulo, <span class="k">\texttt</span>{Rentas}, que lee la hoja por nombres de rango (<span class="k">\texttt</span>{EdadX}, <span class="k">\texttt</span>{Interes}<span class="k">\dots</span>); la hoja <span class="k">\textit</span>{Calculadora} solo añade un aviso si se cambia un dato sin recalcular, y las temporales admiten hasta 1500 pagos, los que caben en la hoja <span class="k">\textit</span>{Flujos}: con pagos mensuales son unos 124 años de duración, más que cualquier caso real. La Tabla~<span class="k">\ref</span>{tab:vba} enlaza cada expresión con su instrucción.
 
@@ -1902,16 +1902,16 @@ Cuantía: $C<span class="k">\cdot</span>$VAE &amp; <span class="k">\texttt</span
 <span class="k">\section</span>{Proceso de elaboración y validación}
 Partimos de la hoja <span class="k">\textit</span>{RentaVitalicia\_Calculadora} de clase: replicamos su cálculo, separamos las tablas, diseñamos la hoja de datos con nombres de rango y listas, y escribimos el módulo para las siete rentas a la vez. Sumar los pagos uno a uno, en lugar de usar fórmulas cerradas, permite con un solo bucle cualquier frecuencia, edades con decimales y las dos clases de interés.
 
-No todas las comprobaciones prueban lo mismo. Las tres relaciones que evalúa la hoja <span class="k">\textit</span>{Calculadora} (último superviviente, reversible y $<span class="k">\pre</span>{x}-<span class="k">\pos</span>{x}=1/m$) muestran que las probabilidades de las distintas rentas encajan entre sí, pero se cumplen sea cual sea el descuento o la tabla, así que no detectan un error en ellos. El descuento se contrasta aparte: con edad entera, interés efectivo y tabla fija, la distribución uniforme implica $<span class="k">\pre</span>{x}=<span class="k">\alpha</span>(m)\,<span class="k">\ddot</span> a_x-<span class="k">\beta</span>(m)$, con $<span class="k">\alpha</span>(m)=<span class="k">\frac</span>{i\,d}{i^{(m)}d^{(m)}}$ y $<span class="k">\beta</span>(m)=<span class="k">\frac</span>{i-i^{(m)}}{i^{(m)}d^{(m)}}$, que la suma del programa cumple con diez decimales (Tabla~<span class="k">\ref</span>{tab:valid}). Con pagos anuales, además, coincide con la hoja de clase. En esta vimos que la columna <span class="k">\textit</span>{vk} eleva el tipo del subperiodo al tiempo en años, $(1+i_m)^{-t}$, en lugar de al número de subperiodos, $(1+i_m)^{-mt}$, y con pagos fraccionados descuenta de menos: con $m=12$ da 21,96 en lugar de 14,47, un 52\,\% más.
+No todas las comprobaciones prueban lo mismo. Las tres primeras de la hoja <span class="k">\textit</span>{Calculadora} (último superviviente, reversible y $<span class="k">\pre</span>{x}-<span class="k">\pos</span>{x}=1/m$) muestran que las probabilidades de las distintas rentas encajan entre sí, pero se cumplen sea cual sea el descuento o la tabla, así que no detectan un error en ellos. La cuarta sí contrasta el descuento: con edad entera, la distribución uniforme implica $<span class="k">\pre</span>{x}=<span class="k">\alpha</span>(m)\,<span class="k">\ddot</span> a_x-<span class="k">\beta</span>(m)$, con $<span class="k">\alpha</span>(m)=<span class="k">\frac</span>{i\,d}{i^{(m)}d^{(m)}}$ y $<span class="k">\beta</span>(m)=<span class="k">\frac</span>{i-i^{(m)}}{i^{(m)}d^{(m)}}$; la hoja calcula $<span class="k">\ddot</span> a_x$ con $m=1$ y compara (con edad fraccionada no se evalúa). Se cumple con diez decimales (Tabla~<span class="k">\ref</span>{tab:valid}). Con pagos anuales, además, el programa coincide con la hoja de clase. En ella, la columna <span class="k">\textit</span>{vk} (de P7 hacia abajo, <span class="k">\texttt</span>{=1/((1+\$C\$13)<span class="k">\textasciicircum</span> M7)}) eleva el tipo del subperiodo (<span class="k">\texttt</span>{C13}) al tiempo en años (columna <span class="k">\textit</span>{M}), $(1+i_m)^{-t}$, en lugar de al número de subperiodos, $(1+i_m)^{-mt}$, y con pagos fraccionados descuenta de menos: con $m=12$ da 21,96 en lugar de 14,47, un 52\,\% más.
 
 <span class="k">\begin</span>{table}[!htb]<span class="k">\centering</span><span class="k">\footnotesize</span>
 <span class="k">\caption</span>{Validación de $<span class="k">\pre</span>{65}$ (hombre, PER2020\_Col\_1er.orden de 2023, $i=4$\,\% efectivo).}<span class="k">\label</span>{tab:valid}
 <span class="k">\begin</span>{tabular}{lcccc}<span class="k">\toprule</span>
  &amp; $m=1$ &amp; $m=2$ &amp; $m=4$ &amp; $m=12$\\<span class="k">\midrule</span>
 Programa (suma de los pagos) &amp; 14,929644 &amp; 14,676128 &amp; 14,550249 &amp; 14,466656\\
-$<span class="k">\alpha</span>(m)\,<span class="k">\ddot</span> a_{65}-<span class="k">\beta</span>(m)$ &amp; 14,929644 &amp; 14,676128 &amp; 14,550249 &amp; 14,466656\\
-Aproximación $<span class="k">\ddot</span> a_{65}-<span class="k">\frac</span>{m-1}{2m}$ &amp; 14,929644 &amp; 14,679644 &amp; 14,554644 &amp; 14,471311\\
-Hoja de clase (exponente $t$) &amp; 14,929644 &amp; 18,171675 &amp; 20,299498 &amp; 21,959770\\<span class="k">\bottomrule</span>
+Exacta: $<span class="k">\alpha</span>(m)\,<span class="k">\ddot</span> a_{65}-<span class="k">\beta</span>(m)$ (comprobación 4) &amp; 14,929644 &amp; 14,676128 &amp; 14,550249 &amp; 14,466656\\
+Aproximación usual: $<span class="k">\ddot</span> a_{65}-<span class="k">\frac</span>{m-1}{2m}$ &amp; 14,929644 &amp; 14,679644 &amp; 14,554644 &amp; 14,471311\\
+Hoja de clase, columna <span class="k">\textit</span>{vk} (exponente $t$) &amp; 14,929644 &amp; 18,171675 &amp; 20,299498 &amp; 21,959770\\<span class="k">\bottomrule</span>
 <span class="k">\end</span>{tabular}
 <span class="k">\end</span>{table}
 
@@ -2229,7 +2229,7 @@ La implementación desarrollada demuestra que una única arquitectura de valorac
 <span class="k">\end</span>{document}</pre></div></details>
     <details class="fc" id="t1-vba"><summary>Código VBA del módulo Rentas (Rentas.bas)</summary>
       <div class="ans"><div class="tools"><button type="button" data-copiar="t1-bas">Copiar</button> <a href="psc_trabajos/Rentas.bas" download><button type="button">Descargar .bas</button></a> <a href="psc_trabajos/Trabajo1_CalculadoraRentas_PSC.xlsm" download><button type="button">Descargar el Excel</button></a></div>
-      <p class="note">El Excel ya incluye el tope de 1.500 pagos en las temporales (la capacidad de la hoja Flujos; con pagos mensuales son unos 124 años de duración) y el aviso de datos cambiados, que va en <a href="psc_trabajos/Calculadora_evento.bas" download>el código de la hoja Calculadora</a>.</p>
+      <p class="note">El Excel ya incluye el tope de 1.500 pagos en las temporales (la capacidad de la hoja Flujos; con pagos mensuales son unos 124 años de duración), un aviso si falla el cálculo, la cuarta comprobación (renta fraccionada contra anual) y el aviso de datos cambiados, que va en <a href="psc_trabajos/Calculadora_evento.bas" download>el código de la hoja Calculadora</a>.</p>
       <pre class="codigo" id="t1-bas"><span class="k">Attribute</span> VB_Name = <span class="s">"Rentas"</span>
 <span class="c">' Calculadora de rentas - Trabajo 1 de Prevision (MUCAF 26/27)</span>
 <span class="c">' Mario Espinosa, Luiz Luzuriaga, Mario Torralba</span>
@@ -2281,6 +2281,7 @@ La implementación desarrollada demuestra que una única arquitectura de valorac
 <span class="k">Public</span> <span class="k">Sub</span> Calcular()
     <span class="k">Dim</span> d <span class="k">As</span> DatosRenta, hc <span class="k">As</span> <span class="k">Worksheet</span>, valor <span class="k">As</span> <span class="k">Double</span>
 
+    <span class="k">On</span> <span class="k">Error</span> <span class="k">GoTo</span> Fallo
     <span class="k">If</span> <span class="k">Not</span> LeerDatos(d) <span class="k">Then</span> <span class="k">Exit</span> <span class="k">Sub</span>
     Application.ScreenUpdating = <span class="k">False</span>
     CargarTabla d
@@ -2298,6 +2299,12 @@ La implementación desarrollada demuestra que una única arquitectura de valorac
     RellenarSieteRentas d
     hc.<span class="k">Range</span>(<span class="s">"F14"</span>).ClearContents   <span class="c">' quita el aviso</span>
     Application.ScreenUpdating = <span class="k">True</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+
+Fallo:
+    <span class="c">' si algo falla a mitad, que la pantalla no se quede congelada</span>
+    Application.ScreenUpdating = <span class="k">True</span>
+    MsgBox <span class="s">"No se ha podido calcular: "</span> &amp; Err.Description, vbExclamation, <span class="s">"Error en el cálculo"</span>
 <span class="k">End</span> <span class="k">Sub</span>
 
 <span class="c">' volver al ejemplo</span>
@@ -2589,6 +2596,38 @@ La implementación desarrollada demuestra que una única arquitectura de valorac
         hc.<span class="k">Range</span>(<span class="s">"CompEstado"</span>).Cells(1).Resize(2).Value = <span class="s">"-"</span>
     <span class="k">End</span> <span class="k">If</span>
     Comprobar 3, pre(VITALICIA) - pos(VITALICIA), 1 / d.m
+    ComprobarFraccionada d, pre(VITALICIA)
+<span class="k">End</span> <span class="k">Sub</span>
+
+<span class="c">' renta fraccionada = alfa(m) * renta anual - beta(m)</span>
+<span class="c">' solo vale con x entera (uniforme dentro del año) y con i distinto de 0</span>
+<span class="k">Private</span> <span class="k">Sub</span> ComprobarFraccionada(d <span class="k">As</span> DatosRenta, aFrac <span class="k">As</span> <span class="k">Double</span>)
+    <span class="k">Dim</span> e <span class="k">As</span> DatosRenta, aAnual <span class="k">As</span> <span class="k">Double</span>
+    <span class="k">Dim</span> iAnual <span class="k">As</span> <span class="k">Double</span>, dAnual <span class="k">As</span> <span class="k">Double</span>, iFrac <span class="k">As</span> <span class="k">Double</span>, dFrac <span class="k">As</span> <span class="k">Double</span>
+    <span class="k">Dim</span> alfa <span class="k">As</span> <span class="k">Double</span>, beta <span class="k">As</span> <span class="k">Double</span>
+
+    <span class="k">If</span> d.x &lt;&gt; Int(d.x) <span class="k">Or</span> d.iSub = 0 <span class="k">Then</span>
+        <span class="k">With</span> ThisWorkbook.Worksheets(<span class="s">"Calculadora"</span>)
+            .<span class="k">Range</span>(<span class="s">"CompValor"</span>).Cells(4).Value = <span class="s">"-"</span>
+            .<span class="k">Range</span>(<span class="s">"CompEstado"</span>).Cells(4).Value = <span class="s">"-"</span>
+        <span class="k">End</span> <span class="k">With</span>
+        <span class="k">Exit</span> <span class="k">Sub</span>
+    <span class="k">End</span> <span class="k">If</span>
+
+    e = d
+    e.tipo = VITALICIA: e.prepagable = <span class="k">True</span>
+    e.m = 1
+    e.iSub = (1 + d.iSub) ^ d.m - 1      <span class="c">' interes efectivo anual</span>
+    aAnual = ValorRenta(e)
+
+    iAnual = e.iSub
+    dAnual = iAnual / (1 + iAnual)
+    iFrac = d.m * d.iSub                 <span class="c">' i(m)</span>
+    dFrac = d.m * d.iSub / (1 + d.iSub)  <span class="c">' d(m)</span>
+    alfa = iAnual * dAnual / (iFrac * dFrac)
+    beta = (iAnual - iFrac) / (iFrac * dFrac)
+
+    Comprobar 4, aFrac - (alfa * aAnual - beta), 0
 <span class="k">End</span> <span class="k">Sub</span>
 
 <span class="k">Private</span> <span class="k">Sub</span> Comprobar(fila <span class="k">As</span> <span class="k">Integer</span>, valor <span class="k">As</span> <span class="k">Double</span>, esperado <span class="k">As</span> <span class="k">Double</span>)

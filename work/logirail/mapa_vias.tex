@@ -1,0 +1,62 @@
+﻿\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\pagestyle{empty}
+\newcommand{\pend}{\textcolor{orange!70!black}{\textbf{[por verificar]}}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Vías y destinos — Nuevos Ministerios}\\[4pt]
+Plantilla para rellenar en la estación. Solo lo que aparece sin \pend\ está confirmado por fuentes.
+\end{center}
+
+\vspace{0.4cm}
+\section*{Lo confirmado}
+\begin{itemize}
+  \item \textbf{Cercanías Madrid} (según la web de Renfe): C1, C2, C3, C3a, C4a, C4b, C7, C8 y C10.
+  \item \textbf{Metro}: L6, L8 y L10.
+  \item \textbf{Aeropuerto T4}: se llega en Cercanías C1 y C10 (según aeropuertomadrid-barajas.com). Aviso: la guía de IFEMA dice que la C1 dejó de parar en Nuevos Ministerios entre 2011 y 2024; no lo he podido confirmar, así que compruébalo en el panel.
+  \item \textbf{Número de vías/andenes}: \pend. Una fuente dice seis, pero no la he podido confirmar.
+\end{itemize}
+
+\vspace{0.4cm}
+\section*{Esquema de vías (rellenar)}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.9cm]
+  % Esquema genérico, no es un plano real
+  \foreach \i in {1,...,6} {
+    \draw[thick, gray!60] (0,\i) -- (16,\i);
+    \node[anchor=east, font=\small] at (-0.2,\i) {Vía \underline{\hspace{0.8cm}}};
+    \draw[fill=yellow!10, draw=gray!50] (1,\i) ++(0,-0.35) rectangle ++(13,0.7);
+  }
+  \node[font=\footnotesize, text=gray] at (8,7.1) {Andén (zona amarilla) — número de vía sin confirmar};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.4cm}
+\section*{Destinos}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.2cm} c}
+\toprule
+Destino & Línea & Vía / andén & Sentido & Verificado \\
+\midrule
+Aeropuerto T4 & C1 / C10 & \pend & & \rule{0.3cm}{0.3cm} \\
+Méndez Álvaro & \pend & \pend & & \rule{0.3cm}{0.3cm} \\
+Sol & \pend & \pend & & \rule{0.3cm}{0.3cm} \\
+San Sebastián de los Reyes & \pend & \pend & & \rule{0.3cm}{0.3cm} \\
+Alcalá de Henares & \pend & \pend & & \rule{0.3cm}{0.3cm} \\
+Asamblea de Madrid-Entrevías & \pend & \pend & & \rule{0.3cm}{0.3cm} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.4cm}
+\noindent Consejo: anota aquí las vías que veas en el panel de la estación y en la app de Cercanías Renfe, y pregúntale a Felipe o Kamil antes de dar información.
+
+\end{document}
+

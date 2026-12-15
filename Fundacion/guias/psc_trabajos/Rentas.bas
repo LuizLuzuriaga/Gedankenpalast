@@ -49,6 +49,7 @@ Private nFlujos As Long
 Public Sub Calcular()
     Dim d As DatosRenta, hc As Worksheet, valor As Double
 
+    On Error GoTo Fallo
     If Not LeerDatos(d) Then Exit Sub
     Application.ScreenUpdating = False
     CargarTabla d
@@ -66,6 +67,12 @@ Public Sub Calcular()
     RellenarSieteRentas d
     hc.Range("F14").ClearContents   ' quita el aviso
     Application.ScreenUpdating = True
+    Exit Sub
+
+Fallo:
+    ' si algo falla a mitad, que la pantalla no se quede congelada
+    Application.ScreenUpdating = True
+    MsgBox "No se ha podido calcular: " & Err.Description, vbExclamation, "Error en el cálculo"
 End Sub
 
 ' volver al ejemplo
@@ -357,6 +364,38 @@ Private Sub RellenarSieteRentas(d As DatosRenta)
         hc.Range("CompEstado").Cells(1).Resize(2).Value = "-"
     End If
     Comprobar 3, pre(VITALICIA) - pos(VITALICIA), 1 / d.m
+    ComprobarFraccionada d, pre(VITALICIA)
+End Sub
+
+' renta fraccionada = alfa(m) * renta anual - beta(m)
+' solo vale con x entera (uniforme dentro del año) y con i distinto de 0
+Private Sub ComprobarFraccionada(d As DatosRenta, aFrac As Double)
+    Dim e As DatosRenta, aAnual As Double
+    Dim iAnual As Double, dAnual As Double, iFrac As Double, dFrac As Double
+    Dim alfa As Double, beta As Double
+
+    If d.x <> Int(d.x) Or d.iSub = 0 Then
+        With ThisWorkbook.Worksheets("Calculadora")
+            .Range("CompValor").Cells(4).Value = "-"
+            .Range("CompEstado").Cells(4).Value = "-"
+        End With
+        Exit Sub
+    End If
+
+    e = d
+    e.tipo = VITALICIA: e.prepagable = True
+    e.m = 1
+    e.iSub = (1 + d.iSub) ^ d.m - 1      ' interes efectivo anual
+    aAnual = ValorRenta(e)
+
+    iAnual = e.iSub
+    dAnual = iAnual / (1 + iAnual)
+    iFrac = d.m * d.iSub                 ' i(m)
+    dFrac = d.m * d.iSub / (1 + d.iSub)  ' d(m)
+    alfa = iAnual * dAnual / (iFrac * dFrac)
+    beta = (iAnual - iFrac) / (iFrac * dFrac)
+
+    Comprobar 4, aFrac - (alfa * aAnual - beta), 0
 End Sub
 
 Private Sub Comprobar(fila As Integer, valor As Double, esperado As Double)

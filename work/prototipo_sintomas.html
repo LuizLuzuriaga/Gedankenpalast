@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo de gráficos: síntomas del ciclo</title>
+<style>
+:root{--text-primary:#1a1a1a;--text-secondary:#666;--text-muted:#878787;--bg-accent:rgba(37,125,224,.12);--text-accent:#185fa5;--radius:8px;--bg-page:#fff;--border:rgba(11,11,11,.15)}
+@media (prefers-color-scheme:dark){:root{--text-primary:#efefef;--text-secondary:#9c9c9c;--text-muted:#878787;--bg-accent:rgba(51,140,237,.18);--text-accent:#85b7eb;--bg-page:#191919;--border:rgba(255,255,255,.15)}}
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg-page);color:var(--text-primary);max-width:720px;margin:0 auto;padding:24px 16px;line-height:1.5}
+h1{font-size:22px;font-weight:500;margin:0 0 4px}
+select,input[type=range]{font:inherit}
+select{padding:6px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg-page);color:var(--text-primary)}
+.sec{margin:0 0 2rem}
+.lbl{font-size:13px;color:var(--text-secondary);margin:0 0 8px}
+.note{font-size:12px;color:var(--text-muted);margin:6px 0 0}
+.chip{display:inline-block;font-size:12px;padding:3px 10px;border-radius:var(--radius);background:var(--bg-accent);color:var(--text-accent);margin:0 6px 6px 0}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--text-secondary);margin:6px 0 0}
+.leg span{display:flex;align-items:center;gap:4px}
+.leg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+</style>
+</head>
+<body>
+<h1>Prototipo de gráficos: síntomas del ciclo</h1>
+<p class="note" style="margin:0 0 1.5rem">Datos simulados de 6 ciclos. Nada de esto es información médica real.</p>
+
+<div class="sec">
+  <p class="lbl">1. Rueda del ciclo</p>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+    <svg id="wheel" viewBox="0 0 280 280" width="260" height="260" role="img" aria-label="Rueda del ciclo de 28 días con fases y día seleccionado"></svg>
+    <div style="flex:1;min-width:200px">
+      <div style="display:flex;align-items:center;gap:12px;margin:0 0 12px">
+        <label style="font-size:14px;color:var(--text-secondary)" for="day">Día</label>
+        <input type="range" id="day" min="1" max="28" step="1" value="26" style="flex:1">
+        <span id="dayout" style="font-size:14px;font-weight:500;min-width:24px">26</span>
+      </div>
+      <p id="phase" style="font-size:16px;font-weight:500;margin:0 0 6px"></p>
+      <p class="lbl" style="margin:0 0 6px">Síntomas habituales este día</p>
+      <div id="chips"></div>
+      <div class="leg" id="phleg"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="lbl">2. Heatmap: síntoma por día del ciclo (media de 6 ciclos)</p>
+  <div id="heat"></div>
+  <p class="note" id="heatread">Pasa el cursor sobre una celda.</p>
+</div>
+
+<div class="sec">
+  <p class="lbl">3. Curvas superpuestas: un ciclo por línea</p>
+  <div style="display:flex;align-items:center;gap:10px;margin:0 0 8px">
+    <label style="font-size:14px;color:var(--text-secondary)" for="sym">Síntoma</label>
+    <select id="sym" style="width:200px"></select>
+  </div>
+  <div class="leg" style="margin:0 0 6px"><span><i style="background:#257de0"></i>Media</span><span><i style="background:rgba(37,125,224,.35)"></i>Cada ciclo</span></div>
+  <div style="position:relative;width:100%;height:240px"><canvas id="curves" role="img" aria-label="Intensidad del síntoma elegido por día del ciclo, una línea por ciclo y la media resaltada">Curvas de intensidad por día del ciclo.</canvas></div>
+  <p class="note" id="curvenote"></p>
+</div>
+
+<div class="sec">
+  <p class="lbl">4. Calendario: carga total de síntomas por día</p>
+  <div id="cal" style="overflow-x:auto"></div>
+  <div class="leg"><span>Menos</span><span id="calscale" style="gap:2px"></span><span>Más</span><span><i style="background:transparent;border:1.5px solid #ec4647"></i>Sangrado</span></div>
+  <p class="note" id="calread">Pasa el cursor sobre un día.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var R=rng(7);
+var SYM=['Cólicos','Dolor de cabeza','Hinchazón','Ánimo bajo','Fatiga','Insomnio'];
+function g(d,m,w){return Math.exp(-Math.pow(d-m,2)/w)}
+var PROF=[
+ function(d){return 8*g(d,1.5,2.5)+1.5*g(d,14,3)},
+ function(d){return 5*g(d,27,8)+2.5*g(d,14,4)},
+ function(d){return 6*g(d,25,18)+3*g(d,2,4)},
+ function(d){return 6.5*g(d,26,14)},
+ function(d){return 5*g(d,2,6)+4*g(d,27,8)},
+ function(d){return 4*g(d,24,20)+0.5}
+];
+var LENS=[28,29,27,28,30,28];
+var cyc=LENS.map(function(L){
+  var rows=SYM.map(function(s,si){var a=[];for(var d=1;d<=L;d++){var v=PROF[si](Math.min(d,28))+(R()-0.5)*3;a.push(Math.max(0,Math.min(10,Math.round(v*10)/10)))}return a});
+  return {len:L,rows:rows};
+});
+var mean=SYM.map(function(s,si){var m=[];for(var d=0;d<28;d++){var t=0,n=0;cyc.forEach(function(c){if(c.rows[si][d]!==undefined){t+=c.rows[si][d];n++}});m.push(Math.round(t/n*10)/10)}return m});
+
+var PH=[{n:'Menstruación',a:1,b:5,c:'#ec4647'},{n:'Fase folicular',a:6,b:12,c:'#257de0'},{n:'Ovulación',a:13,b:15,c:'#00b894'},{n:'Fase lútea',a:16,b:28,c:'#6a4ce2'}];
+function phase(d){return PH.filter(function(p){return d>=p.a&&d<=p.b})[0]}
+document.getElementById('phleg').innerHTML=PH.map(function(p){return '<span><i style="background:'+p.c+'"></i>'+p.n+'</span>'}).join('');
+
+function pt(r,a){var t=a*Math.PI/180;return [140+r*Math.cos(t),140+r*Math.sin(t)]}
+function arc(r1,r2,a0,a1){var p=[pt(r2,a0),pt(r2,a1),pt(r1,a1),pt(r1,a0)];return 'M'+p[0]+'A'+r2+','+r2+' 0 0 1 '+p[1]+'L'+p[2]+'A'+r1+','+r1+' 0 0 0 '+p[3]+'Z'}
+function drawWheel(day){
+  var s='';
+  for(var i=0;i<28;i++){
+    var d=i+1,a0=-90+i*360/28+0.8,a1=-90+(i+1)*360/28-0.8,p=phase(d),sel=d===day;
+    s+='<path d="'+arc(sel?82:88,sel?124:118,a0,a1)+'" fill="'+p.c+'" fill-opacity="'+(sel?1:0.45)+'"/>';
+    var tot=SYM.reduce(function(t,x,si){return t+(mean[si][i]>=3.5?1:0)},0);
+    for(var k=0;k<tot;k++){var q=pt(132+k*7,-90+(i+0.5)*360/28);s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2.6" fill="#f47230"/>'}
+  }
+  var p=phase(day);
+  s+='<text x="140" y="136" text-anchor="middle" font-size="26" font-weight="500" style="fill:var(--text-primary)">'+day+'</text>';
+  s+='<text x="140" y="156" text-anchor="middle" font-size="12" style="fill:var(--text-secondary)">día del ciclo</text>';
+  document.getElementById('wheel').innerHTML=s;
+  document.getElementById('phase').textContent=p.n;
+  document.getElementById('dayout').textContent=day;
+  var ch=SYM.map(function(n,si){return [n,mean[si][day-1]]}).filter(function(x){return x[1]>=3.5}).sort(function(a,b){return b[1]-a[1]});
+  document.getElementById('chips').innerHTML=ch.length?ch.map(function(x){return '<span class="chip">'+x[0]+' '+x[1].toFixed(1)+'/10</span>'}).join(''):'<span style="font-size:13px;color:var(--text-muted)">Sin síntomas destacados.</span>';
+}
+document.getElementById('day').addEventListener('input',function(e){drawWheel(+e.target.value)});
+drawWheel(26);
+
+var heat=document.getElementById('heat'),h='<div style="display:grid;grid-template-columns:104px repeat(28,minmax(0,1fr));gap:2px;align-items:center">';
+h+='<div></div>';for(var d=1;d<=28;d++){h+='<div style="font-size:10px;color:var(--text-muted);text-align:center">'+((d===1||d%7===0)?d:'')+'</div>'}
+SYM.forEach(function(n,si){
+  h+='<div style="font-size:12px;color:var(--text-secondary)">'+n+'</div>';
+  for(var d=0;d<28;d++){var v=mean[si][d];h+='<div data-s="'+si+'" data-d="'+d+'" style="height:24px;border-radius:3px;background:rgba(37,125,224,'+(0.06+0.9*v/10).toFixed(2)+')"></div>'}
+});
+heat.innerHTML=h+'</div>';
+heat.addEventListener('mouseover',function(e){var t=e.target;if(t.dataset&&t.dataset.s!==undefined){document.getElementById('heatread').textContent=SYM[+t.dataset.s]+', día '+(+t.dataset.d+1)+': intensidad media '+mean[+t.dataset.s][+t.dataset.d].toFixed(1)+'/10'}});
+
+var sel=document.getElementById('sym');
+sel.innerHTML=SYM.map(function(n,i){return '<option value="'+i+'">'+n+'</option>'}).join('');
+var labels=[];for(var d=1;d<=30;d++)labels.push(d);
+var ch=new Chart(document.getElementById('curves'),{type:'line',data:{labels:labels,datasets:[]},options:{responsive:true,maintainAspectRatio:false,animation:false,
+ plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{title:function(i){return 'Día '+i[0].label}}}},
+ interaction:{mode:'index',intersect:false},
+ scales:{y:{min:0,max:10,title:{display:true,text:'Intensidad (0-10)',color:'#888'},grid:{color:'rgba(128,128,128,.2)'},ticks:{color:'#888'}},
+ x:{title:{display:true,text:'Día del ciclo',color:'#888'},grid:{display:false},ticks:{color:'#888',autoSkip:false,callback:function(v,i){var d=i+1;return(d===1||d%7===0)?d:''}}}}}});
+function upd(){
+  var si=+sel.value;
+  var ds=cyc.map(function(c,i){return {label:'Ciclo '+(i+1),data:c.rows[si],borderColor:'rgba(37,125,224,.35)',borderWidth:1.5,pointRadius:0,tension:0.35}});
+  ds.push({label:'Media',data:mean[si],borderColor:'#257de0',borderWidth:3,pointRadius:0,tension:0.35});
+  ch.data.datasets=ds;ch.update();
+  var mx=0,md=0;mean[si].forEach(function(v,i){if(v>mx){mx=v;md=i+1}});
+  document.getElementById('curvenote').textContent=SYM[si]+' llega a su máximo hacia el día '+md+' (media '+mx.toFixed(1)+'/10). Si las líneas se parecen, el síntoma es predecible.';
+}
+sel.addEventListener('change',upd);upd();
+
+var start=Date.UTC(2026,5,29),days=[];
+cyc.forEach(function(c){for(var d=0;d<c.len;d++){var load=c.rows.reduce(function(t,r){return t+r[d]},0)/SYM.length;days.push({cd:d+1,load:load})}});
+var maxl=Math.max.apply(null,days.map(function(x){return x.load}));
+function col(v){return 'rgba(37,125,224,'+(0.1+0.85*v/maxl).toFixed(2)+')'}
+var weeks=Math.ceil(days.length/7),cal='<div style="display:flex;gap:3px">';
+for(var w=0;w<weeks;w++){
+  cal+='<div style="display:flex;flex-direction:column;gap:3px">';
+  var dt=new Date(start+w*7*864e5);
+  cal+='<div style="font-size:10px;height:13px;color:var(--text-muted);white-space:nowrap">'+(dt.getUTCDate()<=7?dt.toLocaleDateString('es',{month:'short',timeZone:'UTC'}):'')+'</div>';
+  for(var r=0;r<7;r++){
+    var i=w*7+r,x=days[i];
+    if(!x){cal+='<div style="width:16px;height:16px"></div>';continue}
+    var dd=new Date(start+i*864e5).toLocaleDateString('es',{day:'numeric',month:'short',timeZone:'UTC'});
+    cal+='<div data-t="'+dd+' · día '+x.cd+' del ciclo · carga '+x.load.toFixed(1)+'/10" style="width:16px;height:16px;border-radius:3px;box-sizing:border-box;background:'+col(x.load)+';'+(x.cd<=5?'border:1.5px solid #ec4647':'')+'"></div>';
+  }
+  cal+='</div>';
+}
+document.getElementById('cal').innerHTML=cal+'</div>';
+document.getElementById('cal').addEventListener('mouseover',function(e){if(e.target.dataset&&e.target.dataset.t)document.getElementById('calread').textContent=e.target.dataset.t});
+document.getElementById('calscale').innerHTML=[0.1,0.35,0.6,0.85,1].map(function(f){return '<i style="width:12px;height:12px;border-radius:2px;display:inline-block;background:'+col(maxl*f)+'"></i>'}).join('');
+</script>
+</body>
+</html>
