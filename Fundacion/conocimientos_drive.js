@@ -318,10 +318,12 @@ print(obs / (pob * tasa_std).sum() * 100)` } }
 
     // ------------------------------------------------------------------
     derecho_seguro: {
+        guide: 'guias/derecho_seguro.html',
         sections: [
             {
                 id: 'idea', title: 'Idea clave',
                 blocks: [
+                    { type: 'guide', text: 'Guía de estudio de Derecho del seguro: un desplegable por tema (concepto y fuentes, Ley de Contrato de Seguro, daños, responsabilidad civil, transparencia, crédito y caución, Solvencia II, distribución y mediadores), las once preguntas de desarrollo del examen de enero de 2026 con su esquema y el Examen 1, un test de 20 preguntas con la razón de cada opción y el veredicto final de aprobado o no.' },
                     { type: 'p', text: 'El derecho del seguro privado regula las relaciones jurídicas en torno a la actividad aseguradora. Es un derecho especial, profesional y muy integrado en el derecho de la Unión Europea. La asignatura (Francisco Sola, curso 2019/20) combina la <b>ley del contrato</b> con la <b>supervisión y la solvencia</b> de las entidades.' },
                     { type: 'list', title: 'Programa', items: [
                         '<b>Tema 1. Concepto, antecedentes y fuentes</b> del derecho de los seguros privados.',

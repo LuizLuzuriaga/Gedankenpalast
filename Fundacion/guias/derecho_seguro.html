@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Guía de estudio de Derecho del seguro: un desplegable por tema, preguntas de desarrollo y el Examen 1 en formato test con la explicación de cada opción.">
+<title>Derecho del seguro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230a0a0b'/%3E%3Cellipse cx='11' cy='9' rx='3.5' ry='2' fill='%232a2a2d' transform='rotate(-32 11 9)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #000000; --surface: #111111; --ink: #f2f2f2; --muted: #b4b4b4; --rule: #2a2a2a;
+  --title: #d3e4fb; --accent: #9cc4f2; --accent-soft: #101c2e;
+  --ok: #f3e5a0; --ok-soft: #211e0c; --bad: #f4968a; --bad-soft: #2b1512;
+  --warn: #f5b78d; --warn-soft: #291c11; --on-accent: #000000;
+  --font-display: "Computer Modern Serif", "Latin Modern Roman", "STIX Two Text", Georgia, "Times New Roman", serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-display); font-size: 18px; line-height: 1.7; }
+[hidden] { display: none !important; }
+p { margin: 0; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)) 64px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.back { display: inline-block; margin-top: 16px; color: var(--muted); text-decoration: none; font-size: 14px; }
+.back:hover { color: var(--accent); }
+header.hero { padding-block: 28px 8px; display: grid; gap: 12px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+h1 { font-family: var(--font-display); color: var(--title); font-weight: 700; font-size: clamp(30px, 6vw, 44px); line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { color: var(--title); font-size: 26px; line-height: 1.2; margin: 0; }
+h3 { color: var(--title); font-size: 20px; margin: 10px 0 0; }
+h4 { margin: 0; font-size: 15px; color: var(--accent); }
+.lede { color: var(--muted); max-width: 64ch; }
+.stats { display: flex; gap: 20px; flex-wrap: wrap; font-family: var(--font-data); font-size: 13px; color: var(--muted); }
+.stats b { color: var(--ink); font-weight: 500; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 18px 6px; }
+.toc a { font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; background: var(--surface); }
+.toc a:hover { color: var(--accent); border-color: var(--accent); }
+.sec { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; scroll-margin-top: 16px; }
+.sec ul, .sec ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.tema { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; }
+.tema > summary { cursor: pointer; padding: 14px 16px; list-style: none; display: grid; gap: 2px; }
+.tema > summary::-webkit-details-marker { display: none; }
+.tema > summary:hover { background: #151515; border-radius: 14px; }
+.tema[open] > summary { border-bottom: 1px solid var(--rule); border-radius: 14px 14px 0 0; }
+.tema .tn { font-family: var(--font-data); font-size: 12px; color: var(--accent); }
+.tema .tt { font-size: 20px; color: var(--title); }
+.tema .tq { font-size: 13px; color: var(--muted); }
+.tbody { padding: 14px 16px 18px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.caja { background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.caja h4 { margin-bottom: 6px; }
+.caja ul { font-size: 16px; }
+.dos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.aviso { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 16px; }
+.examen-nota { border-left: 3px solid var(--warn); background: var(--warn-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 15px; color: var(--warn); }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+caption { text-align: left; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-bottom: 6px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+thead th { color: var(--title); font-weight: 600; border-bottom: 1px solid var(--accent); }
+tbody th { font-weight: 600; color: var(--ink); }
+.fuentes { font-size: 13px; color: var(--muted); }
+.ref { font-family: var(--font-data); font-size: 12px; color: var(--accent); }
+
+/* Desarrollo */
+.dev { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; }
+.dev > summary { cursor: pointer; padding: 11px 14px; list-style: none; }
+.dev > summary::-webkit-details-marker { display: none; }
+.dev > summary .n { font-family: var(--font-data); font-size: 12px; color: var(--accent); margin-right: 8px; }
+.dev[open] > summary { border-bottom: 1px solid var(--rule); }
+.dev .db { padding: 12px 14px 14px; display: grid; gap: 8px; font-size: 16px; }
+.dev .db ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+/* Test */
+.modo { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 9px 16px; font: inherit; font-size: 14px; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.pri { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.barra { display: flex; align-items: center; gap: 12px; }
+.barra .txt { font-family: var(--font-data); font-size: 13px; color: var(--muted); flex: 1; }
+.prog { height: 4px; background: var(--rule); border-radius: 2px; overflow: hidden; margin-top: 8px; }
+.prog i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+.pregunta { font-size: 22px; line-height: 1.35; margin: 22px 0 14px; }
+.opts { display: grid; gap: 10px; }
+.opt { display: grid; grid-template-columns: 30px 1fr; gap: 10px; text-align: left; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; font: inherit; font-size: 17px; line-height: 1.5; color: var(--ink); cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt .l { font-family: var(--font-data); color: var(--muted); }
+.opt.ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.mal { border-color: var(--bad); background: var(--bad-soft); }
+.opt:disabled { cursor: default; color: var(--ink); }
+.expl { grid-column: 2; font-size: 15px; margin-top: 4px; }
+.expl b.ok { color: var(--ok); } .expl b.mal { color: var(--bad); } .expl b.otra { color: var(--muted); }
+.acciones { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.puntos { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 22px; }
+.puntos button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--rule); background: var(--surface); color: var(--muted); font-family: var(--font-data); font-size: 11px; cursor: pointer; padding: 0; }
+.puntos button.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ink); }
+.puntos button.mal { background: var(--bad-soft); border-color: var(--bad); color: var(--ink); }
+.puntos button.act { outline: 2px solid var(--accent); outline-offset: 1px; }
+.resultado { display: grid; gap: 18px; padding-block: 20px; }
+.nota { font-size: 64px; line-height: 1; font-weight: 700; }
+.nota small { font-size: 20px; color: var(--muted); font-weight: 500; }
+.veredicto { font-size: 24px; font-weight: 700; }
+.veredicto.ap { color: var(--ok); } .veredicto.su { color: var(--bad); }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.cifras div { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; }
+.cifras b { display: block; font-family: var(--font-data); font-size: 22px; font-weight: 500; }
+.cifras span { font-size: 12px; color: var(--muted); }
+.cifras .c b { color: var(--ok); } .cifras .f b { color: var(--bad); }
+.rev { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 16px; display: grid; gap: 6px; font-size: 15px; }
+.rev .t.ok { color: var(--ok); } .rev .t.mal { color: var(--bad); }
+.rev h4 { color: var(--ink); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .prog i { transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" id="volver" href="../" target="_top">← Gedanken Palast</a>
+  <header class="hero">
+    <div class="eyebrow">MUCAF · Derecho del seguro</div>
+    <h1>Derecho del seguro</h1>
+    <p class="lede">Resumen de los temas del curso (Francisco Sola, 2026/27) pensado para el examen: cada tema es un desplegable con lo que más se pregunta, las once preguntas de desarrollo del examen del 20 de enero de 2026 con su esquema de respuesta y el Examen 1, un test de 20 preguntas con la explicación de cada opción.</p>
+    <div class="stats"><span><b>9</b> temas desplegables</span><span><b>11</b> preguntas de desarrollo</span><span><b>20</b> preguntas de test (Examen 1)</span></div>
+  </header>
+
+  <nav class="toc" aria-label="Índice">
+    <a href="#temas">1 · Temas</a><a href="#desarrollo">2 · Preguntas de desarrollo</a><a href="#examen1">3 · Examen 1</a>
+  </nav>
+
+  <section class="sec" id="temas">
+    <h2>1 · Temas</h2>
+    <p>Abre cada tema. Al final de cada uno, la caja naranja dice qué preguntas del Examen 1 salen de él.</p>
+
+    <details class="tema" open>
+      <summary><span class="tn">TEMA 1</span><span class="tt">Concepto, antecedentes y fuentes del derecho de seguros privados</span><span class="tq">Especialización operativa · seguro y Seguridad Social · inversión del ciclo productivo · normas</span></summary>
+      <div class="tbody">
+        <p>El derecho del seguro privado regula las relaciones jurídicas que giran en torno a la actividad aseguradora privada. Es un derecho <b>especial</b>, <b>profesional</b> (regula el estatuto jurídico del empresario asegurador) e integrado en el <b>derecho del mercado financiero</b>. Comparte dos notas con la banca y el mercado de valores: el <b>principio de especialización operativa</b> (la entidad se limita a su actividad y opera previa autorización) y la regulación por el <b>derecho de la Unión Europea</b>, con reconocimiento mutuo entre Estados.</p>
+        <div class="tabla"><table><caption>Seguro privado frente a Seguridad Social</caption><thead><tr><th></th><th>Seguro privado</th><th>Seguridad Social</th></tr></thead><tbody>
+          <tr><th>Adscripción</th><td>Voluntaria: exige una declaración de voluntad</td><td>Obligatoria, por ley</td></tr>
+          <tr><th>Técnica</th><td>Capitalización actuarial</td><td>Reparto (pueden darse modelos mixtos)</td></tr>
+          <tr><th>Relación</th><td>Bilateral o contractual: lo aportado se corresponde con la prestación</td><td>No se basa en un contrato; principio de solidaridad</td></tr>
+          <tr><th>Ánimo de lucro</th><td>Sí</td><td>No</td></tr>
+          <tr><th>Autoridad</th><td>Ministerio de Economía</td><td>Ministerio de Seguridad Social</td></tr>
+        </tbody></table></div>
+        <p>Los <b>planes de pensiones</b> son seguro privado (Ley 8/1987). La Ley 12/2022, de impulso de los planes de empleo, dibuja un marco futuro «mixto», pendiente de desarrollo.</p>
+        <div class="dos">
+          <div class="caja"><h4>El «mecanismo asegurador»</h4><ul>
+            <li>Se basa en la <b>mutualidad</b>.</li>
+            <li>Completa los mecanismos de asignación del ahorro a la inversión: indirecto en la banca, directo en los valores.</li>
+            <li>El riesgo principal está en el <b>pasivo</b>: la aleatoriedad está en las obligaciones de los contratos de seguro.</li>
+            <li>Ciertos seguros de vida captan ahorro con riesgo de inversión: los <b>IBIPs</b> (p. ej. <i>unit linked</i>).</li>
+          </ul></div>
+          <div class="caja"><h4>Por qué hace falta supervisión</h4><ul>
+            <li><b>Inversión del ciclo productivo</b>: primero se cobra la prima y después surgen las obligaciones. La aseguradora se convierte en <b>gestor de recursos ajenos</b>.</li>
+            <li><b>Asimetría informativa</b> en perjuicio del cliente.</li>
+            <li>Consecuencia: supervisión por entes especializados e independientes.</li>
+          </ul></div>
+        </div>
+        <div class="tabla"><table><caption>Normas que integran el derecho de los seguros privados</caption><thead><tr><th>Tipo</th><th>Norma</th></tr></thead><tbody>
+          <tr><th>Ordenación del mercado (entrada, salida, conducta)</th><td>Ley 20/2015, de ordenación, supervisión y solvencia (LOSSEAR)</td></tr>
+          <tr><th>Supervisión prudencial (solvencia, rentabilidad, liquidez)</th><td>Ley 20/2015, que incorpora Solvencia II</td></tr>
+          <tr><th>Contractuales (imperativas o dispositivas)</th><td>Ley de Contrato de Seguro (Ley 50/1980, con modificaciones). El Código de Comercio de 1885 está derogado en esta materia</td></tr>
+          <tr><th>Protección del asegurado y conducta</th><td>Ley 20/2015 y distribución de seguros (RDL 3/2020, de 4 de febrero)</td></tr>
+        </tbody></table></div>
+        <ul>
+          <li><b>Evolución</b>: leyes de 1908 y 1954; Ley de 1984 (adaptada en 1990), con libertad de establecimiento y de servicios, reconocimiento mutuo y margen de solvencia; Ley 30/1995 (refundida en 2004), plena integración en el mercado de la UE; <b>Ley 20/2015</b>, vigente (Solvencia II).</li>
+          <li>El <b>proyecto de Código Mercantil</b> incluye una nueva ley de contrato de seguro, pero está en suspenso: no está en vigor.</li>
+          <li><b>Normas de conducta UE</b>: Directiva (UE) 2016/97 de distribución (IDD), transpuesta por el RDL 3/2020, con normas tipo MiFID para los IBIPs; Reglamento 1286/2014 sobre el documento de datos fundamentales (PRIIPs).</li>
+          <li><b>Solvencia II</b>: Directiva 2009/138 y su desarrollo (niveles 2 y 3).</li>
+          <li><b>Revisión de Solvencia II</b>: Directiva (UE) 2025/2, aprobada el 27 de noviembre de 2024, en vigor desde el 28 de enero de 2025; los Estados deben transponerla antes del 29 de enero de 2027. Busca proporcionalidad, mejor supervisión, menos información periódica, ajustar el margen de riesgo (coste de capital del 4,75 %) e integrar los riesgos de sostenibilidad.</li>
+        </ul>
+        <p class="examen-nota">Examen 1: preguntas <b>1</b> (especialización operativa, fuentes), <b>3</b> (inversión del ciclo productivo) y <b>4</b> (seguros sociales). Desarrollo: pregunta 1.</p>
+      </div>
+    </details>
+
+    <details class="tema">
+      <summary><span class="tn">TEMAS 2 A 4</span><span class="tt">La Ley de Contrato de Seguro: concepto, clases y elementos personales</span><span class="tq">Ámbito de aplicación · definición del artículo 1 · clasificaciones · tomador, asegurado, beneficiario, perjudicado · seguro por cuenta ajena</span></summary>
+      <div class="tbody">
+        <div class="caja"><h4>Elementos básicos del contrato</h4><ul>
+          <li><b>Objeto</b>: el riesgo. <b>Causa</b>: la transmisión del riesgo.</li>
+          <li><b>Prestaciones principales</b>: pago de la prima por el tomador y cobertura del riesgo por el asegurador.</li>
+          <li>Es un contrato de <b>adhesión</b>, con condiciones generales.</li>
+          <li>Protección del asegurado, la «parte débil»: debe conocer la cobertura inicial y las sucesivas.</li>
+        </ul></div>
+        <div class="dos">
+          <div class="caja"><h4>Ley 50/1980, de 8 de octubre</h4><ul>
+            <li>109 artículos: disposiciones generales, seguros contra daños, seguros de personas y derecho internacional privado.</li>
+            <li>Ley <b>tuitiva</b>: fija derechos mínimos irrenunciables del asegurado.</li>
+            <li>Regula las <b>condiciones generales</b> del contrato.</li>
+            <li>No regula la solvencia, ni los mediadores, ni los ramos (eso es la Ley 20/2015 y la distribución).</li>
+          </ul></div>
+          <div class="caja"><h4>Ámbito de aplicación</h4><ul>
+            <li><b>Imperativa</b> (<i>ius cogens</i>): todos los contratos que no sean grandes riesgos (artículo 107.2).</li>
+            <li><b>Dispositiva</b>: grandes riesgos y reaseguro.</li>
+            <li><b>Fuera de la ley</b>: seguro marítimo y aéreo y crédito a la exportación (hoy este se incluye en grandes riesgos, salvo los riesgos por cuenta del Estado).</li>
+          </ul></div>
+        </div>
+        <div class="caja"><h4>Riesgo, interés y definición</h4><ul>
+          <li><b>Riesgo</b>: posibilidad de que por azar se produzca un hecho que genere una necesidad económica. Posible, aleatorio (en el si, el cuándo o el cuánto) y valorable. Sin riesgo, el contrato es nulo (artículo 4).</li>
+          <li><b>Interés</b>: relación de contenido económico del sujeto con el objeto del seguro (normalmente la propiedad). Distinto en daños y en personas.</li>
+          <li><b>Artículo 1</b>: el asegurador se obliga, a cambio de una prima y si se produce el evento cuyo riesgo se cubre, a <b>indemnizar</b> el daño dentro de los límites pactados o a <b>satisfacer un capital, una renta u otras prestaciones</b>. Cubre, por tanto, daños y personas. El texto <b>no menciona</b> que el asegurador deba estar autorizado, ni distingue entre riesgos de seguro y financieros.</li>
+          <li><b>Características</b>: aleatorio, de confianza (buena fe), de duración, uniforme (condiciones generales) y mercantil (contrato de empresa).</li>
+        </ul></div>
+        <div class="tabla"><table><caption>Clases de contratos de seguro</caption><thead><tr><th>Criterio</th><th>Clases</th></tr></thead><tbody>
+          <tr><th>Ley de Contrato de Seguro</th><td>De daños y de personas</td></tr>
+          <tr><th>Ley de supervisión (Directivas)</th><td>Por <b>ramos</b>: 18 de no vida (accidentes, enfermedad, vehículos, incendio, RC, crédito, caución, pérdidas pecuniarias, defensa jurídica, asistencia…) y un ramo de vida. Se recogen en el anexo de la Ley 20/2015</td></tr>
+          <tr><th>Solvencia II</th><td>Por <b>líneas de negocio</b> (<i>business lines</i>): grupos de riesgo homogéneos para calcular las provisiones técnicas (mejor estimación). Reglamento Delegado 2015/35, artículo 55 y anexo I; artículo 50 del Reglamento (RD 1060/2015)</td></tr>
+          <tr><th>Determinación de la indemnización</th><td><b>Objetiva</b>: se fija por el daño efectivamente producido, tras peritación (seguros patrimoniales). <b>Subjetiva</b>: se fija por la suma asegurada, porque el daño es difícil de valorar (vida y algunas coberturas de accidentes)</td></tr>
+          <tr><th>Necesidad cubierta</th><td><b>Concreta cobertura de necesidad</b> (equivale a indemnización objetiva: hay que averiguar cómo afectó el siniestro al interés). <b>Abstracta</b> (equivale a subjetiva: el valor del interés se fija en el contrato)</td></tr>
+        </tbody></table></div>
+        <div class="tabla"><table><caption>Elementos personales</caption><thead><tr><th>Figura</th><th>Quién es</th></tr></thead><tbody>
+          <tr><th>Tomador</th><td>Quien contrata con el asegurador. Puede o no coincidir con el asegurado. Es quien paga la prima</td></tr>
+          <tr><th>Asegurado</th><td>Titular del interés asegurado. En personas, aquel sobre quien gira el riesgo; en cosas, quien sufre el daño o el gasto. El tomador no siempre es el titular del interés</td></tr>
+          <tr><th>Asegurador</th><td>Entidad sometida a autorización previa y supervisión</td></tr>
+          <tr><th>Beneficiario</th><td>En vida y en accidentes para caso de muerte. Se designa en la póliza; si no, rigen criterios legales por defecto</td></tr>
+          <tr><th>Perjudicado</th><td>En el seguro de responsabilidad civil, quien sufre el daño causado por el asegurado. Tiene <b>acción directa</b> contra el asegurador. No es el beneficiario y su nombre no consta en la póliza</td></tr>
+        </tbody></table></div>
+        <div class="caja"><h4>Seguro por cuenta ajena (clase del 3/11)</h4><ul>
+          <li>El tomador y el asegurado <b>no coinciden</b>: alguien (tomador) asegura intereses de otro (asegurado), que puede estar determinado o ser determinable (el propietario de una mercancía, un heredero).</li>
+          <li><b>Casos típicos</b>: transporte de mercancías, que cambian de dueño durante el viaje; herencia yacente, que es un patrimonio sin titular hasta que se reparte; seguros colectivos o de grupo (el tomador es la empresa o la entidad, p. ej. el emisor de una tarjeta, y el asegurado el titular); una inmobiliaria que contrata el seguro de la comunidad de propietarios.</li>
+          <li>El tomador contrata, así que asume los derechos en principio, y <b>debe pagar la prima</b>. Pero si no la paga, el <b>asegurado puede pagarla</b> y el asegurador debe aceptarlo.</li>
+          <li>Algunas obligaciones corresponden al asegurado por su proximidad al riesgo (por ejemplo, comunicar que el riesgo ha disminuido o se ha agravado).</li>
+          <li>El derecho a recibir la <b>indemnización corresponde siempre al asegurado</b>, que es el titular del interés.</li>
+          <li>Si el tomador cobra comisión del asegurador por colocar el seguro de grupo, puede aplicársele la normativa de distribución.</li>
+        </ul></div>
+        <p class="examen-nota">Examen 1: preguntas <b>2</b>, <b>7</b>, <b>8</b>, <b>9</b>, <b>10</b>, <b>11a</b> y <b>12</b>. Desarrollo: preguntas 2 y 3.</p>
+      </div>
+    </details>
+
+    <details class="tema">
+      <summary><span class="tn">TEMA 5</span><span class="tt">Nociones básicas de los seguros de daños</span><span class="tq">Interés · principio indemnizatorio · infraseguro y sobreseguro · valor nuevo · franquicia · seguro múltiple</span></summary>
+      <div class="tbody">
+        <ul>
+          <li><b>Clasificación</b>: seguros de <b>cosas</b> (objetos concretos) y de <b>patrimonio</b> (un derecho: crédito; una obligación: responsabilidad civil; una expectativa: lucro cesante). Son de concreta cobertura de necesidad o de indemnización objetiva.</li>
+          <li><b>Interés</b> (artículo 25): si no existe, el contrato es nulo, sería una apuesta. Debe figurar en la póliza («concepto por el cual se asegura», artículo 8). Normalmente es la propiedad, pero también el usufructo, el arrendamiento, el depósito o la posesión de hecho.</li>
+        </ul>
+        <div class="dos">
+          <div class="caja"><h4>Principios de los seguros de daños</h4><ul>
+            <li><b>No cobertura de riesgos extraordinarios</b> (artículo 44): los cubre el Consorcio de Compensación de Seguros. No es un monopolio: lo extraordinario lo fija la ley.</li>
+            <li><b>No cobertura del dolo</b> del asegurado. Pero en la responsabilidad civil el dolo no se opone al perjudicado.</li>
+            <li><b>Subrogación</b> del asegurador en los derechos del asegurado contra el causante del daño (artículo 43).</li>
+            <li><b>Principio indemnizatorio</b>.</li>
+          </ul></div>
+          <div class="caja"><h4>Principio indemnizatorio</h4><ul>
+            <li>Se indemniza el <b>daño efectivamente producido</b> (valor del interés en el momento del siniestro), dentro del límite de la <b>suma asegurada</b>.</li>
+            <li>El seguro no puede suponer un <b>enriquecimiento injusto</b>.</li>
+            <li>La prima se fija según la suma asegurada; la indemnización, según el valor asegurable.</li>
+          </ul></div>
+        </div>
+        <div class="tabla"><table><caption>Suma asegurada frente a valor del interés</caption><thead><tr><th>Situación</th><th>Qué pasa</th></tr></thead><tbody>
+          <tr><th>Seguro pleno</th><td>Suma asegurada = valor del interés. Es difícil, porque el valor varía</td></tr>
+          <tr><th>Infraseguro</th><td>Suma asegurada &lt; valor. <b>Siniestro total</b>: se cobra toda la suma, pero no toda la pérdida; el resto es autoseguro. <b>Siniestro parcial</b>: se aplica la <b>regla proporcional</b></td></tr>
+          <tr><th>Sobreseguro</th><td>Suma asegurada &gt; valor. Se cobra el daño producido, <b>nunca la suma asegurada</b>. Si el asegurado actúa de mala fe, el contrato es nulo</td></tr>
+        </tbody></table></div>
+        <p>Ejemplo de regla proporcional: edificio de 1.000.000 € asegurado por 750.000 €; un siniestro que destruye la mitad se indemniza con la mitad de 750.000 €, no con la mitad de 1.000.000 €.</p>
+        <div class="caja"><h4>Cómo corregir la discordancia</h4><ul>
+          <li><b>Póliza estimada</b> (artículo 28): asegurador y asegurado aceptan el valor del interés; el asegurador solo puede impugnarlo por error o si el daño real es notablemente inferior.</li>
+          <li><b>Cláusula de estabilización</b> (artículo 29): revalorización automática de la suma asegurada con índices.</li>
+          <li><b>Seguro a primer riesgo</b>: excluye la regla proporcional (p. ej. multirriesgo del hogar), pagando el daño hasta el capital garantizado.</li>
+          <li><b>Seguro a valor nuevo</b>: se paga el valor de reposición, sin deducir la depreciación. No va contra el principio indemnizatorio, porque la cobertura es doble (valor del interés más valor de reposición) y la prima considera ambas. Conviene limitarlo (p. ej. vehículos nuevos solo los primeros años).</li>
+        </ul></div>
+        <div class="dos">
+          <div class="caja"><h4>Franquicia</h4><ul><li>El asegurador no cubre una parte del valor del interés; la parte la cubre el asegurado.</li><li>Evita el gasto de los siniestros pequeños. Es absoluta si se aplica siempre (siniestro 1.000, franquicia 100: indemnización 900).</li><li>Podría cubrirla otro asegurador.</li></ul></div>
+          <div class="caja"><h4>Descubierto obligatorio</h4><ul><li>La parte no cubierta debe soportarla <b>siempre el asegurado</b>.</li><li>Es una exigencia técnica para que se implique en la gestión del riesgo. Típico del <b>seguro de crédito</b>.</li></ul></div>
+        </div>
+        <div class="caja"><h4>Seguro múltiple o cumulativo</h4><ul>
+          <li>Varios seguros sobre el <b>mismo interés</b> (varios aseguradores, un solo interés). Nace por iniciativa del tomador. No es el coaseguro, donde el riesgo se reparte.</li>
+          <li>Riesgo de sobreseguro y enriquecimiento. Por eso la ley exige comunicarlo a cada asegurador antes del siniestro y notificar a cada uno el siniestro, para repartir la indemnización según las sumas aseguradas (artículo 32).</li>
+          <li>Es propio de los seguros de daños; en los seguros de vida no existe el principio indemnizatorio.</li>
+        </ul></div>
+        <p class="examen-nota">Examen 1: preguntas <b>8</b>, <b>11</b>, <b>13</b> y <b>14</b>. Desarrollo: pregunta 4.</p>
+      </div>
+    </details>
+
+    <details class="tema">
+      <summary><span class="tn">TEMA 6</span><span class="tt">El seguro de responsabilidad civil</span><span class="tq">Artículos 73 a 76 · «claims made» y «loss occurrence» · dirección jurídica · acción directa · caso Pescanova</span></summary>
+      <div class="tbody">
+        <ul>
+          <li>La responsabilidad civil exige <b>acción u omisión, daño, relación de causalidad y culpa o dolo</b>. Resultado: una <b>deuda indemnizatoria</b>. El seguro cubre un aumento del <b>pasivo</b> del asegurado: es un seguro de <b>patrimonio</b>.</li>
+          <li><b>Tipos</b>: contractual y extracontractual; subjetiva (exige culpa) y objetiva (solo resultado y causalidad). Las actividades de riesgo y la protección de las víctimas explican los seguros obligatorios y los límites indemnizatorios.</li>
+          <li><b>Artículo 73</b>: el asegurador cubre el riesgo del nacimiento, a cargo del asegurado, de la obligación de indemnizar a un tercero por un hecho previsto en el contrato.</li>
+        </ul>
+        <div class="dos">
+          <div class="caja"><h4>Sistema continental: «loss occurrence basis»</h4><ul><li>Cubre los <b>hechos generadores</b> ocurridos durante la vigencia, <b>se reclame cuando se reclame</b>.</li><li>Máxima protección para el asegurado; problema de provisiones por siniestros.</li></ul></div>
+          <div class="caja"><h4>Sistema anglosajón: «claims made basis»</h4><ul><li>Cubre las <b>reclamaciones presentadas</b> dentro del periodo de cobertura.</li><li>Ventajas para el asegurador. Limitado por el artículo 73.2 LCS, solo para riesgos «de masa» (no grandes riesgos).</li></ul></div>
+        </div>
+        <div class="caja"><h4>Cláusulas «claims made» admitidas (artículo 73, párrafo segundo)</h4><ul>
+          <li>Son <b>limitativas</b> de derechos: deben destacarse y aceptarse por escrito.</li>
+          <li><b>De futuro</b>: cubren reclamaciones presentadas al menos <b>un año después</b> de terminar la cobertura.</li>
+          <li><b>Retrospectiva o de pasado</b>: cubren hechos generadores ocurridos al menos <b>un año antes</b> del inicio del contrato.</li>
+          <li>El Tribunal Supremo (26 de abril de 2018) aclaró que son <b>dos cláusulas distintas</b> con requisitos propios: para validar una de futuro no se exige además la retrospectiva, ni al revés.</li>
+        </ul></div>
+        <ul>
+          <li><b>Dirección jurídica</b>: la reclamación la gestiona el asegurador, lo que puede crear un conflicto de intereses; es posible que el asegurado elija abogado.</li>
+          <li><b>Acción directa</b> del perjudicado contra el asegurador (artículo 76): es inmune a las excepciones que el asegurador tenga contra el asegurado. Puede oponer la culpa exclusiva del perjudicado y sus excepciones personales. El <b>dolo del asegurado no se puede oponer</b> al perjudicado, porque la finalidad es proteger a la víctima (el asegurador paga y repite contra el causante).</li>
+          <li><b>Caso Pescanova</b>: la Audiencia Nacional (6 de octubre de 2020) condenó a la aseguradora del auditor hasta la suma asegurada pese al dolo de los acusados. El Tribunal Supremo (15 de febrero de 2023) absolvió al auditor y, con él, a su aseguradora, porque hubo conducta descuidada, pero no dolosa.</li>
+        </ul>
+        <p class="examen-nota">Examen 1: preguntas <b>10d</b> y <b>17c y d</b>. Desarrollo: pregunta 5.</p>
+      </div>
+    </details>
+
+    <details class="tema">
+      <summary><span class="tn">TEMA 7 (a)</span><span class="tt">La transparencia en el contrato de seguro: artículo 3 de la LCS</span><span class="tq">Condiciones generales · cláusulas lesivas, limitativas, delimitadoras y sorpresivas</span></summary>
+      <div class="tbody">
+        <ul>
+          <li>El contrato de seguro es de <b>adhesión</b> (predisponente y adherente). El artículo 3 es anterior a la Ley de Condiciones Generales de la Contratación (1989): fue pionero.</li>
+          <li>Las condiciones generales nunca pueden ser <b>lesivas</b> (prohibición absoluta; solo valen las más beneficiosas para el asegurado). Deben incluirse en la proposición o en la póliza, firmadas por el asegurado con copia, y redactarse con <b>claridad y precisión</b>.</li>
+          <li>Las cláusulas <b>limitativas</b> de los derechos del asegurado deben <b>destacarse</b> y ser <b>aceptadas por escrito</b>. Si faltan esos requisitos, son <b>nulas</b>.</li>
+        </ul>
+        <div class="tabla"><table><caption>Tipos de cláusulas</caption><thead><tr><th>Tipo</th><th>Qué es</th><th>Régimen</th></tr></thead><tbody>
+          <tr><th>Lesivas</th><td>Perjudican al asegurado</td><td>Prohibidas (norma imperativa, artículo 2)</td></tr>
+          <tr><th>Limitativas de derechos</th><td>Restringen un derecho ya nacido del contrato</td><td>Destacadas y aceptadas por escrito</td></tr>
+          <tr><th>Delimitadoras del riesgo</th><td>Definen qué riesgo se cubre (creación de la jurisprudencia)</td><td>No exigen la aceptación especial. La frontera con las limitativas es el gran debate</td></tr>
+          <tr><th>Sorpresivas</th><td>Reducen o anulan la cobertura de forma inesperada y contradictoria con la póliza</td><td>Nulas por falta de transparencia material</td></tr>
+        </tbody></table></div>
+        <ul>
+          <li><b>Control administrativo</b>: la Ley 20/2015 (artículo 95) ya no exige autorización de las pólizas ni de las tarifas, pero la Dirección General de Seguros puede pedirlas cuando quiera. Si el Tribunal Supremo declara nula una cláusula, la Administración obliga a modificar las idénticas (párrafo tercero, nunca aplicado; hoy lo cubre el Registro de Condiciones Generales).</li>
+        </ul>
+        <p class="examen-nota">Examen 1: pregunta <b>2c</b> (la LCS regula las condiciones generales). Desarrollo: no aparece directamente, pero conviene repasarlo.</p>
+      </div>
+    </details>
+
+    <details class="tema">
+      <summary><span class="tn">TEMA 7 (b)</span><span class="tt">Seguros de crédito y de caución</span><span class="tq">Artículos 68 a 70 · insolvencia · descubierto obligatorio · relación triangular</span></summary>
+      <div class="tbody">
+        <p>Ambos cubren un incumplimiento. Son <b>grandes riesgos</b> si el tomador y el asegurado son profesionales y cubren su propia actividad.</p>
+        <div class="tabla"><table><thead><tr><th></th><th>Seguro de crédito (artículo 69)</th><th>Seguro de caución (artículo 68)</th></tr></thead><tbody>
+          <tr><th>Qué cubre</th><td>Las <b>pérdidas finales</b> por la <b>insolvencia definitiva</b> de los deudores del asegurado (obligación de pago)</td><td>El incumplimiento por el tomador de sus obligaciones legales o contractuales (cualquier obligación), con resarcimiento o penalidad</td></tr>
+          <tr><th>Función</th><td>Cobertura de la pérdida de valor de un activo (el crédito)</td><td>Garantía</td></tr>
+          <tr><th>Tomador y asegurado</th><td>Normalmente el mismo (el acreedor)</td><td>Siempre <b>por cuenta ajena</b>: el tomador es el obligado; el asegurado, el beneficiario</td></tr>
+          <tr><th>Reembolso</th><td>—</td><td>El asegurador <b>repite contra el tomador</b> (derecho propio, no por subrogación)</td></tr>
+          <tr><th>Ejemplo</th><td>Ventas aplazadas a clientes</td><td>Aval de obras; ley de ordenación de la edificación (cantidades entregadas a cuenta)</td></tr>
+        </tbody></table></div>
+        <div class="caja"><h4>Requisitos técnicos del seguro de crédito</h4><ul>
+          <li><b>Descubierto obligatorio</b> y límite de cobertura: la suma asegurada no coincide con el crédito, para evitar la selección de riesgos y obligar al asegurado a ser diligente. Es una <b>exigencia técnica</b>.</li>
+          <li>Cubre la <b>insolvencia</b>, no cualquier impago: concurso declarado, convenio con quita, ejecución sin bienes libres, acuerdo entre las partes. Tiene un pago a cuenta del artículo 70 (seis meses de demora y 50 %).</li>
+          <li>Indemnización: pérdida neta definitiva, con gastos; no cubre el lucro cesante. <b>No se aplica la regla proporcional</b>. Puede ser individual o general (todas las ventas a crédito).</li>
+          <li>Gestión del riesgo: el asegurado informa, exhibe libros, comunica cambios en la solvencia y cede el crédito al asegurador.</li>
+          <li>No es una comisión de garantía ni una fianza: es un seguro, con régimen de supervisión.</li>
+        </ul></div>
+        <p class="examen-nota">Examen 1: pregunta <b>17a y b</b> y <b>18d</b>. Desarrollo: preguntas 6 y 7.</p>
+      </div>
+    </details>
+
+    <details class="tema">
+      <summary><span class="tn">TEMA 8</span><span class="tt">Solvencia II</span><span class="tq">Tres pilares · balance total · provisiones técnicas · SCR · modelos internos · funciones clave y ORSA · fuentes</span></summary>
+      <div class="tbody">
+        <ul>
+          <li>Proyecto de la UE para garantizar la <b>estabilidad</b> de la aseguradora mediante supervisión y un marco normativo complejo, con EIOPA. Sustituye a Solvencia I (solo riesgos de suscripción, provisiones dispares, poco peso cualitativo).</li>
+          <li><b>Solvencia global</b> con tres pilares: <b>I cuantitativo</b> (capital), <b>II cualitativo</b> (gobernanza, supervisión) y <b>III informativo</b>. Captura todos los riesgos, converge en el cálculo de las provisiones técnicas y se adapta al perfil de riesgo de cada entidad.</li>
+        </ul>
+        <div class="caja"><h4>Enfoque de «balance total» (total balance sheet approach)</h4><ul>
+          <li>El capital regulatorio tiene en cuenta los riesgos del <b>activo y del pasivo</b>.</li>
+          <li>Los activos se valoran a <b>valor de mercado</b>; los pasivos (provisiones técnicas), de forma <b>consistente con el mercado</b> (valor de transferencia, sin prudencia implícita).</li>
+          <li>Por eso <b>el balance contable no coincide</b> con el balance a efectos de supervisión (balance económico). El exceso de activos sobre pasivos cubre el capital, con <b>fondos propios de máxima calidad</b>.</li>
+        </ul></div>
+        <div class="dos">
+          <div class="caja"><h4>Provisiones técnicas</h4><ul><li><b>Mejor estimación</b>: valor actual de los flujos futuros con la curva libre de riesgo (contratos existentes, sin nuevo negocio; incertidumbre de siniestros, gastos, conducta del tomador…).</li><li>Más el <b>margen de riesgo</b>, que valora la incertidumbre.</li><li>Incluyen el margen de riesgo: no son «exclusivamente» la mejor estimación.</li><li>Se segmentan en <b>líneas de negocio</b>.</li></ul></div>
+          <div class="caja"><h4>SCR y MCR</h4><ul><li><b>SCR</b>: fórmula estándar a <b>un año</b>, confianza del <b>99,5 %</b> y VaR. Cubre al menos suscripción (vida, no vida, salud), mercado, crédito y operacional. Se agrega por módulos con correlaciones (salvo el operacional), hasta 28 submódulos.</li><li><b>MCR</b>: capital mínimo.</li></ul></div>
+        </div>
+        <div class="caja"><h4>Opciones de cálculo del capital regulatorio</h4><ul>
+          <li>Fórmula estándar completa.</li>
+          <li>Fórmula estándar con parámetros específicos de la entidad (riesgo de suscripción).</li>
+          <li>Fórmula estándar con <b>modelo interno parcial</b>.</li>
+          <li>Modelo interno completo.</li>
+          <li>El modelo interno puede cubrir todos los riesgos de la fórmula estándar <b>o solo una parte</b> (uno o varios submódulos, el riesgo operacional, segmentos). Exige <b>prueba de uso</b> en la organización y un proceso de validación.</li>
+        </ul></div>
+        <div class="caja"><h4>Pilar II: gobierno y funciones clave</h4><ul>
+          <li>Captura los riesgos no cuantificables a través de exigencias al sistema de gobierno y puede suponer <b>capital adicional</b>.</li>
+          <li><b>Funciones clave</b> (obligatorias; quien las ejerce debe ser apto y honorable): <b>gestión de riesgos</b> (incluye el ORSA), <b>control interno</b>, <b>auditoría interna</b>, <b>actuarial</b> y, en su caso, <b>externalización</b> (<i>outsourcing</i>).</li>
+          <li>Salvo la función actuarial, exigen <b>políticas escritas</b>.</li>
+          <li><b>ORSA</b>: autoevaluación interna de riesgos y solvencia, con enfoque <b>prospectivo</b>. La hace la propia entidad; no es un requisito de capital ni un escenario fijado por el supervisor.</li>
+        </ul></div>
+        <div class="tabla"><table><caption>Sistema de fuentes (método Lamfalussy)</caption><thead><tr><th>Nivel</th><th>Norma</th><th>Quién y aplicación</th></tr></thead><tbody>
+          <tr><th>1</th><td>Directiva 2009/138/CE</td><td>Exige <b>transposición</b> (en España, Ley 20/2015 y RD 1060/2015)</td></tr>
+          <tr><th>2</th><td>Reglamento Delegado 2015/35 y reglamentos ITS</td><td>EIOPA los elabora y los aprueba la Comisión. <b>Aplicación directa</b>, sin adaptar</td></tr>
+          <tr><th>3</th><td>Directrices (<i>guidelines</i>)</td><td>EIOPA las elabora y aprueba. No vinculantes (<i>comply or explain</i>)</td></tr>
+        </tbody></table></div>
+        <ul>
+          <li><b>Revisión</b>: revisión de 2020 (19 áreas) y Directiva (UE) 2025/2, transposición hasta enero de 2027 (anteproyecto español). Aparte, Directiva (UE) 2025/1 de recuperación y resolución de aseguradoras.</li>
+          <li><b>«Ajuste por casamiento»</b> (<i>matching adjustment</i>): medida de garantías a largo plazo (Directiva 2014/51/UE, artículos 77 bis y siguientes) que ajusta la curva de tipos sin riesgo para carteras de obligaciones largas casadas con activos; junto con la extrapolación y el ajuste por volatilidad. EIOPA publica los diferenciales fundamentales.</li>
+        </ul>
+        <p class="examen-nota">Examen 1: preguntas <b>5</b>, <b>6</b>, <b>8c y d</b>, <b>11a</b>, <b>16</b> y <b>19</b>. Desarrollo: preguntas 8, 9 y 10.</p>
+      </div>
+    </details>
+
+    <details class="tema">
+      <summary><span class="tn">TEMA 9</span><span class="tt">Directiva de distribución de seguros (IDD)</span><span class="tq">Fuentes · concepto · POG · tipos de venta · IBIPs · IPID · ventas cruzadas</span></summary>
+      <div class="tbody">
+        <ul>
+          <li><b>Por qué una nueva directiva</b>: la de mediación (2002/92/CE) no cubría a los aseguradores directos ni otros canales, había conflictos de interés, falta de armonización de sanciones y problemas con las <b>ventas de seguros de inversión</b> (IBIPs). Se busca coherencia con el sector financiero (espíritu MiFID II).</li>
+          <li><b>Fuentes</b>: nivel 1, Directiva (UE) 2016/97 (en vigor definitivamente el 1 de octubre de 2018; en España, RDL 3/2020); nivel 2, Reglamento de ejecución 2017/1469 (IPID), Reglamentos Delegados 2017/2358 (POG) y 2017/2359 (IBIPs), y el de sostenibilidad de 2021; nivel 3, directrices de EIOPA.</li>
+          <li><b>Distribución</b>: asesorar, proponer, trabajo previo, celebrar el contrato o asistir en su gestión y en el siniestro. Incluye comparadores en línea.</li>
+        </ul>
+        <div class="caja"><h4>Diseño y gobierno del producto (POG)</h4><ul>
+          <li>Afecta a los productores (entidades e intermediarios que diseñan productos). <b>No afecta a los grandes riesgos.</b></li>
+          <li>Mercado destinatario, prueba del producto, canal adecuado, revisión posterior.</li>
+        </ul></div>
+        <div class="caja"><h4>Venta de productos de seguro (todos)</h4><ul>
+          <li>Actuación leal, prevención de conflictos de interés, máxima transparencia.</li>
+          <li>Determinar las <b>exigencias y necesidades</b> del cliente, informar de si hay asesoramiento y de la remuneración, y entregar el <b>IPID</b> (documento normalizado de información) en <b>no vida</b>. En los seguros de vida no PRIIPs no hay documento normalizado: no es para la vida.</li>
+          <li>Contenido del IPID: en qué consiste, qué se asegura y qué no, restricciones, dónde se cubre, obligaciones, pagos, duración e incluso cómo rescindir.</li>
+        </ul></div>
+        <div class="dos">
+          <div class="caja"><h4>Definición de IBIP</h4><ul><li>Producto de seguro cuyo <b>valor de vencimiento o de rescate está expuesto, total o parcialmente, a las fluctuaciones del mercado</b> (p. ej. <i>unit linked</i>).</li><li>No exige un valor de rescate garantizado: al revés.</li><li>Quedan fuera los no vida, el vida solo de riesgo y ciertos productos de pensión.</li></ul></div>
+          <div class="caja"><h4>Tipos de venta</h4><ul><li><b>Informada</b> (todos los productos): exigencias y necesidades. En IBIPs, además, adecuación.</li><li><b>Asesorada</b>: recomendación personalizada; exige idoneidad.</li><li><b>Solo ejecución</b> (<i>execution only</i>), solo IBIPs no complejos: a iniciativa del cliente, con advertencia de que no se evaluó; se tienen en cuenta exigencias y necesidades, pero no se evalúa idoneidad ni adecuación.</li></ul></div>
+        </div>
+        <ul>
+          <li>No todas las ventas deben ser asesoradas. En los IBIPs hay <b>requisitos reforzados</b>: conflictos de interés, incentivos, información sobre costes, registros en soporte duradero.</li>
+          <li><b>Ventas cruzadas</b> (artículo 184, ley de distribución): si el seguro es el producto principal, se informa de los componentes y de si pueden comprarse por separado; si es auxiliar, se ofrece la compra separada del bien o servicio, salvo que sea complementario de un servicio de inversión, un préstamo o una cuenta de pago. En el crédito inmobiliario (Ley 5/2019, artículo 17) están prohibidas las <b>ventas vinculadas</b> (el préstamo no se ofrece sin el otro producto) con excepciones; las <b>combinadas</b> (el préstamo también se ofrece por separado) se permiten con límites.</li>
+          <li><b>Reforma</b>: la estrategia de inversión minorista (RIS) y su directiva «ómnibus»; el 12 de noviembre de 2026 el Parlamento Europeo rechazó la posición común y no se adopta la ómnibus, aunque sí se aprueba la reforma del PRIIPs.</li>
+        </ul>
+        <p class="examen-nota">Examen 1: preguntas <b>15b, c y d</b>, <b>18</b> y <b>20</b>. Desarrollo: pregunta 11.</p>
+      </div>
+    </details>
+
+    <details class="tema">
+      <summary><span class="tn">TEMA 10</span><span class="tt">Distribuidores de seguros: mediadores, corredores y colaboradores externos</span><span class="tq">Clases · incompatibilidades · requisitos · seguros complementarios · comparadores</span></summary>
+      <div class="tbody">
+        <ul>
+          <li><b>Régimen vigente</b>: Directiva 2016/97 y RDL 3/2020 (la anterior era la Ley 26/2006, de mediación). Las aseguradoras también son distribuidores.</li>
+          <li><b>Mediadores</b>: <b>agentes</b> (por contrato de agencia; <b>exclusivos</b> de una entidad, aunque con autorización puedan operar con otras, o <b>vinculados</b> a varias) y <b>corredores</b>. Los <b>operadores de banca-seguros</b> (OBS) son exclusivos o vinculados. Nuevas figuras: comparadores y agregadores, mediadores de seguros complementarios y colaboradores externos (que no son mediadores).</li>
+          <li><b>Corredores</b> (artículo 155): asesoramiento <b>independiente</b>, basado en un análisis objetivo y personalizado. Deben tener seguro de responsabilidad civil (1.300.380 € por siniestro y 1.924.560 € al año) y capacidad financiera (4 % de las primas anuales, mínimo 19.510 €).</li>
+          <li><b>Colaboradores externos</b>: actúan por cuenta de un agente o corredor; este responde administrativa, civil y profesionalmente. No pueden colaborar con mediadores de distinta clase.</li>
+          <li><b>Complementarios</b>: profesionales que ofrecen seguros accesorios a su bien o servicio (agencias de viajes, alquiler de coches). Hay un régimen exento con límites de prima (600 € al año o 200 € por persona si dura tres meses o menos).</li>
+          <li><b>Incompatibilidades</b>: un agente no puede ser corredor ni colaborador de corredor, ni perito a designación de clientes; los corredores no pueden ser agentes ni peritos, salvo pacto de exclusiva.</li>
+          <li><b>Requisitos</b>: inscripción previa en el registro administrativo (efecto constitutivo), honorabilidad comercial y profesional y conocimientos. Los fondos de clientes van a cuentas separadas. Los pagos del cliente al agente se entienden hechos a la aseguradora; los hechos al corredor, solo si entrega el recibo de la prima.</li>
+          <li><b>Contratos</b>: contrato de agencia (agentes), carta de condiciones (corredores) y colaboración mercantil (colaboradores externos).</li>
+        </ul>
+        <p class="examen-nota">Examen 1: aparece como distractor en la pregunta <b>2b</b> y <b>7c</b>: los tipos de mediadores <b>no</b> los regula la LCS, sino la normativa de distribución.</p>
+      </div>
+    </details>
+    <p class="fuentes">Fuentes: Sola, F., Derecho del seguro, curso 2026/27 (lección primera; temas 2 a 4; temas 5, 6, 7, 8, 9 y 10); apuntes de la clase del 3/11/2026 y examen de la convocatoria ordinaria del 20 de enero de 2026. Máster U. en Ciencias Actuariales y Financieras, Universidad de Alcalá. Son resúmenes propios; conviene contrastar con las diapositivas.</p>
+  </section>
+
+  <section class="sec" id="desarrollo">
+    <h2>2 · Preguntas de desarrollo</h2>
+    <p>Del examen del 20 de enero de 2026: se sacan cinco a suerte y hay que desarrollar dos, con un nivel exigido muy alto. Cada desplegable es un esquema de respuesta.</p>
+
+    <details class="dev"><summary><span class="n">1</span><b>Inversión del ciclo productivo y asimetría informativa en la institución aseguradora</b></summary><div class="db">
+      <ul><li>La aseguradora <b>cobra la prima antes</b> de pagar la prestación: el ciclo productivo se invierte frente a otras empresas, que primero soportan costes y luego venden.</li>
+      <li>Consecuencia: gestiona <b>recursos ajenos</b> (las primas) e invierte los activos que respaldan las provisiones técnicas. El riesgo principal está en el pasivo (aleatoriedad de las obligaciones).</li>
+      <li><b>Asimetría informativa</b>: el cliente no puede evaluar la solvencia de la entidad ni entiende bien el producto; es la «parte débil» (como en cualquier contrato financiero).</li>
+      <li>Resultado: necesidad de <b>supervisión</b> por entes especializados (Ley 20/2015, Solvencia II, EIOPA, DGSFP) y de <b>normas de conducta y transparencia</b> (artículo 3 LCS, IDD).</li></ul></div></details>
+
+    <details class="dev"><summary><span class="n">2</span><b>Clases de contratos de seguros según diferentes criterios</b></summary><div class="db">
+      <ul><li><b>Ley de Contrato de Seguro</b>: daños y personas.</li>
+      <li><b>Ley 20/2015</b>: por <b>ramos</b> (vida y 18 de no vida). Solvencia II: por <b>líneas de negocio</b> (provisiones técnicas).</li>
+      <li><b>Determinación de la indemnización</b>: objetiva (daño efectivamente producido) y subjetiva (suma pactada).</li>
+      <li><b>Necesidad cubierta</b>: concreta y abstracta cobertura de necesidad.</li>
+      <li>Otros: grandes riesgos y riesgos de masa (imperatividad o carácter dispositivo de la LCS); seguros de cosas y de patrimonio; por cuenta propia y ajena; individuales y colectivos.</li></ul></div></details>
+
+    <details class="dev"><summary><span class="n">3</span><b>Elementos personales en el contrato de seguro</b></summary><div class="db">
+      <ul><li><b>Asegurador</b> (autorizado y supervisado), <b>tomador</b> (contrata y paga la prima), <b>asegurado</b> (titular del interés), <b>beneficiario</b> (vida y accidentes de muerte) y <b>perjudicado</b> (responsabilidad civil, con acción directa).</li>
+      <li>No siempre coinciden tomador y asegurado: <b>seguro por cuenta ajena</b>. Reparto: el tomador contrata y paga la prima (el asegurado puede pagarla si el tomador no lo hace); ciertas obligaciones por proximidad al riesgo son del asegurado; la indemnización siempre es del asegurado.</li>
+      <li>Ejemplos: transporte de mercancías, herencia yacente, seguros de grupo, comunidad de propietarios.</li></ul></div></details>
+
+    <details class="dev"><summary><span class="n">4</span><b>Formulación del principio indemnizatorio</b></summary><div class="db">
+      <ul><li>El seguro de daños indemniza el <b>daño efectivamente producido</b> y no puede ser fuente de <b>enriquecimiento injusto</b>.</li>
+      <li>Dos límites: el <b>valor del interés</b> en el momento del siniestro y la <b>suma asegurada</b> (el contrato).</li>
+      <li>Relación entre ambos: seguro pleno, <b>infraseguro</b> (regla proporcional en parcial; en total se cobra toda la suma) y <b>sobreseguro</b> (se cobra el daño, no la suma; nulidad si hay mala fe).</li>
+      <li>Soluciones: póliza estimada (art. 28), cláusula de estabilización (art. 29), primer riesgo y valor nuevo (excepción aparente).</li>
+      <li>Figuras relacionadas: franquicia, descubierto obligatorio, seguro múltiple (art. 32), subrogación (art. 43).</li></ul></div></details>
+
+    <details class="dev"><summary><span class="n">5</span><b>El sistema «claims made» y la normativa española</b></summary><div class="db">
+      <ul><li>Secuencia en la responsabilidad civil: hecho, daño y reclamación. El problema es qué cubre el contrato cuando la reclamación llega fuera del periodo de cobertura.</li>
+      <li><b>Loss occurrence</b> (continental): se cubren los hechos ocurridos en la vigencia. <b>Claims made</b> (anglosajón): se cubren las reclamaciones presentadas en la vigencia.</li>
+      <li><b>Artículo 73.2 LCS</b> (1995): admite las cláusulas «claims made» como <b>limitativas</b> (destacadas y aceptadas por escrito) si cubren reclamaciones hasta <b>un año después</b> del fin (futuro) o hechos hasta <b>un año antes</b> del inicio (retrospectiva). Solo para riesgos de masa.</li>
+      <li>El Tribunal Supremo (26 de abril de 2018) aclaró que son dos cláusulas distintas, cada una con su requisito.</li></ul></div></details>
+
+    <details class="dev"><summary><span class="n">6</span><b>Requisitos técnicos para la explotación del seguro de crédito</b></summary><div class="db">
+      <ul><li><b>Límite de cobertura y descubierto obligatorio</b>: la suma asegurada no coincide con el crédito para evitar la selección de riesgos y fomentar la diligencia del asegurado.</li>
+      <li><b>Riesgo cubierto</b>: la insolvencia definitiva (concurso, convenio con quita, ejecución sin bienes, acuerdo), no el simple impago. Pago a cuenta del art. 70.</li>
+      <li><b>Indemnización</b>: pérdida neta definitiva; no cubre el lucro cesante; sin regla proporcional; indemnización máxima anual en los generales.</li>
+      <li><b>Gestión del riesgo</b>: información, exhibición de libros, comunicar la insolvencia, cesión del crédito.</li></ul></div></details>
+
+    <details class="dev"><summary><span class="n">7</span><b>Funcionamiento del seguro de caución. Ejemplos</b></summary><div class="db">
+      <ul><li><b>Artículo 68 LCS</b>: el asegurador indemniza al asegurado si el tomador incumple sus obligaciones, y el tomador reembolsa todo pago.</li>
+      <li><b>Relación triangular</b>: tomador (obligado), asegurado (beneficiario) y asegurador. Siempre es un seguro por cuenta ajena.</li>
+      <li>El tomador <b>causa el siniestro</b> al incumplir: el seguro es una garantía. El asegurador <b>repite directamente</b> contra el tomador.</li>
+      <li>Ejemplos: fianza de cumplimiento de una obra o contrato público; ley de ordenación de la edificación (cantidades entregadas a cuenta por el comprador de una vivienda en construcción); garantías ante la Administración.</li></ul></div></details>
+
+    <details class="dev"><summary><span class="n">8</span><b>El enfoque de «balance total» (total balance sheet) en Solvencia II</b></summary><div class="db">
+      <ul><li>El capital regulatorio considera los riesgos de <b>activos y pasivos</b>.</li>
+      <li>Activos a <b>valor de mercado</b>; provisiones técnicas a valor consistente con el mercado: mejor estimación más margen de riesgo, sin prudencia implícita.</li>
+      <li>El exceso de activos sobre pasivos son los <b>fondos propios</b> que cubren el SCR; el MCR es el mínimo. Es un balance distinto del contable.</li></ul></div></details>
+
+    <details class="dev"><summary><span class="n">9</span><b>Opciones en el marco de Solvencia II para el cálculo del capital regulatorio</b></summary><div class="db">
+      <ul><li>SCR: horizonte de un año, VaR al 99,5 %, módulos de suscripción, mercado, crédito y operacional, con correlaciones.</li>
+      <li><b>Opciones</b>: fórmula estándar completa; estándar con parámetros específicos; estándar con modelo interno parcial; modelo interno completo (con simplificaciones y modelos parciales a requerimiento del supervisor).</li>
+      <li>Modelo interno: prueba de uso, validación independiente aprobada por el consejo; puede ser parcial.</li></ul></div></details>
+
+    <details class="dev"><summary><span class="n">10</span><b>El «ajuste por casamiento» (matching adjustment)</b></summary><div class="db">
+      <ul><li>Medida de <b>garantías a largo plazo</b> introducida por la Directiva 2014/51/UE (artículos 77 bis y siguientes): junto con la extrapolación de la curva y el ajuste por volatilidad.</li>
+      <li>Permite <b>ajustar la curva de tipos sin riesgo</b> utilizada para descontar las obligaciones de seguro cuando están casadas con una cartera de activos asignada, de modo que las fluctuaciones del diferencial de crédito no distorsionen la solvencia a corto plazo.</li>
+      <li>EIOPA publica el diferencial fundamental para cada duración, calidad crediticia y clase de activo. Es objeto de revisión en la reforma de Solvencia II.</li>
+      <li class="ref">Los apuntes solo enuncian la medida; ampliar con el material de Solvencia II si el profesor lo pide.</li></ul></div></details>
+
+    <details class="dev"><summary><span class="n">11</span><b>Tipos de ventas y requisitos en cada caso según la Directiva de distribución</b></summary><div class="db">
+      <ul><li><b>Para todos los productos</b>: venta <b>informada</b> (exigencias y necesidades, actuación leal, conflictos de interés, IPID en no vida) y venta <b>asesorada</b> (recomendación personalizada tras análisis objetivo).</li>
+      <li><b>IBIPs</b>: venta informada (exigencias y necesidades más <b>adecuación</b>), asesorada (exigencias y necesidades más <b>idoneidad</b>, con objetivos, situación financiera, conocimiento y experiencia) y <b>solo ejecución</b>.</li>
+      <li><b>Solo ejecución</b>: solo productos no complejos, iniciativa del cliente, advertencia de que no hay evaluación y respeto de las normas de conflictos de interés.</li>
+      <li>Requisitos reforzados de los IBIPs: conflictos de interés e incentivos, información sobre costes, registros. <b>Ventas cruzadas</b>: artículo 184 y Ley 5/2019, artículo 17.</li></ul></div></details>
+  </section>
+
+  <section class="sec" id="examen1">
+    <h2>3 · Examen 1</h2>
+    <p>Convocatoria ordinaria del <b>20 de enero de 2026</b>, curso 2025/26: 20 preguntas de test, una sola opción válida, y las erróneas <b>no restan</b>. Elige una opción para ver la corrección y la razón de <b>cada</b> respuesta: por qué es correcta o por qué no lo es. Al terminar verás si apruebas (criterio de esta guía: al menos la mitad, 10 de 20).</p>
+    <div id="quiz"></div>
+  </section>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+if (window.parent !== window) $('volver').hidden = true;
+
+/* Cada pregunta: t = enunciado; o = opciones; c = índice de la correcta; e = explicación de cada opción en el mismo orden. */
+const EXAMEN = [
+{ t: 'Señalar la frase correcta:', c: 0, o: [
+  'En Derecho de seguros, el principio de especialidad operativa supone la necesidad de una autorización administrativa previa para operar.',
+  'El Código Mercantil regula el contrato de seguro desde el 1 de enero de 2016.',
+  'La supervisión de las entidades de seguro se regula en España por un Reglamento comunitario de aplicación directa.'], e: [
+  'Es la correcta. La especialización operativa limita a la aseguradora a su actividad (objeto exclusivo) y solo puede ejercerla tras la autorización administrativa previa, bajo supervisión. Es la única defendible de las tres y se confirma por eliminación: las otras dos son claramente falsas.',
+  'No es correcta. El contrato de seguro lo regula la Ley de Contrato de Seguro (Ley 50/1980). El Código de Comercio de 1885 está derogado en esta materia y el Código Mercantil, que incluiría una nueva ley, es solo un proyecto pendiente y en suspenso.',
+  'No es correcta. La supervisión se regula por la Directiva 2009/138 (Solvencia II), que exige transposición: en España, la Ley 20/2015. Los reglamentos de nivel 2 sí son de aplicación directa, pero no son «un Reglamento» que regule la supervisión.'] },
+{ t: 'La Ley de Contrato de Seguro:', c: 2, o: [
+  'Establece la regulación de la solvencia de las entidades aseguradoras.',
+  'Regula los tipos de mediadores que existen en la actividad aseguradora.',
+  'Regula las condiciones generales de los contratos de seguro.',
+  'Clasifica los seguros por ramos.'], e: [
+  'No es correcta. La solvencia la regula la Ley 20/2015 (Solvencia II), no la Ley de Contrato de Seguro.',
+  'No es correcta. Los mediadores se regulan en la normativa de distribución (RDL 3/2020, que traspone la IDD), no en la LCS.',
+  'Es la correcta. El artículo 3 de la Ley 50/1980 regula las condiciones generales: deben incluirse en la póliza, redactarse con claridad y destacar las cláusulas limitativas, que se aceptan por escrito.',
+  'No es correcta. Los ramos los fija el anexo de la Ley 20/2015. La LCS solo distingue seguros de daños y de personas.'] },
+{ t: '¿Qué significa que en la empresa aseguradora se produce la inversión del ciclo productivo?', c: 1, o: [
+  'Que debe elaborar sus tarifas con arreglo a bases técnicas.',
+  'Que se convierte en un gestor de fondos ajenos, al asumir sus obligaciones con posterioridad a la obtención de sus ingresos.',
+  'Que debe mantener un capital de solvencia obligatorio.',
+  'Que los contratos que suscribe son uniformes.'], e: [
+  'No es correcta. Las tarifas con bases técnicas son una exigencia de la técnica actuarial, no la inversión del ciclo.',
+  'Es la correcta. Primero cobra la prima y después surgen las obligaciones: por eso gestiona recursos ajenos, que invierte, y por eso necesita supervisión.',
+  'No es correcta. El capital de solvencia obligatorio (SCR) es una consecuencia regulatoria de los riesgos, no lo que significa la inversión del ciclo.',
+  'No es correcta. La uniformidad se debe a las condiciones generales del contrato de adhesión; no tiene que ver con el ciclo productivo.'] },
+{ t: 'En los seguros sociales:', c: 2, o: [
+  'Existe bilateralidad, es decir, se corresponde lo aportado con lo recibido como prestación.',
+  'La incorporación al sistema se basa en la voluntariedad del sujeto.',
+  'Las prestaciones se basan en el principio de solidaridad.',
+  'Se aplican las normas sobre Derecho de los consumidores.'], e: [
+  'No es correcta. La bilateralidad (contractualidad) es propia del seguro privado; la Seguridad Social no se basa en un contrato.',
+  'No es correcta. En la Seguridad Social la adscripción es obligatoria, por ley. La voluntariedad es del seguro privado.',
+  'Es la correcta. Funcionan por reparto y las prestaciones se basan en la solidaridad, no en una correspondencia entre aportación y prestación.',
+  'No es correcta. Las normas de consumidores se aplican a relaciones contractuales privadas; los seguros sociales son una relación legal.'] },
+{ t: 'Sobre los requerimientos establecidos en Solvencia II:', c: 2, o: [
+  'El balance contable coincide con el balance a efectos de supervisión.',
+  'El modelo interno para el cálculo de los requerimientos de capital debe cubrir todos los riesgos propios de la fórmula estándar.',
+  'El Pilar II establece unas funciones clave a desempeñar por las entidades aseguradoras.',
+  'Las provisiones técnicas incluyen exclusivamente la mejor estimación de las obligaciones derivadas de los contratos de seguro.'], e: [
+  'No es correcta. El balance a efectos de supervisión es un balance económico (activos a valor de mercado y pasivos consistentes con el mercado); no coincide con el contable.',
+  'No es correcta. El modelo interno puede ser parcial: cubre todos los riesgos de la fórmula estándar o solo una parte (uno o varios submódulos, el riesgo operacional, segmentos).',
+  'Es la correcta. El Pilar II (gobierno) exige funciones clave: gestión de riesgos, control interno, auditoría interna, actuarial y, en su caso, externalización.',
+  'No es correcta. Las provisiones técnicas son la mejor estimación más el margen de riesgo, no «exclusivamente» la primera.'] },
+{ t: 'Señalar la frase correcta de entre las siguientes:', c: 2, o: [
+  'El ORSA es un requisito de capital que se calcula sobre un escenario establecido por el supervisor.',
+  'El ORSA debe ser cubierto con fondos propios de máxima calidad.',
+  'El ORSA es una autoevaluación por la entidad de la suficiencia de sus recursos propios con un enfoque prospectivo.'], e: [
+  'No es correcta. El ORSA no es un requisito de capital (los requisitos son el SCR y el MCR) y no lo fija el supervisor: lo hace la propia entidad según su perfil de riesgo.',
+  'No es correcta. No es una cifra que haya que «cubrir»: es una evaluación. Lo que se cubre con fondos propios de máxima calidad es el capital regulatorio.',
+  'Es la correcta. El ORSA es la evaluación interna de riesgos y solvencia, hecha por la entidad y con enfoque prospectivo. Forma parte de la función de gestión de riesgos.'] },
+{ t: 'La Ley de Contrato de Seguro:', c: 0, o: [
+  'Se aplica con carácter dispositivo al contrato de reaseguro.',
+  'Se aplica al seguro marítimo y al seguro de crédito a la exportación cuando el asegurado es consumidor.',
+  'Regula los distintos tipos de mediadores de seguros que pueden operar en el mercado.',
+  'Establece la división de los distintos tipos de seguros por ramos.'], e: [
+  'Es la correcta. La ley es imperativa para los contratos que no son grandes riesgos y dispositiva para los grandes riesgos y para el reaseguro.',
+  'No es correcta. El seguro marítimo y aéreo están fuera de la ley, y el crédito a la exportación solo entra como gran riesgo (dispositivo). Que el asegurado sea consumidor no cambia eso.',
+  'No es correcta. Los mediadores los regula la normativa de distribución, no la LCS.',
+  'No es correcta. Los ramos los establece la Ley 20/2015 (ley de supervisión), con base en las Directivas.'] },
+{ t: 'Señalar la frase correcta de entre las siguientes:', c: 1, o: [
+  'Los seguros de abstracta cobertura de necesidad se caracterizan por serles aplicable el principio indemnizatorio.',
+  'En los seguros de indemnización objetiva el importe de la prestación del asegurador se obtiene con arreglo al daño efectivamente producido.',
+  'Solvencia II se basa en un balance calculado con arreglo al coste histórico de los elementos del activo.',
+  'En Solvencia II, el cálculo de las provisiones técnicas se realiza conforme a las prácticas contables de cada Estado Miembro.'], e: [
+  'No es correcta. El principio indemnizatorio es propio de los seguros de concreta cobertura de necesidad (daños). En los de abstracta cobertura el valor se fija en el contrato (vida).',
+  'Es la correcta. La indemnización objetiva se fija por una valoración objetiva del daño efectivamente producido, mediante peritación, y es propia de los seguros patrimoniales.',
+  'No es correcta. Solvencia II valora los activos a valor de mercado (balance económico), no a coste histórico.',
+  'No es correcta. El cálculo de las provisiones técnicas es armonizado (mejor estimación más margen de riesgo, con curva libre de riesgo): precisamente busca la convergencia entre Estados, no las prácticas contables nacionales.'] },
+{ t: 'La definición de contrato de seguro que figura en el artículo 1 de la Ley de Contrato de Seguro:', c: 1, o: [
+  'Se refiere sólo a los seguros de daños o de indemnización.',
+  'No menciona como requisito del contrato que el asegurador debe estar autorizado para el ejercicio de la actividad aseguradora.',
+  'Exige que se cubra un riesgo significativo de seguro para que sea considerado como contrato de seguro, en el caso de que se cubra también un riesgo de carácter financiero.',
+  'Distingue en la definición entre los riesgos de seguro y los financieros.'], e: [
+  'No es correcta. El artículo 1 incluye tanto indemnizar el daño producido como satisfacer un capital, una renta u otras prestaciones convenidas, es decir, también los seguros de personas.',
+  'Es la correcta. El artículo 1 habla del asegurador que, a cambio de una prima y si se produce el evento cubierto, indemniza o satisface un capital; no dice nada de la autorización administrativa.',
+  'No es correcta. La exigencia de un «riesgo de seguro significativo» es un criterio contable y de la normativa de supervisión posterior; no figura en el texto de 1980 del artículo 1.',
+  'No es correcta. El artículo 1 no distingue entre riesgos de seguro y financieros; esa distinción es posterior y viene de otras normas.'] },
+{ t: 'Con relación a los elementos personales del contrato de seguro:', c: 0, o: [
+  'El asegurado puede pagar la prima en caso de un seguro por cuenta ajena.',
+  'El beneficiario en un seguro de automóviles se identifica con la víctima del accidente.',
+  'El tomador es siempre el titular del interés asegurado.',
+  'El nombre del perjudicado debe constar en la póliza de seguro de responsabilidad civil.'], e: [
+  'Es la correcta. Si el tomador no paga, el asegurado puede hacerlo y el asegurador debe aceptarlo, porque tiene interés en mantener la cobertura (caso de la comunidad de propietarios y la inmobiliaria).',
+  'No es correcta. La víctima es el perjudicado, no el beneficiario. El beneficiario es propio de los seguros de vida y accidentes de muerte.',
+  'No es correcta. No siempre: en el seguro por cuenta ajena el tomador contrata y el asegurado es el titular del interés.',
+  'No es correcta. El perjudicado no se conoce de antemano (es quien sufra el daño); por eso no consta en la póliza y tiene acción directa contra el asegurador.'] },
+{ t: 'Señalar la frase correcta:', c: 0, o: [
+  'Las líneas de negocio («business lines») son una categoría nacida en Solvencia II con relevancia para el cálculo de las Provisiones Técnicas.',
+  'En los seguros de daños se puede cubrir la intencionalidad del asegurado en la producción del daño.',
+  'El sobreseguro exige la aplicación de la regla proporcional a la hora de calcular el importe de la indemnización.',
+  'El seguro múltiple o cumulativo es propio de los seguros sobre la vida.'], e: [
+  'Es la correcta. Las líneas de negocio vienen del Reglamento Delegado 2015/35 y sirven para segmentar las obligaciones en grupos homogéneos al calcular la mejor estimación de las provisiones técnicas.',
+  'No es correcta. En los seguros de daños no se cubre el dolo del asegurado (daños causados voluntariamente). Ojo: en la responsabilidad civil el dolo no se opone a la víctima, pero eso es otro asunto.',
+  'No es correcta. La regla proporcional se aplica al infraseguro, no al sobreseguro. En el sobreseguro se paga el daño producido.',
+  'No es correcta. El seguro múltiple es propio de los seguros de daños, donde rige el principio indemnizatorio; la ley exige comunicar la coincidencia para evitar el enriquecimiento.'] },
+{ t: 'En el seguro por cuenta ajena:', c: 2, o: [
+  'El tomador coincide con el titular del interés asegurado.',
+  'El riesgo a cubrir es de los considerados como grandes riesgos.',
+  'La obligación de pago de la prima corresponde al tomador.',
+  'El derecho a recibir la indemnización puede corresponder tanto al tomador como al asegurado, en los seguros contra daños.'], e: [
+  'No es correcta. Justo al contrario: en el seguro por cuenta ajena el tomador y el titular del interés (asegurado) no coinciden.',
+  'No es correcta. No tiene relación con los grandes riesgos; el seguro por cuenta ajena puede darse en cualquier clase de riesgo.',
+  'Es la correcta. El tomador contrata y debe pagar la prima. Solo si no lo hace puede pagarla el asegurado.',
+  'No es correcta. El derecho a la indemnización corresponde siempre al asegurado, titular del interés, aunque el tomador sea quien contrató.'] },
+{ t: 'Señalar la frase correcta relacionada con el principio indemnizatorio:', c: 1, o: [
+  'La regla proporcional se aplicará en caso de siniestro total y situación de infraseguro.',
+  'En el sobreseguro la indemnización coincidirá siempre con el valor del daño producido.',
+  'El asegurado recibirá el importe de la suma asegurada en caso de siniestro total y situación de sobreseguro.',
+  'El seguro doble o múltiple se caracteriza por la existencia de varios titulares del interés asegurado.'], e: [
+  'No es correcta. En el siniestro total con infraseguro se cobra toda la suma asegurada; la regla proporcional se aplica en el siniestro parcial.',
+  'Es la correcta. Con sobreseguro, la indemnización es el daño efectivamente producido, nunca la suma asegurada (si no, habría enriquecimiento).',
+  'No es correcta. En el sobreseguro, aun con siniestro total, se cobra el valor del daño, no la suma asegurada, que es mayor.',
+  'No es correcta. El seguro múltiple se caracteriza por varios aseguradores sobre un mismo interés, no por varios titulares.'] },
+{ t: 'Con relación al principio indemnizatorio:', c: 0, o: [
+  'El asegurado no puede recibir en concepto de indemnización un importe mayor al de la valoración del daño efectivamente producido.',
+  'El asegurado puede recibir como indemnización un importe mayor al de la suma asegurada si el daño producido en su interés es superior al montante de dicha suma asegurada.',
+  'Si la suma asegurada supera el valor del interés, y el siniestro es total, el asegurado tiene derecho a recibir el importe de la suma asegurada.',
+  'En el seguro pleno la existencia de dos o más aseguradores que se reparten el riesgo permite cubrir totalmente el daño producido al interés.'], e: [
+  'Es la correcta. Es el contenido esencial del principio: el seguro no puede ser fuente de enriquecimiento injusto. (El seguro a valor nuevo no es una excepción real, porque la cobertura es doble y la prima la tiene en cuenta.)',
+  'No es correcta. La suma asegurada es el límite de la prestación del asegurador: nunca se cobra más que ella, aunque el daño sea mayor.',
+  'No es correcta. Con sobreseguro y siniestro total se cobra el valor del daño producido, no la suma asegurada.',
+  'No es correcta. Repartirse el riesgo entre varios aseguradores es el coaseguro; el seguro pleno es solo que coincidan la suma asegurada y el valor del interés.'] },
+{ t: 'Señalar la frase correcta:', c: 3, o: [
+  'El Consorcio de Compensación de Seguros cubre los riesgos extraordinarios en régimen de monopolio, es decir tales riesgos no pueden ser cubiertos por entidades de seguros domiciliadas en España.',
+  'La Directiva de Distribución de seguros regula los requerimientos de capital de los distribuidores de seguros.',
+  'La Directiva de Distribución de seguros establece un documento normalizado de información para los seguros de vida;',
+  'Algunos productos de inversión basados en seguros (IBIPs) pueden ser vendidos sin necesidad de asesoramiento, bastando un análisis de las demandas y necesidades del cliente.'], e: [
+  'No es correcta. Los apuntes solo dicen que los riesgos extraordinarios (los que define la ley, artículo 44 LCS) los cubre el Consorcio; no hablan de un monopolio que prohíba a las aseguradoras privadas cubrirlos. Por eliminación: la d es claramente correcta, así que esta queda descartada.',
+  'No es correcta. Los requerimientos de capital son materia de Solvencia II, no de la Directiva de distribución. Esta regula la conducta y los requisitos de los distribuidores (registro, formación, honorabilidad).',
+  'No es correcta. El documento normalizado (IPID) es para los seguros distintos del seguro de vida. Los seguros de vida no PRIIPs no tienen documento normalizado.',
+  'Es la correcta. En las ventas «solo ejecución» de IBIPs no complejos no hace falta asesoramiento ni evaluar la idoneidad: basta tener en cuenta las exigencias y necesidades del cliente, más la advertencia correspondiente.'] },
+{ t: 'En el sistema de fuentes de Solvencia II:', c: 1, o: [
+  'La Directiva se aplica de forma directa en los distintos mercados aseguradores europeos.',
+  'El poder normativo de EIOPA se limita a las Directrices.',
+  'Las normas de Nivel 2 de la Comisión Europea deben ser adaptadas a las legislaciones de los Estados Miembros.'], e: [
+  'No es correcta. La Directiva (nivel 1) exige transposición a cada Estado: en España, la Ley 20/2015 y el RD 1060/2015.',
+  'Es la correcta, según los apuntes: las Directrices (nivel 3) son lo único que EIOPA produce y aprueba por sí misma. Los reglamentos de nivel 2 los elabora EIOPA pero los aprueba la Comisión. Es la menos mala de las tres: las otras dos son claramente falsas.',
+  'No es correcta. Las normas de nivel 2 (Reglamento Delegado 2015/35 y reglamentos ITS) son de aplicación directa en los Estados miembros, sin adaptarlas.'] },
+{ t: 'Señalar la frase correcta:', c: 0, o: [
+  'El seguro de crédito exige para su viabilidad técnica de un descubierto obligatorio.',
+  'En el seguro de caución se cubre el riesgo de impago por insolvencia del deudor.',
+  'La cláusula «claims made» en el seguro de responsabilidad civil cubre todos los daños producidos a terceros durante el período de vigencia del contrato, independientemente de la fecha de reclamación por el perjudicado.',
+  'En el sistema «loss ocurrence basis» se cubren únicamente las reclamaciones presentadas en el período de cobertura del contrato.'], e: [
+  'Es la correcta. El descubierto obligatorio es un requisito técnico del seguro de crédito: el asegurado soporta parte de la pérdida y así vigila mejor a sus clientes.',
+  'No es correcta. Eso es el seguro de crédito. La caución cubre el incumplimiento por el tomador de sus obligaciones, de cualquier tipo, frente al asegurado.',
+  'No es correcta. Lo que describe es el sistema «loss occurrence»; el «claims made» cubre las reclamaciones presentadas durante la vigencia.',
+  'No es correcta. Está invertida: en el «loss occurrence» se cubren los hechos ocurridos durante la vigencia, aunque la reclamación llegue después.'] },
+{ t: 'Señalar la frase correcta de entre las siguientes:', c: 2, o: [
+  'En las ventas vinculadas la entidad de crédito ofrece la cobertura de seguros de forma separada al contrato de crédito;',
+  'Para que un producto asegurador sea calificado como IBIP el asegurador debe ofrecer un valor de rescate garantizado en el momento de la suscripción;',
+  'Las ventas «sólo ejecución» se producen en el ámbito de los productos de seguros denominados como IBIPs;',
+  'El análisis de idoneidad se exige en los seguros de crédito para valorar la solvencia del asegurado.'], e: [
+  'No es correcta. En la venta vinculada el préstamo no se ofrece sin el otro producto. Si el préstamo se ofrece también por separado, es una venta combinada.',
+  'No es correcta. Al revés: un IBIP tiene un valor de vencimiento o de rescate expuesto, total o parcialmente, a las fluctuaciones del mercado; no garantizado.',
+  'Es la correcta. La venta «solo ejecución» está prevista para los IBIPs no complejos, sin asesoramiento ni evaluación de la idoneidad ni de la adecuación.',
+  'No es correcta. La idoneidad es un análisis de la venta asesorada de IBIPs; no se aplica a los seguros de crédito ni mide la solvencia del asegurado.'] },
+{ t: 'Con relación a las funciones clave en Solvencia II:', c: 1, o: [
+  'Son la función de control de liquidez, de control interno, de auditoría interna y de gestión de riesgos;',
+  'Son la función actuarial, la de control interno, la de gestión de riesgos, la de auditoría interna y, en su caso, la de «outsourcing»;',
+  'Son la función actuarial, la de ORSA, la de gestión de riesgos, la de auditoría interna, la de control interno y, en su caso, la de «outsourcing»;',
+  'Sus políticas deben constar todas por escrito.'], e: [
+  'No es correcta. No existe una función clave de control de liquidez; en su lugar está la función actuarial.',
+  'Es la correcta. Son cinco: gestión de riesgos, control interno, auditoría interna, actuarial y, en su caso, externalización.',
+  'No es correcta. El ORSA no es una función clave autónoma: forma parte de la función de gestión de riesgos.',
+  'No es correcta. Salvo la función actuarial, exigen políticas escritas; la actuarial no.'] },
+{ t: 'Señalar la frase correcta con relación a la Directiva de Distribución de seguros:', c: 1, o: [
+  'En el caso de los grandes riesgos se exige unas medidas sobre control de productos reforzadas;',
+  'Las ventas «sólo ejecución» exigen, entro otros requisitos, que sea el cliente quien tenga la iniciativa en la operación de venta;',
+  'Todas las ventas de productos de seguros deben ser asesoradas por el distribuidor o el mediador;',
+  'En el caso de los IBIPs el asesoramiento no incluye la evaluación de las exigencias y necesidades del cliente'], e: [
+  'No es correcta. Los grandes riesgos quedan excluidos de las normas de diseño y gobierno del producto (POG), que están pensadas para seguros no «de empresa».',
+  'Es la correcta. La venta «solo ejecución» requiere iniciativa del cliente, productos no complejos y la advertencia de que no se evalúa la idoneidad ni la adecuación.',
+  'No es correcta. Solo la venta asesorada es asesorada; también hay ventas informadas, y en IBIPs, solo ejecución.',
+  'No es correcta. El asesoramiento sí incluye las exigencias y necesidades del cliente y, además, la evaluación de la idoneidad del producto.'] }
+];
+const LET = ['a', 'b', 'c', 'd'];
+const aprobado = 10;
+const resp = new Array(EXAMEN.length).fill(null);
+let cur = 0, fin = false;
+
+function barra() {
+  const n = resp.filter((x) => x !== null).length;
+  return `<div class="barra"><span class="txt">${fin ? 'Resultado' : 'Pregunta ' + (cur + 1) + ' de ' + EXAMEN.length} · ${n} contestadas</span><button class="btn" id="reiniciar">Reiniciar</button></div><div class="prog"><i style="width:${(n / EXAMEN.length) * 100}%"></i></div>`;
+}
+function puntos() {
+  return '<div class="puntos" role="group" aria-label="Preguntas">' + EXAMEN.map((q, i) => {
+    let cl = '';
+    if (resp[i] !== null) cl = resp[i] === q.c ? 'ok' : 'mal';
+    if (!fin && i === cur) cl += ' act';
+    return `<button class="${cl}" data-i="${i}" aria-label="Pregunta ${i + 1}">${i + 1}</button>`;
+  }).join('') + '</div>';
+}
+function pinta() {
+  const quiz = $('quiz');
+  if (fin) { quiz.innerHTML = barra() + resultado() + puntos(); enlaza(); return; }
+  const q = EXAMEN[cur], r = resp[cur];
+  let h = barra() + `<p class="pregunta"><b>${cur + 1}.</b> ${esc(q.t)}</p><div class="opts">`;
+  q.o.forEach((t, i) => {
+    let cl = 'opt', ex = '';
+    if (r !== null) {
+      if (i === q.c) { cl += ' ok'; ex = `<div class="expl"><b class="ok">Correcta.</b> ${esc(q.e[i])}</div>`; }
+      else if (i === r) { cl += ' mal'; ex = `<div class="expl"><b class="mal">Tu respuesta, incorrecta.</b> ${esc(q.e[i])}</div>`; }
+      else ex = `<div class="expl"><b class="otra">Incorrecta.</b> ${esc(q.e[i])}</div>`;
+    }
+    h += `<button class="${cl}" data-o="${i}" ${r !== null ? 'disabled' : ''}><span class="l">${LET[i]})</span><span>${esc(t)}</span>${ex}</button>`;
+  });
+  h += '</div><div class="acciones"><button class="btn" id="ant" ' + (cur === 0 ? 'disabled' : '') + '>← Anterior</button>';
+  const todas = resp.every((x) => x !== null);
+  if (cur < EXAMEN.length - 1) h += `<button class="btn pri" id="sig">Siguiente →</button>`;
+  else h += `<button class="btn pri" id="fin">Ver resultado</button>`;
+  h += '</div>' + (todas && cur < EXAMEN.length - 1 ? '<div class="acciones"><span></span><button class="btn" id="fin">Ver resultado</button></div>' : '') + puntos();
+  quiz.innerHTML = h;
+  enlaza();
+}
+function resultado() {
+  const ac = EXAMEN.filter((q, i) => resp[i] === q.c).length;
+  const sin = resp.filter((x) => x === null).length;
+  const fa = EXAMEN.length - ac - sin;
+  const ok = ac >= aprobado;
+  let h = `<div class="resultado"><div class="nota">${ac}<small> / ${EXAMEN.length}</small></div>
+  <div class="veredicto ${ok ? 'ap' : 'su'}">${ok ? 'Aprobado' : 'No apruebas'}</div>
+  <div class="cifras"><div class="c"><b>${ac}</b><span>correctas</span></div><div class="f"><b>${fa}</b><span>incorrectas</span></div><div><b>${sin}</b><span>sin contestar</span></div><div><b>${aprobado}</b><span>necesarias para aprobar</span></div></div>
+  <p class="fuentes">Las erróneas no restan. El umbral de 10 sobre 20 es el criterio de esta guía; el examen real puede puntuar distinto.</p>`;
+  const malas = EXAMEN.map((q, i) => i).filter((i) => resp[i] !== EXAMEN[i].c);
+  if (malas.length) {
+    h += '<h3>Para repasar</h3>';
+    malas.forEach((i) => {
+      const q = EXAMEN[i], r = resp[i];
+      h += `<div class="rev"><h4>${i + 1}. ${esc(q.t)}</h4>` +
+        (r !== null ? `<div class="t mal">Tu respuesta: ${LET[r]}) ${esc(q.o[r])}<br>${esc(q.e[r])}</div>` : '<div class="t mal">Sin contestar.</div>') +
+        `<div class="t ok">Correcta: ${LET[q.c]}) ${esc(q.o[q.c])}<br>${esc(q.e[q.c])}</div></div>`;
+    });
+  } else h += '<p class="fuentes">Sin errores: todas correctas.</p>';
+  return h + '</div>';
+}
+function enlaza() {
+  document.querySelectorAll('[data-o]').forEach((b) => b.addEventListener('click', () => { resp[cur] = +b.dataset.o; pinta(); }));
+  document.querySelectorAll('.puntos button').forEach((b) => b.addEventListener('click', () => { fin = false; cur = +b.dataset.i; pinta(); window.scrollTo({ top: $('examen1').offsetTop, behavior: 'smooth' }); }));
+  const on = (id, f) => { const e = $(id); if (e) e.addEventListener('click', f); };
+  on('ant', () => { cur--; pinta(); });
+  on('sig', () => { cur++; pinta(); });
+  on('fin', () => { fin = true; pinta(); });
+  on('reiniciar', () => { resp.fill(null); cur = 0; fin = false; pinta(); });
+}
+pinta();
+</script>
+</body>
+</html>
