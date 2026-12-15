@@ -45,7 +45,7 @@
 \definecolor{pamarillo}{RGB}{255,242,204}
 
 % Configuración de márgenes
-\geometry{left=2.5cm,right=2.5cm,top=3cm,bottom=3cm}
+\geometry{left=2.5cm,right=2.5cm,top=2.4cm,bottom=2.2cm}
 
 % Configuración de encabezados y pies de página
 \pagestyle{fancy}
@@ -54,7 +54,7 @@
 \fancyfoot[C]{\thepage}
 
 % Configuración de interlineado
-\onehalfspacing
+\setstretch{1.18}
 \justifying
 
 % Configuración de hipervínculos
@@ -75,9 +75,9 @@
     \vspace{0.1cm}
     Previsión Social Complementaria. \\
     \vspace{0.1cm}
-    Facultad de ciencias económicas, empresariales y turismo. \\
+    Facultad de Ciencias Económicas, Empresariales y Turismo. \\
     \vspace{0.1cm}
-    Universidad de Alcalá de Henares. \\
+    Universidad de Alcalá. \\
     \vspace{0.1cm}
     Curso 2026-2027\\
     \vspace{0.5cm}
@@ -126,10 +126,16 @@ Todas las rentas se calculan con la misma suma. El pago $k$ vence en $t=k/m$, va
 \begin{equation}\label{eq:vae}
 \text{VAE}=\sum_{k}\frac1m\,v^{k/m}\,P_k,\qquad k=0,1,\dots\ \text{(prepagable)},\quad k=1,2,\dots\ \text{(pospagable)}.
 \end{equation}
-En las temporales hay $nm$ pagos (hasta $k=nm-1$ si es prepagable o $k=nm$ si es pospagable); en las vitalicias la suma llega hasta que el más joven cumpliría 121 años, edad a la que la tabla ya no deja a nadie vivo.
+En las temporales hay $nm$ pagos; en las vitalicias la suma llega hasta que el más joven cumpliría 121 años, edad a la que la tabla ya no deja a nadie vivo.
+
+La suma es un valor esperado. Sea $I_k$ una variable que vale 1 si el pago $k$ se cobra y 0 si no. El valor actual de la renta es la variable aleatoria $\sum_k\frac1m v^{k/m}I_k$ y, por linealidad de la esperanza,
+\[
+\text{VAE}=E\Big[\sum_{k}\tfrac1m\,v^{k/m}I_k\Big]=\sum_{k}\tfrac1m\,v^{k/m}\,P_k,\qquad P_k=\Pr(I_k=1).
+\]
+Con dos vidas, $P_k$ sale de $T_x$ y $T_y$ usando que son independientes; en la reversible, $P_k=\Pr(T_x\le t<T_y)=(1-\tp{t}{x})\,\tp{t}{y}$.
 
 \begin{figure}[!htb]\centering
-\begin{tikzpicture}[x=1.28cm,y=0.68cm,font=\small]
+\begin{tikzpicture}[x=1.28cm,y=0.6cm,font=\small]
   \fill[pamarillo,rounded corners=2pt] (-0.35,0.45) rectangle (6.35,2.95);
   \foreach \lab/\yy in {Pago prepagable/2.3,Pago pospagable/1.1,$t$/-0.65,Prob.\ $P_k$/-1.55,Descuento/-2.45}
     \node[anchor=east,font=\small\bfseries] at (-0.45,\yy) {\lab};
@@ -170,10 +176,10 @@ Reversible & $\pre{x|y}=\sum_{k\ge0}w_k\,(1-\tp{t}{x})\,\tp{t}{y}$ & \texttt{pro
 
 La pospagable usa la misma probabilidad empezando en $k=1$. Las relaciones de clase que sirven de comprobación son $\pre{x}-\pos{x}=\frac1m$ (igual para $xy$), $\pre{x:\angl{n}}-\pos{x:\angl{n}}=\frac{1-v^{n}\tp{n}{x}}{m}$, $\pre{\xyls}=\pre{x}+\pre{y}-\pre{xy}$ y $\pre{x|y}=\pre{y}-\pre{xy}$.
 
-En la reversible, prepagable y pospagable coinciden porque solo se distinguen en el pago de $t=0$, y en ese momento $x$ está vivo. La Figura~\ref{fig:dosvidas} muestra qué paga cada renta de dos vidas en una misma trayectoria.
+En la reversible, prepagable y pospagable coinciden porque solo se distinguen en el pago de $t=0$, cuya probabilidad es nula porque $1-\tp{0}{x}=0$. La Figura~\ref{fig:dosvidas} muestra qué paga cada renta de dos vidas en una misma trayectoria.
 
 \begin{figure}[!htb]\centering
-\begin{tikzpicture}[x=1.2cm,y=0.55cm,font=\small]
+\begin{tikzpicture}[x=1.2cm,y=0.48cm,font=\small]
   \def\Tx{3.6}\def\Ty{6.4}
   \fill[pamarillo] (0,0) rectangle (\Tx,6.3);
   \fill[pverde!45] (\Tx,0) rectangle (\Ty,6.3);
@@ -198,9 +204,9 @@ En la reversible, prepagable y pospagable coinciden porque solo se distinguen en
 \end{figure}
 
 \section{El programa}
-El libro \texttt{Trabajo1\_CalculadoraRentas\_PSC.xlsm} tiene tres hojas. En \textit{Calculadora} se rellenan las celdas amarillas con listas desplegables (renta, edades y sexos, $n$, frecuencia, momento del pago, interés, cuantía y tabla); junto a los datos y al resultado hay notas breves, y unos cuadros con flecha indican qué hacer. El botón \textit{Calcular} da el valor de la renta elegida, la tabla de las siete rentas con los mismos datos y las comprobaciones de clase. \textit{Flujos} detalla cada pago ($k$, $t$, $\tp{t}{x}$, $\tp{t}{y}$, $P_k$, $v^{k/m}$ y su valor actual) con un gráfico de $P_k$, y \textit{Tablas PER2020} guarda las $q^{2012}$ y las $\lambda$ de las cuatro tablas.
+El libro \texttt{Trabajo1\_CalculadoraRentas\_PSC.xlsm} tiene tres hojas: \textit{Calculadora} (datos en celdas amarillas, resultado, las siete rentas y las comprobaciones), \textit{Flujos} (cada pago con su probabilidad y su valor actual, y un gráfico de $P_k$) y \textit{Tablas PER2020}.
 
-El cálculo está en un único módulo, \texttt{Rentas}, que lee la hoja por nombres de rango (\texttt{EdadX}, \texttt{Interes}\dots); la hoja \textit{Calculadora} solo añade un aviso si se cambia un dato sin recalcular, y las temporales admiten hasta 1500 pagos, los que caben en la hoja \textit{Flujos}: con pagos mensuales son unos 124 años de duración, más que cualquier caso real. El botón llama a \texttt{LeerDatos}, \texttt{CargarTabla} y \texttt{ValorRenta}; \texttt{RellenarSieteRentas} repite este último cambiando \texttt{d.tipo} y \texttt{Comprobar} evalúa las relaciones. La Tabla~\ref{tab:vba} enlaza cada expresión con su instrucción.
+El cálculo está en un único módulo, \texttt{Rentas}, que lee la hoja por nombres de rango (\texttt{EdadX}, \texttt{Interes}\dots); la hoja \textit{Calculadora} solo añade un aviso si se cambia un dato sin recalcular, y las temporales admiten hasta 1500 pagos, los que caben en la hoja \textit{Flujos}: con pagos mensuales son unos 124 años de duración, más que cualquier caso real. La Tabla~\ref{tab:vba} enlaza cada expresión con su instrucción.
 
 \begin{table}[!htb]\centering\footnotesize
 \caption{Cómo se escribe en el módulo \texttt{Rentas} cada expresión actuarial.}\label{tab:vba}
@@ -226,9 +232,9 @@ Cuantía: $C\cdot$VAE & \texttt{hc.Range(\textquotedbl{}ResCuantia\textquotedbl{
 \end{table}
 
 \section{Proceso de elaboración y validación}
-Partimos de la hoja \textit{RentaVitalicia\_Calculadora} de clase: replicamos su cálculo, separamos las tablas, diseñamos la hoja de datos con nombres de rango y listas, y escribimos el módulo para las siete rentas a la vez (una sola suma con distinta $P_k$). Para comprobarlo, la propia hoja \textit{Calculadora} evalúa en cada cálculo tres de las relaciones de clase (último superviviente, reversible y $\pre{x}-\pos{x}=1/m$), que se cumplen.
+Partimos de la hoja \textit{RentaVitalicia\_Calculadora} de clase: replicamos su cálculo, separamos las tablas, diseñamos la hoja de datos con nombres de rango y listas, y escribimos el módulo para las siete rentas a la vez. Sumar los pagos uno a uno, en lugar de usar fórmulas cerradas, permite con un solo bucle cualquier frecuencia, edades con decimales y las dos clases de interés.
 
-Además, con edad entera, interés efectivo y tabla fija, la distribución uniforme implica la relación exacta $\pre{x}=\alpha(m)\,\ddot a_x-\beta(m)$, con $\alpha(m)=\frac{i\,d}{i^{(m)}d^{(m)}}$ y $\beta(m)=\frac{i-i^{(m)}}{i^{(m)}d^{(m)}}$, que la suma del programa cumple con diez decimales (Tabla~\ref{tab:valid}). Al replicar la hoja de clase vimos que su columna \textit{vk} eleva el tipo del subperiodo al tiempo en años, $(1+i_m)^{-t}$, en lugar de al número de subperiodos, $(1+i_m)^{-k}=(1+i_m)^{-mt}$: con pagos anuales coincide con nuestro cálculo, pero con pagos fraccionados descuenta de menos.
+No todas las comprobaciones prueban lo mismo. Las tres relaciones que evalúa la hoja \textit{Calculadora} (último superviviente, reversible y $\pre{x}-\pos{x}=1/m$) muestran que las probabilidades de las distintas rentas encajan entre sí, pero se cumplen sea cual sea el descuento o la tabla, así que no detectan un error en ellos. El descuento se contrasta aparte: con edad entera, interés efectivo y tabla fija, la distribución uniforme implica $\pre{x}=\alpha(m)\,\ddot a_x-\beta(m)$, con $\alpha(m)=\frac{i\,d}{i^{(m)}d^{(m)}}$ y $\beta(m)=\frac{i-i^{(m)}}{i^{(m)}d^{(m)}}$, que la suma del programa cumple con diez decimales (Tabla~\ref{tab:valid}). Con pagos anuales, además, coincide con la hoja de clase. En esta vimos que la columna \textit{vk} eleva el tipo del subperiodo al tiempo en años, $(1+i_m)^{-t}$, en lugar de al número de subperiodos, $(1+i_m)^{-mt}$, y con pagos fraccionados descuenta de menos: con $m=12$ da 21,96 en lugar de 14,47, un 52\,\% más.
 
 \begin{table}[!htb]\centering\footnotesize
 \caption{Validación de $\pre{65}$ (hombre, PER2020\_Col\_1er.orden de 2023, $i=4$\,\% efectivo).}\label{tab:valid}
@@ -241,7 +247,7 @@ Hoja de clase (exponente $t$) & 14,929644 & 18,171675 & 20,299498 & 21,959770\\\
 \end{tabular}
 \end{table}
 
-La Tabla~\ref{tab:base} recoge las siete rentas del ejemplo del libro. La de último superviviente es la mayor porque paga mientras viva cualquiera de los dos, y la reversible la menor porque solo paga si $y$ sobrevive a $x$. Con el uso generacional de la tabla, $\pre{65}$ sube a 15,238705 (un 5,3\,\% más); con un 4\,\% nominal en lugar de efectivo baja a 14,360042.
+La Tabla~\ref{tab:base} recoge las siete rentas del ejemplo del libro. La de último superviviente es la mayor porque paga mientras viva cualquiera de los dos, y la reversible la menor porque solo paga mientras $y$ sobreviva a $x$: es la renta de $y$ menos la conjunta, $16{,}816866-13{,}402220\approx3{,}414647$. La temporal queda 1,95 por debajo de la vitalicia, que es lo que valen hoy los pagos posteriores a los 85 años. Con el uso generacional de la tabla, $\pre{65}$ sube a 15,238705 (un 5,3\,\% más), porque la mortalidad sigue mejorando mientras el asegurado envejece; con un 4\,\% nominal baja a 14,360042, porque equivale a un 4,074\,\% efectivo, que descuenta más. Con edad fraccionada, $x=65{,}5$, la vitalicia vale 14,296447.
 
 \begin{table}[!htb]\centering\footnotesize
 \caption{Las siete rentas con $x=65$ (hombre), $y=62$ (mujer), $n=20$, pagos mensuales, $i=4$\,\% efectivo y PER2020\_Col\_1er.orden de 2023.}\label{tab:base}
@@ -259,6 +265,8 @@ Reversible & 3,414647 & 3,414647 & 40.975,76 \texteuro\\\bottomrule
 \end{table}
 
 \section{Conclusiones}
-Una sola expresión, la suma de los pagos ponderados por su probabilidad y descontados, basta para las siete rentas: solo cambia la probabilidad de cobrar cada pago, y así lo refleja el programa. La hipótesis de distribución uniforme permite trabajar con edades y pagos fraccionados sin aproximaciones, y las comprobaciones (las relaciones de clase y la fórmula con $\alpha(m)$ y $\beta(m)$) confirman los resultados. Con pagos fraccionados es importante descontar cada pago por el número de subperiodos transcurridos.
+Una sola suma basta para las siete rentas, cambiando solo la probabilidad de cada pago. La distribución uniforme permite tratar edades y pagos fraccionados sin añadir otras aproximaciones, y con pagos fraccionados es esencial descontar cada pago por el número de subperiodos transcurridos.
+
+El modelo tiene límites. Supone vidas independientes, aunque en una pareja la mortalidad de cada uno puede depender de que el otro viva, como recoge el modelo de múltiples estados visto en clase; usa un tipo de interés constante, sin estructura temporal; y tanto la distribución uniforme como la mejora de mortalidad de las tablas son hipótesis.
 
 \end{document}
