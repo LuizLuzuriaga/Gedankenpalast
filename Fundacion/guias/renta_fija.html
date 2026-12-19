@@ -263,12 +263,19 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
   <div class="callout tip"><h4>Cómo usar la guía</h4>
     <p>Cada apartado sigue el orden idea → fórmula → ejemplo numérico de los apuntes → laboratorio. Los bloques de código tienen pestañas <b>R</b> y <b>Python</b> con los mismos pasos. Los números de cada ejemplo se han recalculado y coinciden con los de los apuntes salvo donde se indica una errata.</p>
   </div>
+  <div class="callout"><h4>Cómo está organizada la asignatura</h4>
+    <ul class="tight"><li><b>Evaluación</b>: tres trabajos de evaluación continua (60 %) y examen (40 %).</li>
+    <li><b>Bloque 1</b>: Temas 1, 2 y 3 (valoración, ETTI y riesgo de tipo de interés), con el manual de Navarro (2019) y la base de Matemática de las operaciones financieras. <b>Bloque 2</b>: Tema 4 (modelos en tiempo continuo). <b>Bloque 3</b>: derivados.</li>
+    <li><b>Horario</b>: clases de 18:00 a 20:45, en dos tramos de 1 h 15 min con 15 min de descanso. La clase 1 fue el 21-sep-2026.</li></ul>
+    <p class="note">Fuente: apuntes manuscritos de clase (clase 1, 21-sep-2026, y siguientes). Lo que sigue en cada tema señalado como «Del cuaderno» sale de esos apuntes.</p>
+  </div>
   <div class="callout"><h4>Erratas detectadas en los apuntes</h4>
     <ul class="tight">
       <li>Tema 3, §4.2: el valor de la primera cartera es \(1000\cdot1085{,}30+500\cdot970{,}87+1200\cdot971{,}71+750\cdot862{,}61=3.383.752{,}17\) €, no 3.783.752,17 €. El VPB de 1.590,65 € solo sale con el valor correcto.</li>
       <li>Tema 1, ej. 5: el diagrama rotula el vencimiento «17.12.17»; la letra vence el 17.02.17 (351 días). El tipo es \(-0{,}031\,\%\), no \(-0{,}0031\,\%\).</li>
       <li>Tema 1, ej. 7: el numerador del coeficiente de indexación debe ser el índice de referencia obtenido, 98,702, que da 0,98374.</li>
       <li>Anexo ETTI, ejemplo de 2004: con los tipos cupón cero redondeados del texto el precio teórico sale ≈ 1.134,0 € (el apunte indica 1.134,39 €); la conclusión (diferencia sustancial frente a 1.135,30 €) no cambia.</li>
+      <li>Tema 3, cartera 4.3: el apunte da \(P_B=1.330{,}31\) € y \(D_B=5{,}62\), pero el valor total (≈ 36.290.800 €) solo cuadra con \(P_B=1.300,31\) €. Recalculando el bono B (cupón 58,5 € el 31-ene de 2017 a 2022, 1.058,5 € el último, \(R=0{,}7303\,\%\)) sale \(D_B=5,25\), y la cartera queda en \(D_p=5,10\) años y \(\mathrm{VPB}\approx18.376\) € (con el 5,62 del apunte saldría \(D_p=5,30\)). Conviene contrastar este dato con la solución del profesor.</li>
     </ul>
   </div>
 </section>
@@ -287,6 +294,13 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
       <div class="card"><span class="tag">Mercado español de deuda</span>
         <ul class="tight"><li>Vencimientos habituales: 3, 5, 7, 10, 15 y 30 años.</li><li>El primer cupón es proporcional al tiempo desde la emisión (nueve meses ⇒ ≈ ¾ del cupón).</li><li>Valoración: capitalización compuesta y año natural.</li></ul></div>
     </div>
+    <div class="grid2">
+      <div class="card"><span class="tag">Del cuaderno · deuda pública</span>
+        <ul class="tight"><li><b>Letras del Tesoro</b>: cupón cero a corto plazo (un único flujo al vencimiento).</li><li><b>Bonos y obligaciones</b>: con cupón, a plazos de 3, 5, 7, 10… años. En terminología anglosajona <i>note</i> ≈ bono y <i>bond</i> ≈ obligación.</li><li><b>Strips</b>: cupón cero sintéticos que salen de segregar un bono (§1.5).</li></ul></div>
+      <div class="card"><span class="tag">Del cuaderno · liquidez</span>
+        <ul class="tight"><li>El bono corporativo es poco líquido: deshacer la posición tiene un coste (<b>riesgo de liquidez</b>).</li><li>Un título recién emitido es muy líquido; la liquidez tiene su precio.</li><li>Los strips, con un único flujo, en principio no deberían atraer a nadie, pero tienen mercado secundario y liquidez.</li></ul></div>
+    </div>
+    <p class="note"><b>Del cuaderno.</b> Un bono define una <b>promesa contractual de pagos</b>: en mercados poco desarrollados los flujos eran inciertos, hoy están fijados de antemano. Lo que llega a dar el bono depende de los cuatro elementos de arriba. Que el precio se mueva en sentido contrario al tipo es casi una tautología: si sube el tipo exigido, baja el valor actual de unos flujos que no cambian. Un <b>punto básico</b> (pb) es el 1 % de un 1 %, es decir 0,01 %.</p>
   </div>
 
   <div class="sub" id="t1-precio">
@@ -295,9 +309,20 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
     <p class="note">\(R\) es el tipo efectivo anual de valoración; los flujos se descuentan a \(t=0\).</p></div>
     <figure class="tl" data-tl="ej1"><div class="tl-scroll"></div><figcaption><b>Ejemplo 1.</b> Bono a 4 años, cupón 4 %, nominal 1.000 €, \(R=5\,\%\). Arriba el flujo, abajo su valor actual. \(P=964{,}54\) € (96,454 %).</figcaption></figure>
     <p>El bono cotiza <b>por debajo de la par</b> porque su cupón (4 %) es inferior al tipo de mercado (5 %): nadie lo compraría a 1.000 € teniendo alternativas al 5 %, así que el precio baja hasta que la rentabilidad del bono coincide con la del mercado.</p>
+    <h4>De dónde sale la fórmula, paso a paso (clase 1)</h4>
+    <ol class="walk"><li>Un flujo \(C\) que se cobra dentro de \(t\) años vale hoy una cantidad \(x_t\) tal que, capitalizada al tipo \(R\), vuelve a ser \(C\): \(x_t(1+R)^t=C\).</li>
+      <li>Despejando: \(x_1=\dfrac{C}{1+R}\), \(x_2=\dfrac{C}{(1+R)^2}\), … y, para el último flujo, \(x_n=\dfrac{C+N}{(1+R)^n}\).</li>
+      <li>El precio es lo que valen hoy todos los flujos juntos: \(P=x_1+x_2+\dots+x_n\).</li>
+      <li>Con el Ejemplo 1 (\(C=40\), \(N=1.000\), \(R=5\,\%\)): se suman los cuatro valores actuales de la tabla.</li></ol>
+    <div class="tbl"><table class="mini"><thead><tr><th>Año t</th><th>Flujo</th><th>Cálculo</th><th>Valor actual</th></tr></thead><tbody>
+      <tr><td>1</td><td class="num">40</td><td class="num">40 / 1,05</td><td class="num">38,095</td></tr>
+      <tr><td>2</td><td class="num">40</td><td class="num">40 / 1,05²</td><td class="num">36,281</td></tr>
+      <tr><td>3</td><td class="num">40</td><td class="num">40 / 1,05³</td><td class="num">34,554</td></tr>
+      <tr><td>4</td><td class="num">1.040</td><td class="num">1.040 / 1,05⁴</td><td class="num">855,611</td></tr>
+      <tr><th>Total</th><td></td><td></td><td class="num"><b>964,54</b> (96,454 %)</td></tr></tbody></table></div>
     <h4>Relación precio–tipo y posición respecto a la par</h4>
     <div class="card"><div class="math">\[ P=cN\,\frac{1-(1+R)^{-n}}{R}+\frac{N}{(1+R)^n}=N\left[1+\frac{c-R}{R}\Bigl(1-\frac1{(1+R)^n}\Bigr)\right] \]</div>
-      <p class="note">Como \(0<1-(1+R)^{-n}<1\): si \(R<c\) entonces \(P>N\) (sobre la par); si \(R=c\), \(P=N\) (a la par); si \(R>c\), \(P<N\) (bajo la par). Solo vale en la emisión o inmediatamente tras pagar un cupón. A mayor tipo, menor precio: relación inversa y convexa.</p></div>
+      <p class="note">Como \(0\lt 1-(1+R)^{-n}\lt 1\): si \(R\lt c\) entonces \(P\gt N\) (sobre la par); si \(R=c\), \(P=N\) (a la par); si \(R\gt c\), \(P\lt N\) (bajo la par). Solo vale en la emisión o inmediatamente tras pagar un cupón. A mayor tipo, menor precio: relación inversa y convexa.</p></div>
     <div class="lab" id="lab-bono"><div class="lab-title">Laboratorio · precio y tipo de interés</div>
       <div class="ctl"><label>Cupón anual (%)<input id="b_c" type="number" value="4" step="0.25"></label><label>Tipo de valoración R (%)<input id="b_y" type="number" value="5" step="0.25"></label><label>Años n<input id="b_n" type="number" value="4" min="1" max="60"></label></div>
       <div class="stats" id="b_stats"></div>
@@ -307,15 +332,18 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
   <div class="sub" id="t1-real">
     <h3>1.3 Plazos no enteros: el caso real del Boletín</h3>
     <p>Entre la contratación y la liquidación hay hasta una semana (aquí D+2). El precio se calcula en la <b>fecha valor</b>. El primer flujo se descuenta con exponente igual a la fracción del año que falta para el próximo cupón y los demás suman años enteros.</p>
+    <p class="note"><b>Del cuaderno.</b> Se valora en la fecha valor, no en la fecha de contratación. Antes la fecha valor podía ir de 0 a 2 días hábiles después de la contratación; actualmente son <b>2 días hábiles</b> (D+2), como en el Ejemplo 2: contratación el 1-mar-2016 y fecha valor el 3-mar-2016.</p>
     <p><b>Ejemplo 2.</b> Boletín de 1-mar-2016: ES00000123U9, O EST 5,40 31.01.23, precio ex-cupón 129,230, TIR 1,00 % (con tres decimales 1,002 %). Fecha valor 3-mar-2016; entre el 31-ene-2016 y el 31-ene-2017 hay 366 días (29 de febrero), faltan 334.</p>
     <figure class="tl" data-tl="ej2"><div class="tl-scroll"></div><figcaption>Flujos del Ejemplo 2 (nominal 1.000 €, cupón 54 €) y exponentes de descuento.</figcaption></figure>
     <div class="card"><div class="math">\[ P=\sum_{k=0}^{5}\frac{54}{(1{,}01002)^{k+334/366}}+\frac{1054}{(1{,}01002)^{6+334/366}}=1297{,}01\ \text{euros}\quad(129{,}701\ \%) \]</div>
       <p class="note">(la suma recorre seis cupones de 54 €; el séptimo flujo es el último, 1.054 €). El Boletín publica 129,230 %: es el precio <b>ex-cupón</b> (§1.4).</p></div>
+    <div class="callout tip"><h4>Del cuaderno · ejercicio de Excel: obtener la TIR a partir del precio</h4>
+      <p>El camino inverso (conocido el precio sucio \(P=P^*+\mathrm{CC}\), hallar \(R\)) no tiene fórmula cerrada para más de cuatro flujos. En Excel: (1) escribir los flujos y sus plazos \(t=\tau+k\); (2) calcular \(\sum \mathrm{CF}_t(1+R)^{-t}\) con una celda para \(R\); (3) pedir a <i>Buscar objetivo</i> o a <i>Solver</i> que la diferencia con el precio sea 0 cambiando \(R\). Con fechas de cobro se puede usar <code>TIR.NO.PER</code> (descuenta con días/365, así que da una cifra ligeramente distinta de la de año real). El Trabajo 2 hace lo mismo con Newton–Raphson escrito en celdas.</p></div>
   </div>
 
   <div class="sub" id="t1-cc">
     <h3>1.4 Evolución del precio: cupón corrido y precio ex-cupón</h3>
-    <p>Entre emisión y primer cupón (\(0<t<1\)) y con el tipo constante, el valor del bono es</p>
+    <p>Entre emisión y primer cupón (\(0\lt t\lt 1\)) y con el tipo constante, el valor del bono es</p>
     <div class="math">\[ V_t=\sum_{k\ge1}\frac{\mathrm{CF}_k}{(1+R)^{k-t}}=V_0\,(1+R)^t. \]</div>
     <p>Por el mero paso del tiempo el precio sube a la tasa \(R\) (efecto del <b>cupón corrido</b>) hasta el pago del cupón, momento en que cae exactamente \(C\). Argumento: de dos bonos iguales salvo que B paga sus cupones 9 meses después de A, el B vale más (siempre puede invertir sus flujos 9 meses), y el valor de B es el que tendrá A dentro de 9 meses.</p>
     <figure class="tl" data-tl="sawtooth"><div class="tl-scroll"></div><figcaption>El precio bruto crece hasta el pago del cupón y cae su importe: trazo discontinuo.</figcaption></figure>
@@ -335,7 +363,7 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
       <tr><td>3</td><td class="num">5,90 %</td><td class="num">1.073,66</td><td class="num">59·183/365 = 29,58</td><td class="num">1.044,08</td><td>sobre la par</td></tr></tbody></table></div>
     <p>Con el precio bruto el bono 2 (cupón 4,40 % &lt; 4,50 %) parece cotizar sobre la par, contradiciendo la regla; con el ex-cupón la regla se cumple. Por eso se cotiza ex-cupón.</p>
     <p><b>Ejemplo 4.</b> Del Ejemplo 2: \(\mathrm{CC}=54\cdot\frac{366-334}{366}=4{,}72\) €, y \(P^*=1297{,}01-4{,}72=1292{,}29\) € (129,229 %), que coincide con el Boletín (129,230; el rendimiento real es 1,0001892 %).</p>
-    <div class="callout key"><h4>Determinantes del precio</h4><p>Dos fuerzas: el paso del tiempo (cupón corrido y caída al pagar el cupón) y el tipo de valoración (relación inversa por coste de oportunidad). En el Boletín el precio ex-cupón de la obligación ES0000012783 5,50 30.07.17 (2006–2010) se mueve en sentido contrario a su TIR.</p></div>
+    <div class="callout key"><h4>Determinantes del precio</h4><p>Dos fuerzas: el paso del tiempo (cupón corrido y caída al pagar el cupón; es la <b>convergencia</b> del precio hacia el nominal) y el tipo de valoración (relación inversa por coste de oportunidad; es el <b>ruido</b> de los movimientos del tipo, que puede ser grande). En el Boletín el precio ex-cupón de la obligación ES0000012783 5,50 30.07.17 (2006–2010) se mueve en sentido contrario a su TIR.</p></div>
   </div>
 
   <div class="sub" id="t1-cero">
@@ -347,6 +375,7 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
     </div>
     <p><b>Ejemplo 5 (Letra).</b> ES0L01702171, 17-feb-2017, valor 3-mar-2016 (351 días), tipo \(-0{,}031\,\%\): \(P=\dfrac{1000}{1+(-0{,}00031)\cdot351/360}=1000{,}30\) € (100,030 %). Tipos negativos ⇒ precio sobre el nominal.</p>
     <p><b>Ejemplo 6 (strip).</b> ES0000011983 CUP-0 31.01.24 al 1,44 %, valor 2-mar-2016: 335 días hasta el 31-ene-2017 (con 29 de febrero ⇒ 335/366) y siete años completos: \(P=\dfrac{100}{(1{,}0144)^{7+335/366}}=89{,}300\,\%\). Los strips son cupón cero sintéticos que surgen de segregar cupones y principal.</p>
+    <p class="note"><b>Del cuaderno.</b> Un bono de \(n\) cupones se transforma en \(n+1\) bonos cupón cero que se negocian por separado: uno por cada cupón y otro por el principal (en inglés, <i>principal</i>: lo que en España llamamos nominal, «al descuento» y capital son lo mismo). Si en la ficha aparece «CUP-0» (o el cupón vacío), es un strip. Como son a largo plazo se valoran con capitalización compuesta: \(P_k=\dfrac{C}{(1+R)^k}\) para el cupón de \(k\) años y \(P_{n+1}=\dfrac{N}{(1+R)^n}\) para el principal.</p>
     <figure class="fig" id="f_zero"><div class="tl-scroll"></div><figcaption>Evolución del precio de un cupón cero con tipo constante al 4 %: crece exponencialmente hasta el 100 %.</figcaption></figure>
     <p class="note">Al acercarse el vencimiento la sensibilidad del precio a los tipos se atenúa (el día del vencimiento el precio es 100 % sea cual sea el tipo): adelanto de la duración (Tema 3).</p>
   </div>
@@ -364,6 +393,11 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
   <div class="sub" id="t1-dias">
     <h3>1.7 Convención para el cálculo de días</h3>
     <ul class="tight"><li><b>Actual/Actual</b>: días entre dos fechas dividido por el número de días entre pagos de intereses.</li><li><b>Actual/365</b> y <b>Actual/360</b>.</li><li><b>30/360 US</b>: \(\dfrac{360(Y_2-Y_1)+30(M_2-M_1)+(D_2-D_1)}{360}\) con reglas: si \(D_1=31\) ⇒ 30; si \(D_2=31\) y \(D_1\in\{30,31\}\) ⇒ \(D_2=30\); si \(D_1\) es el último día de febrero ⇒ 30; si \(D_1\) y \(D_2\) son último día de febrero ⇒ \(D_2=30\).</li></ul>
+    <div class="tbl"><table class="mini"><caption style="caption-side:top;text-align:left;font-size:13px;color:var(--muted)">Del cuaderno · qué convención usa cada instrumento</caption><thead><tr><th>Instrumento</th><th>Capitalización</th><th>Convención de días</th></tr></thead><tbody>
+      <tr><td>Letras del Tesoro</td><td>simple</td><td class="num">Actual/360</td></tr>
+      <tr><td>Bonos, obligaciones y strips</td><td>compuesta</td><td class="num">Actual/Actual</td></tr>
+      <tr><td>Mercado interbancario (Euríbor)</td><td>simple</td><td class="num">Actual/360</td></tr></tbody></table></div>
+    <p class="note">Por eso en el Ejemplo 6 (strip) los exponentes son \(335/366\) (2016 es bisiesto: Actual/Actual) y en el Euríbor (Trabajo 1) \(n/360\).</p>
     <p><b>Ejemplo del bono de Guatemala</b> (7,125 % anual, amortización 15-dic-2027, último cupón 16-dic-2024, fecha valor 23-abr-2025, 30/360 US): días desde el último cupón \(=(2025-2024)\cdot360+(4-12)\cdot30+(23-16)=127\); días entre cupones \(=360+(6-12)\cdot30+0=180\). Cupón semestral 3,5625.</p>
     <figure class="tl" data-tl="gt"><div class="tl-scroll"></div><figcaption>Flujos del bono de Guatemala (fuente: Eikon-LSEG). El primer cupón es de 3,5430 por el desfase de fechas; 53 días hasta él.</figcaption></figure>
     <div class="math">\[ \mathrm{CC}=3{,}5625\cdot\frac{127}{180}=2{,}513541\,\%,\qquad P^{*}=104{,}725541-2{,}513541=102{,}212\,\% \]</div>
@@ -485,6 +519,10 @@ print(cc, 104.725541 - cc)                                 # 2.513542 102.212
       <div class="math">\[ P=\frac{PA_t}{(1+R_t)^t}\iff R_t=\Bigl(\frac{PA_t}{P}\Bigr)^{1/t}-1 \]</div>
       <p class="note">Debe ser un cupón cero porque un bono con cupones devuelve parte de la inversión antes del vencimiento y su TIR es una media de rentabilidades de varios plazos. Debe ser de máxima calidad y liquidez para que el tipo no incluya primas de riesgo (en España, la Deuda Pública; también se usa el mercado de swaps, IRS, más líquido).</p></div>
     <p><b>Definición 2.2.</b> La <b>ETTI</b> es la relación funcional, en un momento dado, entre los tipos al contado y los plazos.</p>
+    <div class="callout"><h4>Del cuaderno · de dónde sale la idea y por qué no se usan los strips</h4>
+      <p>Un bono a 4 años con flujos 50, 50, 50 y 1.050 no tiene «una» rentabilidad: es una cartera de cuatro flujos, cada uno a su plazo. Esa cartera se podría replicar con strips, y de ahí nace el <b>bono cupón cero</b> y su tipo: el tipo de un único flujo a ese plazo.</p>
+      <p>Pero la ETTI no se saca directamente de los strips: su mercado es muy poco líquido y volátil, incorporan una prima de liquidez y sus tipos al contado resultan distintos de los del mercado de bonos (es el contraste del Anexo I, §5.1). Por eso se estima con los bonos con cupón. El Banco Central Europeo publica así la curva de tipos cupón cero de la zona euro, ajustada con el modelo de Svensson.</p>
+      <p>Para qué sirve: (1) valorar bonos y detectar arbitrajes; (2) leer expectativas (la diferencia entre la curva de bonos nominales y la de indexados es la inflación esperada: si ronda el 2 %, el mercado se cree el objetivo del BCE); (3) estudiar de qué depende que la curva tenga una forma u otra.</p></div>
     <h4>Ejemplo 2.1 (la ETTI que se usará en todo el tema)</h4>
     <div class="tbl"><table class="mini"><thead><tr><th>Plazo</th><th>Precio P</th><th>Amortización PA</th><th>Ecuación</th><th>Tipo \(R_t\)</th></tr></thead><tbody>
       <tr><td>1</td><td class="num">95,238</td><td class="num">100</td><td>95,238(1+R₁) = 100</td><td class="num">5,00 %</td></tr>
@@ -499,12 +537,13 @@ print(cc, 104.725541 - cc)                                 # 2.513542 102.212
     <p>Un bono con cupones se replica con una cartera de cupón cero (uno por cada flujo). Dos activos con los mismos flujos tienen el mismo precio (ausencia de arbitraje):</p>
     <div class="math">\[ P=\frac{C}{1+R_1}+\frac{C}{(1+R_2)^2}+\dots+\frac{C+N}{(1+R_n)^n} \]</div>
     <figure class="tl" data-tl="replica"><div class="tl-scroll"></div><figcaption><b>Ejemplo 3.1.</b> Bono a 4 años, cupón 4 %, N = 1.000 € con la ETTI del Ejemplo 2.1: \(P=\frac{40}{1,05}+\frac{40}{1,06^2}+\frac{40}{1,065^3}+\frac{1040}{1,0675^4}=907,68\) €.</figcaption></figure>
-    <p>Si el bono cotizase a 950 €: se emite el bono (se cobran 950 €) y se compra la cartera de 4 strips (907,68 €); los flujos de la cartera pagan el bono y se gana <b>42,32 €</b> sin riesgo. La presión vendedora sobre el bono y compradora sobre los strips cierra la diferencia. Si \(P<\) cartera, se hace la operación contraria.</p>
+    <p>Si el bono cotizase a 950 €: se emite el bono (se cobran 950 €) y se compra la cartera de 4 strips (907,68 €); los flujos de la cartera pagan el bono y se gana <b>42,32 €</b> sin riesgo. La presión vendedora sobre el bono y compradora sobre los strips cierra la diferencia. Si \(P\lt \) cartera, se hace la operación contraria.</p>
   </div>
 
   <div class="sub" id="t2-tir">
     <h3>2.3 TIR y sesgo del cupón</h3>
     <p>En la práctica se trabaja con un único tipo para el bono: la <b>TIR</b>, el tipo \(y\) que iguala el valor actual de los flujos con el precio: \(P=\sum \mathrm{CF}_t(1+y)^{-t}\). Hay relación biunívoca precio–TIR y es observable (el Boletín da la TIR). Pero no es criterio exclusivo de selección.</p>
+    <p class="note"><b>Del cuaderno.</b> En inglés la TIR es el <i>yield to maturity</i> (YTM) o <i>internal rate of return</i> (IRR): \(\sum_{t=1}^{n}\dfrac{\mathrm{CF}_t}{(1+y)^t}=P\). Para más de cuatro flujos no hay fórmula cerrada: se resuelve numéricamente (Buscar objetivo o Solver en Excel). Con los precios de los Ejemplos 4.1 y 4.2, la TIR sale 6,797 %, 6,821 % y 6,776 %.</p>
     <h4>Ejemplos 4.1 y 4.2 (ETTI del Ejemplo 2.1)</h4>
     <div class="tbl"><table class="mini"><thead><tr><th>Bono a 5 años</th><th>Cupón</th><th>Precio con la ETTI</th><th>TIR</th></tr></thead><tbody>
       <tr><td>Ej. 4.1</td><td class="num">5 %</td><td class="num">925,92 €</td><td class="num">6,797 %</td></tr>
@@ -530,11 +569,14 @@ print(cc, 104.725541 - cc)                                 # 2.513542 102.212
     <p><b>Ejemplo 5.1.</b> Con la ETTI del Ejemplo 2.1: \((1,06)^2=(1,05)(1+F_{1,2})\Rightarrow F_{1,2}=7,01\,\%\) (7,00952 %). Los demás:</p>
     <div class="tbl"><table class="mini"><thead><tr><th>Desde t=1</th><th>F₁,₂</th><th>F₁,₃</th><th>F₁,₄</th><th>F₁,₅</th><th>F₂,₃</th><th>F₃,₄</th><th>F₄,₅</th></tr></thead><tbody><tr><td>Forward (%)</td><td class="num">7,010</td><td class="num">7,258</td><td class="num">7,340</td><td class="num">7,318</td><td class="num">7,507</td><td class="num">7,504</td><td class="num">7,251</td></tr></tbody></table></div>
     <p>\(F_{1,3}\) es el tipo a dos años vigente dentro de un año que hace indiferente comprar un cupón cero a 3 años o uno a 1 año y reinvertir en uno a 2 años. Con capitalización continua: \(f_{t_1,t_2}=\dfrac{r_{t_2}t_2-r_{t_1}t_1}{t_2-t_1}\).</p>
+    <p><b>Del cuaderno · curva decreciente.</b> Con \(R_1=5\,\%\) y \(R_2=4{,}5\,\%\): \((1{,}045)^2=(1{,}05)(1+F_{1,2})\Rightarrow F_{1,2}=4{,}00\,\%\). Es el tipo que debería regir dentro de un año para que dé lo mismo invertir a corto que a largo; al ser la curva decreciente queda <b>por debajo</b> del tipo a un año (con la curva creciente del Ejemplo 5.1 quedaba por encima: 7,01 %). Otro ejemplo del cuaderno: \(R_2=6\,\%\) y \(R_3=6{,}5\,\%\) dan \(F_{2,3}=7{,}51\,\%\).</p>
+    <p class="note">Un forward solo necesita <b>dos tipos al contado</b>, que son datos observables: se conoce hoy, tanto en ambiente de certidumbre como de incertidumbre. Lo que no se sabe es si coincidirá con el tipo que realmente haya dentro de un año.</p>
   </div>
 
   <div class="sub" id="t2-cert">
     <h3>2.5 Forward y ETTI en ambiente de certidumbre</h3>
     <p>Si los tipos futuros fuesen conocidos, el forward <b>debe coincidir</b> con el tipo futuro: \(F_{t_1,t_2}={}_{t_1}R_{t_2-t_1}\). Si no, hay arbitraje.</p>
+    <p class="note"><b>Del cuaderno.</b> En certidumbre los forward <i>son</i> los tipos futuros: se pueden fijar hoy (contratos a plazo, opciones), por lo que pueden llamarse <b>tipos pactados para el futuro</b>. Para que no haya arbitraje (en un mercado sin fricciones) los tipos futuros deben coincidir con los forward vigentes hoy. El razonamiento del Ejemplo 6.1 se resume así: si \({}_1R_1\gt F_{1,2}\) conviene invertir un año y reinvertir; si es menor, invertir directamente a dos años; el mercado mueve los precios hasta que se igualan.</p>
     <p><b>Ejemplo 6.1.</b> Con \(R_1=5\,\%\), \(R_2=6\,\%\) y \({}_1R_1=6,5\,\%\ne F_{1,2}=7,01\,\%\): A (invertir 2 años) da \(1.000.000\cdot1,06^2=1.123.600\) €; B (1 año y reinvertir) da \(1.000.000\cdot1,05\cdot1,065=1.118.250\) €. Se pide prestado un millón al 5 % (1 año) y al 6,5 % (refinanciación), se invierte en el cupón cero a 2 años y se gana \(1.123.600-1.118.250=5.350\) € sin riesgo. Con horizonte de 1 año: \(V_1^{A^*}=1.000.000\cdot1,06^2/1,065=1.055.023\) € frente a \(1.050.000\) €. La presión de mercado reduce \(F_{1,2}\) hasta igualarlo a \({}_1R_1\).</p>
     <div class="card"><span class="tag">Media geométrica</span>
       <div class="math">\[ (1+R_T)^T=(1+R_1)(1+F_{1,2})\cdots(1+F_{T-1,T})\Rightarrow 1+R_T=\bigl[(1+R_1)(1+{}_1R_1)\cdots(1+{}_{T-1}R_1)\bigr]^{1/T} \]</div>
@@ -556,9 +598,16 @@ print(cc, 104.725541 - cc)                                 # 2.513542 102.212
     <p>Al relajar la certidumbre aparecen tres explicaciones.</p>
     <div class="grid3">
       <div class="card"><span class="tag">Pura de las Expectativas (TPE)</span><div class="math">\[ F_{t,t+1}=E_0[{}_tR_1] \]</div><p class="note">El forward es predictor insesgado del tipo futuro. ETTI creciente = esperan subidas; decreciente = bajadas; plana = estabilidad. Todos los bonos esperan la misma rentabilidad para un horizonte dado.</p></div>
-      <div class="card"><span class="tag">Preferencia por la liquidez (TPL)</span><div class="math">\[ F_{t,t+1}=E_0[{}_tR_1]+L_t,\quad 0<L_1<L_2<\cdots \]</div><p class="note">El forward incluye una prima de riesgo positiva y creciente con el plazo: los agentes esperan tipos <b>menores</b> que el forward. Explica por qué la ETTI es creciente más a menudo. Los bonos largos esperan más rentabilidad.</p></div>
+      <div class="card"><span class="tag">Preferencia por la liquidez (TPL)</span><div class="math">\[ F_{t,t+1}=E_0[{}_tR_1]+L_t,\quad 0\lt L_1\lt L_2\lt \cdots \]</div><p class="note">El forward incluye una prima de riesgo positiva y creciente con el plazo: los agentes esperan tipos <b>menores</b> que el forward. Explica por qué la ETTI es creciente más a menudo. Los bonos largos esperan más rentabilidad.</p></div>
       <div class="card"><span class="tag">Segmentación de mercados</span><p class="note">Cada plazo es un mercado casi independiente (aseguradoras, fondos de pensiones obligados a comprar largo). El tipo largo depende de oferta y demanda a ese plazo: una ETTI creciente no recoge expectativas de subida sino precios distintos en mercados distintos.</p></div>
     </div>
+    <div class="tbl"><table class="mini"><caption style="caption-side:top;text-align:left;font-size:13px;color:var(--muted)">Del cuaderno · qué forma de la ETTI predice cada hipótesis según el tipo a corto esperado</caption><thead><tr><th>Se espera el tipo a corto…</th><th>TPE (expectativas puras)</th><th>TPL (preferencia por la liquidez)</th></tr></thead><tbody>
+      <tr><td>constante</td><td>curva plana</td><td>creciente (por la prima \(L\))</td></tr>
+      <tr><td>al alza</td><td>creciente</td><td>más creciente</td></tr>
+      <tr><td>a la baja</td><td>decreciente</td><td>decreciente, pero menos (puede quedar plana o creciente)</td></tr></tbody></table></div>
+    <p><b>Por qué hay prima de liquidez.</b> Los inversores prefieren el corto (menos riesgo de precio) y exigen una <b>prima de riesgo</b> por prestar a largo. Los emisores, en cambio, prefieren emitir a largo: se ahorran costes de transacción por emisiones repetidas y, en una crisis, los mercados se estrangulan y refinanciar es difícil; con deuda a largo ese problema es menor. Resultado: la ETTI tiende a tener pendiente positiva.</p>
+    <p><b>Ejemplo del cuaderno.</b> \(R_1=4\,\%\) y \(R_2=4{,}25\,\%\) dan \(F_{1,2}=1{,}0425^2/1{,}04-1=4{,}50\,\%\). Con la TPE el tipo esperado dentro de un año es 4,50 %. Con la TPL y una prima de, por ejemplo, 0,25 puntos, el tipo esperado es \(F-L=4{,}25\,\%\): una curva creciente no implica que se esperen subidas tan grandes. Como las primas <b>no son observables</b>, para contrastar hay que <b>modelizar las expectativas</b> (las más sencillas, «ingenuas», suponen que el tipo futuro será el de hoy). Si el tipo a corto sube, la ETTI sube con la TPE y baja menos con la TPL, y a la inversa.</p>
+    <p class="note">Segmentación de mercados: los mercados a corto y a largo son independientes y los tipos a largo no recogen expectativas; la ETTI solo muestra la diferencia entre ambos mercados. En general los estudios empíricos concluyen, sin embargo, que los forward contienen información sobre las expectativas de los agentes sobre los tipos futuros (como en el mercado interbancario).</p>
     <h4>Ejemplo 7.1 · Euríbor del 28 de junio de 2013</h4>
     <p>Tipos simples ACT/360 de oferta: 3 m (94 días) 0,218 %; 6 m (185) 0,335 %; 9 m (273) 0,435 %; 12 m (367) 0,527 %. El vencimiento a 3 meses era el sábado 28-sep: se liquida el lunes 30-sep ⇒ 94 días. Equivalente compuesto:</p>
     <div class="math">\[ (1+R_{n/365})^{n/365}=1+i\frac{n}{360}\Rightarrow R_{3m}=\Bigl(1+0{,}00218\cdot\tfrac{94}{360}\Bigr)^{365/94}-1=0{,}221\,\% \]</div>
@@ -583,6 +632,13 @@ print(cc, 104.725541 - cc)                                 # 2.513542 102.212
       <tr><td>Descuento y forward</td><td>\(v(T)=e^{-\int_0^Tf(t)dt}\)</td></tr>
       <tr><td>Tipo spot y forward</td><td>\(r_T=\dfrac1T\int_0^Tf(t)\,dt\)</td></tr></tbody></table></div>
     <p class="note">El tipo al contado es la <b>media</b> de los forward instantáneos: si \(f\) crece, \(r_T\) queda por debajo de \(f(T)\) (como se ve en Nelson–Siegel y Svensson).</p>
+    <h4>Del cuaderno · de los forward discretos a la media integral, paso a paso</h4>
+    <ol class="walk"><li>Con capitalización continua el forward discreto se convierte en \(e^{r_{t_2}t_2}=e^{r_{t_1}t_1}\,e^{f_{t_1,t_2}(t_2-t_1)}\). Tomando logaritmos: \(f_{t_1,t_2}=\dfrac{r_{t_2}t_2-r_{t_1}t_1}{t_2-t_1}\) (el tipo «marginal» entre los dos plazos).</li>
+      <li>Haciendo \(t_2\to t_1\) se obtiene el forward instantáneo: \(f(T)=-\dfrac{d\ln v(t)}{dt}\Big|_{t=T}\). Es lo que modelizan Nelson–Siegel y Svensson.</li>
+      <li>Integrando de 0 a \(T\): \(\int_0^T f(t)\,dt=-\ln v(T)+\ln v(0)\), y como \(v(0)=1\), \(\ln v(T)=-\int_0^T f(t)\,dt\).</li>
+      <li>Exponenciando: \(v(T)=e^{-\int_0^Tf(t)dt}\). Como también \(v(T)=e^{-r_TT}\), el tipo al contado es la media integral \(r_T=\dfrac1T\int_0^Tf(t)\,dt\) y el anual equivalente \(R_T=e^{r_T}-1\).</li>
+      <li>Consecuencia práctica: <b>si se conoce la función de descuento, se conocen todos los tipos al contado</b> (\(r_T=-\ln v(T)/T\)) y todos los forward.</li></ol>
+    <p class="note">El <b>tipo instantáneo</b> \(r_0=\lim_{T\to0^+}r_T\) es el tipo a muy corto plazo («no se usa para un día», sino como variable de los modelos de tiempo continuo del Tema 4): una cantidad \(C_0\) crece \(\Delta C=C_0\,r_0\,\Delta t\) en un intervalo \(\Delta t\).</p>
   </div>
 
   <div class="codepair" data-file="Tema 2 · ETTI, forwards y Euríbor" data-src="complemento">
@@ -672,6 +728,13 @@ print(Rc * 100, [F(0, b) * 100 for b in (1, 2, 3)])     # 0.221 0.340 0.441 0.53
       <div class="card"><span class="tag">Duración de Macaulay</span><div class="math">\[ D=\sum_t t\,\omega_t,\qquad \omega_t=\frac{\mathrm{CF}_t(1+R)^{-t}}{P},\ \sum\omega_t=1 \]</div><p class="note">Plazo medio ponderado (en valor actual) de recuperación de la inversión.</p></div>
       <div class="card"><span class="tag">Duración modificada y aproximación</span><div class="math">\[ D_M=\frac{D}{1+R},\qquad \frac{\Delta P}{P}\approx-D_M\,\Delta R \]</div><p class="note">Si \(D_M=4\), +1 pp de tipo ⇒ −4 % de precio. Aproximación local: la relación precio–tipo es convexa.</p></div>
     </div>
+    <h4>Del cuaderno · de la elasticidad a la duración, paso a paso</h4>
+    <ol class="walk"><li>Con una ETTI plana (\(R_1=\dots=R_n=R\)): \(P=\sum_{t=1}^nCF_t(1+R)^{-t}\). La relación precio–tipo es inversa y <b>no siempre lineal</b>: ¿de qué depende la sensibilidad?</li>
+      <li>Se mide con la elasticidad respecto del tipo: \(\varepsilon=\dfrac{\Delta P/P}{\Delta R/R}\to\varepsilon=\dfrac{dP}{dR}\cdot\dfrac RP\).</li>
+      <li>Derivando: \(\dfrac{dP}{dR}=-1\cdot C(1+R)^{-2}-2\cdot C(1+R)^{-3}-\dots-n\,(C+N)(1+R)^{-n-1}\).</li>
+      <li>Multiplicando por \(R/P\): \(\varepsilon=-\dfrac{R}{1+R}\Bigl[1\cdot\dfrac{C(1+R)^{-1}}{P}+2\cdot\dfrac{C(1+R)^{-2}}{P}+\dots+n\cdot\dfrac{(C+N)(1+R)^{-n}}{P}\Bigr]=-\dfrac{R}{1+R}\,D\).</li>
+      <li>Si la elasticidad se toma respecto de \(1+R\) (como en la fórmula de arriba) desaparece el factor \(R\): \(\varepsilon^*=-D\). De ahí \(\dfrac{\Delta P}{P}\approx-D\dfrac{\Delta R}{1+R}=-D_M\,\Delta R\).</li></ol>
+    <p class="note">Cada sumando entre corchetes es un peso \(\omega_t=\mathrm{PV}_t/P\); la duración es el <b>plazo medio ponderado de los cobros</b>. A mayor cupón, más peso llega pronto y la duración baja (en un cupón cero \(D=n\)); a mayor tipo, los flujos lejanos pesan menos y la duración también baja.</p>
     <h4>Ejemplo 3.4 · bono 3 % a 5 años al 4 %</h4>
     <p>\(P=\frac{30}{1,04}+\dots+\frac{1030}{1,04^5}=955{,}48\) €. Pesos \(\omega\): 0,0302; 0,0290; 0,0279; 0,0268; 0,8860. \(D=1\cdot0{,}0302+2\cdot0{,}0290+3\cdot0{,}0279+4\cdot0{,}0268+5\cdot0{,}8860=4{,}71\) años: cercana al plazo porque casi todo el valor está en el quinto año. \(D_M=4{,}71/1{,}04=4{,}53\).</p>
     <h4>Boletín del 1-mar-2016 · bono 4,85 % 31.10.20</h4>
@@ -693,7 +756,7 @@ print(Rc * 100, [F(0, b) * 100 for b in (1, 2, 3)])     # 0.221 0.340 0.441 0.53
 
   <div class="sub" id="t3-det">
     <h3>3.3 De qué depende la duración</h3>
-    <ul class="tight"><li><b>Plazo</b>: crece con él; en un cupón cero \(D=n\); con cupones \(D<n\); tiende a la asíntota \(1+1/R\) (21 años con \(R=5\,\%\)), por abajo si \(c<R\) y superándola transitoriamente si \(c>R\).</li><li><b>Cupón</b>: a mayor cupón, menor duración (más valor llega antes).</li><li><b>TIR</b>: a mayor TIR, menor duración (los flujos lejanos pierden peso).</li></ul>
+    <ul class="tight"><li><b>Plazo</b>: crece con él; en un cupón cero \(D=n\); con cupones \(D\lt n\); tiende a la asíntota \(1+1/R\) (21 años con \(R=5\,\%\)), por abajo si \(c\lt R\) y superándola transitoriamente si \(c\gt R\).</li><li><b>Cupón</b>: a mayor cupón, menor duración (más valor llega antes).</li><li><b>TIR</b>: a mayor TIR, menor duración (los flujos lejanos pierden peso).</li></ul>
     <figure class="fig" id="f_durplazo"><div class="tl-scroll"></div><figcaption>Duración frente al plazo con \(R=5\,\%\): cupón 3 % (azul) y cupón 8 % (ámbar); la discontinua es \(D=n\) (cupón cero).</figcaption></figure>
     <div class="grid2"><figure class="fig" id="f_durcupon"><div class="tl-scroll"></div><figcaption>Duración y cupón (bonos de 5, 10 y 30 años, \(R=5\,\%\)).</figcaption></figure>
     <figure class="fig" id="f_durtir"><div class="tl-scroll"></div><figcaption>Duración y TIR (cupón 5 %, bonos a 5, 10 y 30 años).</figcaption></figure></div>
@@ -710,8 +773,11 @@ print(Rc * 100, [F(0, b) * 100 for b in (1, 2, 3)])     # 0.221 0.340 0.441 0.53
     <h3>3.5 Duración y valor del punto básico de una cartera</h3>
     <div class="math">\[ D_p=\sum_{i}\omega_iD_i,\ \ \omega_i=\frac{N_iP_i}{V},\qquad \mathrm{VPB}=V\cdot\frac{D}{1+R}\cdot0{,}0001 \]</div>
     <p class="note">La duración de la cartera es la media ponderada por valor de mercado solo bajo hipótesis sobre el movimiento de la ETTI (desplazamientos paralelos con tipo común).</p>
+    <p class="note"><b>Del cuaderno.</b> Con una ETTI plana y desplazamientos paralelos, la duración de una cartera es la media ponderada de las duraciones de sus títulos, con el peso de cada título dentro del valor total: \(D_p=\dfrac{N_1P_1D_1+\dots+N_nP_nD_n}{V}\). El <b>valor del punto básico</b> (VPB) sale de \(\frac{\Delta P}{P}\approx-D\frac{\Delta R}{1+R}\) con \(\Delta R=0{,}0001\): \(\mathrm{VPB}\approx P\cdot D\cdot\dfrac{0{,}0001}{1+R}\) (para un solo bono, el Ejemplo 3.4 da \(955{,}48\cdot4{,}71\cdot10^{-4}/1{,}04=0{,}43\) € por bono).</p>
     <p><b>Cartera 4.2</b> (nominal unitario 1.000 €, todo valorado al 3 %): 1.000 obligaciones a 10 años con cupón 4 % (\(P_A=1.085{,}30\); \(D_A=8{,}51\)), 500 letras a 1 año (\(P_B=970{,}87\); \(D_B=1\)), 1.200 bonos a 3 años con cupón 2 % (\(P_C=971{,}71\); \(D_C=2{,}94\)) y 750 cupón cero a 5 años (\(P_D=862{,}61\); \(D_D=5\)). Valor \(V=3.383.752{,}17\) € y \(D_p=4{,}84\) años. \(\mathrm{VPB}=3.383.752\cdot\frac{4{,}84}{1{,}03}\cdot10^{-4}=1.590{,}65\) € (el apunte escribe 3.783.752,17 por errata).</p>
-    <p><b>Cartera 4.3</b> (3-mar-2016): 10.000 bonos 4,85 31.10.20 (\(P=1.215{,}31\), \(D=4{,}27\), R = 0,5197 %), 15.000 obligaciones 5,85 31.01.22 (\(P=1.330{,}31\), \(D=5{,}62\), R = 0,7303 %) y 5.000.000 € nominales de cupón segregado 31.10.22 (\(P=92{,}661\,\%\), \(D=6{,}66\), R = 1,1508 %). \(V=36.290.787{,}91\) €, \(D_p=5{,}30\), tipo representativo (media ponderada) 0,71 %, \(\mathrm{VPB}=11.219{,}06\) €.</p>
+    <p><b>Cartera 4.3</b> (3-mar-2016, recalculada): bono A 4,85 % 31.10.20 (\(R=0{,}5197\,\%\)), obligación B 5,85 % 31.01.22 (\(R=0{,}7303\,\%\)) y 5.000.000 € nominales del cupón segregado C 31.10.22 (\(R=1{,}1508\,\%\)). En el examen se pide sacar el peso de cada título: <b>peso = valor del título / valor total de la cartera</b>.</p>
+    <div class="tbl"><table class="mini"><thead><tr><th>Título</th><th>Cantidad</th><th>Precio (por 1.000)</th><th>Valor</th><th>Peso \(\omega_i\)</th><th>\(D_i\)</th><th>\(\omega_iD_i\)</th></tr></thead><tbody><tr><td>A · bono 4,85 % 31.10.20</td><td class="num">10.000 títulos</td><td class="num">1.215,31</td><td class="num">12.153.100</td><td class="num">33,49 %</td><td class="num">4,27</td><td class="num">1,428</td></tr><tr><td>B · obligación 5,85 % 31.01.22</td><td class="num">15.000 títulos</td><td class="num">1.300,31</td><td class="num">19.504.650</td><td class="num">53,75 %</td><td class="num">5,25</td><td class="num">2,821</td></tr><tr><td>C · cupón cero 31.10.22 (5 M€ nominales)</td><td class="num">5.000.000 €</td><td class="num">926,61</td><td class="num">4.633.050</td><td class="num">12,77 %</td><td class="num">6,66</td><td class="num">0,850</td></tr><tr><th>Total</th><td></td><td></td><td class="num"><b>V = 36.290.800</b></td><td class="num">100 %</td><td></td><td class="num"><b>D<sub>p</sub> = 5,10</b></td></tr></tbody></table></div>
+    <p>Tipo representativo (media ponderada) \(0,71\,\%\) y \(\mathrm{VPB}=V\cdot\dfrac{D_p}{1+R}\cdot10^{-4}\approx18.376\) € por cada punto básico. El apunte da \(P_B=1.330{,}31\), \(D_B=5{,}62\) y \(D_p=5{,}30\); aquí el precio es el que cuadra con el valor total y la duración se recalcula a partir de los flujos (último flujo a 5,91 años); con el 5,62 del apunte saldría \(D_p=5,30\). Ver erratas.</p>
   </div>
 
   <div class="sub" id="t3-reinv">
@@ -739,7 +805,7 @@ print(Rc * 100, [F(0, b) * 100 for b in (1, 2, 3)])     # 0.221 0.340 0.441 0.53
 
   <div class="sub" id="t3-multi">
     <h3>3.8 Inmunización múltiple</h3>
-    <p>Una entidad con pagos \(L_1,\dots,L_n\) en \(t_1,\dots,t_n\) y descuento \(\nu(t_i)\) necesita \(I_0=\sum L_i\nu(t_i)\) hoy. La cartera de activos \(A_j\) en \(t'_j\) debe cumplir <b>(1)</b> \(\sum A_j\nu(t'_j)=I_0\) y <b>(2)</b> \(D_A=D_L\), es decir \(\sum t_iL_i\nu(t_i)=\sum t'_jA_j\nu(t'_j)\). Además la convexidad de los activos debe superar la del pasivo (Redington: \(V_A=V_L\), \(D_A=D_L\), \(C_A>C_L\)).</p>
+    <p>Una entidad con pagos \(L_1,\dots,L_n\) en \(t_1,\dots,t_n\) y descuento \(\nu(t_i)\) necesita \(I_0=\sum L_i\nu(t_i)\) hoy. La cartera de activos \(A_j\) en \(t'_j\) debe cumplir <b>(1)</b> \(\sum A_j\nu(t'_j)=I_0\) y <b>(2)</b> \(D_A=D_L\), es decir \(\sum t_iL_i\nu(t_i)=\sum t'_jA_j\nu(t'_j)\). Además la convexidad de los activos debe superar la del pasivo (Redington: \(V_A=V_L\), \(D_A=D_L\), \(C_A\gt C_L\)).</p>
     <p><b>Aplicación (1-ene-2016, ETTI del 4-ene-2016 con capitalización continua).</b> Pasivos con pagos netos entre ene-2016 y jul-2035: \(I_0=\sum L_ie^{-r_{t_i}t_i}=981.031{,}37\) € y \(D_L=2{,}618991\) años. Siete activos líquidos:</p>
     <div class="tbl"><table class="mini"><thead><tr><th>Título</th><th>Cupón</th><th>Vencimiento</th><th>Precio medio</th><th>TIR</th><th>Duración</th></tr></thead><tbody>
       <tr><td>(1) Letra ES0L01612099</td><td class="num">0</td><td class="num">09-12-2016</td><td class="num">100,092</td><td class="num">−0,10</td><td class="num">0,928959</td></tr>
@@ -838,7 +904,7 @@ print(V0, V0 * (1 + Rn(4)) ** 4, 1e6 * 1.1 ** 4)        # 953354 1436856 1464100
       <div class="math">\[ dY=\Bigl[\frac{\partial f}{\partial X}\alpha+\frac{\partial f}{\partial t}+\frac12\frac{\partial^2f}{\partial X^2}\sigma^2\Bigr]dt+\frac{\partial f}{\partial X}\sigma\,dW \]</div></div>
     <p><b>Ejemplo.</b> \(dS=\mu S\,dt+\sigma S\,dW\), \(Y=\ln S\): \(\partial Y/\partial S=1/S\), \(\partial^2Y/\partial S^2=-1/S^2\) ⇒ tendencia \(\mu-\tfrac12\sigma^2\), volatilidad \(\sigma\):</p>
     <div class="math">\[ d\ln S=\bigl(\mu-\tfrac12\sigma^2\bigr)dt+\sigma\,dW,\qquad \ln S(t+T)-\ln S(t)\sim N\bigl((\mu-\tfrac12\sigma^2)T,\ \sigma^2T\bigr) \]</div>
-    <p>Luego \(S\) es lognormal. Ejercicio del apunte: obtener la EDE de \(Z=S(t)e^{\delta(T-t)}\) (aplicar Itô con \(\partial Z/\partial t=-\delta Z\): \(dZ=(\mu-\delta)Z\,dt+\sigma Z\,dW\)). <b>Barreras</b>: \(X_1\) es barrera natural si \(\sigma(X_1,t)=0\); absorbente si además \(\alpha(X_1,t)=0\); reflectante desde abajo (arriba) si \(\alpha<0\) (\(>0\)).</p>
+    <p>Luego \(S\) es lognormal. Ejercicio del apunte: obtener la EDE de \(Z=S(t)e^{\delta(T-t)}\) (aplicar Itô con \(\partial Z/\partial t=-\delta Z\): \(dZ=(\mu-\delta)Z\,dt+\sigma Z\,dW\)). <b>Barreras</b>: \(X_1\) es barrera natural si \(\sigma(X_1,t)=0\); absorbente si además \(\alpha(X_1,t)=0\); reflectante desde abajo (arriba) si \(\alpha\lt 0\) (\(\gt 0\)).</p>
   </div>
 
   <div class="sub" id="t4-mr">
@@ -868,7 +934,7 @@ print(V0, V0 * (1 + Rn(4)) ** 4, 1e6 * 1.1 ** 4)        # 953354 1436856 1464100
     <div class="lab" id="lab-rates"><div class="lab-title">Laboratorio · Vasicek y CIR: ETTI implícita y trayectorias</div>
       <div class="ctl"><label>Modelo<select id="m_mod"><option value="vas">Vasicek</option><option value="cir">CIR</option></select></label><label>κ<input id="m_k" type="number" value="0.5" step="0.1" min="0.05"></label><label>μ (%)<input id="m_mu" type="number" value="4" step="0.25"></label><label>σ (%)<input id="m_s" type="number" value="1" step="0.1"></label><label>r₀ (%)<input id="m_r0" type="number" value="1" step="0.25"></label><label>Prima q (Vas.) / π (CIR)<input id="m_q" type="number" value="0" step="0.05"></label></div>
       <div class="stats" id="m_stats"></div>
-      <div class="grid2"><figure class="fig" id="m_fig1"><div class="tl-scroll"></div><figcaption>ETTI implícita \(r_T\) del modelo. Con \(r_0<\mu\) sale creciente, con \(r_0>\mu\) decreciente; la forma depende del nivel inicial y de \(\kappa\).</figcaption></figure>
+      <div class="grid2"><figure class="fig" id="m_fig1"><div class="tl-scroll"></div><figcaption>ETTI implícita \(r_T\) del modelo. Con \(r_0\lt \mu\) sale creciente, con \(r_0\gt \mu\) decreciente; la forma depende del nivel inicial y de \(\kappa\).</figcaption></figure>
       <figure class="fig" id="m_fig2"><div class="tl-scroll"></div><figcaption>Ocho trayectorias de \(r(t)\) (discretización naïve semanal) y la media teórica (ámbar). En CIR no baja de 0.</figcaption></figure></div></div>
   </div>
 
@@ -949,22 +1015,28 @@ print(v.mean(), v.std() / np.sqrt(J), np.exp(-5 * vas_r(5, 0.01, kap, mu, sig)))
     <div class="lab" id="lab-boot"><div class="lab-title">Calculadora · bootstrapping de swaps a la par</div>
       <div class="ctl"><label>Tipos swap 1…5 años (%) separados por «;»<input id="bt_s" type="text" value="2.0; 2.4; 2.7; 2.9; 3.0"></label></div>
       <div class="stats" id="bt_stats"></div>
-      <p class="note">Para un swap a la par (precio 100, cupón \(s_j\)): \(X_j=\dfrac{1-s_j\sum_{k<j}X_k}{1+s_j}\), \(R_j=X_j^{-1/j}-1\).</p></div>
+      <p class="note">Para un swap a la par (precio 100, cupón \(s_j\)): \(X_j=\dfrac{1-s_j\sum_{k\lt j}X_k}{1+s_j}\), \(R_j=X_j^{-1/j}-1\).</p></div>
   </div>
   <div class="sub" id="an-func">
     <h3>5.3 Aproximación funcional</h3>
-    <p>Se supone \(D(t)\approx f(t;\beta_0,\dots,\beta_m)\) con \(m+1<n\) parámetros. Condiciones deseables: \(f(0)=1\); \(f>0\) y \(f'<0\) en el rango de los vencimientos; \(\lim_{t\to\infty}f=0\); pocos parámetros e interpretables; y <b>lineal en los parámetros</b> si es posible. Estimación por mínimos cuadrados sobre los precios:</p>
+    <p>Se supone \(D(t)\approx f(t;\beta_0,\dots,\beta_m)\) con \(m+1\lt n\) parámetros. Condiciones deseables: \(f(0)=1\); \(f\gt 0\) y \(f'\lt 0\) en el rango de los vencimientos; \(\lim_{t\to\infty}f=0\); pocos parámetros e interpretables; y <b>lineal en los parámetros</b> si es posible. Estimación por mínimos cuadrados sobre los precios:</p>
     <div class="math">\[ \min_{\beta}\ \sum_{j=1}^{n}\Bigl[P_j-\sum_{i}C_{j,i}\,f(t_{j,i};\beta)\Bigr]^2 \]</div>
     <p><b>Problema de ponderación</b>: un mismo error de precio es mucho mayor en TIR para un bono corto que para uno largo (el error de precio ≈ duración × error de TIR). MCO castiga más los errores de los plazos largos y puede ajustar mal el tramo corto. Soluciones: (1) incluir precios de «bonos» de muy corto plazo (1 semana, 1 mes, 3 meses) derivados de repos o simultáneas; (2) <b>mínimos cuadrados generalizados</b> con ponderaciones inversas de la duración de Macaulay (se pesa \(e_j/D_j\)).</p>
     <p><b>Ejercicio 1 del apunte:</b> \(D(t)\approx\beta_0+\beta_1t+\beta_2t^2+\beta_3t^3\). Ventajas: lineal en los parámetros (estimación cerrada). Inconvenientes: los polinomios no están acotados (no tienden a 0), pueden dar \(D\) no monótona o negativa, y no se puede extrapolar. Con \(\beta_0=1\) se cumple \(f(0)=1\).</p>
+    <h4>Del cuaderno · propiedades de la función de descuento y ejemplo con dos bonos</h4>
+    <p>La función de descuento \(V(t)=f(t;\beta_0,\dots,\beta_m)\) debe cumplir: \(V(0)=1\); \(V\) decreciente; \(V(t)\gt 0\); \(\lim_{t\to\infty}V(t)=0\). Cada bono aporta una ecuación \(P_i=\sum_j C_{i,j}\,V(t_{i,j})+\varepsilon_i\), así que <b>hacen falta más bonos que parámetros</b>; la misma función \(V\) vale para todos los bonos.</p>
+    <p>Ejemplo con \(V(t)=1+\beta_1t+\beta_2t^2+\beta_3t^3\): un cupón cero a 0,75 años (nominal 1.000, precio 935) y un bono con flujos 20 en 0,25 años y 1.020 en 1,25 años (precio 980) dan las ecuaciones</p>
+    <div class="math">\[ 935=1000\,[1+0{,}75\beta_1+0{,}75^2\beta_2+0{,}75^3\beta_3]+\varepsilon_1 \]
+    \[ 980=20\,[1+0{,}25\beta_1+0{,}25^2\beta_2+0{,}25^3\beta_3]+1020\,[1+1{,}25\beta_1+1{,}25^2\beta_2+1{,}25^3\beta_3]+\varepsilon_2 \]</div>
+    <p>Con todos los bonos se minimiza \(\min_\beta\sum_i\bigl[P_i-f_i(\beta)\bigr]^2\) (en Excel con Solver). Con dos bonos y tres parámetros hay infinitas soluciones: de ahí la condición de más bonos que parámetros.</p>
     <div class="card"><span class="tag">Nelson y Siegel (1987): modelan el forward instantáneo</span>
       <div class="math">\[ f(t,T)=\beta_0+\beta_1e^{-k(T-t)}+\beta_2\,k\,(T-t)\,e^{-k(T-t)} \]</div>
       <div class="math">\[ r_T=\frac1T\int_0^Tf=\beta_0+(\beta_1+\beta_2)\frac{1-e^{-kT}}{kT}-\beta_2e^{-kT} \]</div>
-      <p class="note">\(\beta_0\): tipo a muy largo plazo (\(\lim_{T\to\infty}f\)). \(\beta_0+\beta_1=f(t,t)\): tipo a muy corto plazo (EONIA). \(-\beta_1\) es la pendiente (\(\beta_1>0\): decreciente). \(\beta_2\) y \(k\) fijan posición y tamaño de la joroba. Desventajas: no lineal en los parámetros, muy dependiente de los valores iniciales y a veces ajusta mal el tramo largo (forwards extremos o negativos).</p></div>
+      <p class="note">\(\beta_0\): tipo a muy largo plazo (\(\lim_{T\to\infty}f\)). \(\beta_0+\beta_1=f(t,t)\): tipo a muy corto plazo (EONIA). \(-\beta_1\) es la pendiente (\(\beta_1\gt 0\): decreciente). \(\beta_2\) y \(k\) fijan posición y tamaño de la joroba. Orden de magnitud del cuaderno: \(\beta_0\approx4{,}5\,\%\) (tipo a largo) y \(\beta_1\approx-2\,\%\) (el tipo corto está dos puntos por debajo del largo). Desventajas: no lineal en los parámetros, muy dependiente de los valores iniciales y a veces ajusta mal el tramo largo (forwards extremos o negativos).</p></div>
     <div class="card"><span class="tag">Svensson: Nelson–Siegel + un término adicional</span>
       <div class="math">\[ f(T)=\beta_0+\beta_1e^{-\kappa_1T}+\beta_2\kappa_1Te^{-\kappa_1T}+\beta_3\kappa_2Te^{-\kappa_2T} \]</div>
       <div class="math">\[ r_T=\beta_0+(\beta_1+\beta_2)\frac{1-e^{-\kappa_1T}}{\kappa_1T}-\beta_2e^{-\kappa_1T}+\beta_3\frac{1-e^{-\kappa_2T}}{\kappa_2T}-\beta_3e^{-\kappa_2T} \]</div>
-      <p class="note">Seis parámetros, para mejorar el tramo largo con una segunda joroba. Ecuaciones extremadamente no lineales, mucha dependencia de los valores iniciales (Gimeno y Nave proponen algoritmos genéticos) y valle plano: parámetros débilmente identificados aunque la curva sí lo esté.</p></div>
+      <p class="note">Seis parámetros, para mejorar el tramo largo con una segunda joroba. <b>Del cuaderno</b>: Solver no garantiza el óptimo global, puede quedarse en un mínimo local; por eso se prueban varios valores iniciales (multiarranque). Ecuaciones extremadamente no lineales, mucha dependencia de los valores iniciales (Gimeno y Nave proponen algoritmos genéticos) y valle plano: parámetros débilmente identificados aunque la curva sí lo esté.</p></div>
     <figure class="fig" id="f_svcomp"><div class="tl-scroll"></div><figcaption>Cargas de los factores de Svensson con \(\kappa=0{,}5\): el factor pendiente decae de 1 a 0; el de curvatura es cero en los extremos y máximo en plazo intermedio.</figcaption></figure>
     <div class="lab" id="lab-sv"><div class="lab-title">Laboratorio · curva y forward de Svensson</div>
       <div class="ctl"><label>β₀<input id="v_b0" type="number" value="0.05" step="0.005"></label><label>β₁<input id="v_b1" type="number" value="-0.025" step="0.005"></label><label>β₂<input id="v_b2" type="number" value="0.01" step="0.005"></label><label>β₃<input id="v_b3" type="number" value="-0.04" step="0.005"></label><label>κ₁<input id="v_k1" type="number" value="1.2" step="0.1" min="0.05"></label><label>κ₂<input id="v_k2" type="number" value="0.5" step="0.1" min="0.05"></label></div>
@@ -974,14 +1046,15 @@ print(v.mean(), v.std() / np.sqrt(J), np.exp(-5 * vas_r(5, 0.01, kap, mu, sig)))
   </div>
   <div class="sub" id="an-spl">
     <h3>5.4 Métodos no paramétricos: splines cúbicas y Vasicek–Fong</h3>
-    <p>Una <b>spline cúbica</b> con \(n\) nudos internos \(\xi_1<\dots<\xi_n\) en \([\xi_0,\xi_{n+1}]\) es un polinomio cúbico a trozos de clase \(C^2\) (valor y primeras dos derivadas continuas en los nudos):</p>
+    <p>Una <b>spline cúbica</b> con \(n\) nudos internos \(\xi_1\lt \dots\lt \xi_n\) en \([\xi_0,\xi_{n+1}]\) es un polinomio cúbico a trozos de clase \(C^2\) (valor y primeras dos derivadas continuas en los nudos):</p>
     <div class="math">\[ s(T)=a_0+a_1T+a_2T^2+a_3T^3+\frac1{3!}\sum_{p=1}^{n}b_p\,(T-\xi_p)_+^3,\qquad (x)_+=\max(x,0) \]</div>
     <p>Número de parámetros \(n+4\). Se aplica a la función de descuento \(D(0,T)\), imponiendo \(D(0,0)=1\) (\(a_0=1\)). El precio es <b>lineal</b> en los parámetros ⇒ regresión (ponderada). \(C^2\) en \(D\) ⇒ forward \(f=-D'/D\) continuo y derivable, requisito de Ho–Lee (\(\theta(T)=\partial f/\partial T+\sigma^2(T-t)\)) o Hull–White. Problemas: elegir número y posición de nudos (más nudos = interpolación con forwards absurdos; Fernández-Rodríguez usa algoritmos genéticos); un polinomio no está acotado, no se puede extrapolar y da problemas en el tramo largo.</p>
+    <p class="note"><b>Del cuaderno · cuántos nudos y dónde.</b> Una regla práctica de clase es un número de nudos del orden de \(\sqrt{\text{nº de observaciones}}-2\) (para 57 bonos, unos 5), repartidos de forma <b>equidistante</b> o <b>según el número de observaciones</b> (más nudos donde hay más bonos). Svensson o splines es lo que se pide en el Trabajo 2: allí se usan 4 nudos (1,5; 4; 8 y 15 años) y se contrastan configuraciones de 3 a 5. Escrita a trozos, la spline es \(\kappa_0+\kappa_1T+\kappa_2T^2+\kappa_3T^3\) hasta el primer nudo y a cada nudo se suma un término \(\beta_p(T-\xi_p)^3\).</p>
     <p><b>Vasicek y Fong (1982)</b>: splines <i>exponenciales</i>. Con \(X=1-e^{-\alpha(T-t)}\) y \(G(X)=D(t,T)\): \(G(0)=1\), \(\lim_{X\to1}G=0\); como \(D\approx e^{-\gamma(T-t)}\), \(G(X)\approx(1-X)^{\gamma/\alpha}\) (potencial, fácil de ajustar con polinomios), las ecuaciones siguen lineales en \(G\) y \(\alpha=\lim_{T\to\infty}f\) es el tipo largo. Entre nudos: \(D(t,T)=a_0+a_1e^{-\alpha(T-t)}+a_2e^{-2\alpha(T-t)}+a_3e^{-3\alpha(T-t)}\) con \(a_0+a_1+a_2+a_3=1\) en la primera función y \(a_0=0\) en la última.</p>
   </div>
   <div class="sub" id="an-trab">
     <h3>5.5 Receta para estimar la ETTI con datos reales</h3>
-    <ol class="walk"><li>Fecha valor \(=\) contratación + D+1/D+2; precio ex-cupón medio (compra/venta).</li><li>Para cada bono: fechas de cupón (aniversarios del vencimiento), cupón corrido (ACT/ACT) y precio bruto; plazos \(t=\tau+k\).</li><li>TIR de mercado (raíz de la ecuación de precio) y duración \(D_j\).</li><li>Elegir modelo: Svensson (6 parámetros, no lineal) o spline (\(a_1,a_2,a_3,b_p\), lineal).</li><li>Minimizar \(\sum_j\bigl((\hat P_j-P_j)/D_j\bigr)^2\) (MCG con peso \(1/D\)); multiarranque y cotas para Svensson.</li><li>Representar la curva (tipo continuo \(r_T\) y anual equivalente \(e^{r_T}-1\)) junto a las TIR; comentar sesgo del cupón, ajuste, forwards y extrapolación.</li><li>Contrastes: otros pesos, nudos alternativos, validez de \(D>0\) y decreciente.</li></ol>
+    <ol class="walk"><li>Fecha valor \(=\) contratación + D+1/D+2; precio ex-cupón medio (compra/venta).</li><li>Para cada bono: fechas de cupón (aniversarios del vencimiento), cupón corrido (ACT/ACT) y precio bruto; plazos \(t=\tau+k\).</li><li>TIR de mercado (raíz de la ecuación de precio) y duración \(D_j\).</li><li>Elegir modelo: Svensson (6 parámetros, no lineal) o spline (\(a_1,a_2,a_3,b_p\), lineal).</li><li>Minimizar \(\sum_j\bigl((\hat P_j-P_j)/D_j\bigr)^2\) (MCG con peso \(1/D\)); multiarranque y cotas para Svensson.</li><li>Representar la curva (tipo continuo \(r_T\) y anual equivalente \(e^{r_T}-1\)) junto a las TIR; comentar sesgo del cupón, ajuste, forwards y extrapolación.</li><li>Contrastes: otros pesos, nudos alternativos, validez de \(D\gt 0\) y decreciente.</li></ol>
     <p class="note">Los dos trabajos de evaluación continua (Euríbor y forwards; estimación de la ETTI del 11-sep-2026) se resuelven con exactamente estas herramientas; el desarrollo completo, con datos, Python, Excel y LaTeX, está en la <a href="#trabajos">sección de trabajos</a>.</p>
   </div>
   <div class="codepair" data-file="Anexo · bootstrapping, Svensson y splines" data-src="complemento">
@@ -1149,7 +1222,7 @@ def ajuste_spline(bonos, nudos):
   <div class="sec-head"><div class="eyebrow">Consulta rápida</div><h2>Formulario completo</h2></div>
   <div class="tbl"><table class="plain"><thead><tr><th>Tema</th><th>Concepto</th><th>Fórmula</th></tr></thead><tbody>
     <tr><td>1</td><td>Precio de un bono</td><td>\(P=\sum_t \mathrm{CF}_t(1+R)^{-t}\); con plazos no enteros \(t=\tau+k\)</td></tr>
-    <tr><td>1</td><td>Posición respecto a la par</td><td>\(R<c\Rightarrow P>N\); \(R=c\Rightarrow P=N\); \(R>c\Rightarrow P<N\) (en cupón)</td></tr>
+    <tr><td>1</td><td>Posición respecto a la par</td><td>\(R\lt c\Rightarrow P\gt N\); \(R=c\Rightarrow P=N\); \(R\gt c\Rightarrow P\lt N\) (en cupón)</td></tr>
     <tr><td>1</td><td>Valor entre cupones</td><td>\(V_t=V_0(1+R)^t\)</td></tr>
     <tr><td>1</td><td>Cupón corrido y ex-cupón</td><td>\(\mathrm{CC}=C\,d/b\); \(P^*=P-\mathrm{CC}\)</td></tr>
     <tr><td>1</td><td>Letra (corto plazo)</td><td>\(P=N/(1+i\,n/360)\)</td></tr>
@@ -1160,7 +1233,7 @@ def ajuste_spline(bonos, nudos):
     <tr><td>2</td><td>Precio con la ETTI</td><td>\(P=\sum \mathrm{CF}_t(1+R_t)^{-t}\)</td></tr>
     <tr><td>2</td><td>Forward</td><td>\((1+R_{t_2})^{t_2}=(1+R_{t_1})^{t_1}(1+F_{t_1,t_2})^{t_2-t_1}\)</td></tr>
     <tr><td>2</td><td>Certidumbre</td><td>\(F_{t_1,t_2}={}_{t_1}R_{t_2-t_1}\); \(1+R_T=[\prod(1+{}_iR_1)]^{1/T}\)</td></tr>
-    <tr><td>2</td><td>TPE / TPL</td><td>\(F=E_0[{}_tR_1]\) / \(F=E_0[{}_tR_1]+L_t\), \(0<L_1<L_2<\cdots\)</td></tr>
+    <tr><td>2</td><td>TPE / TPL</td><td>\(F=E_0[{}_tR_1]\) / \(F=E_0[{}_tR_1]+L_t\), \(0\lt L_1\lt L_2\lt \cdots\)</td></tr>
     <tr><td>2</td><td>Simple ↔ compuesto</td><td>\((1+R)^{n/365}=1+i\,n/360\); forward simple \(f=\bigl[\frac{1+i_2n_2/360}{1+i_1n_1/360}-1\bigr]\frac{360}{n_2-n_1}\)</td></tr>
     <tr><td>2</td><td>Continuo</td><td>\(r_T=\ln(1+R_T)\); \(v(T)=e^{-r_TT}\); \(f(T)=-\frac{d\ln v}{dT}\); \(r_T=\frac1T\int_0^Tf\)</td></tr>
     <tr><td>3</td><td>Duración de Macaulay</td><td>\(D=\sum t\,\mathrm{CF}_t(1+R)^{-t}/P\)</td></tr>
@@ -1168,7 +1241,7 @@ def ajuste_spline(bonos, nudos):
     <tr><td>3</td><td>Convexidad</td><td>\(C=\frac1P\sum t(t+1)\mathrm{CF}_t(1+R)^{-t-2}\); \(\Delta P/P\approx-D_M\Delta R+\tfrac12C\Delta R^2\)</td></tr>
     <tr><td>3</td><td>Cartera y VPB</td><td>\(D_p=\sum\omega_iD_i\); \(\mathrm{VPB}=V\,D_M\cdot10^{-4}\)</td></tr>
     <tr><td>3</td><td>Cupón cero</td><td>\(D=n\); asíntota de bonos con cupón \(1+1/R\)</td></tr>
-    <tr><td>3</td><td>Inmunización</td><td>\(V_A=V_L\), \(D_A=D_L\) (=H), \(C_A>C_L\)</td></tr>
+    <tr><td>3</td><td>Inmunización</td><td>\(V_A=V_L\), \(D_A=D_L\) (=H), \(C_A\gt C_L\)</td></tr>
     <tr><td>4</td><td>Wiener / aritmético / geométrico</td><td>\(W(t+T)-W(t)\sim N(0,T)\); \(dX=a\,dt+b\,dW\); \(dX=\mu X\,dt+\sigma X\,dW\)</td></tr>
     <tr><td>4</td><td>Itô</td><td>\(dY=[f_X\alpha+f_t+\tfrac12f_{XX}\sigma^2]dt+f_X\sigma\,dW\)</td></tr>
     <tr><td>4</td><td>Vasicek / CIR</td><td>\(dr=\kappa(\mu-r)dt+\sigma\,dW\) / \(\ldots+\sigma\sqrt r\,dW\)</td></tr>
@@ -1188,17 +1261,17 @@ def ajuste_spline(bonos, nudos):
 <section id="preguntas">
   <div class="sec-head"><div class="eyebrow">Práctica</div><h2>Preguntas posibles, resueltas</h2></div>
   <div class="q"><span class="qn">P1</span><p class="stmt">Bono de 5 años, nominal 1.000 €, cupón 6 %, tipo de mercado 4 %. Precio, posición frente a la par y duración.</p>
-    <details class="fc"><summary>Resolución</summary><div class="ans"><p>\(P=60\frac{1-1,04^{-5}}{0,04}+\frac{1000}{1,04^5}=267,11+821,93=1089,04\) € ⇒ sobre la par (\(c=6\,\%>R=4\,\%\)). Duración: \(\sum t\,PV_t/P\approx4,50\) años (menor que 5 por el cupón elevado). \(D_M=4,32\) ⇒ +1 pp ⇒ ≈ −4,3 %.</p></div></details></div>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>\(P=60\frac{1-1,04^{-5}}{0,04}+\frac{1000}{1,04^5}=267,11+821,93=1089,04\) € ⇒ sobre la par (\(c=6\,\%\gt R=4\,\%\)). Duración: \(\sum t\,PV_t/P\approx4,50\) años (menor que 5 por el cupón elevado). \(D_M=4,32\) ⇒ +1 pp ⇒ ≈ −4,3 %.</p></div></details></div>
   <div class="q"><span class="qn">P2</span><p class="stmt">¿Por qué los bonos cotizan ex-cupón y qué ocurre con el precio al pagar el cupón?</p>
     <details class="fc"><summary>Resolución</summary><div class="ans"><p>El precio bruto crece con el tiempo como \(V_0(1+R)^t\), con saltos al pagar el cupón; el ex-cupón \(P^*=P-\mathrm{CC}\) elimina la discontinuidad y sus variaciones se deben solo al tipo. Ej.: bono 5,40 % 31.01.23: bruto 1.297,01, CC 4,72, ex-cupón 1.292,29. Al pagar el cupón, el precio bruto cae exactamente \(C\).</p></div></details></div>
   <div class="q"><span class="qn">P3</span><p class="stmt">ETTI \(R_1=5\,\%\), \(R_2=6\,\%\), \(R_3=6{,}5\,\%\). Calcula \(F_{1,2}\), \(F_{2,3}\), \(F_{1,3}\) y el precio de un bono a 3 años con cupón 4 % (N = 1.000).</p>
     <details class="fc"><summary>Resolución</summary><div class="ans"><p>\(F_{1,2}=1,06^2/1,05-1=7,01\,\%\); \(F_{2,3}=1,065^3/1,06^2-1=7,51\,\%\); \(F_{1,3}=\sqrt{1,065^3/1,05}-1=7,26\,\%\). Precio: \(\frac{40}{1,05}+\frac{40}{1,06^2}+\frac{1040}{1,065^3}=38,10+35,60+860,95=934,66\) €.</p></div></details></div>
   <div class="q"><span class="qn">P4</span><p class="stmt">Con ETTI creciente, ¿qué dicen la TPE y la TPL sobre los tipos futuros? ¿Qué estrategia conviene si se esperan subidas?</p>
-    <details class="fc"><summary>Resolución</summary><div class="ans"><p>TPE: \(F=E_0[{}_tR_1]\) ⇒ se esperan subidas; TPL: \(F=E+L\) con \(L>0\) ⇒ los tipos esperados son menores que el forward, así que una curva creciente es compatible con tipos estables o a la baja. Estrategia: no importa que suban sino que suban <b>más o menos que el forward</b>: si suben más, conviene el corto; si suben menos, el largo (Ej. 6.3: ambas dan 1.050.000 € cuando los tipos igualan al forward).</p></div></details></div>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>TPE: \(F=E_0[{}_tR_1]\) ⇒ se esperan subidas; TPL: \(F=E+L\) con \(L\gt 0\) ⇒ los tipos esperados son menores que el forward, así que una curva creciente es compatible con tipos estables o a la baja. Estrategia: no importa que suban sino que suban <b>más o menos que el forward</b>: si suben más, conviene el corto; si suben menos, el largo (Ej. 6.3: ambas dan 1.050.000 € cuando los tipos igualan al forward).</p></div></details></div>
   <div class="q"><span class="qn">P5</span><p class="stmt">¿Por qué la TIR del cupón cero a 5 años (6,85 %) es mayor que la de un bono con cupón a 5 años (6,797 %) con la misma ETTI?</p>
     <details class="fc"><summary>Resolución</summary><div class="ans"><p>El bono con cupones es una cartera de cupón cero a 1,…,5 años y su TIR es una media de las rentabilidades de esos plazos; como la curva es creciente, la media es menor que la del plazo de 5 años (sesgo del cupón). Cuanto mayor el cupón y la pendiente, mayor el sesgo: el de cupón 7,5 % (6,776 %) tiene menor TIR que el de 2,5 % (6,821 %).</p></div></details></div>
   <div class="q"><span class="qn">P6</span><p class="stmt">Demuestra que inmunizar exige duración igual al horizonte.</p>
-    <details class="fc"><summary>Resolución</summary><div class="ans"><p>Con \((1+R_i^*)=(1+R_i)(1+\lambda)\): \(V_H^*(\lambda)=\sum C_i(1+R_i)^{-t_i}(1+\lambda)^{H-t_i}(1+R_H)^H\). Imponer mínimo en \(\lambda=0\): \(V_H^{*\prime}(0)=\sum(H-t_i)C_i(1+R_i)^{-t_i}(1+R_H)^H=0\iff H\sum C_i(1+R_i)^{-t_i}=\sum t_iC_i(1+R_i)^{-t_i}\iff H=D\). Condición de segundo orden: \(V''>0\) (convexidad).</p></div></details></div>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>Con \((1+R_i^*)=(1+R_i)(1+\lambda)\): \(V_H^*(\lambda)=\sum C_i(1+R_i)^{-t_i}(1+\lambda)^{H-t_i}(1+R_H)^H\). Imponer mínimo en \(\lambda=0\): \(V_H^{*\prime}(0)=\sum(H-t_i)C_i(1+R_i)^{-t_i}(1+R_H)^H=0\iff H\sum C_i(1+R_i)^{-t_i}=\sum t_iC_i(1+R_i)^{-t_i}\iff H=D\). Condición de segundo orden: \(V''\gt 0\) (convexidad).</p></div></details></div>
   <div class="q"><span class="qn">P7</span><p class="stmt">Cartera inmunizada de bonos cupón cero a 10 y 2 años para horizonte 4 con ETTI plana al 10 %. Pesos.</p>
     <details class="fc"><summary>Resolución</summary><div class="ans"><p>\(10w+2(1-w)=4\Rightarrow w=25\,\%\) en el de 10 años. Con 1.000.000 €: 250.000 € en A (648,44 bonos) y 750.000 € en C (907,50 bonos). Si la curva pasa a \(R(t)=0,10+0,002t\), el valor final es 1.436.856 € (−1,86 % frente a 1.464.100): no basta la duración con variaciones no paralelas; el cupón cero a 4 años sí garantiza 1.464.100 €.</p></div></details></div>
   <div class="q"><span class="qn">P8</span><p class="stmt">Estimar una curva cupón cero con bonos con cupón: ¿qué problema tiene mínimos cuadrados sobre precios y cómo se resuelve?</p>
@@ -1207,26 +1280,37 @@ def ajuste_spline(bonos, nudos):
     <details class="fc"><summary>Resolución</summary><div class="ans"><p>NS: 4 parámetros interpretables, curvatura con una joroba; no lineal y sensible a valores iniciales; tramo largo flojo. Svensson: 6 parámetros, segunda joroba, mejor tramo largo; muy no lineal y valle plano. Splines: lineales en los parámetros (regresión), flexibles y \(C^2\); elegir nudos, no acotadas, no extrapolables, forwards poco estables en el extremo largo.</p></div></details></div>
   <div class="q"><span class="qn">P10</span><p class="stmt">Vasicek frente a CIR: diferencias y ETTI implícita.</p>
     <details class="fc"><summary>Resolución</summary><div class="ans"><p>Vasicek: volatilidad constante, \(r\) normal (puede ser negativo). CIR: \(\sigma\sqrt r\), barrera reflectante en 0 (no negativos), \(r\) χ² no centrada. Ambos revierten a \(\mu\) con velocidad \(\kappa\) y dan \(\nu=e^{A-rB}\) ⇒ \(r_T=(rB-A)/T\); la forma de la curva depende de \(r_0\) frente a \(\mu\) y \(\kappa\).</p></div></details></div>
+  <div class="q"><span class="qn">P11</span><p class="stmt">¿Por qué la ETTI no se obtiene directamente de los precios de los strips? ¿Qué se hace en su lugar?</p>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>El mercado de strips es poco líquido y volátil, incorpora una prima de liquidez y da tipos al contado distintos de los del mercado de bonos. Se estima la curva a partir de los precios de los bonos con cupón (bootstrapping o aproximación funcional con Nelson–Siegel, Svensson o splines). El BCE publica así su curva cupón cero con el modelo de Svensson.</p></div></details></div>
+  <div class="q"><span class="qn">P12</span><p class="stmt">Con \(R_1=5\,\%\) y \(R_2=4{,}5\,\%\), calcula \(F_{1,2}\) e interprétalo.</p>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>\((1{,}045)^2=(1{,}05)(1+F_{1,2})\Rightarrow F_{1,2}=4{,}00\,\%\). La curva es decreciente y el forward queda por debajo del tipo a un año; con la TPE se esperan bajadas del tipo a corto. Con \(R_1=4\,\%\) y \(R_2=4{,}25\,\%\) el forward es 4,50 %: con TPL y prima de 0,25 puntos el tipo esperado es 4,25 %.</p></div></details></div>
+  <div class="q"><span class="qn">P13</span><p class="stmt">Cartera de 10.000 bonos A (\(P=1.215{,}31\), \(D=4{,}27\)), 15.000 obligaciones B (\(P=1.300{,}31\), \(D=5{,}25\)) y 5 M€ nominales de un cupón cero C (\(P=92{,}661\,\%\), \(D=6{,}66\)). Calcula pesos y duración de la cartera.</p>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>Valores: 12.153.100; 19.504.650; 4.633.050 €; \(V=36.290.800\) €. Pesos: 33,49 %, 53,75 %, 12,77 %. \(D_p=\sum\omega_iD_i=5,10\) años.</p></div></details></div>
 </section>
 
 <section id="tarjetas">
   <div class="sec-head"><div class="eyebrow">Autoevaluación</div><h2>Tarjetas</h2></div>
   <div class="tools"><button type="button" id="openAll">Abrir todas</button><button type="button" id="closeAll">Cerrar todas</button></div>
   <div id="cards" class="stack">
-    <details class="fc"><summary>Precio de un bono</summary><div class="ans"><div class="math">\[ P=\sum\mathrm{CF}_t(1+R)^{-t} \]</div><p>Relación inversa con el tipo. \(R<c\Rightarrow\) sobre la par.</p></div></details>
+    <details class="fc"><summary>Precio de un bono</summary><div class="ans"><div class="math">\[ P=\sum\mathrm{CF}_t(1+R)^{-t} \]</div><p>Relación inversa con el tipo. \(R\lt c\Rightarrow\) sobre la par.</p></div></details>
     <details class="fc"><summary>Cupón corrido y ex-cupón</summary><div class="ans"><div class="math">\[ \mathrm{CC}=C\tfrac{d}{b},\ P^*=P-\mathrm{CC} \]</div><p>El ex-cupón es el que cotiza; el bruto es el que se paga.</p></div></details>
     <details class="fc"><summary>Convención 30/360 US</summary><div class="ans"><p>\(360\Delta Y+30\Delta M+\Delta D\) con ajustes de día 31 y de febrero. Guatemala: 127/180 días ⇒ CC = 2,513541.</p></div></details>
     <details class="fc"><summary>Bono indexado</summary><div class="ans"><p>Cupón \(=c_{real}\mathrm{CI}\); amortización \(N\max(\mathrm{CI},1)\); liquidación \(=\text{cotiz.}\cdot\mathrm{CI}^*+\mathrm{CC}\); la TIR del Boletín es real.</p></div></details>
     <details class="fc"><summary>Definición de ETTI y tipo cupón cero</summary><div class="ans"><p>TIR de un cupón cero de máxima calidad y liquidez; la ETTI es la relación tipo–plazo.</p></div></details>
     <details class="fc"><summary>Forward</summary><div class="ans"><div class="math">\[ F_{t_1,t_2}=\Bigl[\tfrac{(1+R_{t_2})^{t_2}}{(1+R_{t_1})^{t_1}}\Bigr]^{\frac1{t_2-t_1}}-1 \]</div><p>Con \(R_1=5\,\%,R_2=6\,\%\): 7,01 %.</p></div></details>
     <details class="fc"><summary>Sesgo del cupón</summary><div class="ans"><p>TIR del bono − TIR del cupón cero al mismo vencimiento; crece con el cupón y con la pendiente (negativo si la curva es creciente).</p></div></details>
-    <details class="fc"><summary>TPE, TPL, segmentación</summary><div class="ans"><p>\(F=E\); \(F=E+L\) (\(L>0\) creciente); mercados independientes por plazo.</p></div></details>
+    <details class="fc"><summary>TPE, TPL, segmentación</summary><div class="ans"><p>\(F=E\); \(F=E+L\) (\(L\gt 0\) creciente); mercados independientes por plazo.</p></div></details>
     <details class="fc"><summary>Duración y duración modificada</summary><div class="ans"><div class="math">\[ D=\sum t\,\omega_t,\ D_M=\frac{D}{1+R},\ \frac{\Delta P}P\approx-D_M\Delta R \]</div></div></details>
     <details class="fc"><summary>Convexidad</summary><div class="ans"><div class="math">\[ \tfrac{\Delta P}{P}\approx-D_M\Delta R+\tfrac12C\Delta R^2 \]</div><p>Siempre positiva; ayuda cuando baja y cuando sube el tipo.</p></div></details>
     <details class="fc"><summary>Valor del punto básico</summary><div class="ans"><p>\(V\cdot D/(1+R)\cdot10^{-4}\): 1.590,65 € para la cartera de 3,38 M€ con D = 4,84.</p></div></details>
-    <details class="fc"><summary>Inmunización de Redington</summary><div class="ans"><p>\(V_A=V_L\), \(D_A=D_L\), \(C_A>C_L\); protege frente a movimientos paralelos, no a cambios de pendiente.</p></div></details>
+    <details class="fc"><summary>Inmunización de Redington</summary><div class="ans"><p>\(V_A=V_L\), \(D_A=D_L\), \(C_A\gt C_L\); protege frente a movimientos paralelos, no a cambios de pendiente.</p></div></details>
     <details class="fc"><summary>Svensson y Nelson–Siegel</summary><div class="ans"><p>NS: \(\beta_0,\beta_1,\beta_2,k\). Svensson añade \(\beta_3,\kappa_2\). \(\beta_0\) largo plazo; \(\beta_0+\beta_1\) corto plazo.</p></div></details>
     <details class="fc"><summary>Spline cúbica</summary><div class="ans"><p>Polinomio cúbico a trozos \(C^2\); \(n+4\) parámetros con \(n\) nudos; lineal en los parámetros.</p></div></details>
+    <details class="fc"><summary>Strips</summary><div class="ans"><p>Un bono de \(n\) cupones se segrega en \(n+1\) cupón cero: \(P_k=C/(1+R)^k\) y \(P_{n+1}=N/(1+R)^n\). «CUP-0» en la ficha. Poco líquidos: no sirven para estimar la ETTI.</p></div></details>
+    <details class="fc"><summary>Convención por instrumento</summary><div class="ans"><p>Letras e interbancario: simple y Actual/360. Bonos, obligaciones y strips: compuesta y Actual/Actual.</p></div></details>
+    <details class="fc"><summary>TPE y TPL según el tipo corto esperado</summary><div class="ans"><p>Tipo corto constante: TPE plana, TPL creciente. Al alza: TPE creciente, TPL más creciente. A la baja: TPE decreciente, TPL decreciente pero menos.</p></div></details>
+    <details class="fc"><summary>Propiedades de la función de descuento</summary><div class="ans"><p>\(V(0)=1\), decreciente, \(V(t)\gt 0\) y \(V(t)\to0\). El spot es la media integral del forward instantáneo: \(r_T=\frac1T\int_0^Tf\).</p></div></details>
+    <details class="fc"><summary>Nudos de la spline</summary><div class="ans"><p>Del orden de \(\sqrt{\text{observaciones}}-2\), equidistantes o repartidos por nº de observaciones.</p></div></details>
     <details class="fc"><summary>Vasicek y CIR</summary><div class="ans"><p>\(dr=\kappa(\mu-r)dt+\sigma\,dW\) y \(+\sigma\sqrt r\,dW\); \(\nu=e^{A-rB}\).</p></div></details>
     <details class="fc"><summary>Lema de Itô y lognormalidad</summary><div class="ans"><p>\(d\ln S=(\mu-\sigma^2/2)dt+\sigma\,dW\) ⇒ \(S\) lognormal.</p></div></details>
   </div>
@@ -1237,6 +1321,7 @@ def ajuste_spline(bonos, nudos):
   <ul class="tight"><li>Torralba, M. (2026). <i>Tema I: Introducción a la valoración de títulos de renta fija</i> y <i>Tema III: Riesgo de variación de los tipos de interés</i>. Material docente original © E. Navarro Arribas, Universidad de Alcalá.</li>
     <li>Navarro Arribas, E. <i>Tema 2: Estructura temporal de los tipos de interés</i>; <i>Anexo I: Métodos para la estimación de la ETTI</i>; <i>Teorema de la inmunización</i>; <i>Tipos de interés capitalizables continuamente</i>; <i>Notas sobre procesos estocásticos para la modelización del tipo de interés</i>.</li>
     <li>Navarro, E. (2019). <i>Matemáticas de las operaciones financieras</i>. Ed. Pirámide.</li>
+    <li>Apuntes manuscritos de clase de Renta fija (21-sep-2026 y siguientes): organización de la asignatura, strips, liquidez, TPE/TPL, función de descuento, Nelson–Siegel, Svensson, splines, duración y carteras.</li>
     <li>Nelson y Siegel (1987), Svensson (1994), Vasicek (1977), Cox, Ingersoll y Ross (1985), Vasicek y Fong (1982), McCulloch (1971), Redington (1952).</li>
     <li>Datos de ejemplo: Boletín del Mercado de Deuda Pública Anotada (BME/Banco de España), SENAF Deuda Pública, Refinitiv/LSEG.</li></ul>
 </section>
