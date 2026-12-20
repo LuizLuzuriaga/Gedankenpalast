@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-    <link rel="stylesheet" href="style.css?v=9.24">
+    <link rel="stylesheet" href="style.css?v=9.27">
 </head>
 <body class="scene-portada">
     <div id="webgl-container"></div>
@@ -58,6 +58,9 @@
 
         <div id="labels" aria-label="Temas del atlas"></div>
 
+        <!-- Modos Índice, Tabla y Tarjetas (views.js): el atlas en forma de lista, sobre el cosmos en pausa -->
+        <section id="view-root" class="view-root" aria-label="Temas del atlas en lista" hidden></section>
+
         <nav class="cluster-nav" id="cluster-nav" aria-label="Cúmulos de conocimiento"></nav>
 
         <aside id="panel" class="panel" aria-labelledby="panel-title" hidden>
@@ -73,7 +76,10 @@
             </header>
             <p class="panel-desc" id="panel-desc" hidden></p>
             <p class="panel-event" id="panel-event" hidden></p>
-            <button type="button" class="control guide-open" id="guide-open" hidden>Acceder a la guía</button>
+            <div class="panel-actions">
+                <button type="button" class="control guide-open" id="guide-open" hidden>Acceder a la guía</button>
+                <button type="button" class="control control-quiet" id="panel-cosmos" hidden>Ver en el cosmos</button>
+            </div>
             <nav class="tabs" id="panel-tabs" role="tablist" aria-label="Secciones del tema"></nav>
             <div class="panel-body" id="panel-body"></div>
 
@@ -95,24 +101,48 @@
     </header>
     <p id="portada-hint" class="portada-hint"><span>Pulsa la esfera para entrar</span></p>
 
-    <!-- MODOS DE VISTA: botones pequeños abajo a la derecha; la agenda se despliega hacia arriba -->
+    <!-- MODOS DE VISTA: una pestaña en el borde derecho; al pasar el ratón o tocarla se desliza y muestra 3D y 2D.
+         La agenda se abre desde ella, al lado. -->
     <div id="agenda" class="agenda">
         <section id="agenda-panel" class="agenda-panel" aria-label="Agenda" hidden></section>
-        <nav class="view-dock" aria-label="Modos de vista">
-            <span class="view-dock-label" id="view-dock-label" aria-live="polite"></span>
-            <button type="button" class="view-dock-btn" id="view-cosmos" aria-pressed="false" aria-label="Cosmos 3D" title="Cosmos 3D">
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                    <ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(-24 10 10)" fill="none" stroke="currentColor" stroke-width="1.4"/>
-                    <circle cx="10" cy="10" r="3.6" fill="currentColor"/>
-                </svg>
+        <nav class="view-dock edge" id="view-dock" aria-label="Modos de vista">
+            <button type="button" class="edge-handle" id="edge-handle" aria-expanded="false" aria-controls="edge-drawer" aria-label="Modos de vista">
+                <span class="edge-icon" id="edge-icon" aria-hidden="true"></span>
+                <svg class="edge-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <button type="button" class="view-dock-btn agenda-tab" id="agenda-tab" aria-expanded="false" aria-controls="agenda-panel" aria-label="Agenda" title="Agenda">
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                    <rect x="3" y="4.5" width="14" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
-                    <path d="M3 8.5h14M7 2.5v4M13 2.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    <circle cx="13" cy="12.8" r="1.4" fill="currentColor"/>
-                </svg>
-            </button>
+            <div class="edge-drawer" id="edge-drawer">
+                <span class="edge-group">3D</span>
+                <button type="button" class="view-dock-btn" data-view="cosmos" aria-pressed="false" title="Cosmos 3D">
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                        <ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(-24 10 10)" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                        <circle cx="10" cy="10" r="3.6" fill="currentColor"/>
+                    </svg>
+                    <span>Cosmos</span>
+                </button>
+                <span class="edge-group">2D</span>
+                <button type="button" class="view-dock-btn" data-view="indice" aria-pressed="false" title="Índice">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <span>Índice</span>
+                </button>
+                <button type="button" class="view-dock-btn" data-view="tabla" aria-pressed="false" title="Tabla">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 8h15M2.5 12.3h15M8 8v8.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                    <span>Tabla</span>
+                </button>
+                <button type="button" class="view-dock-btn" data-view="tarjetas" aria-pressed="false" title="Tarjetas">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="6.5" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="11" y="3" width="6.5" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                    <span>Tarjetas</span>
+                </button>
+                <span class="edge-sep" aria-hidden="true"></span>
+                <button type="button" class="view-dock-btn agenda-tab" id="agenda-tab" aria-expanded="false" aria-controls="agenda-panel" title="Agenda">
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                        <rect x="3" y="4.5" width="14" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M3 8.5h14M7 2.5v4M13 2.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="13" cy="12.8" r="1.4" fill="currentColor"/>
+                    </svg>
+                    <span>Agenda</span>
+                </button>
+            </div>
+            <span class="sr-only" id="view-dock-label" aria-live="polite"></span>
         </nav>
     </div>
 
@@ -125,7 +155,7 @@
 
     <!-- Datos y escena -->
     <script src="knowledgeData.js?v=9.21"></script>
-    <script src="atlas.js?v=9.21"></script>
+    <script src="atlas.js?v=9.27"></script>
     <script src="conocimientos.js?v=9.23"></script>
     <script src="conocimientos_mucaf.js?v=9.21"></script>
     <script src="conocimientos_grado.js?v=9.21"></script>
@@ -135,7 +165,8 @@
     <script src="conocimientos_contabilidad.js?v=9.21"></script>
     <script src="eventos.js?v=9.21"></script>
     <script src="agenda.js?v=9.24"></script>
-    <script src="main.js?v=9.24"></script>
+    <script src="views.js?v=9.27"></script>
+    <script src="main.js?v=9.27"></script>
     <script src="python_runner.js?v=9.21"></script>
 </body>
 </html>

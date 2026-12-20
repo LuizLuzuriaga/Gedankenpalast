@@ -21,7 +21,7 @@ for (const f of ARCHIVOS) {
     if (!fs.existsSync(p)) continue;
     new vm.Script(fs.readFileSync(p, 'utf8'), { filename: f }).runInContext(ctx);
 }
-const D = vm.runInContext('({ TOPICS, CLUSTERS, KNOWLEDGE, CALCULATORS, KNOWLEDGE_GRAPH })', ctx);
+const D = vm.runInContext('({ TOPICS, CLUSTERS, KNOWLEDGE, CALCULATORS, KNOWLEDGE_GRAPH, BRANCHES, METHOD_CLUSTER, TOPIC_PARENTS })', ctx);
 
 const errores = [];
 const avisos = [];
@@ -42,6 +42,30 @@ for (const t of D.TOPICS) {
     for (const r of t.related || []) if (!conocidos.has(r)) err(`${t.id}: la relación «${r}» no existe`);
     if (t.knowledge && !D.KNOWLEDGE[t.knowledge]) err(`${t.id}: no existe el temario «${t.knowledge}»`);
 }
+// --- Ramas del cosmos: cada tema de un cúmulo (y cada metodología) cuelga de una sola subrama de su cúmulo ---
+const clusterDe = new Map([
+    ...D.TOPICS.map(t => [t.id, t.cluster]),
+    ...D.KNOWLEDGE_GRAPH.filter(n => D.METHOD_CLUSTER[n.category]).map(n => [n.id, D.METHOD_CLUSTER[n.category]])
+]);
+const ramaDe = new Map();
+const ramas = new Set();
+for (const b of D.BRANCHES) {
+    if (ramas.has(b.id) || clusterDe.has(b.id)) err(`Rama con id repetido: ${b.id}`);
+    ramas.add(b.id);
+    if (!clusters.has(b.cluster)) err(`Rama ${b.id}: cúmulo desconocido «${b.cluster}»`);
+    if (!b.name || !b.topics.length) err(`Rama ${b.id}: faltan nombre o temas`);
+    for (const id of b.topics) {
+        if (!clusterDe.has(id)) err(`Rama ${b.id}: el tema «${id}» no existe`);
+        else if (clusterDe.get(id) !== b.cluster) err(`Rama ${b.id}: «${id}» es del cúmulo ${clusterDe.get(id)}, no de ${b.cluster}`);
+        if (ramaDe.has(id)) err(`«${id}» está en dos ramas: ${ramaDe.get(id)} y ${b.id}`);
+        ramaDe.set(id, b.id);
+    }
+}
+for (const id of clusterDe.keys()) if (!ramaDe.has(id)) err(`«${id}» no cuelga de ninguna rama (BRANCHES en atlas.js)`);
+for (const [luna, padre] of Object.entries(D.TOPIC_PARENTS)) {
+    if (ramaDe.get(luna) !== ramaDe.get(padre)) err(`La luna «${luna}» debe ir en la misma rama que «${padre}»`);
+}
+
 const usados = new Set(D.TOPICS.map(t => t.knowledge).filter(Boolean));
 for (const k of Object.keys(D.KNOWLEDGE)) if (!usados.has(k)) avisos.push(`Temario sin tema que lo use: ${k}`);
 

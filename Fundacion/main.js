@@ -1,8 +1,8 @@
 /**
  * Gedanken Palast - Experiencia 3D
  * Portada: bola de obsidiana sobre blanco. Entrada: membrana viscosa.
- * Interior: superclúster de Laniakea con cuatro cúmulos de conocimiento cuyos temas orbitan,
- * filamentos de flujo hacia El Gran Atractor, buscador, filtros y panel de temario.
+ * Interior: superclúster de Laniakea con cinco cúmulos de conocimiento que se abren en ramas (cúmulo → subrama →
+ * tema), filamentos de flujo hacia El Gran Atractor, buscador, filtros y panel de temario.
  * Datos: atlas.js (cúmulos y temas), knowledgeData.js (metodologías), conocimientos.js (temarios).
  */
 
@@ -35,6 +35,24 @@ ALL_TOPICS.forEach(t => (t.related || []).forEach(id => {
         NEIGHBOURS[id].add(t.id);
     }
 }));
+
+// Recursos de cada tema para los modos de lista: guía, fórmulas, calculadora y código
+function resourcesOf(topic) {
+    const k = topic.knowledge && KNOWLEDGE[topic.knowledge];
+    const out = [];
+    if (k) {
+        const types = new Set(k.sections.flatMap(s => s.blocks.map(b => b.type)));
+        if (k.guide) out.push('Guía');
+        if (types.has('formula')) out.push('Fórmulas');
+        if (types.has('calculator')) out.push('Calculadora');
+        if (types.has('code')) out.push('Código');
+    } else if (topic.method) {
+        if (topic.method.math) out.push('Fórmulas');
+        if (topic.method.code) out.push('Código');
+    }
+    return out;
+}
+const RESOURCES = Object.fromEntries(ALL_TOPICS.map(t => [t.id, resourcesOf(t)]));
 
 const LANGUAGES = ['Python', 'R', 'LaTeX', 'Excel/VBA'];
 const FRAMEWORKS = ['Solvencia II', 'IFRS 17', 'Tarificación', 'Reservas', 'ALM'];
@@ -77,10 +95,12 @@ scene.background = COLOR_STUDIO;
 const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.5, 20000);
 const CAM_PORTADA = new THREE.Vector3(0, 225, 710); // algo elevada, como una foto de producto
 const CAM_OVERVIEW = new THREE.Vector3(430, 250, 840);
-// En pantallas verticales el campo horizontal es estrecho: la cámara se aleja para que quepan los cúmulos
-const viewScale = () => Math.max(1, Math.pow(1.5 / camera.aspect, 0.6));
+// En pantallas verticales el campo horizontal es estrecho: la cámara se aleja para que quepa la esfera de la portada
+// y, en el cosmos, algo más, para que quepa la estrella entera de cúmulos y ramas
+const portadaScale = () => Math.max(1, Math.pow(1.5 / camera.aspect, 0.6));
+const viewScale = () => Math.max(1, Math.pow(1.5 / camera.aspect, 0.85));
 const overviewPosition = () => CAM_OVERVIEW.clone().multiplyScalar(viewScale());
-camera.position.copy(CAM_PORTADA).multiplyScalar(viewScale());
+camera.position.copy(CAM_PORTADA).multiplyScalar(portadaScale());
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -93,7 +113,7 @@ controls.dampingFactor = 0.06;
 controls.rotateSpeed = 0.6;
 controls.zoomSpeed = 0.9;
 controls.enablePan = false;
-const DISTANCE_LIMITS = { portada: [185, 1400], cosmos: [12, 2600] };
+const DISTANCE_LIMITS = { portada: [185, 1400], cosmos: [12, 3200] };
 [controls.minDistance, controls.maxDistance] = DISTANCE_LIMITS.portada;
 controls.autoRotateSpeed = 0.18;
 controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
@@ -427,7 +447,7 @@ const pulseGeo = new THREE.BufferGeometry();
 }
 
 // D) MODELO FUSIONADO: nebulosa de fondo + 50.000 puntos reales moldeados en los cúmulos
-new THREE.GLTFLoader().load('gedankenpalast_cosmos.glb', (gltf) => {
+new THREE.GLTFLoader().load('gedankenpalast_cosmos.glb?v=9.27', (gltf) => {
     gltf.scene.traverse((child) => {
         if (child.isPoints) {
             const n = child.geometry.attributes.position.count;
@@ -447,60 +467,168 @@ new THREE.GLTFLoader().load('gedankenpalast_cosmos.glb', (gltf) => {
     cosmos.add(gltf.scene);
 }, undefined, (err) => console.warn('gedankenpalast_cosmos.glb no se pudo cargar:', err));
 
-// E) TEMAS QUE ORBITAN SU CÚMULO
+// E) RAMAS: cada cúmulo se abre hacia fuera en subramas (BRANCHES en atlas.js) y de cada subrama cuelgan sus
+// temas, como el mapa de un plan de estudios. Los temas quedan quietos en la punta de su rama; una luna
+// (TOPIC_PARENTS) cuelga de su tema, un poco más allá.
+const hasGuide = (topic) => RESOURCES[topic.id].includes('Guía');
+const VIEW_FORWARD = GA_POS.clone().sub(CAM_OVERVIEW).normalize(); // hacia dónde mira la vista general
+const UP = new THREE.Vector3(0, 1, 0);
+
+// Plano de cada árbol: `out` sale del Atractor, `side` va de lado en la pantalla de la vista general y `normal`
+// mira hacia esa cámara, así el abanico se ve abierto y no de canto. `mid` es el centro del árbol.
+const trees = Object.fromEntries(CLUSTERS.map(c => {
+    const center = clusterCenters[c.id];
+    const out = center.clone().sub(GA_POS).normalize();
+    const side = new THREE.Vector3().crossVectors(out, VIEW_FORWARD).normalize();
+    const normal = new THREE.Vector3().crossVectors(side, out).normalize();
+    if (normal.dot(VIEW_FORWARD) > 0) normal.negate();
+    return [c.id, {
+        center, out, side, normal,
+        mid: center.clone().addScaledVector(out, c.radius * 1.45),
+        // Sitios para el nombre del cúmulo: en la raíz del árbol o, si ahí choca (pantallas estrechas), a lo largo del tronco
+        spots: [-0.45, 0, 0.5, -0.9, 0.9].map(k => center.clone().addScaledVector(out, c.radius * k))
+            .concat([0.7, -0.7, 1.2, -1.2].map(k => center.clone().addScaledVector(side, c.radius * k)))
+    }];
+}));
+
 const topicNodes = [];
+const branchHubs = [];   // subramas: { branch, cluster, pos, dir, trunk }
+const branchPaths = [];  // trazos que se dibujan: { curve, cluster, strength }
+const pulsePaths = [];   // del centro del cúmulo a cada tema, para la luz que recorre las ramas
 const hitGeo = new THREE.SphereGeometry(10, 8, 6);
 const hitMat = new THREE.MeshBasicMaterial({ visible: false });
-const orbitLines = new THREE.Group();
-cosmos.add(orbitLines);
 
 CLUSTERS.forEach(c => {
-    const members = ALL_TOPICS.filter(t => t.cluster === c.id && !TOPIC_PARENTS[t.id]);
-    members.forEach((topic, k) => {
-        const r = c.radius * (0.75 + 0.75 * (k + 0.5) / members.length);
-        const tilt = 0.25 + rand() * 0.9;
-        const node = rand() * Math.PI * 2;
-        const axisU = new THREE.Vector3(Math.cos(node), 0, Math.sin(node));
-        const axisV = new THREE.Vector3(-Math.sin(node) * Math.cos(tilt), Math.sin(tilt), Math.cos(node) * Math.cos(tilt));
-        topicNodes.push({
-            topic, center: clusterCenters[c.id], r, axisU, axisV,
-            theta: (k / members.length) * Math.PI * 2 + rand() * 0.4,
-            omega: 0.16 * Math.pow(c.radius / r, 1.5),
-            pos: new THREE.Vector3()
-        });
+    const { center, out, side, normal } = trees[c.id];
+    const R = c.radius;
+    const branches = BRANCHES.filter(b => b.cluster === c.id);
+    const gap = THREE.MathUtils.degToRad(branches.length > 3 ? 40 : branches.length > 2 ? 50 : 70);
+    branches.forEach((b, j) => {
+        const phi = (j - (branches.length - 1) / 2) * gap;
+        const dir = out.clone().multiplyScalar(Math.cos(phi)).addScaledVector(side, Math.sin(phi))
+            .addScaledVector(normal, j % 2 ? 0.14 : -0.14).normalize();
+        const hub = center.clone().addScaledVector(dir, R * 1.1);
+        // Tronco: sale del cúmulo hacia fuera y se dobla hacia su subrama
+        const trunk = new THREE.CubicBezierCurve3(center.clone(), center.clone().addScaledVector(out, R * 0.5),
+            hub.clone().addScaledVector(dir, -R * 0.35), hub.clone());
+        branchPaths.push({ curve: trunk, cluster: c.id, strength: 1 });
+        // Sitios para el nombre de la subrama, a lo largo de su rama: se usa el primero libre (ver updateCosmos).
+        // Una de cada dos empieza algo más afuera, para que las vecinas no se pisen.
+        const spots = [0, 0.42, 0.7, 0.95, -0.25].map(k => hub.clone().addScaledVector(dir, R * k));
+        if (j % 2) [spots[0], spots[1]] = [spots[1], spots[0]];
+        branchHubs.push({ branch: b, cluster: c.id, pos: hub, spots, dir, trunk });
 
-        const ring = [];
-        for (let s = 0; s <= 96; s++) {
-            const a = (s / 96) * Math.PI * 2;
-            ring.push(clusterCenters[c.id].clone().addScaledVector(axisU, r * Math.cos(a)).addScaledVector(axisV, r * Math.sin(a)));
-        }
-        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring), new THREE.LineBasicMaterial({
-            color: c.hue, transparent: true, opacity: 0.14, depthWrite: false
-        }));
-        line.userData.cluster = c.id;
-        line.visible = false;
-        orbitLines.add(line);
+        // Hojas: un abanico estrecho que sigue la dirección de la subrama, con alturas alternas para que los
+        // nombres no se pisen
+        const across = new THREE.Vector3().crossVectors(normal, dir).normalize();
+        const leaves = b.topics.filter(id => !TOPIC_PARENTS[id]);
+        const width = Math.min(R * 1.05, R * 0.24 * (leaves.length - 1));
+        leaves.forEach((id, i) => {
+            const topic = TOPIC_BY_ID[id];
+            const u = leaves.length > 1 ? i / (leaves.length - 1) - 0.5 : 0;
+            const reach = R * (0.85 + 0.4 * (i % 2));
+            const pos = hub.clone().addScaledVector(dir, reach).addScaledVector(across, u * width)
+                .addScaledVector(normal, (rand() - 0.5) * R * 0.25);
+            const twig = new THREE.QuadraticBezierCurve3(hub.clone(), hub.clone().addScaledVector(dir, reach * 0.5), pos.clone());
+            branchPaths.push({ curve: twig, cluster: c.id, strength: hasGuide(topic) ? 0.95 : 0.6 });
+            const path = new THREE.CurvePath();
+            path.add(trunk);
+            path.add(twig);
+            pulsePaths.push(path);
+            topicNodes.push({ topic, pos, cluster: c.id, dir, path, hub });
+        });
     });
 });
-// Lunas: orbitan la posición actual de su tema padre (su `center` es el mismo vector que el `pos`
-// del padre). Van después de los padres en la lista, así que cada fotograma se calculan con el padre ya movido.
 Object.entries(TOPIC_PARENTS).forEach(([moonId, parentId], k) => {
     const parent = topicNodes.find(n => n.topic.id === parentId);
     if (!parent || !TOPIC_BY_ID[moonId]) return;
-    const tilt = 0.4 + rand() * 0.8;
-    const node = rand() * Math.PI * 2;
-    topicNodes.push({
-        topic: TOPIC_BY_ID[moonId], moon: true, center: parent.pos, r: 16,
-        axisU: new THREE.Vector3(Math.cos(node), 0, Math.sin(node)),
-        axisV: new THREE.Vector3(-Math.sin(node) * Math.cos(tilt), Math.sin(tilt), Math.cos(node) * Math.cos(tilt)),
-        theta: k * 2.1, omega: 0.9, pos: new THREE.Vector3()
-    });
+    const R = CLUSTER_BY_ID[parent.cluster].radius;
+    const across = new THREE.Vector3().crossVectors(trees[parent.cluster].normal, parent.dir).normalize();
+    const pos = parent.pos.clone().addScaledVector(parent.dir, R * 0.5).addScaledVector(across, R * (k % 2 ? 0.18 : -0.18));
+    const twig = new THREE.QuadraticBezierCurve3(parent.pos.clone(), parent.pos.clone().addScaledVector(parent.dir, R * 0.25), pos.clone());
+    const topic = TOPIC_BY_ID[moonId];
+    branchPaths.push({ curve: twig, cluster: parent.cluster, strength: hasGuide(topic) ? 0.95 : 0.5 });
+    const path = new THREE.CurvePath();
+    parent.path.curves.forEach(cv => path.add(cv));
+    path.add(twig);
+    pulsePaths.push(path);
+    topicNodes.push({ topic, moon: true, pos, cluster: parent.cluster, dir: parent.dir, path, hub: parent.hub });
 });
-topicNodes.push({ topic: TOPIC_BY_ID.gran_atractor, center: GA_POS, r: 0, axisU: new THREE.Vector3(), axisV: new THREE.Vector3(), theta: 0, omega: 0, pos: new THREE.Vector3() });
+topicNodes.push({ topic: TOPIC_BY_ID.gran_atractor, pos: GA_POS.clone(), cluster: null });
+
+// Dibujo de las ramas: un trazo del color del cúmulo y unas hebras finas a su alrededor, que se juntan en cada
+// nudo; encima, polvo de estrellas a lo largo de la rama y luces que van del cúmulo a cada tema
+const branchGroup = new THREE.Group();
+cosmos.add(branchGroup);
+{
+    const SEGMENTS = 36;
+    const STRANDS = 6;
+    const positions = [];
+    const colors = [];
+    const base = new THREE.Color();
+    branchPaths.forEach(({ curve, cluster, strength }) => {
+        base.set(CLUSTER_BY_ID[cluster].hue).lerp(COLOR_WHITE, 0.15);
+        const amp = curve.getLength() * 0.06;
+        for (let s = 0; s < STRANDS; s++) {
+            const strand = curve.clone();
+            if (s > 0) ['v1', 'v2'].forEach(k => { if (strand[k]) strand[k].add(randInSphere().multiplyScalar(amp)); });
+            const pts = strand.getPoints(SEGMENTS);
+            const k = s === 0 ? strength : strength * 0.22;
+            for (let j = 0; j < SEGMENTS; j++) {
+                [j, j + 1].forEach(q => {
+                    const fade = k * (0.7 + 0.3 * (1 - q / SEGMENTS));
+                    positions.push(pts[q].x, pts[q].y, pts[q].z);
+                    colors.push(base.r * fade, base.g * fade, base.b * fade);
+                });
+            }
+        }
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    branchGroup.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({
+        vertexColors: true, transparent: true, opacity: 0.85,
+        blending: THREE.AdditiveBlending, depthWrite: false
+    })));
+}
+{
+    const positions = [];
+    const colors = [];
+    const sizes = [];
+    const p = new THREE.Vector3();
+    branchPaths.forEach(({ curve, strength }) => {
+        const count = Math.round(curve.getLength() * 0.9 * strength);
+        for (let i = 0; i < count; i++) {
+            curve.getPoint(rand(), p).add(randInSphere().multiplyScalar(1.5 + rand() * 4.5));
+            const lum = Math.min(1, 0.4 + rand() * 0.5 * strength);
+            positions.push(p.x, p.y, p.z);
+            colors.push(lum, lum, lum);
+            sizes.push(0.8 + rand() * 1.3);
+        }
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    geo.setAttribute('size', new THREE.Float32BufferAttribute(sizes, 1));
+    branchGroup.add(new THREE.Points(geo, createPointMaterial(0.8)));
+}
+const BRANCH_PULSES = 170;
+const branchPulseState = [];
+const branchPulseGeo = new THREE.BufferGeometry();
+{
+    branchPulseGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(BRANCH_PULSES * 3), 3));
+    branchPulseGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(BRANCH_PULSES * 3).fill(1), 3));
+    branchPulseGeo.setAttribute('size', new THREE.BufferAttribute(new Float32Array(BRANCH_PULSES).fill(2.3), 1));
+    for (let i = 0; i < BRANCH_PULSES; i++) {
+        branchPulseState.push({ path: pulsePaths[i % pulsePaths.length], t: rand(), speed: 0.07 + rand() * 0.08 });
+    }
+    branchGroup.add(new THREE.Points(branchPulseGeo, createPointMaterial(0.9)));
+}
 
 // Los nodos son discos de tamaño fijo en pantalla: nítidos y nunca gigantes al acercarse
-const NODE_SIZE = { topic: 7, moon: 5, core: 12, selected: 12, event: 11 };
-const baseNodeSize = (n) => !n.topic.cluster ? NODE_SIZE.core : n.nextEvent ? NODE_SIZE.event : n.moon ? NODE_SIZE.moon : NODE_SIZE.topic;
+const NODE_SIZE = { topic: 7, moon: 5, guide: 9, core: 12, selected: 12, event: 11 };
+const baseNodeSize = (n) => !n.topic.cluster ? NODE_SIZE.core : n.nextEvent ? NODE_SIZE.event
+    : hasGuide(n.topic) ? NODE_SIZE.guide : n.moon ? NODE_SIZE.moon : NODE_SIZE.topic;
 const nodeGeo = new THREE.BufferGeometry();
 nodeGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(topicNodes.length * 3), 3));
 nodeGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(topicNodes.length * 3), 3));
@@ -508,7 +636,11 @@ nodeGeo.setAttribute('size', new THREE.BufferAttribute(new Float32Array(topicNod
 nodeGeo.setAttribute('alpha', new THREE.BufferAttribute(new Float32Array(topicNodes.length).fill(1), 1));
 // pulse = 1 en los temas con un evento en los próximos 30 días: laten como un quásar tenue
 nodeGeo.setAttribute('pulse', new THREE.BufferAttribute(new Float32Array(topicNodes.length), 1));
+// glow = 1 en los temas con guía: un halo del color de su cúmulo
+nodeGeo.setAttribute('glow', new THREE.BufferAttribute(new Float32Array(topicNodes.length), 1));
+nodeGeo.setAttribute('tint', new THREE.BufferAttribute(new Float32Array(topicNodes.length * 3), 3));
 const PULSE_SPREAD = 4.0; // el sprite de un tema que late es 4 veces mayor para que quepa su anillo
+const GLOW_SPREAD = 3.0;  // y el de un tema con guía, 3 veces, para su halo
 const nodeUniforms = { uPixelRatio: pointUniforms.uPixelRatio, uTime: { value: 0 } };
 const nodePoints = new THREE.Points(nodeGeo, new THREE.ShaderMaterial({
     uniforms: nodeUniforms,
@@ -516,32 +648,47 @@ const nodePoints = new THREE.Points(nodeGeo, new THREE.ShaderMaterial({
         attribute float size;
         attribute float alpha;
         attribute float pulse;
+        attribute float glow;
         attribute vec3 color;
+        attribute vec3 tint;
         uniform float uPixelRatio;
         varying vec3 vColor;
+        varying vec3 vTint;
         varying float vAlpha;
         varying float vSize;
         varying float vPulse;
+        varying float vSpread;
         void main() {
             gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
             vSize = size * uPixelRatio;
             vPulse = pulse;
-            gl_PointSize = vSize * mix(1.0, ${PULSE_SPREAD.toFixed(1)}, pulse);
+            vSpread = pulse > 0.5 ? ${PULSE_SPREAD.toFixed(1)} : mix(1.0, ${GLOW_SPREAD.toFixed(1)}, glow);
+            gl_PointSize = vSize * vSpread;
             vColor = color;
+            vTint = tint;
             vAlpha = alpha;
         }`,
     fragmentShader: `
         uniform float uTime;
         varying vec3 vColor;
+        varying vec3 vTint;
         varying float vAlpha;
         varying float vSize;
         varying float vPulse;
+        varying float vSpread;
         void main() {
             // d = 1 en el borde del disco del nodo, también en los sprites ampliados
-            float d = length(gl_PointCoord - 0.5) * 2.0 * mix(1.0, ${PULSE_SPREAD.toFixed(1)}, vPulse);
+            float d = length(gl_PointCoord - 0.5) * 2.0 * vSpread;
             float beat = 0.5 + 0.5 * sin(uTime * 2.6);
             float coreR = 1.0 + 0.3 * beat * vPulse;
             float a = 1.0 - smoothstep(coreR - 3.0 / vSize, coreR, d);
+            vec3 col = vColor;
+            if (vSpread > 1.01 && vPulse < 0.5) {
+                // Tema con guía: el disco blanco dentro de un halo suave del color de su cúmulo
+                float halo = exp(-(d - 1.0) * (d - 1.0) * 0.9) * 0.55 * step(1.0, d);
+                col = mix(vTint, vColor, a);
+                a = max(a, halo);
+            }
             if (vPulse > 0.5) {
                 // Anillo que nace en el nodo, se expande y se apaga cada 2,4 s, y un halo que respira
                 float t = fract(uTime / 2.4);
@@ -551,7 +698,7 @@ const nodePoints = new THREE.Points(nodeGeo, new THREE.ShaderMaterial({
             }
             a *= vAlpha;
             if (a < 0.01) discard;
-            gl_FragColor = vec4(vColor, a);
+            gl_FragColor = vec4(col, a);
         }`,
     transparent: true,
     depthWrite: false
@@ -559,12 +706,20 @@ const nodePoints = new THREE.Points(nodeGeo, new THREE.ShaderMaterial({
 nodePoints.frustumCulled = false;
 cosmos.add(nodePoints);
 
+const tintColor = new THREE.Color();
 topicNodes.forEach((n, i) => {
     n.index = i;
+    nodeGeo.attributes.position.setXYZ(i, n.pos.x, n.pos.y, n.pos.z); // los temas no se mueven
     nodeGeo.attributes.color.setXYZ(i, 1, 1, 1); // todos los puntos son blancos
     nodeGeo.attributes.size.setX(i, baseNodeSize(n));
+    if (n.topic.cluster && hasGuide(n.topic)) {
+        tintColor.set(CLUSTER_BY_ID[n.topic.cluster].hue);
+        nodeGeo.attributes.glow.setX(i, 1);
+        nodeGeo.attributes.tint.setXYZ(i, tintColor.r, tintColor.g, tintColor.b);
+    }
     n.hit = new THREE.Mesh(hitGeo, hitMat);
     n.hit.userData.topicId = n.topic.id;
+    n.hit.position.copy(n.pos);
     cosmos.add(n.hit);
 });
 const NODE_BY_ID = Object.fromEntries(topicNodes.map(n => [n.topic.id, n]));
@@ -695,6 +850,8 @@ const $ = (id) => document.getElementById(id);
 const portadaHeader = $('portada-header');
 const portadaHint = $('portada-hint');
 const portadaBits = [portadaHeader, portadaHint]; // título, firma y pista se muestran y ocultan juntos
+const viewRoot = $('view-root');
+const panelCosmos = $('panel-cosmos');
 const app = $('app');
 const labelsLayer = $('labels');
 const clusterNav = $('cluster-nav');
@@ -723,14 +880,15 @@ const guideFull = $('guide-full');
 
 const state = {
     scene: 'portada',
+    view: 'cosmos',           // cosmos | indice | tabla | tarjetas
     transitioning: false,
     focusCluster: null,
     selected: null,
     filamentsOn: true,
-    orbitsOn: !prefersReducedMotion,
+    branchesOn: true,
+    spinOn: !prefersReducedMotion, // la vista general gira despacio
     hoverLabel: false,
     hoverNode: false,
-    orbitSpeed: prefersReducedMotion ? 0 : 1,
     filters: { language: null, framework: null },
     labelGroups: new Set() // cúmulos cuyas etiquetas de disciplina se muestran todas
 };
@@ -751,12 +909,26 @@ CLUSTERS.forEach(c => {
     c.labelEl = el;
 });
 
+// Subramas: siempre con nombre, como los cúmulos; al pulsarla la cámara se acerca a sus temas
+branchHubs.forEach(h => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'branch-label';
+    el.style.setProperty('--hue', CLUSTER_BY_ID[h.cluster].hue);
+    el.textContent = h.branch.name;
+    el.addEventListener('click', () => focusBranch(h));
+    labelsLayer.appendChild(el);
+    h.labelEl = el;
+});
+
 topicNodes.forEach(n => {
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = 'topic-label' + (n.topic.cluster ? '' : ' is-core') + (n.moon ? ' is-moon' : '');
+    el.className = 'topic-label' + (n.topic.cluster ? '' : ' is-core') + (n.moon ? ' is-moon' : '')
+        + (n.topic.cluster && hasGuide(n.topic) ? ' has-guide' : '');
     el.style.setProperty('--hue', hueOf(n.topic));
-    el.innerHTML = `<span class="dot"></span>${esc(n.topic.name)}<span class="countdown"></span>`;
+    el.innerHTML = `<span class="dot"></span><span class="name">${esc(n.topic.name)}</span><span class="countdown"></span>`;
+    el.title = n.topic.name; // los nombres muy largos se recortan en la etiqueta
     el.addEventListener('click', () => selectTopic(n.topic.id));
     el.addEventListener('pointerenter', () => { state.hoverLabel = true; });
     el.addEventListener('pointerleave', () => { state.hoverLabel = false; });
@@ -790,6 +962,7 @@ Agenda.init({
 });
 Agenda.onChange(() => {
     refreshPulses();
+    refreshListView();
     if (state.selected) renderPanelEvent(TOPIC_BY_ID[state.selected]);
 });
 refreshPulses();
@@ -847,6 +1020,7 @@ function renderFilters() {
         nodeGeo.attributes.alpha.setX(n.index, on ? 1 : 0.22);
     });
     nodeGeo.attributes.alpha.needsUpdate = true;
+    refreshListView();
 }
 filtersMenu.addEventListener('click', (e) => {
     const chip = e.target.closest('.chip');
@@ -862,7 +1036,7 @@ filtersButton.addEventListener('click', (e) => {
     if (open) labelsMenu.hidden = true;
 });
 
-// --- Ajustes de vista: filamentos, órbitas y nombres de temas siempre visibles por gran grupo ---
+// --- Ajustes de vista: filamentos, ramas, giro y nombres de temas siempre visibles por gran grupo ---
 // Sin activar nada, un cúmulo muestra los nombres de sus temas al acercarse a él o al enfocarlo.
 function renderLabelsMenu() {
     const all = state.labelGroups.size === CLUSTERS.length;
@@ -871,7 +1045,8 @@ function renderLabelsMenu() {
     labelsMenu.innerHTML = `<fieldset class="filter-group">
         <legend>Escena</legend>
         ${sceneChip('filaments', 'Filamentos', state.filamentsOn)}
-        ${sceneChip('orbits', 'Órbitas', state.orbitsOn)}
+        ${sceneChip('branches', 'Ramas', state.branchesOn)}
+        ${sceneChip('spin', 'Girar', state.spinOn)}
     </fieldset>
     <fieldset class="filter-group">
         <legend>Nombres de temas siempre visibles</legend>
@@ -881,7 +1056,7 @@ function renderLabelsMenu() {
             return `<button type="button" class="chip${on ? ' is-on' : ''}" data-group="${c.id}" aria-pressed="${on}">${esc(c.name)}</button>`;
         }).join('')}
     </fieldset>
-    <p class="filter-result">Al acercarte a un cúmulo, sus temas muestran el nombre solos.</p>`;
+    <p class="filter-result">Al acercarte a un cúmulo, sus temas muestran el nombre solos; los que tienen guía, antes.</p>`;
     labelsCount.textContent = String(state.labelGroups.size);
     labelsCount.hidden = !state.labelGroups.size;
 }
@@ -894,8 +1069,14 @@ labelsMenu.addEventListener('click', (e) => {
         renderLabelsMenu();
         return;
     }
-    if (chip.dataset.toggle === 'orbits') {
-        state.orbitsOn = !state.orbitsOn;
+    if (chip.dataset.toggle === 'branches') {
+        state.branchesOn = !state.branchesOn;
+        branchGroup.visible = state.branchesOn;
+        renderLabelsMenu();
+        return;
+    }
+    if (chip.dataset.toggle === 'spin') {
+        state.spinOn = !state.spinOn;
         renderLabelsMenu();
         return;
     }
@@ -915,21 +1096,115 @@ labelsButton.addEventListener('click', (e) => {
     if (open) filtersMenu.hidden = true;
 });
 
-// --- Botones de modo (abajo a la derecha): Cosmos y Agenda ---
-const viewCosmos = $('view-cosmos');
+// --- Modos de vista (pestaña en el borde derecho): Cosmos en 3D; Índice, Tabla y Tarjetas en 2D; y Agenda ---
+const VIEW_NAMES = { cosmos: 'Cosmos', indice: 'Índice', tabla: 'Tabla', tarjetas: 'Tarjetas' };
+const viewDock = $('view-dock');
 const viewDockLabel = $('view-dock-label');
+const edgeHandle = $('edge-handle');
+const edgeIcon = $('edge-icon');
+
+// Lo que se recuerda entre visitas: la vista y el tema abiertos (la esfera queda para la primera vez y «Salir»)
+const STORE = { vista: 'gedankenpalast.vista', tema: 'gedankenpalast.tema' };
+function remember(key, value) {
+    try {
+        if (value == null) localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+    } catch { /* sin localStorage: no se recuerda */ }
+}
+function recall(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+}
+
 function renderViewDock() {
     const agendaOpen = Agenda.isOpen();
-    const inCosmos = state.scene === 'cosmos' && !agendaOpen;
-    viewCosmos.setAttribute('aria-pressed', String(inCosmos));
-    viewDockLabel.textContent = agendaOpen ? 'Agenda' : state.scene === 'cosmos' ? 'Cosmos' : '';
+    const inScene = state.scene === 'cosmos';
+    viewDock.querySelectorAll('[data-view]').forEach(b =>
+        b.setAttribute('aria-pressed', String(inScene && !agendaOpen && b.dataset.view === state.view)));
+    const label = agendaOpen ? 'Agenda' : inScene ? VIEW_NAMES[state.view] : '';
+    viewDockLabel.textContent = label;
+    // La pestaña cerrada enseña el icono del modo en que estás
+    const current = agendaOpen ? $('agenda-tab') : viewDock.querySelector(`[data-view="${inScene ? state.view : 'cosmos'}"]`);
+    edgeIcon.innerHTML = current.querySelector('svg').outerHTML;
+    edgeHandle.setAttribute('aria-label', label ? `Modos de vista: ${label}` : 'Modos de vista');
 }
-viewCosmos.addEventListener('click', () => {
-    if (Agenda.isOpen()) Agenda.close();
-    if (state.scene === 'portada') enterCosmos();
+
+// Abrir y cerrar la pestaña: con el ratón al pasar por encima; con el dedo, tocándola
+let edgeTimer = null;
+let lastPointer = 'mouse';
+function setEdge(open) {
+    clearTimeout(edgeTimer);
+    viewDock.classList.toggle('is-open', open);
+    edgeHandle.setAttribute('aria-expanded', String(open));
+}
+const edgeIsOpen = () => viewDock.classList.contains('is-open');
+viewDock.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; });
+viewDock.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setEdge(true); });
+viewDock.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(edgeTimer);
+    edgeTimer = setTimeout(() => setEdge(false), 280);
+});
+edgeHandle.addEventListener('click', (e) => {
+    // Con el ratón ya está abierta al pasar por encima: el clic no la cierra. Con el dedo o el teclado, alterna.
+    setEdge(e.detail > 0 && lastPointer === 'mouse' ? true : !edgeIsOpen());
+});
+viewDock.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !viewDock.contains(e.relatedTarget)) setEdge(false);
+});
+document.addEventListener('pointerdown', (e) => {
+    if (edgeIsOpen() && !viewDock.contains(e.target)) setEdge(false);
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && edgeIsOpen()) { setEdge(false); edgeHandle.focus(); }
+});
+
+// Índice, Tabla y Tarjetas tapan el cosmos, que deja de dibujarse (ver animate) pero sigue en memoria
+function setView(view) {
+    state.view = VIEW_NAMES[view] ? view : 'cosmos';
+    const list = state.view !== 'cosmos';
+    app.classList.toggle('is-list-view', list);
+    viewRoot.hidden = !list;
+    panelCosmos.hidden = !list;
+    if (list) Vistas.render(state.view);
+    if (state.scene === 'cosmos' && !state.transitioning) remember(STORE.vista, state.view);
     renderViewDock();
+}
+const refreshListView = () => { if (state.view !== 'cosmos') Vistas.render(); };
+
+viewDock.addEventListener('click', (e) => {
+    // Con el dedo, la pestaña se recoge al elegir; con el ratón, al salir de ella
+    if (e.target.closest('[data-view], #agenda-tab') && lastPointer !== 'mouse') setEdge(false);
+    const button = e.target.closest('[data-view]');
+    if (!button) return;
+    if (Agenda.isOpen()) Agenda.close();
+    const view = button.dataset.view;
+    // Desde la portada, el Cosmos entra con su viaje; las listas abren directamente
+    if (state.scene === 'portada') {
+        if (state.transitioning) return;
+        if (view === 'cosmos') enterCosmos();
+        else enterCosmosDirect();
+    }
+    setView(view);
 });
 Agenda.onToggle(renderViewDock);
+panelCosmos.addEventListener('click', () => setView('cosmos'));
+
+Vistas.init({
+    topics: ALL_TOPICS,
+    clusters: CLUSTERS,
+    hueOf,
+    groupName: clusterNameOf,
+    matches: topicMatches,
+    query: () => searchInput.value,
+    resources: (id) => RESOURCES[id],
+    links: (id) => NEIGHBOURS[id].size,
+    nextEvent: (id) => {
+        const next = Agenda.upcomingFor(id)[0];
+        return next ? Agenda.relative(next.date) : '';
+    },
+    selected: () => state.selected,
+    onTopic: (id) => selectTopic(id)
+});
 
 $('exit-button').addEventListener('click', () => exitCosmos());
 $('menu-button').addEventListener('click', (e) => {
@@ -985,9 +1260,11 @@ function chooseResult(id) {
     searchInput.value = '';
     searchInput.blur();
     selectTopic(id);
+    refreshListView();
 }
 
 searchInput.addEventListener('input', runSearch);
+searchInput.addEventListener('input', refreshListView); // en Índice, Tabla y Tarjetas el buscador también filtra la lista
 searchInput.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); moveSearch(1); }
     if (e.key === 'ArrowUp') { e.preventDefault(); moveSearch(-1); }
@@ -1363,6 +1640,8 @@ function closePanel() {
     state.selected = null;
     relationLines.visible = false;
     syncLabelStates();
+    remember(STORE.tema, null);
+    refreshListView();
 }
 
 panelTabs.addEventListener('click', (e) => {
@@ -1494,28 +1773,36 @@ function focusCluster(id) {
         flyTo(overviewPosition(), GA_POS, 1.6);
         return;
     }
+    // De frente al abanico de ramas, a la distancia justa para que quepa el árbol entero
     const c = CLUSTER_BY_ID[id];
-    const center = clusterCenters[id];
-    const out = center.clone().normalize();
-    const pos = center.clone().addScaledVector(out, c.radius * 3.4 * viewScale()).add(new THREE.Vector3(0, c.radius * 1.1, 0));
-    flyTo(pos, center, 1.6);
+    const tree = trees[id];
+    const pos = tree.mid.clone().addScaledVector(tree.normal, c.radius * 6 * viewScale()).addScaledVector(UP, c.radius * 0.4);
+    flyTo(pos, tree.mid, 1.6);
+}
+
+function focusBranch(h) {
+    state.focusCluster = h.cluster;
+    renderClusterNav();
+    syncLabelStates();
+    const R = CLUSTER_BY_ID[h.cluster].radius;
+    const target = h.pos.clone().addScaledVector(h.dir, R * 0.6);
+    const pos = target.clone().addScaledVector(trees[h.cluster].normal, R * 2.7 * viewScale()).addScaledVector(UP, R * 0.25);
+    flyTo(pos, target, 1.4);
 }
 
 function selectTopic(id) {
     const topic = TOPIC_BY_ID[id];
     if (!topic) return;
     state.selected = id;
-    state.orbitSpeed = 0; // el tema se detiene al instante para que la cámara llegue a él
     state.focusCluster = topic.cluster;
     renderClusterNav();
     openPanel(topic);
     syncLabelStates();
     const node = NODE_BY_ID[id];
-    const center = topic.cluster ? clusterCenters[topic.cluster] : GA_POS;
-    const out = node.pos.clone().sub(center).normalize();
-    if (!topic.cluster) out.set(0.45, 0.35, 0.82).normalize();
-    // Desde fuera del cúmulo, para mirar el tema sin quedar dentro de su núcleo
-    const pos = node.pos.clone().addScaledVector(out, 230 * viewScale()).add(new THREE.Vector3(0, 70, 0));
+    // De frente a su rama (y un poco desde fuera), para ver el tema con su subrama y sus vecinos
+    const tree = topic.cluster && trees[topic.cluster];
+    const out = tree ? tree.normal.clone().addScaledVector(tree.out, 0.3).normalize() : new THREE.Vector3(0.45, 0.35, 0.82).normalize();
+    const pos = node.pos.clone().addScaledVector(out, 230 * portadaScale()).add(new THREE.Vector3(0, 40, 0));
     const target = node.pos.clone();
 
     // En escritorio el panel ocupa la derecha: el tema queda en el centro del espacio libre
@@ -1529,6 +1816,8 @@ function selectTopic(id) {
         target.add(shift);
     }
     flyTo(pos, target, 1.3);
+    remember(STORE.tema, id);
+    refreshListView();
 }
 
 function syncLabelStates() {
@@ -1540,7 +1829,6 @@ function syncLabelStates() {
         nodeGeo.attributes.size.setX(n.index, selected ? NODE_SIZE.selected : baseNodeSize(n));
     });
     nodeGeo.attributes.size.needsUpdate = true;
-    orbitLines.children.forEach(l => { l.visible = l.userData.cluster === state.focusCluster; });
 }
 
 // ==========================================================================
@@ -1619,8 +1907,19 @@ function enterCosmos() {
         .to(camera, { fov: 50, duration: 2.6, ease: 'power3.out', onUpdate: refreshFov }, 1.6);
 }
 
+// Entrar sin el viaje por la membrana: al volver a la web o al pulsar Índice, Tabla o Tarjetas en la portada
+function enterCosmosDirect() {
+    if (state.transitioning || state.scene !== 'portada') return;
+    portadaBits.forEach(el => el.classList.add('is-hidden'));
+    showCosmos();
+    camera.position.copy(overviewPosition());
+    camera.lookAt(GA_POS);
+    finishTransition();
+}
+
 function exitCosmos() {
     if (state.transitioning || state.scene !== 'cosmos') return;
+    setView('cosmos');
     beginTransition();
     actions.classList.remove('is-open');
     app.classList.add('is-arriving');
@@ -1633,7 +1932,7 @@ function exitCosmos() {
         .to(post, { warp: 1, duration: 1.2, ease: 'power2.in' }, 0)
         .to(post, { reveal: 0, duration: 0.5, ease: 'power2.in' }, 0.7)
         .call(showPortada, null, 1.25)
-        .fromTo(camera.position, { x: 0, y: 30, z: SPHERE_RADIUS * 1.15 }, { x: CAM_PORTADA.x * viewScale(), y: CAM_PORTADA.y * viewScale(), z: CAM_PORTADA.z * viewScale(), duration: 2, ease: 'power2.out', immediateRender: false, onUpdate: () => camera.lookAt(0, 0, 0) }, 1.3)
+        .fromTo(camera.position, { x: 0, y: 30, z: SPHERE_RADIUS * 1.15 }, { x: CAM_PORTADA.x * portadaScale(), y: CAM_PORTADA.y * portadaScale(), z: CAM_PORTADA.z * portadaScale(), duration: 2, ease: 'power2.out', immediateRender: false, onUpdate: () => camera.lookAt(0, 0, 0) }, 1.3)
         .to(post, { reveal: 1, duration: 1, ease: 'power2.out' }, 1.35)
         .to(post, { warp: 0, duration: 1.6, ease: 'power2.out' }, 1.35)
         .to(post, { flash: 1, duration: 0.4, ease: 'power2.in' }, 0.9)
@@ -1648,6 +1947,7 @@ function finishTransition() {
     [controls.minDistance, controls.maxDistance] = DISTANCE_LIMITS[state.scene];
     app.classList.remove('is-arriving');
     portadaBits.forEach(el => { el.hidden = state.scene === 'cosmos'; });
+    remember(STORE.vista, state.scene === 'cosmos' ? state.view : 'portada');
     renderViewDock();
     state.transitioning = false;
     controls.enabled = true;
@@ -1714,29 +2014,34 @@ const projected = new THREE.Vector3();
 let labelRightEdge = Infinity; // borde izquierdo del panel abierto: las etiquetas no se asoman bajo él
 let labelTopEdge = 0;          // bajo la barra superior
 const LABEL_MARGIN = 16;
-// Un cúmulo muestra los nombres de sus temas cuando la cámara está a menos de este número de radios de su centro
-// (al enfocarlo desde la lista la cámara queda a unos 3,6 radios)
-const LABEL_NEAR = 4.2;
+// Un cúmulo muestra los nombres de sus temas cuando la cámara está a menos de este número de radios del centro
+// de su árbol (al enfocarlo queda a unos 6); los temas con guía, ya desde GUIDE_NEAR veces más lejos
+const LABEL_NEAR = 6.6;
+const GUIDE_NEAR = 1.45;
 
-function placeLabel(el, worldPos, visible) {
+// side < 0: el nombre del tema va a la izquierda de su punto (en las ramas que se abren hacia la izquierda)
+function placeLabel(el, worldPos, visible, side = 1) {
     projected.copy(worldPos).project(camera);
     const x = Math.round((projected.x * 0.5 + 0.5) * window.innerWidth);
     const y = Math.round((-projected.y * 0.5 + 0.5) * window.innerHeight);
     // Geometría según el anclaje de cada tipo (ver translate en style.css)
     const w = el.offsetWidth, h = el.offsetHeight;
-    const isCluster = el.classList.contains('cluster-label');
+    const centred = el.classList.contains('cluster-label') || el.classList.contains('branch-label');
     const isCore = el.classList.contains('is-core');
-    const left = isCluster || isCore ? x - w / 2 : x + 10;
-    const top = isCluster ? y - h : isCore ? y + 14 : y - h / 2;
+    const toLeft = !centred && !isCore && side < 0;
+    if (!centred) el.classList.toggle('is-left', toLeft);
+    const left = centred || isCore ? x - w / 2 : toLeft ? x - 10 - w : x + 10;
+    const top = centred ? y - h / 2 : isCore ? y + 14 : y - h / 2;
     const rect = { left: left - 4, right: left + w + 4, top: top - 2, bottom: top + h + 2 };
     const onScreen = visible && projected.z < 1
         && left >= LABEL_MARGIN && left + w <= Math.min(labelRightEdge, window.innerWidth - LABEL_MARGIN)
         && y >= labelTopEdge && y <= window.innerHeight - LABEL_MARGIN
         && !placedLabels.some(r => r.left < rect.right && rect.left < r.right && r.top < rect.bottom && rect.top < r.bottom);
     el.classList.toggle('is-off', !onScreen);
-    if (!onScreen) return;
+    if (!onScreen) return false;
     placedLabels.push(rect);
     el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    return true;
 }
 
 // Una etiqueta que choca con otra ya colocada no se dibuja: seleccionado, núcleo, cúmulos, el resto
@@ -1746,20 +2051,10 @@ const labelPriority = (n) => state.selected === n.topic.id ? 0 : (!n.topic.clust
 
 function updateCosmos(dt) {
     const paused = state.hoverLabel || state.hoverNode;
-    const wantOrbit = state.orbitsOn && !state.selected && !paused ? 1 : 0;
-    state.orbitSpeed += (wantOrbit - state.orbitSpeed) * Math.min(1, dt * 3);
-
-    topicNodes.forEach(n => {
-        n.theta += n.omega * dt * state.orbitSpeed;
-        n.pos.copy(n.center).addScaledVector(n.axisU, n.r * Math.cos(n.theta)).addScaledVector(n.axisV, n.r * Math.sin(n.theta));
-        nodeGeo.attributes.position.setXYZ(n.index, n.pos.x, n.pos.y, n.pos.z);
-        n.hit.position.copy(n.pos);
-    });
-    nodeGeo.attributes.position.needsUpdate = true;
+    const p = new THREE.Vector3();
 
     if (filaments.visible) {
         const arr = pulseGeo.attributes.position.array;
-        const p = new THREE.Vector3();
         pulseState.forEach((s, i) => {
             s.t += s.speed * dt;
             if (s.t > 1) s.t -= 1;
@@ -1767,6 +2062,18 @@ function updateCosmos(dt) {
             arr[i * 3] = p.x; arr[i * 3 + 1] = p.y; arr[i * 3 + 2] = p.z;
         });
         pulseGeo.attributes.position.needsUpdate = true;
+    }
+
+    // Luces que salen de cada cúmulo y recorren sus ramas hasta los temas
+    if (branchGroup.visible) {
+        const arr = branchPulseGeo.attributes.position.array;
+        branchPulseState.forEach((s, i) => {
+            s.t += s.speed * dt;
+            if (s.t > 1) s.t -= 1;
+            s.path.getPoint(s.t, p);
+            arr[i * 3] = p.x; arr[i * 3 + 1] = p.y; arr[i * 3 + 2] = p.z;
+        });
+        branchPulseGeo.attributes.position.needsUpdate = true;
     }
 
     if (state.selected) {
@@ -1783,27 +2090,37 @@ function updateCosmos(dt) {
         relationLines.visible = k > 0;
     }
 
-    // Etiquetas: los temas de un cúmulo aparecen al acercarse o al enfocarlo
+    // Etiquetas: cúmulos y subramas siempre; los temas de un cúmulo al acercarse o al enfocarlo
     labelRightEdge = panel.hidden || window.innerWidth <= 760 ? Infinity : panel.getBoundingClientRect().left - 8;
     labelTopEdge = topbar.getBoundingClientRect().bottom + LABEL_MARGIN + 15; // media altura de etiqueta incluida
     placedLabels.length = 0;
-    // La etiqueta del Gran Atractor nunca se ve. Las de disciplina salen solas en el cúmulo enfocado o cuando
-    // la cámara se acerca a uno, y siempre en los grupos activados en «Ajustes de vista».
+    // La etiqueta del Gran Atractor nunca se ve. Las de los temas salen solas en el cúmulo enfocado o cuando
+    // la cámara se acerca a uno (las de los temas con guía, antes), y siempre en los grupos activados en «Ajustes de vista».
     // Las que no son del tema elegido, ni sus vecinas, ni de la agenda, se dibujan pequeñas y de vidrio.
     const isFocal = (n) => state.selected === n.topic.id || n.nextEvent
         || (state.selected && NEIGHBOURS[state.selected].has(n.topic.id));
     topicNodes.forEach(n => n.labelEl.classList.toggle('is-glass', !!n.topic.cluster && !isFocal(n)));
-    const nearClusters = new Set(CLUSTERS.filter(c => c.id === state.focusCluster
-        || camera.position.distanceTo(clusterCenters[c.id]) < c.radius * LABEL_NEAR * viewScale()).map(c => c.id));
-    const topicVisible = (n) => !!n.topic.cluster
-        && (isFocal(n) || state.labelGroups.has(n.topic.cluster) || nearClusters.has(n.topic.cluster));
-    const ordered = [...topicNodes].sort((a, b) => labelPriority(a) - labelPriority(b));
+    const near = (c, factor) => c.id === state.focusCluster
+        || camera.position.distanceTo(trees[c.id].mid) < c.radius * LABEL_NEAR * factor * viewScale();
+    const nearClusters = new Set(CLUSTERS.filter(c => near(c, 1)).map(c => c.id));
+    const nearGuides = new Set(CLUSTERS.filter(c => near(c, GUIDE_NEAR)).map(c => c.id));
+    const topicVisible = (n) => !!n.topic.cluster && (isFocal(n) || state.labelGroups.has(n.topic.cluster)
+        || nearClusters.has(n.topic.cluster) || (hasGuide(n.topic) && nearGuides.has(n.topic.cluster)));
+    // El nombre de un tema va hacia fuera de su rama: a la izquierda si en pantalla queda a la izquierda de su nudo
+    const sideOf = (n) => {
+        if (!n.hub) return 1;
+        const hubX = projected.copy(n.hub).project(camera).x;
+        return projected.copy(n.pos).project(camera).x < hubX ? -1 : 1;
+    };
+    const ordered = [...topicNodes].sort((a, b) => labelPriority(a) - labelPriority(b)
+        || Number(hasGuide(b.topic)) - Number(hasGuide(a.topic)));
     const [first, rest] = [ordered.filter(n => labelPriority(n) < 2), ordered.filter(n => labelPriority(n) === 2)];
-    first.forEach(n => placeLabel(n.labelEl, n.pos, topicVisible(n)));
-    CLUSTERS.forEach(c => placeLabel(c.labelEl, clusterCenters[c.id].clone().add(new THREE.Vector3(0, c.radius * 1.05, 0)), true));
-    rest.forEach(n => placeLabel(n.labelEl, n.pos, topicVisible(n)));
+    first.forEach(n => placeLabel(n.labelEl, n.pos, topicVisible(n), sideOf(n)));
+    CLUSTERS.forEach(c => trees[c.id].spots.some(spot => placeLabel(c.labelEl, spot, true)));
+    branchHubs.forEach(h => h.spots.some(spot => placeLabel(h.labelEl, spot, state.branchesOn)));
+    rest.forEach(n => placeLabel(n.labelEl, n.pos, topicVisible(n), sideOf(n)));
 
-    controls.autoRotate = state.orbitsOn && !state.selected && !paused && !state.transitioning;
+    controls.autoRotate = state.spinOn && !state.selected && !paused && !state.transitioning;
 }
 
 // Con una guía abierta el cosmos no necesita 60 fps: se pausa si la guía está a pantalla completa o la pestaña
@@ -1816,6 +2133,8 @@ function animate() {
     const raw = clock.getDelta();
     const guideShown = !guide.hidden;
     if (document.hidden || (guideShown && panel.classList.contains('is-full'))) { idleAccum = 0; return; }
+    // En Índice, Tabla y Tarjetas el cosmos queda tapado: no se dibuja (escena y modelos siguen en memoria)
+    if (state.scene === 'cosmos' && state.view !== 'cosmos' && !state.transitioning) { idleAccum = 0; return; }
     let dt;
     if (guideShown) {
         idleAccum += raw;
@@ -1855,6 +2174,15 @@ renderFilters();
 renderLabelsMenu();
 renderViewDock();
 camera.lookAt(0, 0, 0);
+
+// Visitas siguientes: la web abre en la vista y el tema donde se dejó; la primera vez, la esfera
+const savedView = recall(STORE.vista);
+if (savedView && savedView !== 'portada' && VIEW_NAMES[savedView]) {
+    enterCosmosDirect();
+    setView(savedView);
+    const savedTopic = recall(STORE.tema);
+    if (savedTopic && TOPIC_BY_ID[savedTopic]) selectTopic(savedTopic);
+}
 animate();
 
 window.addEventListener('resize', () => {

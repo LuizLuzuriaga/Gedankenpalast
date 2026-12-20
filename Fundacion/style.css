@@ -492,6 +492,7 @@ button {
 }
 
 .cluster-label,
+.branch-label,
 .topic-label {
     position: absolute;
     left: 0;
@@ -504,7 +505,7 @@ button {
 }
 
 .cluster-label {
-    translate: -50% -100%;
+    translate: -50% -50%; /* centrada en la raíz de su árbol */
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -521,7 +522,29 @@ button {
     background: var(--surface);
 }
 
-/* El nodo 3D es el punto; la etiqueta queda a su derecha */
+/* Subramas: píldora oscura con borde del color de su cúmulo, centrada en el nudo de la rama */
+.branch-label {
+    translate: -50% -50%;
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 11px;
+    border: 1px solid color-mix(in srgb, var(--hue) 50%, transparent);
+    border-radius: var(--radius-control);
+    background: rgba(8, 9, 12, 0.8);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.branch-label:hover {
+    background: var(--surface);
+    border-color: var(--hue);
+}
+
+/* El nodo 3D es el punto; la etiqueta queda a su derecha (o a su izquierda en las ramas que se abren hacia allí) */
 .topic-label {
     translate: 10px -50%;
     height: 24px;
@@ -537,6 +560,24 @@ button {
 
 .topic-label .dot {
     display: none;
+}
+
+.topic-label.is-left {
+    translate: calc(-100% - 10px) -50%;
+}
+
+.topic-label .name {
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Temas con guía: el punto del color de su cúmulo delante del nombre */
+.topic-label.has-guide .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
 }
 
 .topic-label:hover,
@@ -681,9 +722,21 @@ button {
     background: var(--ground);
 }
 
+.panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.panel-actions:not(:has(> :not([hidden]))),
+#panel-cosmos[hidden] {
+    display: none;
+}
+
 .guide-open {
     align-self: flex-start;
-    margin-top: 14px;
     height: 38px;
     padding: 0 18px;
     border: 0;
@@ -700,7 +753,7 @@ button {
 /* Con la guía abierta el panel solo enseña la cabecera y la guía */
 .panel.is-guide .panel-desc,
 .panel.is-guide .panel-event,
-.panel.is-guide .guide-open,
+.panel.is-guide .panel-actions,
 .panel.is-guide .tabs,
 .panel.is-guide .panel-body {
     display: none;
@@ -1238,15 +1291,28 @@ button {
     --ag-control: var(--control);
     --ag-inverse-bg: var(--text);
     --ag-inverse-text: var(--ground);
+    --edge-handle: 26px;
+    /* Una franja sin anchura pegada al borde derecho (o al panel abierto): la pestaña y la agenda cuelgan de ella */
     position: fixed;
-    right: calc(24px + env(safe-area-inset-right, 0px) + var(--panel-occupied, 0px)); /* a la izquierda del panel abierto */
-    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    top: var(--topbar);
+    bottom: 0;
+    right: calc(env(safe-area-inset-right, 0px) + var(--panel-occupied, 0px));
+    width: 0;
     z-index: 25;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
     color: var(--ag-text);
+}
+
+#app.has-panel ~ .agenda {
+    right: calc(env(safe-area-inset-right, 0px) + var(--panel-occupied, 0px) + 4px);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
 
@@ -1275,42 +1341,118 @@ body:has(.panel.is-full:not([hidden])) .agenda {
     display: none;
 }
 
-/* Botones de modo: un grupo pequeño, como los controles de un mapa */
-.view-dock {
+/* Pestaña de modos en el borde derecho: cerrada solo asoma el tirador; al pasar el ratón o tocarla se desliza */
+.edge {
+    position: absolute;
+    top: 50%;
+    right: 0;
     display: flex;
     align-items: center;
-    gap: 2px;
-    padding: 4px;
+    transform: translate(calc(100% - var(--edge-handle)), -50%);
+    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.edge.is-open {
+    transform: translate(0, -50%);
+}
+
+.edge-handle {
+    position: relative;
+    width: var(--edge-handle);
+    height: 88px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     border: 1px solid var(--ag-border);
-    border-radius: 12px;
+    border-right: 0;
+    border-radius: 12px 0 0 12px;
+    background: var(--ag-surface);
+    color: var(--ag-muted);
+    transition: color 0.15s ease;
+}
+
+/* Zona de toque más grande que la pestaña visible */
+.edge-handle::before {
+    content: '';
+    position: absolute;
+    inset: -12px 0 -12px -16px;
+}
+
+.edge-handle:hover,
+.edge.is-open .edge-handle {
+    color: var(--ag-text);
+}
+
+.edge-icon svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+.edge-chevron {
+    width: 10px;
+    height: 10px;
+    transition: transform 0.32s ease;
+}
+
+.edge.is-open .edge-chevron {
+    transform: rotate(180deg);
+}
+
+.edge-drawer {
+    width: 164px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--ag-border);
+    border-right: 0;
+    border-radius: 14px 0 0 14px;
     background: var(--ag-surface);
 }
 
-body.scene-portada .view-dock {
-    background: rgba(17, 17, 17, 0.8);
+/* Cerrada, sus botones no se alcanzan con el tabulador; el tirador sí */
+.edge:not(.is-open) .edge-drawer {
+    visibility: hidden;
+    transition: visibility 0s 0.32s;
 }
 
-.view-dock-label {
-    padding: 0 8px 0 6px;
-    color: var(--ag-muted);
-    font-size: var(--fs-small);
-    white-space: nowrap;
+body.scene-portada .edge-handle,
+body.scene-portada .edge-drawer {
+    background: rgba(17, 17, 17, 0.85);
 }
 
-.view-dock-label:empty {
-    display: none;
+.edge-group {
+    padding: 8px 10px 4px;
+    color: var(--ag-faint);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.edge-sep {
+    height: 1px;
+    margin: 6px 4px;
+    background: var(--ag-border);
 }
 
 .view-dock-btn {
-    width: 36px;
-    height: 36px;
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
     border: 0;
     border-radius: 9px;
     background: transparent;
     color: var(--ag-muted);
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-align: left;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -1326,13 +1468,25 @@ body.scene-portada .view-dock {
 }
 
 .view-dock-btn svg {
+    flex: none;
     width: 18px;
     height: 18px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .edge,
+    .edge-chevron {
+        transition: none;
+    }
+}
+
 .agenda-panel {
+    /* Al lado de la pestaña, colgando bajo la barra superior */
+    position: absolute;
+    top: 16px;
+    right: calc(var(--edge-handle) + 12px);
     width: 360px;
-    max-height: calc(100vh - 200px);
+    max-height: calc(100% - 40px);
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 16px;
@@ -1883,10 +2037,21 @@ body.scene-portada .ag-error {
         display: none;
     }
 
-    /* En el móvil la agenda queda abajo a la derecha, sobre la tira de cúmulos */
     .agenda {
-        right: var(--gutter);
-        bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+        --edge-handle: 24px;
+    }
+
+    .cluster-label {
+        height: 26px;
+        padding: 0 10px;
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    .branch-label {
+        height: 24px;
+        padding: 0 9px;
+        font-size: 11.5px;
     }
 
     /* En el móvil el buscador es estrecho: los resultados ocupan todo el ancho bajo la barra */
@@ -1904,13 +2069,11 @@ body.scene-portada .ag-error {
         bottom: calc(88px + env(safe-area-inset-bottom, 0px));
     }
 
-    body.scene-portada .agenda {
-        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-    }
-
     .agenda-panel {
-        width: calc(100vw - 2 * var(--gutter));
-        max-height: calc(100vh - var(--topbar) - 150px);
+        top: 12px;
+        right: calc(var(--edge-handle) + 8px);
+        width: calc(100vw - var(--gutter) - var(--edge-handle) - 8px);
+        max-height: calc(100% - 100px);
     }
 
     #app.has-panel ~ .agenda {
@@ -1944,6 +2107,15 @@ body.scene-portada .ag-error {
 
 .topic-label.is-glass.is-dim {
     color: rgba(255, 255, 255, 0.35);
+}
+
+/* Con guía, el nombre se lee más: blanco, algo mayor y con el borde del color de su cúmulo */
+.topic-label.is-glass.has-guide {
+    height: 22px;
+    border-color: color-mix(in srgb, var(--hue) 55%, transparent);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 500;
 }
 
 /* ==========================================================================
@@ -1980,3 +2152,371 @@ body.scene-portada .ag-error {
 .run-fig { width: 100%; height: auto; border-radius: var(--radius-inner); background: #fff; }
 
 @view-transition { navigation: auto; }
+
+/* ==========================================================================
+   MODOS ÍNDICE, TABLA Y TARJETAS (views.js): el atlas en lista sobre el cosmos en pausa
+   ========================================================================== */
+.view-root {
+    position: absolute;
+    top: var(--topbar);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 28px var(--gutter) 64px;
+    background: var(--ground);
+    z-index: 1;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.view-root[hidden],
+#app.is-list-view #labels,
+#app.is-list-view .cluster-nav {
+    display: none;
+}
+
+/* Con un tema abierto, la lista deja sitio al panel */
+#app.has-panel .view-root {
+    padding-right: calc(var(--panel-occupied, 0px) + var(--gutter) + 8px);
+}
+
+.vw-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 24px;
+}
+
+.vw-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.vw-count {
+    color: var(--faint);
+    font-size: var(--fs-body);
+    font-weight: 500;
+}
+
+.vw-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.vw-chip {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vw-chip .num {
+    opacity: 0.7;
+}
+
+.vw-event {
+    flex: none;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: var(--radius-control);
+    background: var(--text);
+    color: var(--ground);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.vw-empty {
+    padding: 40px 0;
+    color: var(--muted);
+}
+
+/* Índice */
+.vw-index {
+    columns: 360px;
+    column-gap: 40px;
+}
+
+.vw-group {
+    break-inside: avoid;
+    margin-bottom: 32px;
+}
+
+.vw-group-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid color-mix(in srgb, var(--hue) 45%, transparent);
+    font-size: var(--fs-section);
+    font-weight: 600;
+}
+
+.vw-group-title .num {
+    color: var(--faint);
+    font-size: var(--fs-small);
+    font-weight: 500;
+}
+
+.vw-list {
+    list-style: none;
+}
+
+.vw-row {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 8px;
+    border: 0;
+    border-bottom: 1px solid var(--step);
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+}
+
+.vw-row:hover {
+    background: var(--step);
+}
+
+.vw-row.is-selected {
+    background: var(--raised);
+}
+
+.vw-row-name {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.vw-kind {
+    margin-left: 8px;
+    color: var(--faint);
+    font-size: var(--fs-small);
+}
+
+.vw-row-meta {
+    color: var(--faint);
+    font-size: var(--fs-small);
+    white-space: nowrap;
+}
+
+/* Tabla */
+.vw-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-inner);
+    background: var(--surface);
+}
+
+.vw-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.vw-table th,
+.vw-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--step);
+    text-align: left;
+    vertical-align: middle;
+    font-weight: 400;
+}
+
+.vw-table thead th {
+    padding: 6px 8px;
+    color: var(--faint);
+    font-size: var(--fs-small);
+    font-weight: 500;
+}
+
+.vw-table tbody tr {
+    cursor: pointer;
+}
+
+.vw-table tbody tr:hover {
+    background: var(--step);
+}
+
+.vw-table tbody tr.is-selected {
+    background: var(--raised);
+}
+
+.vw-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.vw-table .is-num {
+    text-align: right;
+}
+
+/* Con el panel abierto o en el móvil, la tabla se queda en lo esencial (el panel ya muestra tipo y recursos) */
+#app.has-panel .vw-table {
+    min-width: 0;
+}
+
+#app.has-panel .vw-col-extra {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .vw-table {
+        min-width: 0;
+    }
+
+    .vw-col-extra {
+        display: none;
+    }
+
+    .vw-table th,
+    .vw-table td {
+        width: auto !important;
+        padding: 12px 10px;
+    }
+
+    .vw-table thead th {
+        padding: 6px 4px;
+    }
+}
+
+.vw-sort {
+    height: 32px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+}
+
+.vw-sort:hover {
+    background: var(--step);
+    color: var(--text);
+}
+
+.vw-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-weight: 500;
+    text-align: left;
+}
+
+.vw-area {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+}
+
+.vw-muted {
+    color: var(--faint);
+}
+
+/* Tarjetas */
+.vw-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.vw-card {
+    min-height: 196px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-inner);
+    background: var(--surface);
+    color: var(--text);
+    text-align: left;
+}
+
+.vw-card:hover {
+    background: var(--step);
+}
+
+.vw-card.is-selected {
+    border-color: var(--hue);
+}
+
+.vw-card-scope {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--faint);
+    font-size: var(--fs-small);
+}
+
+.vw-card-name {
+    font-size: var(--fs-section);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.vw-card-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.vw-tags {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.vw-tag {
+    padding: 3px 9px;
+    border-radius: var(--radius-control);
+    background: var(--raised);
+    color: var(--muted);
+    font-size: 11.5px;
+}
+
+@media (max-width: 760px) {
+    .view-root {
+        padding: 18px var(--gutter) 48px;
+    }
+
+    #app.has-panel .view-root {
+        padding-right: var(--gutter);
+    }
+
+    .vw-index {
+        columns: 1;
+    }
+
+    .vw-chips {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .vw-chip {
+        flex: none;
+    }
+
+    /* La pestaña del borde no tapa el final de las filas */
+    .view-root {
+        padding-right: calc(var(--edge-handle, 24px) + 10px);
+    }
+}

@@ -1,17 +1,21 @@
 /**
  * Gedanken Palast - Topología del atlas
- * Cuatro cúmulos de conocimiento alrededor del Gran Atractor y los temas que orbitan cada uno.
+ * Cinco cúmulos de conocimiento alrededor del Gran Atractor. Cada cúmulo se abre hacia fuera en subramas
+ * (BRANCHES) y de cada subrama cuelgan sus temas, como las ramas de un árbol.
  * Las metodologías de knowledgeData.js se añaden a su cúmulo en main.js (ver METHOD_CLUSTER).
  *
  * tools/build_cosmos_glb.py lee la línea de cada cúmulo con una expresión regular:
  * mantén `id`, `name`, `hue`, `center` y `radius` en una sola línea y en este orden.
  */
 
+// Vistos desde la cámara general forman una estrella: Data Science a la derecha, Economía arriba,
+// Finanzas arriba a la izquierda, Ciencias Actuariales abajo a la izquierda y Matemáticas abajo a la derecha.
 const CLUSTERS = [
-    { id: 'act', name: 'Ciencias Actuariales', hue: '#f2b33d', center: [-215, -55, 150], radius: 95 },
-    { id: 'ds', name: 'Data Science', hue: '#4cb3f0', center: [245, 105, -45], radius: 90 },
-    { id: 'eco', name: 'Economía y Finanzas', hue: '#5cc98a', center: [-150, 150, -215], radius: 80 },
-    { id: 'mat', name: 'Matemáticas y Probabilidad', hue: '#e6e6e6', center: [170, -150, 175], radius: 80 }
+    { id: 'act', name: 'Ciencias Actuariales', hue: '#f2b33d', center: [-135, -95, 165], radius: 90 },
+    { id: 'ds', name: 'Data Science', hue: '#4cb3f0', center: [165, 35, -140], radius: 85 },
+    { id: 'eco', name: 'Economía', hue: '#5cc98a', center: [-45, 165, -130], radius: 70 },
+    { id: 'fin', name: 'Finanzas', hue: '#c08cf8', center: [-165, 115, 75], radius: 75 },
+    { id: 'mat', name: 'Matemáticas y Probabilidad', hue: '#e6e6e6', center: [105, -175, 45], radius: 70 }
 ];
 
 // Lunas: temas que orbitan a otro tema en vez de al centro de su cúmulo
@@ -21,11 +25,30 @@ const TOPIC_PARENTS = {
     ds_tfm_hogar: 'ds_data_science'
 };
 
+// Ramas: cada cúmulo se abre hacia fuera en subramas, y de cada subrama cuelgan sus temas y metodologías.
+// Cada tema de un cúmulo está en una sola subrama de ese cúmulo; una luna (TOPIC_PARENTS) va en la de su padre.
+const BRANCHES = [
+    { id: 'rama_vida', cluster: 'act', name: 'Vida y pensiones', topics: ['act_vida', 'act_biometria', 'act_pensiones', 'act_seguridad_social', 'lee_carter'] },
+    { id: 'rama_no_vida', cluster: 'act', name: 'No Vida', topics: ['act_no_vida', 'act_mat_estabilidad_solvencia', 'act_franquicias', 'act_reserving', 'chain_ladder', 'tarificacion_poisson_gamma', 'lundberg'] },
+    { id: 'rama_solvencia', cluster: 'act', name: 'Riesgo y solvencia', topics: ['act_gestion_riesgos', 'act_solvencia', 'act_riesgo_suscripcion', 'act_erm'] },
+    { id: 'rama_contabilidad', cluster: 'act', name: 'Contabilidad y normativa', topics: ['act_contabilidad', 'act_contabilidad2', 'act_ifrs17', 'act_derecho_seguro', 'act_deontologia'] },
+    { id: 'rama_estadistica', cluster: 'ds', name: 'Estadística', topics: ['ds_estadistica', 'ds_bayesiana', 'ds_simulacion', 'mcmc_bayesian', 'bootstrap_resampling'] },
+    { id: 'rama_ml', cluster: 'ds', name: 'Machine Learning', topics: ['ds_ml_supervisado', 'ds_ml_no_supervisado', 'ds_deep_learning', 'ds_data_mining', 'xgboost_tweedie'] },
+    { id: 'rama_aplicacion', cluster: 'ds', name: 'Aplicación', topics: ['ds_data_science', 'ds_tfm_hogar', 'ds_econometria'] },
+    { id: 'rama_teoria_economica', cluster: 'eco', name: 'Teoría económica', topics: ['eco_micro', 'eco_macro', 'eco_teoria_juegos'] },
+    { id: 'rama_empirica', cluster: 'eco', name: 'Economía empírica', topics: ['eco_econometria', 'eco_eval_impacto', 'eco_tfg'] },
+    { id: 'rama_mercados', cluster: 'fin', name: 'Mercados y valoración', topics: ['eco_derivados', 'black_scholes', 'eco_cartera', 'kalman_filter'] },
+    { id: 'rama_tipos', cluster: 'fin', name: 'Tipos de interés', topics: ['eco_mate_financiera', 'eco_renta_fija', 'vasicek', 'alm_redington'] },
+    { id: 'rama_derecho_fiscal', cluster: 'fin', name: 'Derecho y fiscalidad', topics: ['eco_fiscalidad', 'eco_derecho_bancario'] },
+    { id: 'rama_probabilidad', cluster: 'mat', name: 'Probabilidad', topics: ['mat_probabilidad', 'mat_procesos', 'calculo_ito', 'copulas'] },
+    { id: 'rama_analisis', cluster: 'mat', name: 'Cálculo y álgebra', topics: ['mat_calculo', 'mat_algebra', 'mat_optimizacion', 'mat_dinamica'] }
+];
+
 // Categoría de knowledgeData.js -> cúmulo
 const METHOD_CLUSTER = {
     'Actuarial': 'act',
     'Data Science': 'ds',
-    'Finanzas': 'eco',
+    'Finanzas': 'fin',
     'Transversal': 'mat'
 };
 
@@ -190,7 +213,7 @@ const TOPICS = [
         related: ['ds_ml_no_supervisado', 'ds_estadistica']
     },
 
-    // ECONOMÍA Y FINANZAS
+    // ECONOMÍA
     {
         id: 'eco_macro', cluster: 'eco', name: 'Macroeconomía',
         desc: 'Comportamiento agregado de la economía: PIB, inflación, curva de tipos, política monetaria, ciclos y modelos de equilibrio dinámico estocástico (DSGE).',
@@ -210,31 +233,6 @@ const TOPICS = [
     },
 
     {
-        id: 'eco_derivados', cluster: 'eco', name: 'Derivados financieros',
-        desc: 'Forwards, futuros y opciones: valoración por no arbitraje, movimiento browniano geométrico y lema de Itô, Black-Scholes-Merton, árbol binomial y letras griegas para cubrir posiciones.',
-        related: ['black_scholes', 'calculo_ito', 'eco_renta_fija', 'mat_probabilidad', 'mat_calculo'],
-        knowledge: 'derivados'
-    },
-    {
-        id: 'eco_renta_fija', cluster: 'eco', name: 'Renta fija',
-        desc: 'Valoración de bonos, estructura temporal de los tipos de interés (contado, forward, Nelson-Siegel), duración, convexidad e inmunización de carteras.',
-        related: ['eco_derivados', 'vasicek', 'alm_redington', 'eco_macro', 'act_gestion_riesgos'],
-        knowledge: 'renta_fija'
-    },
-    {
-        id: 'eco_cartera', cluster: 'eco', name: 'Gestión de carteras',
-        desc: 'Media-varianza de Markowitz, CAPM, APT y modelos de factores (Fama-French) y Black-Litterman para combinar el equilibrio de mercado con opiniones de expertos.',
-        related: ['mat_optimizacion', 'mat_algebra', 'eco_renta_fija', 'act_gestion_riesgos', 'eco_micro'],
-        knowledge: 'carteras'
-    },
-    {
-        id: 'eco_fiscalidad', cluster: 'eco', name: 'Fiscalidad financiera',
-        desc: 'Tributación de las operaciones y productos financieros en el IRPF y el Impuesto sobre Sociedades: cuentas, deuda, acciones, seguros, fondos, planes de pensiones, FATCA/CRS e IVA.',
-        related: ['act_pensiones', 'act_vida', 'act_contabilidad', 'eco_renta_fija'],
-        knowledge: 'fiscalidad'
-    },
-
-    {
         id: 'eco_teoria_juegos', cluster: 'eco', name: 'Teoría de juegos',
         desc: 'Decisiones interdependientes: formas extensiva y estratégica, dominancia, equilibrio de Nash en estrategias puras y mixtas, inducción hacia atrás, conocimiento común y juegos cooperativos.',
         related: ['eco_micro', 'mat_optimizacion', 'mat_probabilidad', 'act_gestion_riesgos'],
@@ -248,20 +246,45 @@ const TOPICS = [
         knowledge: 'tfg_brecha'
     },
     {
-        id: 'eco_mate_financiera', cluster: 'eco', name: 'Matemáticas financieras',
-        desc: 'Capitalización simple y compuesta, equivalencia financiera, reserva matemática de una operación y fundamentos de la valoración de bonos y de la estructura temporal de tipos.',
-        related: ['eco_renta_fija', 'eco_macro', 'act_vida', 'mat_calculo'],
-        knowledge: 'mate_financiera'
-    },
-    {
         id: 'eco_eval_impacto', cluster: 'eco', name: 'Evaluación de impacto',
         desc: 'Inferencia causal de políticas y programas: resultados potenciales y contrafactual, aleatorización, regresión en discontinuidad, diferencias en diferencias, emparejamiento y variables instrumentales.',
         related: ['eco_econometria', 'ds_econometria', 'eco_tfg', 'ds_estadistica', 'eco_macro'],
         knowledge: 'evaluacion_impacto'
     },
 
+    // FINANZAS (sus ids conservan el prefijo eco_ de cuando eran un solo cúmulo)
     {
-        id: 'eco_derecho_bancario', cluster: 'eco', name: 'Derecho bancario',
+        id: 'eco_mate_financiera', cluster: 'fin', name: 'Matemáticas financieras',
+        desc: 'Capitalización simple y compuesta, equivalencia financiera, reserva matemática de una operación y fundamentos de la valoración de bonos y de la estructura temporal de tipos.',
+        related: ['eco_renta_fija', 'eco_macro', 'act_vida', 'mat_calculo'],
+        knowledge: 'mate_financiera'
+    },
+    {
+        id: 'eco_renta_fija', cluster: 'fin', name: 'Renta fija',
+        desc: 'Valoración de bonos, estructura temporal de los tipos de interés (contado, forward, Nelson-Siegel), duración, convexidad e inmunización de carteras.',
+        related: ['eco_derivados', 'vasicek', 'alm_redington', 'eco_macro', 'act_gestion_riesgos'],
+        knowledge: 'renta_fija'
+    },
+    {
+        id: 'eco_derivados', cluster: 'fin', name: 'Derivados financieros',
+        desc: 'Forwards, futuros y opciones: valoración por no arbitraje, movimiento browniano geométrico y lema de Itô, Black-Scholes-Merton, árbol binomial y letras griegas para cubrir posiciones.',
+        related: ['black_scholes', 'calculo_ito', 'eco_renta_fija', 'mat_probabilidad', 'mat_calculo'],
+        knowledge: 'derivados'
+    },
+    {
+        id: 'eco_cartera', cluster: 'fin', name: 'Gestión de carteras',
+        desc: 'Media-varianza de Markowitz, CAPM, APT y modelos de factores (Fama-French) y Black-Litterman para combinar el equilibrio de mercado con opiniones de expertos.',
+        related: ['mat_optimizacion', 'mat_algebra', 'eco_renta_fija', 'act_gestion_riesgos', 'eco_micro'],
+        knowledge: 'carteras'
+    },
+    {
+        id: 'eco_fiscalidad', cluster: 'fin', name: 'Fiscalidad financiera',
+        desc: 'Tributación de las operaciones y productos financieros en el IRPF y el Impuesto sobre Sociedades: cuentas, deuda, acciones, seguros, fondos, planes de pensiones, FATCA/CRS e IVA.',
+        related: ['act_pensiones', 'act_vida', 'act_contabilidad', 'eco_renta_fija'],
+        knowledge: 'fiscalidad'
+    },
+    {
+        id: 'eco_derecho_bancario', cluster: 'fin', name: 'Derecho bancario',
         desc: 'Derecho del mercado financiero: crisis de 2008 y respuesta regulatoria, Unión Bancaria (supervisión, resolución y garantía de depósitos), contratación bancaria, crédito documentario y titulización.',
         related: ['act_solvencia', 'act_derecho_seguro', 'eco_macro', 'act_gestion_riesgos', 'eco_fiscalidad'],
         knowledge: 'derecho_bancario'

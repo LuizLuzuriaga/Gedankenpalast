@@ -3,8 +3,8 @@ Gendanken Palast - Fusión de modelos 3D
 Combina alien_space_nebula_2_skybox.glb (nebulosa envolvente) y need_some_space.glb
 (nube de 50.000 puntos) en un único gedankenpalast_cosmos.glb.
 
-La nube se remodela en los 4 cúmulos de atlas.js (Ciencias Actuariales, Data Science,
-Economía y Finanzas, Matemáticas y Probabilidad) y en el núcleo del Gran Atractor.
+La nube se remodela en los cúmulos de atlas.js (Ciencias Actuariales, Data Science, Economía,
+Finanzas, Matemáticas y Probabilidad) y en el núcleo del Gran Atractor.
 Todo queda en las mismas unidades que CLUSTERS, así que main.js no reescala nada.
 
 Uso:  python -I tools/build_cosmos_glb.py
@@ -126,7 +126,10 @@ def read_clusters():
             "center": np.array([float(v) for v in m.group(3).split(",")]),
             "radius": float(m.group(4)),
         })
-    assert len(clusters) == 4, f"Se esperaban 4 cúmulos en atlas.js, hay {len(clusters)}"
+    # Cada línea de CLUSTERS tiene que encajar con el patrón: si no, ese cúmulo se quedaría sin puntos
+    block = re.search(r"const CLUSTERS = \[(.*?)\];", source, re.S).group(1)
+    expected = len(re.findall(r"\{\s*id:", block))
+    assert len(clusters) == expected, f"atlas.js tiene {expected} cúmulos y solo se leyeron {len(clusters)}"
     return clusters
 
 
