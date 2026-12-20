@@ -12,7 +12,7 @@ const Agenda = (() => {
     const UNLOCK_KEY = 'gedankenpalast.agenda.unlocked';
     const PASSWORD_SHA256 = '8399972340bc1fd817751881cc1ffade96086526fdeb3a2579bf09dcc46ff118';
     const UPCOMING_DAYS = 30;
-    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
     const WEEKDAYS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
     const SHORT_MONTHS_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
 
@@ -21,6 +21,7 @@ const Agenda = (() => {
     let hueOf = () => '#ffffff';
     let onTopic = () => {};
     const listeners = [];
+    const toggleListeners = []; // main.js: los botones de modo muestran si la agenda está abierta
 
     const ui = {
         open: false,
@@ -149,7 +150,7 @@ const Agenda = (() => {
             if (key === now) cls.push('is-today');
             if (key === ui.selected) cls.push('is-selected');
             const dots = dayEvents.slice(0, 3).map(e => `<i style="background:${e.topic ? hueOf(e.topic) : 'currentColor'}"></i>`).join('');
-            const label = `${d.getDate()} ${MONTHS[d.getMonth()]}${dayEvents.length ? `, ${dayEvents.length} evento${dayEvents.length > 1 ? 's' : ''}` : ''}`;
+            const label = `${d.getDate()} de ${MONTHS[d.getMonth()].toLowerCase()}${dayEvents.length ? `, ${dayEvents.length} evento${dayEvents.length > 1 ? 's' : ''}` : ''}`;
             cells += `<button type="button" class="${cls.join(' ')}" data-action="select-day" data-date="${key}" aria-label="${label}">
                 <span class="num">${d.getDate()}</span><span class="ag-dots">${dots}</span></button>`;
         }
@@ -184,7 +185,7 @@ const Agenda = (() => {
     function renderDay() {
         if (!ui.selected) return '';
         const d = parse(ui.selected);
-        const heading = `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+        const heading = `${d.getDate()} de ${MONTHS[d.getMonth()].toLowerCase()} de ${d.getFullYear()}`;
 
         if (ui.mode === 'password') {
             return `<section class="ag-day-panel">
@@ -283,6 +284,7 @@ const Agenda = (() => {
         panel.hidden = !open;
         tab.setAttribute('aria-expanded', String(open));
         if (open) render();
+        toggleListeners.forEach(fn => fn(open));
     }
 
     function shiftMonth(step) {
@@ -441,6 +443,9 @@ const Agenda = (() => {
         relative,
         today,
         refresh: render,
-        onChange: (fn) => listeners.push(fn)
+        onChange: (fn) => listeners.push(fn),
+        isOpen: () => ui.open,
+        close: () => { if (ui.open) setOpen(false); },
+        onToggle: (fn) => toggleListeners.push(fn)
     };
 })();

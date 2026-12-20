@@ -693,6 +693,8 @@ resizeTargets();
 // ==========================================================================
 const $ = (id) => document.getElementById(id);
 const portadaHeader = $('portada-header');
+const portadaHint = $('portada-hint');
+const portadaBits = [portadaHeader, portadaHint]; // título, firma y pista se muestran y ocultan juntos
 const app = $('app');
 const labelsLayer = $('labels');
 const clusterNav = $('cluster-nav');
@@ -860,23 +862,43 @@ filtersButton.addEventListener('click', (e) => {
     if (open) labelsMenu.hidden = true;
 });
 
-// --- Etiquetas de disciplina por gran grupo (por defecto solo se ven las del tema elegido y las de la agenda) ---
+// --- Ajustes de vista: filamentos, órbitas y nombres de temas siempre visibles por gran grupo ---
+// Sin activar nada, un cúmulo muestra los nombres de sus temas al acercarse a él o al enfocarlo.
 function renderLabelsMenu() {
     const all = state.labelGroups.size === CLUSTERS.length;
+    const sceneChip = (key, label, on) =>
+        `<button type="button" class="chip${on ? ' is-on' : ''}" data-toggle="${key}" aria-pressed="${on}">${label}</button>`;
     labelsMenu.innerHTML = `<fieldset class="filter-group">
-        <legend>Mostrar etiquetas de disciplina</legend>
+        <legend>Escena</legend>
+        ${sceneChip('filaments', 'Filamentos', state.filamentsOn)}
+        ${sceneChip('orbits', 'Órbitas', state.orbitsOn)}
+    </fieldset>
+    <fieldset class="filter-group">
+        <legend>Nombres de temas siempre visibles</legend>
         <button type="button" class="chip${all ? ' is-on' : ''}" data-group="*" aria-pressed="${all}">Todos los grupos</button>
         ${CLUSTERS.map(c => {
             const on = state.labelGroups.has(c.id);
             return `<button type="button" class="chip${on ? ' is-on' : ''}" data-group="${c.id}" aria-pressed="${on}">${esc(c.name)}</button>`;
         }).join('')}
-    </fieldset>`;
+    </fieldset>
+    <p class="filter-result">Al acercarte a un cúmulo, sus temas muestran el nombre solos.</p>`;
     labelsCount.textContent = String(state.labelGroups.size);
     labelsCount.hidden = !state.labelGroups.size;
 }
 labelsMenu.addEventListener('click', (e) => {
     const chip = e.target.closest('.chip');
     if (!chip) return;
+    if (chip.dataset.toggle === 'filaments') {
+        state.filamentsOn = !state.filamentsOn;
+        filaments.visible = state.filamentsOn;
+        renderLabelsMenu();
+        return;
+    }
+    if (chip.dataset.toggle === 'orbits') {
+        state.orbitsOn = !state.orbitsOn;
+        renderLabelsMenu();
+        return;
+    }
     const id = chip.dataset.group;
     if (id === '*') {
         state.labelGroups = state.labelGroups.size === CLUSTERS.length ? new Set() : new Set(CLUSTERS.map(c => c.id));
@@ -893,19 +915,22 @@ labelsButton.addEventListener('click', (e) => {
     if (open) filtersMenu.hidden = true;
 });
 
-// --- Interruptores ---
-function setToggle(button, on) {
-    button.setAttribute('aria-pressed', String(on));
+// --- Botones de modo (abajo a la derecha): Cosmos y Agenda ---
+const viewCosmos = $('view-cosmos');
+const viewDockLabel = $('view-dock-label');
+function renderViewDock() {
+    const agendaOpen = Agenda.isOpen();
+    const inCosmos = state.scene === 'cosmos' && !agendaOpen;
+    viewCosmos.setAttribute('aria-pressed', String(inCosmos));
+    viewDockLabel.textContent = agendaOpen ? 'Agenda' : state.scene === 'cosmos' ? 'Cosmos' : '';
 }
-$('toggle-filaments').addEventListener('click', (e) => {
-    state.filamentsOn = !state.filamentsOn;
-    filaments.visible = state.filamentsOn;
-    setToggle(e.currentTarget, state.filamentsOn);
+viewCosmos.addEventListener('click', () => {
+    if (Agenda.isOpen()) Agenda.close();
+    if (state.scene === 'portada') enterCosmos();
+    renderViewDock();
 });
-$('toggle-orbits').addEventListener('click', (e) => {
-    state.orbitsOn = !state.orbitsOn;
-    setToggle(e.currentTarget, state.orbitsOn);
-});
+Agenda.onToggle(renderViewDock);
+
 $('exit-button').addEventListener('click', () => exitCosmos());
 $('menu-button').addEventListener('click', (e) => {
     const open = !actions.classList.contains('is-open');
@@ -978,12 +1003,15 @@ searchResults.addEventListener('click', (e) => {
 });
 
 document.addEventListener('click', (e) => {
+    // composedPath() y no closest(): al pulsar una opción el menú se vuelve a dibujar y el botón pulsado ya no
+    // está en la página, así que closest() no lo encontraba y el menú se cerraba solo tras cada clic
+    const path = e.composedPath();
     if (!e.target.closest('.search')) searchResults.hidden = true;
-    if (!e.target.closest('#filters-menu') && !e.target.closest('#filters-button')) {
+    if (!path.includes(filtersMenu) && !path.includes(filtersButton)) {
         filtersMenu.hidden = true;
         filtersButton.setAttribute('aria-expanded', 'false');
     }
-    if (!e.target.closest('#labels-menu') && !e.target.closest('#labels-button')) {
+    if (!path.includes(labelsMenu) && !path.includes(labelsButton)) {
         labelsMenu.hidden = true;
         labelsButton.setAttribute('aria-expanded', 'false');
     }
@@ -1562,7 +1590,7 @@ function refreshFov() {
 function enterCosmos() {
     if (state.transitioning || state.scene !== 'portada') return;
     beginTransition();
-    portadaHeader.classList.add('is-hidden');
+    portadaBits.forEach(el => el.classList.add('is-hidden'));
 
     if (prefersReducedMotion) {
         gsap.timeline({ onComplete: finishTransition })
@@ -1596,11 +1624,11 @@ function exitCosmos() {
     beginTransition();
     actions.classList.remove('is-open');
     app.classList.add('is-arriving');
-    portadaHeader.hidden = false; // sigue con .is-hidden hasta que la membrana se abre en la portada
+    portadaBits.forEach(el => { el.hidden = false; }); // siguen con .is-hidden hasta que la membrana se abre en la portada
 
     gsap.killTweensOf(camera.position);
     gsap.killTweensOf(controls.target);
-    gsap.timeline({ onComplete: () => { portadaHeader.classList.remove('is-hidden'); finishTransition(); } })
+    gsap.timeline({ onComplete: () => { portadaBits.forEach(el => el.classList.remove('is-hidden')); finishTransition(); } })
         .to(camera.position, { duration: 1.2, x: 4, y: 3, z: 20, ease: 'power3.in', onUpdate: () => camera.lookAt(GA_POS) }, 0)
         .to(post, { warp: 1, duration: 1.2, ease: 'power2.in' }, 0)
         .to(post, { reveal: 0, duration: 0.5, ease: 'power2.in' }, 0.7)
@@ -1619,7 +1647,8 @@ function finishTransition() {
     refreshFov();
     [controls.minDistance, controls.maxDistance] = DISTANCE_LIMITS[state.scene];
     app.classList.remove('is-arriving');
-    portadaHeader.hidden = state.scene === 'cosmos';
+    portadaBits.forEach(el => { el.hidden = state.scene === 'cosmos'; });
+    renderViewDock();
     state.transitioning = false;
     controls.enabled = true;
     controls.update();
@@ -1685,6 +1714,9 @@ const projected = new THREE.Vector3();
 let labelRightEdge = Infinity; // borde izquierdo del panel abierto: las etiquetas no se asoman bajo él
 let labelTopEdge = 0;          // bajo la barra superior
 const LABEL_MARGIN = 16;
+// Un cúmulo muestra los nombres de sus temas cuando la cámara está a menos de este número de radios de su centro
+// (al enfocarlo desde la lista la cámara queda a unos 3,6 radios)
+const LABEL_NEAR = 4.2;
 
 function placeLabel(el, worldPos, visible) {
     projected.copy(worldPos).project(camera);
@@ -1755,13 +1787,16 @@ function updateCosmos(dt) {
     labelRightEdge = panel.hidden || window.innerWidth <= 760 ? Infinity : panel.getBoundingClientRect().left - 8;
     labelTopEdge = topbar.getBoundingClientRect().bottom + LABEL_MARGIN + 15; // media altura de etiqueta incluida
     placedLabels.length = 0;
-    // La etiqueta del Gran Atractor nunca se ve; las de disciplina salen por grupo desde el botón Etiquetas.
+    // La etiqueta del Gran Atractor nunca se ve. Las de disciplina salen solas en el cúmulo enfocado o cuando
+    // la cámara se acerca a uno, y siempre en los grupos activados en «Ajustes de vista».
     // Las que no son del tema elegido, ni sus vecinas, ni de la agenda, se dibujan pequeñas y de vidrio.
     const isFocal = (n) => state.selected === n.topic.id || n.nextEvent
         || (state.selected && NEIGHBOURS[state.selected].has(n.topic.id));
     topicNodes.forEach(n => n.labelEl.classList.toggle('is-glass', !!n.topic.cluster && !isFocal(n)));
+    const nearClusters = new Set(CLUSTERS.filter(c => c.id === state.focusCluster
+        || camera.position.distanceTo(clusterCenters[c.id]) < c.radius * LABEL_NEAR * viewScale()).map(c => c.id));
     const topicVisible = (n) => !!n.topic.cluster
-        && (isFocal(n) || state.labelGroups.has(n.topic.cluster));
+        && (isFocal(n) || state.labelGroups.has(n.topic.cluster) || nearClusters.has(n.topic.cluster));
     const ordered = [...topicNodes].sort((a, b) => labelPriority(a) - labelPriority(b));
     const [first, rest] = [ordered.filter(n => labelPriority(n) < 2), ordered.filter(n => labelPriority(n) === 2)];
     first.forEach(n => placeLabel(n.labelEl, n.pos, topicVisible(n)));
@@ -1818,7 +1853,7 @@ function animate() {
 renderClusterNav();
 renderFilters();
 renderLabelsMenu();
-setToggle($('toggle-orbits'), state.orbitsOn);
+renderViewDock();
 camera.lookAt(0, 0, 0);
 animate();
 

@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-    <link rel="stylesheet" href="style.css?v=9.22">
+    <link rel="stylesheet" href="style.css?v=9.24">
 </head>
 <body class="scene-portada">
     <div id="webgl-container"></div>
@@ -44,14 +44,13 @@
                     </button>
                     <div id="filters-menu" class="menu filters-menu" hidden></div>
                 </div>
+                <!-- Ajustes de vista: filamentos, órbitas y nombres de temas en un solo menú -->
                 <div class="filters">
                     <button type="button" class="control" id="labels-button" aria-expanded="false" aria-controls="labels-menu">
-                        Etiquetas <span class="count num" id="labels-count" hidden></span>
+                        Ajustes de vista <span class="count num" id="labels-count" hidden></span>
                     </button>
                     <div id="labels-menu" class="menu filters-menu" hidden></div>
                 </div>
-                <button type="button" class="control toggle" id="toggle-filaments" aria-pressed="true">Filamentos</button>
-                <button type="button" class="control toggle" id="toggle-orbits" aria-pressed="true">Órbitas</button>
                 <button type="button" class="control control-quiet" id="exit-button">Salir</button>
             </div>
             <button type="button" class="control menu-button" id="menu-button" aria-expanded="false" aria-controls="actions">Opciones</button>
@@ -94,17 +93,27 @@
         <h1 class="palast-title">Gedanken Palast</h1>
         <p class="palast-byline">Luiz Luzuriaga</p>
     </header>
+    <p id="portada-hint" class="portada-hint"><span>Pulsa la esfera para entrar</span></p>
 
-    <!-- AGENDA: pestaña inferior en portada y cosmos; la columna se despliega hacia arriba -->
+    <!-- MODOS DE VISTA: botones pequeños abajo a la derecha; la agenda se despliega hacia arriba -->
     <div id="agenda" class="agenda">
         <section id="agenda-panel" class="agenda-panel" aria-label="Agenda" hidden></section>
-        <button type="button" class="agenda-tab" id="agenda-tab" aria-expanded="false" aria-controls="agenda-panel" aria-label="Agenda">
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-                <rect x="3" y="4.5" width="14" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M3 8.5h14M7 2.5v4M13 2.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                <circle cx="13" cy="12.8" r="1.4" fill="currentColor"/>
-            </svg>
-        </button>
+        <nav class="view-dock" aria-label="Modos de vista">
+            <span class="view-dock-label" id="view-dock-label" aria-live="polite"></span>
+            <button type="button" class="view-dock-btn" id="view-cosmos" aria-pressed="false" aria-label="Cosmos 3D" title="Cosmos 3D">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <ellipse cx="10" cy="10" rx="8.5" ry="3.4" transform="rotate(-24 10 10)" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                    <circle cx="10" cy="10" r="3.6" fill="currentColor"/>
+                </svg>
+            </button>
+            <button type="button" class="view-dock-btn agenda-tab" id="agenda-tab" aria-expanded="false" aria-controls="agenda-panel" aria-label="Agenda" title="Agenda">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <rect x="3" y="4.5" width="14" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M3 8.5h14M7 2.5v4M13 2.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="13" cy="12.8" r="1.4" fill="currentColor"/>
+                </svg>
+            </button>
+        </nav>
     </div>
 
     <!-- Dependencias -->
@@ -125,8 +134,8 @@
     <script src="conocimientos_drive2.js?v=9.21"></script>
     <script src="conocimientos_contabilidad.js?v=9.21"></script>
     <script src="eventos.js?v=9.21"></script>
-    <script src="agenda.js?v=9.21"></script>
-    <script src="main.js?v=9.22"></script>
+    <script src="agenda.js?v=9.24"></script>
+    <script src="main.js?v=9.24"></script>
     <script src="python_runner.js?v=9.21"></script>
 </body>
 </html>

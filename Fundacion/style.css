@@ -179,6 +179,46 @@ button {
     transition: opacity 0.8s ease, transform 0.8s ease, visibility 0s linear 0.8s;
 }
 
+/* Pista bajo la esfera: la portada no explicaba que hay que pulsarla */
+.portada-hint {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    padding: 0 16px;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.6s ease, visibility 0s linear 0s;
+}
+
+.portada-hint span {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(10, 12, 18, 0.55);
+    color: #b9c0d0;
+    font-size: 14px;
+    font-weight: 500;
+    animation: hint-breathe 3.2s ease-in-out infinite;
+}
+
+.portada-hint.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+@keyframes hint-breathe {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portada-hint span { animation: none; }
+}
+
 /* ==========================================================================
    INTERIOR: armazón
    ========================================================================== */
@@ -316,23 +356,6 @@ button {
     transform: translateY(1px);
 }
 
-.toggle::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    border: 1.5px solid currentColor;
-}
-
-.toggle[aria-pressed="true"] {
-    background: var(--raised);
-    color: var(--text);
-}
-
-.toggle[aria-pressed="true"]::before {
-    background: currentColor;
-}
-
 .control-quiet {
     background: transparent;
 }
@@ -368,7 +391,9 @@ button {
 
 .search-results {
     left: 0;
-    right: 0;
+    min-width: 100%;
+    width: max-content;
+    max-width: min(560px, calc(100vw - 2 * var(--gutter)));
 }
 
 .search-results li[role="option"] button {
@@ -392,9 +417,9 @@ button {
 .result-name {
     flex: 1;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    padding: 8px 0;
+    line-height: 1.3;
+    overflow-wrap: break-word; /* nombres largos en dos líneas, sin cortarlos */
 }
 
 .result-scope {
@@ -1214,14 +1239,12 @@ button {
     --ag-inverse-bg: var(--text);
     --ag-inverse-text: var(--ground);
     position: fixed;
-    left: 50%;
+    right: calc(24px + env(safe-area-inset-right, 0px) + var(--panel-occupied, 0px)); /* a la izquierda del panel abierto */
     bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-    transform: translateX(-50%);
     z-index: 25;
-    margin-left: calc(var(--panel-occupied, 0px) / -2); /* se centra en el espacio que deja libre el panel */
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
     gap: 10px;
     color: var(--ag-text);
 }
@@ -1252,32 +1275,59 @@ body:has(.panel.is-full:not([hidden])) .agenda {
     display: none;
 }
 
-.agenda-tab {
-    width: 44px;
-    height: 44px;
-    border: 0;
-    border-radius: 12px;
-    background: var(--ag-surface);
-    color: var(--ag-text);
+/* Botones de modo: un grupo pequeño, como los controles de un mapa */
+.view-dock {
     display: flex;
     align-items: center;
-    justify-content: center;
-    transition: background-color 0.15s ease;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--ag-border);
+    border-radius: 12px;
+    background: var(--ag-surface);
 }
 
-body.scene-portada .agenda-tab {
-    border: 1px solid var(--ag-border);
+body.scene-portada .view-dock {
     background: rgba(17, 17, 17, 0.8);
 }
 
-.agenda-tab:hover,
-.agenda.is-open .agenda-tab {
-    background: var(--ag-raised);
+.view-dock-label {
+    padding: 0 8px 0 6px;
+    color: var(--ag-muted);
+    font-size: var(--fs-small);
+    white-space: nowrap;
 }
 
-.agenda-tab svg {
-    width: 20px;
-    height: 20px;
+.view-dock-label:empty {
+    display: none;
+}
+
+.view-dock-btn {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ag-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.view-dock-btn:hover {
+    background: var(--ag-raised);
+    color: var(--ag-text);
+}
+
+.view-dock-btn[aria-pressed="true"],
+.agenda.is-open .agenda-tab {
+    background: var(--ag-inverse-bg);
+    color: var(--ag-inverse-text);
+}
+
+.view-dock-btn svg {
+    width: 18px;
+    height: 18px;
 }
 
 .agenda-panel {
@@ -1835,11 +1885,23 @@ body.scene-portada .ag-error {
 
     /* En el móvil la agenda queda abajo a la derecha, sobre la tira de cúmulos */
     .agenda {
-        left: auto;
         right: var(--gutter);
         bottom: calc(76px + env(safe-area-inset-bottom, 0px));
-        transform: none;
-        align-items: flex-end;
+    }
+
+    /* En el móvil el buscador es estrecho: los resultados ocupan todo el ancho bajo la barra */
+    .search-results {
+        position: fixed;
+        top: calc(var(--topbar) + 4px);
+        left: var(--gutter);
+        right: var(--gutter);
+        width: auto;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .portada-hint {
+        bottom: calc(88px + env(safe-area-inset-bottom, 0px));
     }
 
     body.scene-portada .agenda {
@@ -1864,24 +1926,24 @@ body.scene-portada .ag-error {
    ETIQUETAS DE DISCIPLINA POR GRUPO: pequeñas y de vidrio
    ========================================================================== */
 .topic-label.is-glass {
-    height: 18px;
+    height: 20px;
     padding: 0 8px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(8, 9, 12, 0.74); /* oscuro: sobre los núcleos brillantes el vidrio claro no se leía */
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
-    color: rgba(255, 255, 255, 0.74);
-    font-size: 10px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 11px;
     font-weight: 400;
 }
 
 .topic-label.is-glass:hover {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(32, 34, 40, 0.92);
     color: #fff;
 }
 
 .topic-label.is-glass.is-dim {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.35);
 }
 
 /* ==========================================================================
