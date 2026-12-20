@@ -30,7 +30,7 @@ const TOPIC_PARENTS = {
 const BRANCHES = [
     { id: 'rama_vida', cluster: 'act', name: 'Vida y pensiones', topics: ['act_vida', 'act_biometria', 'act_pensiones', 'act_seguridad_social', 'lee_carter'] },
     { id: 'rama_no_vida', cluster: 'act', name: 'No Vida', topics: ['act_no_vida', 'act_mat_estabilidad_solvencia', 'act_franquicias', 'act_reserving', 'chain_ladder', 'tarificacion_poisson_gamma', 'lundberg'] },
-    { id: 'rama_solvencia', cluster: 'act', name: 'Riesgo y solvencia', topics: ['act_gestion_riesgos', 'act_solvencia', 'act_riesgo_suscripcion', 'act_erm'] },
+    { id: 'rama_solvencia', cluster: 'act', name: 'Riesgo y solvencia', topics: ['act_gestion_riesgos', 'act_solvencia', 'act_riesgo_suscripcion', 'act_erm', 'act_matematicas_seguro'] },
     { id: 'rama_contabilidad', cluster: 'act', name: 'Contabilidad y normativa', topics: ['act_contabilidad', 'act_contabilidad2', 'act_ifrs17', 'act_derecho_seguro', 'act_deontologia'] },
     { id: 'rama_estadistica', cluster: 'ds', name: 'Estadística', topics: ['ds_estadistica', 'ds_bayesiana', 'ds_simulacion', 'mcmc_bayesian', 'bootstrap_resampling'] },
     { id: 'rama_ml', cluster: 'ds', name: 'Machine Learning', topics: ['ds_ml_supervisado', 'ds_ml_no_supervisado', 'ds_deep_learning', 'ds_data_mining', 'xgboost_tweedie'] },
@@ -153,6 +153,12 @@ const TOPICS = [
         desc: 'Código de conducta del Instituto de Actuarios Españoles: ámbito, objetivos y seis principios (integridad, competencia, imparcialidad, obediencia, iniciativa y comunicación).',
         related: ['act_gestion_riesgos', 'act_contabilidad'],
         knowledge: 'deontologia'
+    },
+    {
+        id: 'act_matematicas_seguro', cluster: 'act', name: 'Las matemáticas del seguro',
+        desc: 'De Lloyd\'s a la teoría de la ruina: prima con recargo, mutualización y ley de los grandes números, tablas de vida de Gompertz y rentas vitalicias, colas pesadas y reaseguro de exceso de pérdida, proceso de Cramér–Lundberg y por qué la correlación rompe la diversificación.',
+        related: ['act_no_vida', 'act_biometria', 'act_mat_estabilidad_solvencia', 'act_solvencia', 'lundberg', 'mat_probabilidad'],
+        knowledge: 'matematicas_seguro'
     },
 
     // DATA SCIENCE

@@ -650,3 +650,51 @@ print(gs.best_params_, gs.best_score_)
         ]
     }
 };
+
+// --- LAS MATEMÁTICAS DEL SEGURO (carrusel «The mathematics of insurance» de @convexita, dic-2026) ---
+Object.assign(KNOWLEDGE, {
+    matematicas_seguro: {
+        guide: 'guias/matematicas_seguro.html',
+        sections: [
+            {
+                id: 'idea', title: 'Idea clave',
+                blocks: [
+                    { type: 'p', text: 'El seguro cambia muchas primas pequeñas por siniestros raros y grandes. Funciona porque la media de muchas pérdidas independientes es casi predecible; el recargo de seguridad, la mortalidad, las colas pesadas, el tiempo y la dependencia entre riesgos son las complicaciones que hay que añadir a esa idea.' },
+                    { type: 'list', title: 'Seis paradas', items: [
+                        '<b>Lloyd\'s</b>: precio del riesgo marítimo con recargo, $(1+\\theta)\\,pV$; los barcos sin convoy pagaban mucho más.',
+                        '<b>Mutualización</b>: la dispersión de la pérdida media cae como $1/\\sqrt N$, por eso una mutua de muchas casas es más segura que una sola.',
+                        '<b>Tablas de vida</b>: de Graunt y Halley a Gompertz; el precio de una renta vitalicia baja con la edad y con el tipo de interés.',
+                        '<b>Catástrofes</b>: con colas de Pareto la pérdida de 1 en 200 años es mucho mayor; el reaseguro de exceso de pérdida reparte los tramos.',
+                        '<b>Ruina</b>: proceso de Cramér–Lundberg; con siniestros ligeros la ruina cae exponencialmente con el capital, con colas pesadas solo como una potencia.',
+                        '<b>Límites</b>: un choque común (pandemia, ciberataque, clima) no se diversifica y la banda de incertidumbre no se cierra.'
+                    ] },
+                    { type: 'guide', text: 'Guía de repaso con siete laboratorios interactivos (prima marítima, mutua de N casas, Gompertz y rentas, programa de exceso de pérdida, pérdida de 1 en 200 años, trayectorias del superávit y choque común), formulario, código en R y Python, preguntas resueltas y tarjetas.' }
+                ]
+            },
+            {
+                id: 'formulas', title: 'Fórmulas',
+                blocks: [
+                    { type: 'formula', label: 'Prima con recargo de seguridad', tex: '\\Pi=(1+\\theta)\\,p\\,V' },
+                    { type: 'formula', label: 'Dispersión de la pérdida media de N riesgos independientes', tex: '\\sigma_N=\\sqrt{\\frac{p(1-p)}{N}}' },
+                    { type: 'formula', label: 'Gompertz y renta vitalicia', tex: '\\mu_x=a\\,e^{bx},\\qquad a_x=\\sum_{k\\ge1}\\frac{{}_kp_x}{(1+i)^k}' },
+                    { type: 'formula', label: 'Capa de reaseguro y stop-loss Pareto', tex: '\\min\\{(L-d)^+,\\ell\\},\\qquad E[(X-d)^+]=\\frac{d^{\\,1-\\alpha}}{\\alpha-1}' },
+                    { type: 'formula', label: 'Superávit y ruina con siniestros exponenciales', tex: 'U(t)=u+ct-\\sum_{i=1}^{N(t)}X_i,\\qquad \\psi(u)=\\frac{1}{1+\\theta}\\,e^{-\\theta u/\\mu(1+\\theta)}' },
+                    { type: 'formula', label: 'Cota de Lundberg y colas pesadas', tex: '\\psi(u)\\le e^{-Ru},\\qquad \\psi(u)\\sim\\frac1\\theta\\,\\bar F_I(u)' },
+                    { type: 'formula', label: 'Pérdida media con correlación $\\rho$', tex: '\\operatorname{Var}(\\bar X_N)=\\sigma^2\\Big(\\rho+\\frac{1-\\rho}{N}\\Big)' }
+                ]
+            },
+            {
+                id: 'fuentes', title: 'Fuentes',
+                blocks: [
+                    { type: 'sources', items: [
+                        '@convexita (2026). The mathematics of insurance. Carrusel de seis láminas en Instagram, 20-dic-2026.',
+                        'Gompertz (1825). On the nature of the function expressive of the law of human mortality. Philosophical Transactions of the Royal Society.',
+                        'Lundberg (1903) y Cramér (1930). Teoría colectiva del riesgo.',
+                        'Asmussen y Albrecher (2010). Ruin Probabilities, 2.ª ed. World Scientific.',
+                        'Klugman, Panjer y Willmot (2019). Loss Models: From Data to Decisions, 5.ª ed. Wiley.'
+                    ] }
+                ]
+            }
+        ]
+    }
+});
