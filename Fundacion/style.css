@@ -800,7 +800,7 @@ button {
 .icon-button {
     position: absolute;
     top: -4px;
-    right: -4px;
+    right: 0;
     width: var(--control-height);
     height: var(--control-height);
     border: 0;
@@ -828,11 +828,10 @@ button {
 
 .tabs {
     display: flex;
-    gap: 16px;
+    flex-wrap: wrap;
+    column-gap: 16px;
     margin-top: 16px;
     border-bottom: 1px solid var(--border);
-    overflow-x: auto;
-    scrollbar-width: none;
     flex: none;
 }
 
@@ -2506,9 +2505,6 @@ body.scene-portada .ag-error {
 
     .vw-chips {
         width: 100%;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
     }
 
     .vw-chip {
@@ -2518,5 +2514,437 @@ body.scene-portada .ag-error {
     /* La pestaña del borde no tapa el final de las filas */
     .view-root {
         padding-right: calc(var(--edge-handle, 24px) + 10px);
+    }
+}
+
+/* ==========================================================================
+   ESTADO DE ESTUDIO: círculo vacío (por estudiar), medio (estudiando) y lleno (dominado)
+   ========================================================================== */
+.st-icon {
+    flex: none;
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 2px solid #8a90a0;
+    background: transparent;
+}
+
+.st-icon.is-1 {
+    border-color: #4cb3f0;
+    background: linear-gradient(90deg, #4cb3f0 50%, transparent 50%);
+}
+
+.st-icon.is-2 {
+    border-color: #5cc98a;
+    background: #5cc98a;
+}
+
+.study {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.study-pill {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 13px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.study-pill:hover {
+    color: var(--text);
+    background: var(--step);
+}
+
+.study-pill.is-on {
+    border-color: var(--text);
+    background: var(--raised);
+    color: var(--text);
+}
+
+.panel.is-guide .study {
+    display: none;
+}
+
+#panel-page[hidden] {
+    display: none;
+}
+
+/* Leyenda del anillo de estado en «Ajustes de vista» */
+.study-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: var(--fs-small);
+}
+
+.study-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Listas: progreso en la cabecera, estado en filas, tabla y tarjetas */
+.vw-heading {
+    display: grid;
+    gap: 4px;
+}
+
+.vw-progress {
+    color: var(--faint);
+    font-size: var(--fs-small);
+}
+
+.vw-row .st-icon {
+    margin-right: -2px;
+}
+
+.vw-study {
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+    margin-left: -8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.vw-study:hover {
+    background: var(--raised);
+    color: var(--text);
+}
+
+.vw-card-scope .vw-card-area {
+    flex: 1;
+    min-width: 0;
+}
+
+.vw-card-study {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   PÁGINA COMPLETA DEL TEMA: el panel ocupa la pantalla bajo la barra, con el contenido a la izquierda
+   y las conexiones (mini-grafo y lista) a la derecha
+   ========================================================================== */
+.page-bar,
+.panel-links {
+    display: none;
+}
+
+.panel.is-page {
+    top: var(--topbar);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    z-index: 3;
+    padding: 22px var(--gutter) 0;
+    border-radius: 0;
+    background: var(--ground);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    grid-auto-rows: max-content;
+    align-content: start;
+    column-gap: 48px;
+}
+
+.panel.is-page > * {
+    grid-column: 1;
+    min-width: 0;
+    max-width: 860px;
+}
+
+.panel.is-page .page-bar {
+    grid-column: 1 / -1;
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-bottom: 22px;
+}
+
+.page-back {
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--text);
+}
+
+.page-back:hover {
+    background: var(--step);
+}
+
+.page-crumb {
+    color: var(--faint);
+    font-size: var(--fs-small);
+}
+
+.page-crumb [aria-current] {
+    color: var(--muted);
+}
+
+.panel.is-page .panel-head {
+    padding-right: 0;
+}
+
+.panel.is-page #panel-close,
+.panel.is-page .panel-resize {
+    display: none;
+}
+
+.panel.is-page .panel-title {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.panel.is-page .panel-desc {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* En la página se desplaza todo junto; el contenido del tema no tiene barra propia */
+.panel.is-page .panel-body {
+    flex: none;
+    overflow: visible;
+    min-height: auto;
+    padding-bottom: 64px;
+    font-size: 15.5px;
+}
+
+.panel.is-page .tab[data-section="relaciones"] {
+    display: none;
+}
+
+.panel.is-page .panel-links {
+    display: block;
+    grid-column: 2;
+    grid-row: 2 / span 30;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    max-width: none;
+    margin-bottom: 32px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+}
+
+/* La guía, a todo el ancho de la página */
+.panel.is-page.is-guide .panel-links {
+    display: none;
+}
+
+.panel.is-page .guide {
+    grid-column: 1 / -1;
+    max-width: none;
+    height: calc(100dvh - var(--topbar) - 96px);
+    margin: 14px 0 22px;
+    border-radius: var(--radius-card);
+}
+
+.panel.is-page.is-full {
+    display: flex;
+    padding: max(var(--pad), env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left));
+}
+
+.panel.is-page.is-full .page-bar {
+    display: none;
+}
+
+.panel.is-page.is-full .guide {
+    height: auto;
+    margin: 14px calc(var(--pad) * -1) 0;
+    border-radius: 0;
+}
+
+.links-title {
+    font-size: var(--fs-section);
+    font-weight: 600;
+}
+
+.links-note {
+    margin: 4px 0 6px;
+    color: var(--faint);
+    font-size: var(--fs-small);
+}
+
+.mini-graph {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    margin: 0 auto 6px;
+    overflow: visible;
+}
+
+.mini-graph line {
+    stroke: color-mix(in srgb, var(--hue) 55%, transparent);
+    stroke-width: 1;
+}
+
+.mg-center {
+    fill: var(--hue);
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 6;
+    paint-order: stroke;
+}
+
+.mg-node {
+    cursor: pointer;
+    outline: none;
+}
+
+.mg-hit {
+    fill: transparent;
+}
+
+.mg-dot {
+    fill: var(--hue);
+    transition: r 0.15s ease;
+}
+
+.mg-node:hover .mg-dot,
+.mg-node:focus-visible .mg-dot {
+    r: 9;
+}
+
+.mg-node:focus-visible .mg-hit {
+    stroke: var(--text);
+    stroke-width: 1.5;
+}
+
+.mg-label {
+    fill: #d6d9e0;
+    font-size: 11.5px;
+    stroke: var(--surface);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+}
+
+.mg-label-center {
+    fill: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.links-list {
+    list-style: none;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.links-list .related-row {
+    min-height: 40px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: 13.5px;
+}
+
+@media (max-width: 760px) {
+    .panel.is-page {
+        padding: 16px 16px 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panel.is-page .panel-links {
+        grid-column: 1;
+        grid-row: auto;
+        position: static;
+        margin-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .panel.is-page .panel-title {
+        font-size: 26px;
+    }
+
+    .panel.is-page .panel-body {
+        padding-bottom: 28px;
+    }
+
+    .vw-study-name {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   AJUSTES PARA QUE TODO QUEPA EN SU RECUADRO
+   ========================================================================== */
+/* Tabla en pantallas medianas: sin Tipo ni Recursos (salen en la página del tema) */
+@media (max-width: 1100px) {
+    .vw-table {
+        min-width: 0;
+    }
+
+    .vw-col-extra {
+        display: none;
+    }
+}
+
+/* Página del tema en tableta: una sola columna, con las conexiones debajo */
+@media (max-width: 1023px) {
+    .panel.is-page {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panel.is-page .panel-links {
+        grid-column: 1;
+        grid-row: auto;
+        position: static;
+        max-width: 560px;
+    }
+}
+
+@media (max-width: 760px) {
+    /* La tabla del móvil: tema, estado y área */
+    .vw-col-links {
+        display: none;
+    }
+
+    /* Los tres estados en una fila */
+    .study {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .study-pill {
+        justify-content: center;
+        gap: 6px;
+        padding: 0 6px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .vw-card-scope {
+        flex-wrap: wrap;
     }
 }

@@ -54,6 +54,28 @@ function resourcesOf(topic) {
 }
 const RESOURCES = Object.fromEntries(ALL_TOPICS.map(t => [t.id, resourcesOf(t)]));
 
+// Estado de estudio de cada tema (0 por estudiar, 1 estudiando, 2 dominado), guardado en este navegador
+const STUDY_NAMES = ['Por estudiar', 'Estudiando', 'Dominado'];
+const Study = (() => {
+    const KEY = 'gedankenpalast.estudio';
+    let map = {};
+    try { map = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { map = {}; }
+    const listeners = [];
+    return {
+        get: (id) => (map[id] === 1 || map[id] === 2 ? map[id] : 0),
+        set(id, k) {
+            if (k) map[id] = k;
+            else delete map[id];
+            try { localStorage.setItem(KEY, JSON.stringify(map)); } catch { /* sin localStorage: dura hasta recargar */ }
+            listeners.forEach(fn => fn(id, k));
+        },
+        onChange: (fn) => listeners.push(fn)
+    };
+})();
+
+// Subrama de cada tema (para la ruta de su página)
+const BRANCH_OF = Object.fromEntries(BRANCHES.flatMap(b => b.topics.map(id => [id, b])));
+
 const LANGUAGES = ['Python', 'R', 'LaTeX', 'Excel/VBA'];
 const FRAMEWORKS = ['Solvencia II', 'IFRS 17', 'Tarificación', 'Reservas', 'ALM'];
 
@@ -639,6 +661,8 @@ nodeGeo.setAttribute('pulse', new THREE.BufferAttribute(new Float32Array(topicNo
 // glow = 1 en los temas con guía: un halo del color de su cúmulo
 nodeGeo.setAttribute('glow', new THREE.BufferAttribute(new Float32Array(topicNodes.length), 1));
 nodeGeo.setAttribute('tint', new THREE.BufferAttribute(new Float32Array(topicNodes.length * 3), 3));
+// study = 1 estudiando (medio anillo azul), 2 dominado (anillo verde), como los iconos de las listas
+nodeGeo.setAttribute('study', new THREE.BufferAttribute(new Float32Array(topicNodes.length), 1));
 const PULSE_SPREAD = 4.0; // el sprite de un tema que late es 4 veces mayor para que quepa su anillo
 const GLOW_SPREAD = 3.0;  // y el de un tema con guía, 3 veces, para su halo
 const nodeUniforms = { uPixelRatio: pointUniforms.uPixelRatio, uTime: { value: 0 } };
@@ -649,6 +673,7 @@ const nodePoints = new THREE.Points(nodeGeo, new THREE.ShaderMaterial({
         attribute float alpha;
         attribute float pulse;
         attribute float glow;
+        attribute float study;
         attribute vec3 color;
         attribute vec3 tint;
         uniform float uPixelRatio;
@@ -658,11 +683,15 @@ const nodePoints = new THREE.Points(nodeGeo, new THREE.ShaderMaterial({
         varying float vSize;
         varying float vPulse;
         varying float vSpread;
+        varying float vStudy;
+        varying float vGlow;
         void main() {
             gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
             vSize = size * uPixelRatio;
             vPulse = pulse;
-            vSpread = pulse > 0.5 ? ${PULSE_SPREAD.toFixed(1)} : mix(1.0, ${GLOW_SPREAD.toFixed(1)}, glow);
+            vStudy = study;
+            vGlow = glow;
+            vSpread = pulse > 0.5 ? ${PULSE_SPREAD.toFixed(1)} : max(mix(1.0, ${GLOW_SPREAD.toFixed(1)}, glow), study > 0.5 ? 2.2 : 1.0);
             gl_PointSize = vSize * vSpread;
             vColor = color;
             vTint = tint;
@@ -676,6 +705,8 @@ const nodePoints = new THREE.Points(nodeGeo, new THREE.ShaderMaterial({
         varying float vSize;
         varying float vPulse;
         varying float vSpread;
+        varying float vStudy;
+        varying float vGlow;
         void main() {
             // d = 1 en el borde del disco del nodo, también en los sprites ampliados
             float d = length(gl_PointCoord - 0.5) * 2.0 * vSpread;
@@ -683,7 +714,7 @@ const nodePoints = new THREE.Points(nodeGeo, new THREE.ShaderMaterial({
             float coreR = 1.0 + 0.3 * beat * vPulse;
             float a = 1.0 - smoothstep(coreR - 3.0 / vSize, coreR, d);
             vec3 col = vColor;
-            if (vSpread > 1.01 && vPulse < 0.5) {
+            if (vGlow > 0.5 && vPulse < 0.5) {
                 // Tema con guía: el disco blanco dentro de un halo suave del color de su cúmulo
                 float halo = exp(-(d - 1.0) * (d - 1.0) * 0.9) * 0.55 * step(1.0, d);
                 col = mix(vTint, vColor, a);
@@ -695,6 +726,14 @@ const nodePoints = new THREE.Points(nodeGeo, new THREE.ShaderMaterial({
                 float ring = (1.0 - smoothstep(0.0, 0.32, abs(d - (1.1 + t * 2.6)))) * (1.0 - t) * 0.9;
                 float halo = exp(-d * d * 0.35) * 0.4 * beat;
                 a = max(a, ring + halo);
+            }
+            if (vStudy > 0.5) {
+                // Estado de estudio: anillo fino alrededor del disco; estudiando, solo su mitad izquierda
+                float ring = 1.0 - smoothstep(0.16, 0.16 + 2.5 / vSize, abs(d - 1.6));
+                if (vStudy < 1.5) ring *= step(gl_PointCoord.x, 0.5);
+                vec3 rc = vStudy < 1.5 ? vec3(0.298, 0.702, 0.941) : vec3(0.361, 0.788, 0.541);
+                col = mix(col, rc, ring);
+                a = max(a, ring);
             }
             a *= vAlpha;
             if (a < 0.01) discard;
@@ -723,6 +762,11 @@ topicNodes.forEach((n, i) => {
     cosmos.add(n.hit);
 });
 const NODE_BY_ID = Object.fromEntries(topicNodes.map(n => [n.topic.id, n]));
+function refreshStudyNodes() {
+    topicNodes.forEach(n => nodeGeo.attributes.study.setX(n.index, Study.get(n.topic.id)));
+    nodeGeo.attributes.study.needsUpdate = true;
+}
+refreshStudyNodes();
 
 // Líneas de relación del tema seleccionado
 const relationGeo = new THREE.BufferGeometry();
@@ -852,6 +896,11 @@ const portadaHint = $('portada-hint');
 const portadaBits = [portadaHeader, portadaHint]; // título, firma y pista se muestran y ocultan juntos
 const viewRoot = $('view-root');
 const panelCosmos = $('panel-cosmos');
+const panelPage = $('panel-page');
+const panelStudy = $('panel-study');
+const panelLinks = $('panel-links');
+const pageBack = $('page-back');
+const pageCrumb = $('page-crumb');
 const app = $('app');
 const labelsLayer = $('labels');
 const clusterNav = $('cluster-nav');
@@ -884,6 +933,7 @@ const state = {
     transitioning: false,
     focusCluster: null,
     selected: null,
+    page: false,              // página completa del tema abierta desde el cosmos
     filamentsOn: true,
     branchesOn: true,
     spinOn: !prefersReducedMotion, // la vista general gira despacio
@@ -1056,7 +1106,9 @@ function renderLabelsMenu() {
             return `<button type="button" class="chip${on ? ' is-on' : ''}" data-group="${c.id}" aria-pressed="${on}">${esc(c.name)}</button>`;
         }).join('')}
     </fieldset>
-    <p class="filter-result">Al acercarte a un cúmulo, sus temas muestran el nombre solos; los que tienen guía, antes.</p>`;
+    <p class="filter-result">Al acercarte a un cúmulo, sus temas muestran el nombre solos; los que tienen guía, antes.</p>
+    <p class="study-legend" aria-label="Anillo del estado de estudio">${STUDY_NAMES.map((name, i) =>
+        `<span><span class="st-icon is-${i}" aria-hidden="true"></span>${name}</span>`).join('')}</p>`;
     labelsCount.textContent = String(state.labelGroups.size);
     labelsCount.hidden = !state.labelGroups.size;
 }
@@ -1164,10 +1216,10 @@ function setView(view) {
     const list = state.view !== 'cosmos';
     app.classList.toggle('is-list-view', list);
     viewRoot.hidden = !list;
-    panelCosmos.hidden = !list;
     if (list) Vistas.render(state.view);
     if (state.scene === 'cosmos' && !state.transitioning) remember(STORE.vista, state.view);
     renderViewDock();
+    renderPageMode();
 }
 const refreshListView = () => { if (state.view !== 'cosmos') Vistas.render(); };
 
@@ -1178,6 +1230,8 @@ viewDock.addEventListener('click', (e) => {
     if (!button) return;
     if (Agenda.isOpen()) Agenda.close();
     const view = button.dataset.view;
+    if (view === 'cosmos') state.page = false;
+    else if (state.selected) closePanel();
     // Desde la portada, el Cosmos entra con su viaje; las listas abren directamente
     if (state.scene === 'portada') {
         if (state.transitioning) return;
@@ -1187,7 +1241,7 @@ viewDock.addEventListener('click', (e) => {
     setView(view);
 });
 Agenda.onToggle(renderViewDock);
-panelCosmos.addEventListener('click', () => setView('cosmos'));
+panelCosmos.addEventListener('click', () => { state.page = false; setView('cosmos'); selectTopic(state.selected); });
 
 Vistas.init({
     topics: ALL_TOPICS,
@@ -1203,7 +1257,10 @@ Vistas.init({
         return next ? Agenda.relative(next.date) : '';
     },
     selected: () => state.selected,
-    onTopic: (id) => selectTopic(id)
+    onTopic: (id) => selectTopic(id),
+    study: (id) => Study.get(id),
+    setStudy: (id, k) => Study.set(id, k),
+    studyNames: STUDY_NAMES
 });
 
 $('exit-button').addEventListener('click', () => exitCosmos());
@@ -1316,6 +1373,7 @@ window.addEventListener('keydown', (e) => {
         else if (!labelsMenu.hidden) labelsMenu.hidden = true;
         else if (panel.classList.contains('is-full')) setGuideFull(false);
         else if (!guide.hidden) closeGuide();
+        else if (state.selected && state.page && state.view === 'cosmos') { state.page = false; selectTopic(state.selected); }
         else if (state.selected) closePanel();
     }
 });
@@ -1484,7 +1542,129 @@ function openPanel(topic) {
     panel.dataset.guide = src || '';
     guideOpen.hidden = !src;
     closeGuide();
+    renderStudy(topic);
+    renderLinks(topic);
+    const branch = BRANCH_OF[topic.id];
+    pageCrumb.innerHTML = [clusterNameOf(topic), branch && branch.name].filter(Boolean).map(esc).join(' › ')
+        + ` › <span aria-current="page">${esc(topic.name)}</span>`;
+    panel.scrollTop = 0;
+    renderPageMode();
 }
+
+// --- Estado de estudio en el tema: tres botones, como en el prototipo ---
+function renderStudy(topic) {
+    const k = Study.get(topic.id);
+    panelStudy.innerHTML = STUDY_NAMES.map((name, i) => `
+        <button type="button" class="study-pill${i === k ? ' is-on' : ''}" data-study="${i}" aria-pressed="${i === k}">
+            <span class="st-icon is-${i}" aria-hidden="true"></span>${name}
+        </button>`).join('');
+}
+panelStudy.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-study]');
+    if (b && state.selected) Study.set(state.selected, Number(b.dataset.study));
+});
+Study.onChange((id) => {
+    refreshStudyNodes();
+    refreshListView();
+    if (state.selected) {
+        renderStudy(TOPIC_BY_ID[state.selected]);
+        renderLinks(TOPIC_BY_ID[state.selected]);
+    }
+});
+
+// --- Conexiones del tema: mini-grafo radial (hasta 12 vecinos) y la lista completa ---
+const shortName = (name, n) => (name.length > n ? `${name.slice(0, n - 1).trimEnd()}…` : name);
+function renderLinks(topic) {
+    const order = Object.fromEntries(CLUSTERS.map((c, i) => [c.id, i]));
+    const rels = [...NEIGHBOURS[topic.id]].map(id => TOPIC_BY_ID[id])
+        .sort((a, b) => ((order[a.cluster] ?? -1) - (order[b.cluster] ?? -1)) || a.name.localeCompare(b.name, 'es'));
+    const count = rels.length === 1 ? '1 tema conectado' : `${rels.length} temas conectados`;
+    if (!rels.length) {
+        panelLinks.innerHTML = `<h3 class="links-title" id="links-title">Conexiones</h3>
+            <p class="links-note">Este tema aún no tiene conexiones.</p>`;
+        return;
+    }
+    const W = 360, H = 300, CX = 180, CY = 150, R = 104;
+    const shown = rels.slice(0, 12);
+    const nodes = shown.map((t, k) => {
+        const a = -Math.PI / 2 + (k * 2 * Math.PI) / shown.length;
+        const x = CX + R * Math.cos(a), y = CY + R * Math.sin(a);
+        // El nombre, centrado sobre su punto (debajo en la mitad inferior), para que no se salga del recuadro
+        const below = Math.sin(a) > 0.2;
+        return { t, x, y, anchor: 'middle', lx: Math.min(W - 62, Math.max(62, x)), ly: below ? y + 22 : y - 13 };
+    });
+    const svg = `<svg class="mini-graph" viewBox="0 0 ${W} ${H}" role="group" aria-label="Mini-grafo de conexiones">
+        ${nodes.map(n => `<line x1="${CX}" y1="${CY}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}" style="--hue:${hueOf(n.t)}"/>`).join('')}
+        <circle class="mg-center" cx="${CX}" cy="${CY}" r="13" style="--hue:${hueOf(topic)}"/>
+        <text class="mg-label mg-label-center" x="${CX}" y="${CY + 32}" text-anchor="middle">${esc(shortName(topic.name, 30))}</text>
+        ${nodes.map(n => `<g class="mg-node" data-id="${n.t.id}" role="button" tabindex="0" aria-label="${esc(n.t.name)}" style="--hue:${hueOf(n.t)}">
+            <circle class="mg-hit" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="16"/>
+            <circle class="mg-dot" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="7"/>
+            <text class="mg-label" x="${n.lx.toFixed(1)}" y="${n.ly.toFixed(1)}" text-anchor="${n.anchor}">${esc(shortName(n.t.name, 19))}</text>
+        </g>`).join('')}
+    </svg>`;
+    const list = `<ul class="links-list">${rels.map(t => `
+        <li><button type="button" class="related-row" data-id="${t.id}">
+            <span class="dot" style="--hue:${hueOf(t)}"></span>
+            <span class="related-name">${esc(t.name)}</span>
+            <span class="st-icon is-${Study.get(t.id)}" role="img" aria-label="${STUDY_NAMES[Study.get(t.id)]}" title="${STUDY_NAMES[Study.get(t.id)]}"></span>
+        </button></li>`).join('')}</ul>`;
+    panelLinks.innerHTML = `<h3 class="links-title" id="links-title">Conexiones</h3>
+        <p class="links-note">${count}${rels.length > shown.length ? ` · el grafo muestra ${shown.length}` : ''} · pulsa uno para ir a él</p>
+        ${svg}${list}`;
+}
+panelLinks.addEventListener('click', (e) => {
+    const target = e.target.closest('[data-id]');
+    if (target) selectTopic(target.dataset.id);
+});
+panelLinks.addEventListener('keydown', (e) => {
+    const node = e.target.closest('.mg-node');
+    if (node && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        selectTopic(node.dataset.id);
+    }
+});
+
+// --- Página completa del tema ---
+// Desde Índice, Tabla y Tarjetas el tema se abre a toda página; en el cosmos, en el panel lateral, con un botón
+// «Página completa». Cada página tiene su enlace (…/Fundacion/#id_del_tema).
+const pageOn = () => !!state.selected && !panel.hidden && (state.view !== 'cosmos' || state.page);
+function renderPageMode() {
+    const on = pageOn();
+    panel.classList.toggle('is-page', on);
+    app.classList.toggle('has-page', on);
+    panelPage.hidden = on || !state.selected;
+    panelCosmos.hidden = !on;
+    pageBack.textContent = `← Volver a ${state.view === 'cosmos' ? 'Cosmos' : VIEW_NAMES[state.view]}`;
+    // La pestaña «Relaciones» sobra junto al mini-grafo: si estaba abierta, se vuelve a la primera
+    const active = panelTabs.querySelector('.tab.is-on');
+    if (on && active && active.dataset.section === 'relaciones') panelTabs.querySelector('.tab').click();
+    updatePanelOccupied();
+    syncHash();
+}
+function syncHash() {
+    const want = pageOn() ? `#${state.selected}` : '';
+    if ((location.hash || '') === want) return;
+    try { history.replaceState(null, '', want || `${location.pathname}${location.search}`); } catch { /* sin historial */ }
+}
+const topicFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    return TOPIC_BY_ID[id] ? id : null;
+};
+// Un enlace a …/#tema abre esa página (también si se cambia a mano la dirección)
+window.addEventListener('hashchange', () => {
+    const id = topicFromHash();
+    if (!id || id === state.selected || state.transitioning) return;
+    if (state.scene === 'portada') { enterCosmosDirect(); setView('indice'); }
+    if (state.view === 'cosmos') state.page = true;
+    selectTopic(id);
+});
+// Volver: a la lista de la que se vino o, en el cosmos, al panel lateral (y la cámara encuadra el tema junto a él)
+pageBack.addEventListener('click', () => {
+    if (state.view === 'cosmos') { state.page = false; selectTopic(state.selected); }
+    else closePanel();
+});
+panelPage.addEventListener('click', () => { state.page = true; renderPageMode(); });
 
 // Próximo evento del tema en la agenda, sobre las pestañas del panel
 function renderPanelEvent(topic) {
@@ -1524,10 +1704,12 @@ function storePanelWidth(w) {
 }
 
 // La agenda se centra en el espacio que el panel deja libre (ver .agenda en style.css)
-new ResizeObserver(() => {
-    const occupied = panel.hidden || window.innerWidth <= 760 ? 0 : panel.getBoundingClientRect().width + 14;
+function updatePanelOccupied() {
+    const occupied = panel.hidden || panel.classList.contains('is-page') || window.innerWidth <= 760
+        ? 0 : panel.getBoundingClientRect().width + 14;
     document.documentElement.style.setProperty('--panel-occupied', `${occupied}px`);
-}).observe(panel);
+}
+new ResizeObserver(updatePanelOccupied).observe(panel);
 
 let resizing = null;
 panelResize.addEventListener('pointerdown', (e) => {
@@ -1634,14 +1816,17 @@ function closeGuide() {
 
 function closePanel() {
     closeGuide();
-    panel.classList.remove('is-full', 'is-closing');
+    panel.classList.remove('is-full', 'is-closing', 'is-page');
     panel.hidden = true;
-    app.classList.remove('has-panel');
+    app.classList.remove('has-panel', 'has-page');
+    state.page = false;
     state.selected = null;
     relationLines.visible = false;
     syncLabelStates();
     remember(STORE.tema, null);
     refreshListView();
+    updatePanelOccupied();
+    syncHash();
 }
 
 panelTabs.addEventListener('click', (e) => {
@@ -1806,7 +1991,7 @@ function selectTopic(id) {
     const target = node.pos.clone();
 
     // En escritorio el panel ocupa la derecha: el tema queda en el centro del espacio libre
-    if (window.innerWidth > 760) {
+    if (window.innerWidth > 760 && !panel.classList.contains('is-page')) {
         const panelShare = Math.min(0.7, (panel.getBoundingClientRect().width + 14) / window.innerWidth);
         const distance = pos.distanceTo(target);
         const visibleWidth = 2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect;
@@ -2134,7 +2319,7 @@ function animate() {
     const guideShown = !guide.hidden;
     if (document.hidden || (guideShown && panel.classList.contains('is-full'))) { idleAccum = 0; return; }
     // En Índice, Tabla y Tarjetas el cosmos queda tapado: no se dibuja (escena y modelos siguen en memoria)
-    if (state.scene === 'cosmos' && state.view !== 'cosmos' && !state.transitioning) { idleAccum = 0; return; }
+    if (state.scene === 'cosmos' && (state.view !== 'cosmos' || panel.classList.contains('is-page')) && !state.transitioning) { idleAccum = 0; return; }
     let dt;
     if (guideShown) {
         idleAccum += raw;
@@ -2176,12 +2361,14 @@ renderViewDock();
 camera.lookAt(0, 0, 0);
 
 // Visitas siguientes: la web abre en la vista y el tema donde se dejó; la primera vez, la esfera
+// Un enlace a un tema (…/#id) abre su página sobre la última lista usada (Índice la primera vez)
 const savedView = recall(STORE.vista);
-if (savedView && savedView !== 'portada' && VIEW_NAMES[savedView]) {
+const hashTopic = topicFromHash();
+if (hashTopic || (savedView && savedView !== 'portada' && VIEW_NAMES[savedView])) {
     enterCosmosDirect();
-    setView(savedView);
-    const savedTopic = recall(STORE.tema);
-    if (savedTopic && TOPIC_BY_ID[savedTopic]) selectTopic(savedTopic);
+    setView(hashTopic && (!VIEW_NAMES[savedView] || savedView === 'cosmos') ? 'indice' : savedView);
+    const topic = hashTopic || recall(STORE.tema);
+    if (topic && TOPIC_BY_ID[topic]) selectTopic(topic);
 }
 animate();
 

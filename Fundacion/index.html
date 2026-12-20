@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-    <link rel="stylesheet" href="style.css?v=9.27">
+    <link rel="stylesheet" href="style.css?v=9.29">
 </head>
 <body class="scene-portada">
     <div id="webgl-container"></div>
@@ -67,6 +67,11 @@
             <!-- Borde arrastrable: ensancha o estrecha el panel; si se estrecha demasiado, se cierra -->
             <div class="panel-resize" id="panel-resize" role="separator" aria-orientation="vertical"
                  aria-label="Ancho del panel" tabindex="0"></div>
+            <!-- Página completa del tema (desde Índice, Tabla y Tarjetas, o con «Página completa»): volver y ruta -->
+            <nav class="page-bar" aria-label="Ruta del tema">
+                <button type="button" class="control control-quiet page-back" id="page-back">← Volver</button>
+                <p class="page-crumb" id="page-crumb"></p>
+            </nav>
             <header class="panel-head">
                 <p class="panel-scope"><span class="dot"></span><span id="panel-scope"></span></p>
                 <h2 class="panel-title" id="panel-title"></h2>
@@ -74,14 +79,18 @@
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                 </button>
             </header>
+            <div class="study" id="panel-study" role="group" aria-label="Estado de estudio"></div>
             <p class="panel-desc" id="panel-desc" hidden></p>
             <p class="panel-event" id="panel-event" hidden></p>
             <div class="panel-actions">
                 <button type="button" class="control guide-open" id="guide-open" hidden>Acceder a la guía</button>
                 <button type="button" class="control control-quiet" id="panel-cosmos" hidden>Ver en el cosmos</button>
+                <button type="button" class="control control-quiet" id="panel-page" hidden>Página completa</button>
             </div>
             <nav class="tabs" id="panel-tabs" role="tablist" aria-label="Secciones del tema"></nav>
             <div class="panel-body" id="panel-body"></div>
+            <!-- Conexiones del tema: mini-grafo y lista (solo en la página completa) -->
+            <section class="panel-links" id="panel-links" aria-labelledby="links-title"></section>
 
             <!-- Guía de estudio dentro del mismo panel (temas con `guide` en conocimientos.js) -->
             <section id="guide" class="guide" aria-label="Guía de estudio" hidden>
@@ -165,8 +174,8 @@
     <script src="conocimientos_contabilidad.js?v=9.21"></script>
     <script src="eventos.js?v=9.21"></script>
     <script src="agenda.js?v=9.24"></script>
-    <script src="views.js?v=9.27"></script>
-    <script src="main.js?v=9.27"></script>
+    <script src="views.js?v=9.29"></script>
+    <script src="main.js?v=9.28"></script>
     <script src="python_runner.js?v=9.21"></script>
 </body>
 </html>

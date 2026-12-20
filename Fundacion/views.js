@@ -2,7 +2,8 @@
  * Gedanken Palast - Modos de vista
  * Índice, Tabla y Tarjetas: el mismo atlas que el cosmos, en forma de lista para llegar rápido a un tema.
  * Pintan los temas en #view-root con los mismos filtros y buscador que el cosmos; al pulsar un tema se abre
- * su panel como en el cosmos. main.js llama a Vistas.init() con los datos y a Vistas.render() al cambiar algo.
+ * su página. Cada tema muestra su estado de estudio (por estudiar, estudiando, dominado), que en la tabla se
+ * cambia con un clic. main.js llama a Vistas.init() con los datos y a Vistas.render() al cambiar algo.
  */
 
 const Vistas = (() => {
@@ -38,6 +39,18 @@ const Vistas = (() => {
 
     const typeOf = (t) => t.method ? 'Método' : 'Tema';
 
+    // Estado de estudio: icono (círculo vacío, medio o lleno) y nombre, como en la página del tema
+    const studyIcon = (t) => {
+        const k = opts.study(t.id);
+        return `<span class="st-icon is-${k}" role="img" aria-label="${opts.studyNames[k]}" title="${opts.studyNames[k]}"></span>`;
+    };
+    function progress(list) {
+        const n = [0, 0, 0];
+        list.forEach(t => { n[opts.study(t.id)] += 1; });
+        const plural = (k, one, many) => `${n[k]} ${n[k] === 1 ? one : many}`;
+        return `${plural(2, 'dominado', 'dominados')} · ${plural(1, 'estudiando', 'estudiando')} · ${plural(0, 'por estudiar', 'por estudiar')}`;
+    }
+
     function eventBadge(t) {
         const when = opts.nextEvent(t.id);
         return when ? `<span class="vw-event">${esc(when)}</span>` : '';
@@ -55,7 +68,10 @@ const Vistas = (() => {
                 ${hue ? `<span class="dot" style="--hue:${hue}"></span>` : ''}${esc(name)} <span class="num">${count}</span>
             </button>`;
         return `<header class="vw-head">
-            <h2 class="vw-title">${TITLES[mode]} <span class="vw-count num">${list.length}</span></h2>
+            <div class="vw-heading">
+                <h2 class="vw-title">${TITLES[mode]} <span class="vw-count num">${list.length}</span></h2>
+                <p class="vw-progress">${progress(all)}</p>
+            </div>
             <div class="vw-chips" role="group" aria-label="Cúmulos">
                 ${chip(null, 'Todo', null, all.length)}
                 ${opts.clusters.map(c => [c, all.filter(t => t.cluster === c.id).length])
@@ -75,6 +91,7 @@ const Vistas = (() => {
                 <h3 class="vw-group-title"><span class="dot"></span>${esc(g.name)} <span class="num">${items.length}</span></h3>
                 <ul class="vw-list">${items.map(t => `
                     <li><button type="button" class="vw-row${t.id === selected ? ' is-selected' : ''}" data-id="${t.id}">
+                        ${studyIcon(t)}
                         <span class="vw-row-name">${esc(t.name)}${t.method && t.cluster ? '<span class="vw-kind">método</span>' : ''}</span>
                         ${eventBadge(t)}
                         <span class="vw-row-meta">${esc(extras(t).join(' · '))}</span>
@@ -92,7 +109,8 @@ const Vistas = (() => {
         const cmp = {
             name: byName,
             area: (a, b) => (order[groupOf(a)] - order[groupOf(b)]) || byName(a, b),
-            links: (a, b) => (opts.links(a.id) - opts.links(b.id)) || byName(a, b)
+            links: (a, b) => (opts.links(a.id) - opts.links(b.id)) || byName(a, b),
+            study: (a, b) => (opts.study(a.id) - opts.study(b.id)) || byName(a, b)
         }[key];
         return list.slice().sort((a, b) => dir * cmp(a, b));
     }
@@ -107,19 +125,21 @@ const Vistas = (() => {
         };
         return `<div class="vw-table-wrap"><table class="vw-table">
             <thead><tr>
-                ${th('name', 'Tema', '40%')}
-                ${th('area', 'Área', '22%')}
-                <th scope="col" style="width:10%" class="vw-col-extra">Tipo</th>
-                <th scope="col" style="width:18%" class="vw-col-extra">Recursos</th>
-                ${th('links', 'Conexiones', '10%', 'is-num')}
+                ${th('name', 'Tema', '34%')}
+                ${th('study', 'Estado', '15%')}
+                ${th('area', 'Área', '19%')}
+                <th scope="col" style="width:8%" class="vw-col-extra">Tipo</th>
+                <th scope="col" style="width:15%" class="vw-col-extra">Recursos</th>
+                ${th('links', 'Conexiones', '9%', 'is-num vw-col-links')}
             </tr></thead>
             <tbody>${sorted(list).map(t => `
                 <tr data-id="${t.id}"${t.id === selected ? ' class="is-selected"' : ''}>
                     <th scope="row"><button type="button" class="vw-link" data-id="${t.id}">${esc(t.name)}</button>${eventBadge(t)}</th>
+                    <td><button type="button" class="vw-study" data-study="${t.id}" title="Cambiar estado">${studyIcon(t)}<span class="vw-study-name">${opts.studyNames[opts.study(t.id)]}</span></button></td>
                     <td><span class="vw-area" style="--hue:${opts.hueOf(t)}"><span class="dot"></span>${esc(opts.groupName(t))}</span></td>
                     <td class="vw-muted vw-col-extra">${typeOf(t)}</td>
                     <td class="vw-muted vw-col-extra">${esc(extras(t).join(' · ') || '—')}</td>
-                    <td class="vw-muted is-num num">${opts.links(t.id)}</td>
+                    <td class="vw-muted is-num num vw-col-links">${opts.links(t.id)}</td>
                 </tr>`).join('')}
             </tbody>
         </table></div>`;
@@ -132,7 +152,8 @@ const Vistas = (() => {
         const items = list.slice().sort((a, b) => (order[groupOf(a)] - order[groupOf(b)]) || a.name.localeCompare(b.name, 'es'));
         return `<div class="vw-cards">${items.map(t => `
             <button type="button" class="vw-card${t.id === selected ? ' is-selected' : ''}" data-id="${t.id}" style="--hue:${opts.hueOf(t)}">
-                <span class="vw-card-scope"><span class="dot"></span>${esc(opts.groupName(t))} · ${typeOf(t)}${eventBadge(t)}</span>
+                <span class="vw-card-scope"><span class="dot"></span><span class="vw-card-area">${esc(opts.groupName(t))} · ${typeOf(t)}</span>${eventBadge(t)}
+                    <span class="vw-card-study">${studyIcon(t)}${opts.studyNames[opts.study(t.id)]}</span></span>
                 <span class="vw-card-name">${esc(t.name)}</span>
                 <span class="vw-card-desc">${esc(t.desc || '')}</span>
                 <span class="vw-tags">${tags(t)}</span>
@@ -152,6 +173,13 @@ const Vistas = (() => {
     }
 
     function onClick(e) {
+        // En la tabla, el estado se cambia en su sitio: por estudiar → estudiando → dominado → por estudiar
+        const study = e.target.closest('[data-study]');
+        if (study) {
+            const id = study.dataset.study;
+            opts.setStudy(id, (opts.study(id) + 1) % 3);
+            return;
+        }
         const chip = e.target.closest('[data-cluster]');
         if (chip) {
             ui.cluster = chip.dataset.cluster || null;
@@ -161,7 +189,7 @@ const Vistas = (() => {
         const sort = e.target.closest('[data-sort]');
         if (sort) {
             const key = sort.dataset.sort;
-            ui.sort = ui.sort.key === key ? { key, dir: -ui.sort.dir } : { key, dir: key === 'links' ? -1 : 1 };
+            ui.sort = ui.sort.key === key ? { key, dir: -ui.sort.dir } : { key, dir: key === 'links' || key === 'study' ? -1 : 1 };
             render();
             return;
         }
