@@ -659,16 +659,18 @@ Object.assign(KNOWLEDGE, {
             {
                 id: 'idea', title: 'Idea clave',
                 blocks: [
-                    { type: 'p', text: 'El seguro cambia muchas primas pequeñas por siniestros raros y grandes. Funciona porque la media de muchas pérdidas independientes es casi predecible; el recargo de seguridad, la mortalidad, las colas pesadas, el tiempo y la dependencia entre riesgos son las complicaciones que hay que añadir a esa idea.' },
-                    { type: 'list', title: 'Seis paradas', items: [
+                    { type: 'p', text: 'El seguro cambia muchas primas pequeñas por siniestros raros y grandes. Funciona porque la media de muchas pérdidas independientes es casi predecible; el recargo de seguridad, la mortalidad, las colas pesadas, el tiempo y la dependencia entre riesgos son las complicaciones que hay que añadir a esa idea. El crédito y las burbujas usan las mismas piezas: probabilidad de impago, correlación y colas, y expectativas que se refuerzan a sí mismas.' },
+                    { type: 'list', title: 'Ocho paradas', items: [
                         '<b>Lloyd\'s</b>: precio del riesgo marítimo con recargo, $(1+\\theta)\\,pV$; los barcos sin convoy pagaban mucho más.',
                         '<b>Mutualización</b>: la dispersión de la pérdida media cae como $1/\\sqrt N$, por eso una mutua de muchas casas es más segura que una sola.',
                         '<b>Tablas de vida</b>: de Graunt y Halley a Gompertz; el precio de una renta vitalicia baja con la edad y con el tipo de interés.',
                         '<b>Catástrofes</b>: con colas de Pareto la pérdida de 1 en 200 años es mucho mayor; el reaseguro de exceso de pérdida reparte los tramos.',
                         '<b>Ruina</b>: proceso de Cramér–Lundberg; con siniestros ligeros la ruina cae exponencialmente con el capital, con colas pesadas solo como una potencia.',
-                        '<b>Límites</b>: un choque común (pandemia, ciberataque, clima) no se diversifica y la banda de incertidumbre no se cierra.'
+                        '<b>Límites</b>: un choque común (pandemia, ciberataque, clima) no se diversifica y la banda de incertidumbre no se cierra.',
+                        '<b>Crédito</b>: la deuda es una opción (Merton), el Z de Altman clasifica, $S(t)=e^{-\\int\\lambda}$ da la supervivencia y la cópula gaussiana explica por qué 2008 fue un choque común.',
+                        '<b>Burbujas</b>: precio $=$ valor fundamental $+$ burbuja; la burbuja racional crece a la tasa de descuento, la imitación (Kirman) la sostiene y el apalancamiento $g=\\phi(L-1)$ la rompe.'
                     ] },
-                    { type: 'guide', text: 'Guía de repaso con siete laboratorios interactivos (prima marítima, mutua de N casas, Gompertz y rentas, programa de exceso de pérdida, pérdida de 1 en 200 años, trayectorias del superávit y choque común), formulario, código en R y Python, preguntas resueltas y tarjetas.' }
+                    { type: 'guide', text: 'Guía de repaso con catorce laboratorios interactivos (siete de seguro, más Merton, Z de Altman, matriz de transición, cartera con cópula, Gordon y Blanchard, Kirman y espiral de desapalancamiento), línea del tiempo filtrable de seguro, crédito y burbujas con imágenes, orígenes de las aseguradoras, formulario, código en R y Python, preguntas resueltas y tarjetas.' }
                 ]
             },
             {
@@ -680,7 +682,12 @@ Object.assign(KNOWLEDGE, {
                     { type: 'formula', label: 'Capa de reaseguro y stop-loss Pareto', tex: '\\min\\{(L-d)^+,\\ell\\},\\qquad E[(X-d)^+]=\\frac{d^{\\,1-\\alpha}}{\\alpha-1}' },
                     { type: 'formula', label: 'Superávit y ruina con siniestros exponenciales', tex: 'U(t)=u+ct-\\sum_{i=1}^{N(t)}X_i,\\qquad \\psi(u)=\\frac{1}{1+\\theta}\\,e^{-\\theta u/\\mu(1+\\theta)}' },
                     { type: 'formula', label: 'Cota de Lundberg y colas pesadas', tex: '\\psi(u)\\le e^{-Ru},\\qquad \\psi(u)\\sim\\frac1\\theta\\,\\bar F_I(u)' },
-                    { type: 'formula', label: 'Pérdida media con correlación $\\rho$', tex: '\\operatorname{Var}(\\bar X_N)=\\sigma^2\\Big(\\rho+\\frac{1-\\rho}{N}\\Big)' }
+                    { type: 'formula', label: 'Pérdida media con correlación $\\rho$', tex: '\\operatorname{Var}(\\bar X_N)=\\sigma^2\\Big(\\rho+\\frac{1-\\rho}{N}\\Big)' },
+                    { type: 'formula', label: 'Deuda como opción (Merton) y distancia al impago', tex: 'E=V\\,N(d_1)-D\\,e^{-rT}N(d_2),\\qquad \\mathrm{PD}=N(-\\mathrm{DD})' },
+                    { type: 'formula', label: 'Diferencial de crédito y supervivencia', tex: 's\\approx(1-R)\\lambda,\\qquad S(t)=e^{-\\int_0^t\\lambda(u)\\,du}' },
+                    { type: 'formula', label: 'Cópula gaussiana de un factor', tex: 'X_i=\\sqrt\\rho\\,Z+\\sqrt{1-\\rho}\\,\\varepsilon_i' },
+                    { type: 'formula', label: 'Valor fundamental y burbuja racional', tex: 'f=\\frac{d_1}{r-g},\\qquad p_t=f_t+b_t,\\quad E_t\\,b_{t+1}=(1+r)\\,b_t' },
+                    { type: 'formula', label: 'Espiral de desapalancamiento', tex: 'g=\\phi\\,(L-1),\\qquad \\text{caída total}=\\frac{s}{1-g}' }
                 ]
             },
             {
@@ -688,6 +695,9 @@ Object.assign(KNOWLEDGE, {
                 blocks: [
                     { type: 'sources', items: [
                         '@convexita (2026). The mathematics of insurance. Carrusel de seis láminas en Instagram, 20-dic-2026.',
+                        '@convexita (2026). The mathematics of credit (18-dic-2026) y The mathematics of bubbles (16-dic-2026). Carruseles en Instagram.',
+                        'Merton (1974). On the pricing of corporate debt. Journal of Finance. Altman (1968). Financial ratios, discriminant analysis and the prediction of corporate bankruptcy. Journal of Finance.',
+                        'Li (2000). On default correlation: a copula function approach. Blanchard y Watson (1982). Bubbles, rational expectations and financial markets. Kirman (1993). Ants, rationality and recruitment. Phillips, Shi y Yu (2015). Testing for multiple bubbles.',
                         'Gompertz (1825). On the nature of the function expressive of the law of human mortality. Philosophical Transactions of the Royal Society.',
                         'Lundberg (1903) y Cramér (1930). Teoría colectiva del riesgo.',
                         'Asmussen y Albrecher (2010). Ruin Probabilities, 2.ª ed. World Scientific.',

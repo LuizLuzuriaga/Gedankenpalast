@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Guía de las matemáticas del seguro: prima con recargo, mutualización y ley de los grandes números, tablas de vida de Gompertz y rentas vitalicias, colas pesadas y reaseguro de exceso de pérdida, teoría de la ruina de Cramér–Lundberg y límites de la diversificación, con laboratorios interactivos y código en R y Python.">
-<title>Las matemáticas del seguro</title>
+<title>Las matemáticas del seguro, del crédito y de las burbujas</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230a0a0b'/%3E%3Cellipse cx='11' cy='9' rx='3.5' ry='2' fill='%232a2a2d' transform='rotate(-32 11 9)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -255,22 +255,37 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
 .ord-t h4 { margin: 0 0 2px; font-size: 15.5px; }
 .ord-t p { margin: 0; line-height: 1.5; font-size: 15px; }
 @media (max-width: 600px) { .orden li { grid-template-columns: 30px 1fr; } .ord-t { grid-column: 1 / -1; } }
+
+.tl-filter { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; }
+.tl-filter button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border, rgba(255,255,255,.2)); background: transparent; color: var(--muted); cursor: pointer; }
+.tl-filter button.on[data-k="seg"] { background: rgba(94,155,255,.18); color: #9cc0ff; border-color: #5e9bff; }
+.tl-filter button.on[data-k="cre"] { background: rgba(88,200,140,.16); color: #7fdcae; border-color: #58c88c; }
+.tl-filter button.on[data-k="bur"] { background: rgba(255,150,90,.16); color: #ffae7d; border-color: #ff965a; }
+.tl-item.k-cre::after { background: #58c88c; } .tl-item.k-bur::after { background: #ff965a; }
+.tl-item.k-cre .tl-year b { color: #7fdcae; } .tl-item.k-bur .tl-year b { color: #ffae7d; }
+.tl-item.hid { display: none; }
+.kt { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.k-seg > .tl-card > .kt { color: #9cc0ff; } .k-cre > .tl-card > .kt { color: #7fdcae; } .k-bur > .tl-card > .kt { color: #ffae7d; }
+.tl-also { margin: 0; padding: 8px 12px; border-left: 3px solid var(--muted); background: rgba(255,255,255,.04); border-radius: 0 6px 6px 0; font-size: 14.5px; }
+.tl-also .kt { display: block; margin-bottom: 2px; }
+.tl-also.k-cre { border-color: #58c88c; } .tl-also.k-bur { border-color: #ff965a; } .tl-also.k-seg { border-color: #5e9bff; }
+.tl-also.k-cre .kt { color: #7fdcae; } .tl-also.k-bur .kt { color: #ffae7d; } .tl-also.k-seg .kt { color: #9cc0ff; }
 </style>
 </head>
 <body>
 <nav class="toc" aria-label="Índice">
   <div class="in">
     <a href="../" target="_top">← Gedanken Palast</a>
-    <a href="#mapa">Mapa</a><a href="#historia">1 · Lloyd's</a><a href="#pooling">2 · Mutualización</a><a href="#vida">3 · Tablas de vida</a><a href="#cat">4 · Catástrofes</a><a href="#ruina">5 · Ruina</a><a href="#limites">6 · Límites</a><a href="#tiempo">Línea del tiempo</a><a href="#aseguradoras">Aseguradoras</a><a href="#formulas">Fórmulas</a><a href="#codigo">Código</a><a href="#preguntas">Preguntas</a><a href="#tarjetas">Tarjetas</a><a href="#fuentes">Fuentes</a>
+    <a href="#mapa">Mapa</a><a href="#historia">1 · Lloyd's</a><a href="#pooling">2 · Mutualización</a><a href="#vida">3 · Tablas de vida</a><a href="#cat">4 · Catástrofes</a><a href="#ruina">5 · Ruina</a><a href="#limites">6 · Límites</a><a href="#credito">7 · Crédito</a><a href="#burbujas">8 · Burbujas</a><a href="#tiempo">Línea del tiempo</a><a href="#aseguradoras">Aseguradoras</a><a href="#formulas">Fórmulas</a><a href="#codigo">Código</a><a href="#preguntas">Preguntas</a><a href="#tarjetas">Tarjetas</a><a href="#fuentes">Fuentes</a>
   </div>
 </nav>
 <div class="wrap">
 <header class="hero">
   <div class="eyebrow">Ciencias Actuariales · Riesgo y solvencia · Guía de repaso</div>
-  <h1>Las matemáticas del seguro</h1>
-  <p class="lede">Muchas primas pequeñas frente a siniestros raros y grandes. Un recorrido en seis paradas, de las cafeterías de Londres a la teoría de la ruina: cómo se pone precio al riesgo marítimo, por qué una mutua de muchas casas es más segura que una sola, cómo una tabla de vida se convierte en el precio de una renta, quién paga cada tramo de una catástrofe y cuándo dejan de funcionar las fórmulas.</p>
+  <h1>Las matemáticas del seguro, del crédito y de las burbujas</h1>
+  <p class="lede">Muchas primas pequeñas frente a siniestros raros y grandes. Un recorrido en ocho paradas, de las cafeterías de Londres a la teoría de la ruina: cómo se pone precio al riesgo marítimo, por qué una mutua de muchas casas es más segura que una sola, cómo una tabla de vida se convierte en el precio de una renta, quién paga cada tramo de una catástrofe y cuándo dejan de funcionar las fórmulas. Dos paradas más llevan las mismas herramientas al <b>crédito</b> (la deuda como opción, el scoring, la probabilidad de impago, la cópula gaussiana y 2008) y a las <b>burbujas</b> (valor fundamental, imitación, detección y espirales de ventas), con una línea del tiempo que las cruza.</p>
   <div class="hero-meta">
-    <span class="chip">Idea original: carrusel de <b>@convexita</b> en Instagram, «The mathematics of insurance» (20-dic-2026)</span>
+    <span class="chip">Ideas originales: carruseles de <b>@convexita</b> en Instagram, «The mathematics of insurance» (20-dic-2026), «The mathematics of credit» (18-dic-2026) y «The mathematics of bubbles» (16-dic-2026)</span>
     <span class="src">Gráficos y simulaciones rehechos para esta guía</span>
   </div>
   <div class="legend" aria-label="Leyenda de los gráficos">
@@ -292,6 +307,8 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
       <tr><td><a href="#cat">4. Catástrofes</a></td><td>¿Qué pasa cuando un solo suceso afecta a todos?</td><td>Colas de Pareto y capas de reaseguro</td></tr>
       <tr><td><a href="#ruina">5. Ruina</a></td><td>¿Con cuánto capital no quiebra la compañía?</td><td>Proceso de Cramér–Lundberg y \(\psi(u)\)</td></tr>
       <tr><td><a href="#limites">6. Límites</a></td><td>¿Dónde fallan la mutualización y las fórmulas de ruina?</td><td>Choques comunes y colas pesadas</td></tr>
+      <tr><td><a href="#credito">7. Crédito</a></td><td>¿Cuánto vale una promesa de pago y cuándo falla a la vez?</td><td>Merton, Z de Altman, \(S(t)=e^{-\int\lambda}\), cópula gaussiana</td></tr>
+      <tr><td><a href="#burbujas">8. Burbujas</a></td><td>¿Cuándo un precio deja de ser el valor y cómo se rompe?</td><td>Gordon, burbuja racional, Kirman, BSADF, espiral \(g=\phi(L-1)\)</td></tr>
     </tbody>
   </table></div>
   <div class="callout key"><h4>El hilo de toda la guía</h4>
@@ -507,25 +524,196 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
   </div>
 </section>
 
+<section id="credito">
+  <div class="sec-head"><div class="eyebrow">Parada 7</div><h2>Las matemáticas del crédito: el precio de una promesa de pago</h2></div>
+  <p class="note">Un préstamo es una promesa. Su precio depende de la probabilidad de que no se cumpla y de cuánto se recupera si falla. Es la misma lógica del seguro, con tres cambios: el asegurado es el prestamista, el siniestro es el impago y la correlación manda.</p>
+  <article class="story">
+    <figure class="story-img"><a href="https://commons.wikimedia.org/wiki/File:Quinten_Massijs_(I)_-_The_Moneylender_and_his_Wife_-_WGA14281.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Quinten_Massijs_(I)_-_The_Moneylender_and_his_Wife_-_WGA14281.jpg?width=720" alt="El prestamista y su mujer, de Quentin Massys, 1514" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Quentin Massys, <i>El prestamista y su mujer</i>, 1514. <span class="lic">Dominio público</span></figcaption></figure>
+    <div class="story-txt"><span class="tag">Relato histórico</span><h3>Del tablero del prestamista a la agencia de calificación</h3><p>Las tablillas de arcilla de Mesopotamia ya recogen préstamos de plata de hace unos 4.000 años, y el Código de Hammurabi, hacia 1750 a. C., ponía límites a los intereses. En 1397 Giovanni de' Medici abrió en Florencia el banco que acabaría financiando a papas y reyes. Un siglo después Jakob Fugger prestaba a emperadores, y esa deuda pagó la elección de Carlos V en 1519.</p><p>Massys pintó en 1514 a un prestamista que pesa las monedas una a una mientras su mujer, con un libro de horas, se distrae mirando el dinero. Todo dependía de que el prestamista conociera al deudor. El salto del siglo XIX fue convertir esa confianza en información. En 1841 Lewis Tappan abrió en Nueva York una agencia mercantil que vendía informes sobre la solvencia de los comerciantes, y en 1909 John Moody empezó a calificar con letras los bonos de ferrocarril.</p><p>Las matemáticas llegaron después. Fisher (1936) y Altman (1968) pusieron números a la información de los balances, y en 1974 Robert Merton vio que una deuda no es más que una opción.</p></div>
+  </article>
+  <div class="sub">
+    <h3>7.1 La deuda como una opción (Merton y Black)</h3>
+    <p>Una empresa tiene activos de valor \(V\) y debe \(D\) a un plazo \(T\). A vencimiento, los accionistas cobran \((V-D)^+\) y los acreedores \(\min(V,D)\). Es decir, <b>las acciones son una opción de compra sobre los activos</b>, y la deuda es un bono sin riesgo menos una opción de venta que los accionistas tienen sobre la empresa. Con activos lognormales de volatilidad \(\sigma\):</p>
+    <div class="math">\[ E=V\,N(d_1)-D\,e^{-rT}N(d_2),\qquad d_2=\frac{\ln(V/D)+(r-\tfrac12\sigma^2)T}{\sigma\sqrt T},\quad d_1=d_2+\sigma\sqrt T. \]</div>
+    <p>La <b>distancia al impago</b> mide a cuántas desviaciones típicas está el valor esperado de los activos de la deuda, y de ahí sale la probabilidad de impago real (con el rendimiento esperado \(\mu\)) y la «neutra al riesgo» (con \(r\)), que es la que fija el precio:</p>
+    <div class="math">\[ \mathrm{DD}=\frac{\ln(V/D)+(\mu-\tfrac12\sigma^2)T}{\sigma\sqrt T},\qquad \mathrm{PD}=N(-\mathrm{DD}),\qquad \text{PD neutra}=N(-d_2). \]</div>
+    <div class="card"><span class="tag">Ejemplo</span><p>\(V=100\), \(D=60\), \(\sigma=25\,\%\), \(r=3\,\%\), \(\mu=8\,\%\), \(T=5\). El capital propio vale 50,6 y la deuda 49,4 (frente a \(60e^{-0,15}=51,6\) sin riesgo). La probabilidad de impago real es del 8,9 % y la neutra del 18,3 %. El diferencial de crédito sale en unos 90 puntos básicos.</p></div>
+    <div class="callout key"><h4>Lo que enseña el modelo</h4><p>Los accionistas <b>ganan con la volatilidad</b>, porque su opción vale más cuanto más oscilen los activos. Los acreedores ganan lo contrario. A más apalancamiento \(D/V\) y más volatilidad, más diferencial, y más aún a plazos cortos si la empresa ya está cerca de la quiebra.</p></div>
+  </div>
+  <div class="lab" id="lab-merton"><div class="lab-title">Laboratorio · Merton: probabilidad de impago y diferencial</div>
+    <div class="ctl"><label>Deuda D (con V = 100)<input id="mt_D" type="number" value="60" step="5" min="10" max="150"></label><label>Volatilidad σ (%)<input id="mt_s" type="number" value="25" step="5" min="5" max="80"></label><label>Tipo sin riesgo r (%)<input id="mt_r" type="number" value="3" step="0.5" min="0" max="10"></label><label>Rendimiento esperado μ (%)<input id="mt_mu" type="number" value="8" step="1" min="0" max="20"></label><label>Plazo T (años)<input id="mt_T" type="number" value="5" step="1" min="0.5" max="30"></label></div>
+    <div class="stats" id="mt_stats"></div>
+    <div class="grid2">
+      <figure class="fig" id="mt_fig1"><div class="tl-scroll"></div><figcaption>Densidad del valor de los activos a vencimiento. La zona naranja a la izquierda de la deuda es el impago.</figcaption></figure>
+      <figure class="fig" id="mt_fig2"><div class="tl-scroll"></div><figcaption>Diferencial de crédito según el plazo para deuda de 0,4 V, 0,6 V, 0,8 V y V. Punteado: tu deuda del control.</figcaption></figure>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>7.2 Scoring: convertir a un deudor en un número</h3>
+    <p>Merton necesita el valor de mercado de los activos, que no se observa. El camino práctico es estadístico: tomar razones del balance y buscar la combinación que mejor separa a las empresas que quiebran de las que no. R. A. Fisher propuso en 1936 el <b>análisis discriminante</b> para clasificar flores. Edward Altman lo aplicó en 1968 a 33 empresas quebradas y 33 sanas, y obtuvo el <i>Z-score</i>:</p>
+    <div class="math">\[ Z=1{,}2X_1+1{,}4X_2+3{,}3X_3+0{,}6X_4+1{,}0X_5, \]</div>
+    <p>con \(X_1\) capital circulante, \(X_2\) beneficios retenidos y \(X_3\) EBIT, todos sobre activos; \(X_4\) capitalización bursátil sobre pasivos y \(X_5\) ventas sobre activos. Por debajo de 1,81 es zona de peligro; por encima de 2,99, zona segura. Hoy se prefiere la <b>regresión logística</b>, que devuelve una probabilidad:</p>
+    <div class="math">\[ p=\frac{1}{1+e^{-(\beta_0+\boldsymbol\beta^\top\mathbf x)}}. \]</div>
+    <p>Se valora con la curva ROC: de cada nivel de corte se anota qué proporción de impagos se detecta frente a qué proporción de falsas alarmas, y el área bajo la curva (AUC) mide la capacidad de ordenar: 0,5 es azar y 1 es perfecto.</p>
+  </div>
+  <div class="lab" id="lab-z"><div class="lab-title">Laboratorio · Z-score de Altman</div>
+    <div class="ctl"><label>X₁ capital circulante / activos<input id="zs_x1" type="number" value="0.05" step="0.01"></label><label>X₂ beneficios retenidos / activos<input id="zs_x2" type="number" value="0.10" step="0.01"></label><label>X₃ EBIT / activos<input id="zs_x3" type="number" value="0.04" step="0.01"></label><label>X₄ capitalización / pasivos<input id="zs_x4" type="number" value="0.6" step="0.1"></label><label>X₅ ventas / activos<input id="zs_x5" type="number" value="1.0" step="0.1"></label></div>
+    <div class="stats" id="zs_stats"></div>
+  </div>
+  <div class="sub">
+    <h3>7.3 Probabilidad de impago: la mortalidad de un préstamo</h3>
+    <p>Un impago se parece a una muerte. Con una <b>intensidad de impago</b> \(\lambda(t)\) (el análogo de la fuerza de mortalidad de la parada 3) la probabilidad de seguir pagando es</p>
+    <div class="math">\[ S(t)=\exp\Big(-\int_0^t\lambda(u)\,du\Big),\qquad s\approx(1-R)\,\lambda, \]</div>
+    <p>donde \(R\) es la recuperación y \(s\) el diferencial de crédito anual. Con \(R=40\,\%\), un diferencial de 300 pb implica \(\lambda=5\,\%\) al año y una supervivencia del 60,7 % a diez años. Poisson (1837), con su <i>ley de los sucesos raros</i>, y Halley, con su tabla de vida de 1693, ya habían puesto esas matemáticas en marcha.</p>
+    <p>Las agencias publican además una <b>matriz de transición</b> anual entre calificaciones, con el impago como estado absorbente. Si \(M\) es esa matriz, la probabilidad de cambiar de calificación en \(t\) años es \(M^t\), y la última columna da el impago acumulado.</p>
+  </div>
+  <div class="lab" id="lab-rating"><div class="lab-title">Laboratorio · matriz de transición y supervivencia</div>
+    <div class="ctl"><label>Horizonte (años)<input id="rt_t" type="number" value="5" step="1" min="1" max="10"></label><label>Diferencial s (pb)<input id="rt_s" type="number" value="300" step="50" min="10" max="3000"></label><label>Recuperación R (%)<input id="rt_R" type="number" value="40" step="5" min="0" max="90"></label></div>
+    <div class="stats" id="rt_stats"></div>
+    <div class="grid2">
+      <figure class="fig" id="rt_fig1"><div class="tl-scroll"></div><figcaption>Impago acumulado por calificación al aplicar la matriz anual \(t\) veces.</figcaption></figure>
+      <figure class="fig" id="rt_fig2"><div class="tl-scroll"></div><figcaption>Supervivencia con un diferencial constante de 100, 300 y 800 pb (R = 40 %) y, punteada, la del control.</figcaption></figure>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>7.4 Riesgo de cartera: la cópula gaussiana</h3>
+    <p>Una cartera de préstamos se parece a una mutua de casas (parada 2), con una diferencia grave: los impagos tienden a producirse juntos. El modelo de un factor (Vasicek) lo expresa con un riesgo común \(Z\) y un riesgo propio \(\varepsilon_i\):</p>
+    <div class="math">\[ X_i=\sqrt\rho\,Z+\sqrt{1-\rho}\,\varepsilon_i,\qquad \text{impago si }X_i<N^{-1}(p),\qquad p(Z)=N\!\Big(\frac{N^{-1}(p)-\sqrt\rho\,Z}{\sqrt{1-\rho}}\Big). \]</div>
+    <p>Dado \(Z\), los impagos son independientes con probabilidad \(p(Z)\); sin condicionar, hay correlación \(\rho\). David Li (2000) usó esta <b>cópula gaussiana</b> para modelar los tiempos de impago de muchas empresas con un solo número. La pérdida esperada no cambia con \(\rho\), pero sí la cola: con 125 préstamos, \(p=5\,\%\) y pérdida del 60 % en caso de impago, la pérdida esperada es siempre del 3 %, y la probabilidad de perder más del 10 % de la cartera pasa del 0,38 % de los años con \(\rho=0{,}05\) al 9,0 % con \(\rho=0{,}5\).</p>
+    <div class="callout"><h4>Tramos</h4><p>Se reparte la pérdida de la cartera en capas, como el exceso de pérdida del reaseguro (parada 4): capital (0–3 %), mezzanine (3–10 %) y sénior (10–15 %). Al subir \(\rho\), el tramo de capital <b>mejora</b> (hay más años sin pérdidas) y el sénior <b>empeora</b>. Por eso es tan sensible a un parámetro que no se observa.</p></div>
+  </div>
+  <div class="lab" id="lab-copula"><div class="lab-title">Laboratorio · cartera de préstamos con cópula gaussiana</div>
+    <div class="ctl"><label>Préstamos N<input id="cp_N" type="number" value="125" step="25" min="20" max="500"></label><label>Prob. de impago p (%)<input id="cp_p" type="number" value="5" step="1" min="0.5" max="30"></label><label>Pérdida si hay impago (%)<input id="cp_L" type="number" value="60" step="5" min="10" max="100"></label><label>Correlación ρ (%)<input id="cp_rho" type="number" value="50" step="5" min="0" max="95"></label><label>Umbral de pérdida (%)<input id="cp_u" type="number" value="10" step="1" min="1" max="50"></label></div>
+    <div class="stats" id="cp_stats"></div>
+    <div class="grid2">
+      <figure class="fig" id="cp_fig1"><div class="tl-scroll"></div><figcaption>Distribución de la pérdida anual de la cartera. Azul: ρ = 5 %. Naranja: el ρ del control. Misma media, colas muy distintas.</figcaption></figure>
+      <figure class="fig" id="cp_fig2"><div class="tl-scroll"></div><figcaption>Pérdida esperada de cada tramo según la correlación: el capital mejora y el sénior empeora al subir ρ.</figcaption></figure>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>7.5 2008: permutas de impago y el vendedor de protección</h3>
+    <p>Una <b>permuta de impago de crédito</b> (CDS) es un seguro sobre un bono. El comprador paga una prima \(s\) y, si hay impago, el vendedor le entrega \(1-R\) por unidad de nominal. En equilibrio \(s\approx(1-R)\lambda\). Valorar un CDS sobre un tramo de una cartera exige la cópula anterior, y el vendedor de la protección debe seguir en pie cuando llega el siniestro.</p>
+    <div class="grid3">
+      <div class="card"><span class="tag">Correlación</span><p>No se observa directamente y un solo número no describe cómo se agrupan los impagos. Con 125 préstamos, la pérdida esperada del tramo sénior pasó del 0,08 % en calma al 16 % en la crisis.</p></div>
+      <div class="card"><span class="tag">Contraparte</span><p>Quien vende protección puede fallar cuando más se la necesita. AIG había vendido protección a gran escala sin reservas para un fallo simultáneo.</p></div>
+      <div class="card"><span class="tag">Calificación</span><p>Un AAA decía algo sobre la probabilidad de impago en el modelo, no sobre cómo se comportaría en una crisis sistémica.</p></div>
+    </div>
+  <article class="story">
+    <figure class="story-img"><a href="https://commons.wikimedia.org/wiki/File:Lehman_Brothers-NYC-20080915.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lehman_Brothers-NYC-20080915.jpg?width=720" alt="Sede de Lehman Brothers en Nueva York el día de su quiebra" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Sede de Lehman Brothers, 15-sep-2008. Foto: Robert Scoble. <span class="lic">CC BY 2.0</span></figcaption></figure>
+    <div class="story-txt"><span class="tag">Relato histórico</span><h3>15 de septiembre de 2008: el día que falló la correlación</h3><p>Entre 2004 y 2007 los bancos de Estados Unidos concedieron hipotecas a deudores débiles, las juntaron en carteras y cortaron esas carteras en tramos. Los tramos de arriba se calificaban AAA con un razonamiento: para que fallasen hacía falta que muchos prestatarios dejaran de pagar a la vez, y eso se juzgaba casi imposible. Cada tramo se valoraba con una cópula gaussiana y un solo número para la correlación.</p><p>El número resultó ser falso. Cuando bajó el precio de las casas, el factor común movió a todos los deudores juntos. Northern Rock sufrió una corrida de ahorradores en septiembre de 2007, Bear Stearns cayó en marzo de 2008 y Lehman Brothers se declaró en quiebra el 15 de septiembre. AIG, una aseguradora, había vendido protección contra impago (permutas de crédito) sobre deuda hipotecaria, y necesitó un rescate público de unos 85.000 millones de dólares. Es el choque común de la parada 6, esta vez en el crédito.</p></div>
+  </article>
+  </div>
+</section>
+
+<section id="burbujas">
+  <div class="sec-head"><div class="eyebrow">Parada 8</div><h2>Las matemáticas de las burbujas: cuando el precio deja atrás al valor</h2></div>
+  <p class="note">Una burbuja es un precio que se mantiene por encima del valor fundamental porque se espera que otro pague más. La pregunta matemática es qué precio es compatible con la racionalidad, cómo lo sostiene la imitación, cómo se detecta y por qué el final es tan brusco.</p>
+  <article class="story">
+    <figure class="story-img"><a href="https://commons.wikimedia.org/wiki/File:Jan_Brueghel_the_Younger,_Satire_on_Tulip_Mania,_c._1640.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jan_Brueghel_the_Younger,_Satire_on_Tulip_Mania,_c._1640.jpg?width=720" alt="Sátira de la tulipomanía de Jan Brueghel el Joven" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Jan Brueghel el Joven, <i>Sátira de la tulipomanía</i>, hacia 1640. <span class="lic">Dominio público</span></figcaption></figure>
+    <div class="story-txt"><span class="tag">Relato histórico</span><h3>Tulipanes: el bulbo más caro del mundo</h3><p>En las Provincias Unidas de los años 1630 los bulbos de tulipán, sobre todo los de flores veteadas como el <i>Semper Augustus</i>, se negociaban en tabernas mediante contratos a plazo. En febrero de 1637 los compradores dejaron de aparecer en una subasta y los precios se hundieron. Los satíricos pintaron a los especuladores como monos y locos, y hasta un panfleto retrató el «carro de los necios de Flora».</p><p>Los historiadores discuten hoy cuánta gente salió realmente perjudicada, y el episodio es más famoso que dañino. Pero fijó el molde del relato: una historia común, un precio que sube porque sube, y un final en el que nadie quiere comprar.</p></div>
+  </article>
+  <article class="story">
+    <figure class="story-img"><a href="https://commons.wikimedia.org/wiki/File:William_Hogarth_-_The_South_Sea_Scheme.png" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/William_Hogarth_-_The_South_Sea_Scheme.png?width=720" alt="Grabado de Hogarth sobre el esquema de los Mares del Sur" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>William Hogarth, <i>The South Sea Scheme</i>, 1721. <span class="lic">Dominio público</span></figcaption></figure>
+    <div class="story-txt"><span class="tag">Relato histórico</span><h3>Mares del Sur y Misisipi, 1720</h3><p>En 1720 las acciones de la Compañía de los Mares del Sur pasaron de unas 130 libras en enero a cerca de 1.000 en verano, y volvieron a unas 130 a fin de año. Isaac Newton había vendido con beneficio, volvió a comprar cuando seguían subiendo y perdió una fortuna. Se le atribuye la frase de que sabe calcular el movimiento de los astros, pero no la locura de la gente.</p><p>Ese mismo año, en París, la Compañía del Misisipi de John Law se hundía tras una escalada similar. Es una de las pocas veces en que dos burbujas de países distintos ocurren a la vez, y Hogarth las dibujó con una rueda de la fortuna y un reparto de ganancias que no llegaba a nadie.</p></div>
+  </article>
+  <div class="sub">
+    <h3>8.1 Valor fundamental y burbujas racionales</h3>
+    <p>Un activo que paga dividendos \(d_t\) vale lo que el mercado espera cobrar, descontado. El precio satisface \(p_t=E_t[p_{t+1}+d_{t+1}]/(1+r)\); iterándolo hacia delante:</p>
+    <div class="math">\[ p_t=\sum_{k=1}^{\infty}\frac{E_t\,d_{t+k}}{(1+r)^k}+\lim_{T\to\infty}\frac{E_t\,p_{t+T}}{(1+r)^T}. \]</div>
+    <p>El primer término es el <b>valor fundamental</b> \(f_t\), el que justifican los dividendos. Con dividendos que crecen a tasa \(g<r\) es el modelo de Gordon, \(f=d_1/(r-g)\); explota cuando \(r\to g\). El segundo término es la <b>burbuja</b>: \(p_t=f_t+b_t\) con \(E_t\,b_{t+1}=(1+r)\,b_t\). Una burbuja racional debe crecer, en media, a la tasa de descuento: quien la compra solo cobra por la revalorización.</p>
+    <div class="grid2">
+      <div class="card"><span class="tag">Ejemplo</span><p>\(d_1=4\), \(r=7\,\%\), \(g=3\,\%\): \(f=4/0{,}04=100\). Si \(r\) baja al 6 %, \(f\) pasa a 133: un punto de tipo mueve el valor un 33 %. Por eso las valoraciones son tan sensibles al tipo de interés.</p></div>
+      <div class="card"><span class="tag">Dos límites</span><p>Una burbuja <b>no puede estallar en una fecha conocida</b>: si \(b_T=0\) con certeza, \(b_{T-1}=b_T/(1+r)=0\), y así hacia atrás hasta hoy. Y no puede ser <b>negativa</b>, porque forzaría un precio por debajo de cero.</p></div>
+    </div>
+    <p>Blanchard (1979) la hizo estallar de forma aleatoria. Con probabilidad \(q\) la burbuja sigue y crece a \(b_{t+1}=\big((1+r)b_t-(1-q)\delta\big)/q\), y con probabilidad \(1-q\) estalla y cae a \(\delta\) (un valor pequeño del que puede renacer). Así \(E_t\,b_{t+1}=(1+r)b_t\) se cumple, la burbuja dura en media \(1/(1-q)\) periodos, y cuanto más tarda en estallar, más grande es el golpe.</p>
+  </div>
+  <div class="lab" id="lab-burbuja"><div class="lab-title">Laboratorio · Gordon y burbuja de Blanchard</div>
+    <div class="ctl"><label>Dividendo d₁<input id="bl_d" type="number" value="4" step="0.5" min="0.5"></label><label>Tasa de descuento r (%)<input id="bl_r" type="number" value="7" step="0.5" min="2" max="20"></label><label>Crecimiento g (%)<input id="bl_g" type="number" value="3" step="0.5" min="0" max="10"></label><label>Prob. de seguir q (%)<input id="bl_q" type="number" value="90" step="1" min="50" max="99"></label><label>Burbuja mínima δ<input id="bl_dl" type="number" value="2" step="0.5" min="0.1"></label><label>Periodos<input id="bl_T" type="number" value="80" step="10" min="20" max="300"></label><label>Semilla<input id="bl_s" type="number" value="5" step="1"></label></div>
+    <div class="stats" id="bl_stats"></div>
+    <div class="grid2">
+      <figure class="fig" id="bl_fig1"><div class="tl-scroll"></div><figcaption>Precio = fundamental + burbuja. El fundamental (azul) es la base; la burbuja crece, estalla al azar y renace.</figcaption></figure>
+      <figure class="fig" id="bl_fig2"><div class="tl-scroll"></div><figcaption>Modelo de Gordon: el cociente precio/dividendo se dispara cuando la tasa de descuento se acerca al crecimiento (g = 0, 2 y 4 %). El punto es tu caso.</figcaption></figure>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>8.2 Imitación y retroalimentación</h3>
+    <p>Los dividendos no explican por sí solos los vaivenes, y la imitación sí puede. En el <b>modelo de las hormigas de Kirman</b> hay \(N\) agentes con dos opiniones (A o B). Si \(k\) tienen la opinión A, en cada paso un agente cambia con probabilidades</p>
+    <div class="math">\[ P(k\to k+1)=\Big(1-\tfrac kN\Big)\Big(\varepsilon+\delta\tfrac{k}{N-1}\Big),\qquad P(k\to k-1)=\tfrac kN\Big(\varepsilon+\delta\tfrac{N-k}{N-1}\Big), \]</div>
+    <p>donde \(\varepsilon\) es el cambio espontáneo y \(\delta\) el contagio. Si \(\varepsilon(N-1)/\delta<1\), la ley estacionaria tiene forma de U: el grupo pasa mucho tiempo casi unánime en un campo y salta al otro. Es lo que hacen los mercados con tendencistas y fundamentalistas, o un modelo de Ising donde cada agente copia a sus vecinos: por debajo de una temperatura crítica un campo domina.</p>
+    <div class="callout key"><h4>Minsky</h4><p>Hyman Minsky resumió el ciclo con una idea: <b>la estabilidad genera fragilidad</b>. Tras años tranquilos se endeuda más gente, y la secuencia es desplazamiento, auge, euforia, angustia y pánico (la que luego Kindleberger popularizó).</p></div>
+  </div>
+  <div class="lab" id="lab-kirman"><div class="lab-title">Laboratorio · modelo de Kirman</div>
+    <div class="ctl"><label>Agentes N<input id="ki_N" type="number" value="100" step="10" min="10" max="400"></label><label>Cambio espontáneo ε<input id="ki_e" type="number" value="0.0005" step="0.0001" min="0.00001" max="0.1"></label><label>Contagio δ<input id="ki_d" type="number" value="0.2" step="0.05" min="0.01" max="1"></label><label>Pasos<input id="ki_T" type="number" value="400000" step="100000" min="50000" max="1000000"></label><label>Semilla<input id="ki_s" type="number" value="3" step="1"></label></div>
+    <div class="stats" id="ki_stats"></div>
+    <div class="grid2">
+      <figure class="fig" id="ki_fig1"><div class="tl-scroll"></div><figcaption>Proporción de agentes con la opinión A. La multitud oscila entre dos campos.</figcaption></figure>
+      <figure class="fig" id="ki_fig2"><div class="tl-scroll"></div><figcaption>Ley estacionaria exacta (balance detallado). En U si \(\varepsilon(N-1)/\delta<1\).</figcaption></figure>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>8.3 Detectar una burbuja</h3>
+    <p>La detección busca <b>comportamiento explosivo</b>. En una regresión \(\Delta y_t=\alpha+\rho\,y_{t-1}+\varepsilon_t\) se contrasta \(H_0:\rho=0\) (paseo aleatorio) frente a \(H_1:\rho>0\) (explosivo). La prueba <b>BSADF</b> de Phillips, Shi y Yu (2015) repite el contraste hacia atrás desde cada fecha y sobre todos los inicios de ventana, y toma el máximo. Un valor grande y positivo marca un episodio explosivo.</p>
+    <p>Con datos trimestrales del S&amp;P 500 de Shiller, el contraste sobre el logaritmo del precio entre beneficios medios a diez años rechaza el paseo aleatorio con un estadístico de 2,49 frente a un valor crítico del 95 % de 2,33 (p ≈ 0,04, un rechazo ajustado). Sobre precio entre dividendos, la muestra completa no rechaza (p ≈ 0,42). Los episodios se fechan <b>a posteriori</b> e incluyen los crashes.</p>
+    <p>La alternativa de Sornette es la <b>ley de potencias log-periódica</b> (LPPLS):</p>
+    <div class="math">\[ \ln p(t)=A+B\,(t_c-t)^m\Big[1+C\cos\big(\omega\ln(t_c-t)-\phi\big)\Big], \]</div>
+    <p>con una fecha crítica \(t_c\) y oscilaciones cada vez más rápidas, con razón \(\lambda=e^{2\pi/\omega}\approx3{,}8\). En el Nasdaq de 1999 la onda ajustada resulta pequeña junto al ruido, y estimar \(t_c\) y \(\omega\) es muy inestable.</p>
+    <div class="callout"><h4>El problema de fondo</h4><p>Distinguir una burbuja de un auge racional <i>antes</i> de que estalle, y ver el apalancamiento antes de las ventas forzadas. Los tests son retrospectivos: sirven para fechar, mucho menos para predecir.</p></div>
+  </div>
+  <div class="sub">
+    <h3>8.4 Caídas y espiral de desapalancamiento</h3>
+    <p>Un inversor apalancado con \(L\) veces su capital, que sufre un golpe, debe vender para recuperar su ratio. Si cada unidad vendida baja el precio un \(\phi\), esa venta provoca una nueva pérdida. Cada ronda multiplica el golpe anterior por</p>
+    <div class="math">\[ g=\phi\,(L-1),\qquad \text{caída total}=\frac{s}{1-g}\ \text{ si }g<1. \]</div>
+    <p>Si \(g>1\) es una <b>espiral</b>: las ventas alimentan las ventas. Con \(\phi=0{,}3\) el punto crítico es \(L^*=1+1/\phi=4{,}33\): un golpe del 3 % se queda en un 4 % con apalancamiento 2, y se desboca por encima de 4,3. Las caídas deshacen años de ganancias:</p>
+    <div class="tbl"><table class="plain"><thead><tr><th>Máximo previo</th><th>Meses hasta recuperarlo, solo precio</th><th>Con dividendos reinvertidos</th></tr></thead><tbody>
+      <tr><td>1906</td><td>264</td><td>32</td></tr><tr><td>1929</td><td>350</td><td>86</td></tr><tr><td>1968</td><td>277</td><td>47</td></tr><tr><td>2000</td><td>171</td><td>153</td></tr>
+    </tbody></table></div>
+    <p class="note">S&amp;P 500 real (Shiller), tiempo hasta volver al precio máximo anterior. Los dividendos reinvertidos acortan la espera, a veces en décadas.</p>
+  </div>
+  <div class="lab" id="lab-espiral"><div class="lab-title">Laboratorio · espiral de desapalancamiento</div>
+    <div class="ctl"><label>Golpe inicial s (%)<input id="sp_s" type="number" value="3" step="0.5" min="0.5" max="20"></label><label>Impacto de precio φ<input id="sp_f" type="number" value="0.3" step="0.05" min="0.05" max="1"></label><label>Apalancamiento L<input id="sp_L" type="number" value="4" step="0.5" min="1.5" max="12"></label></div>
+    <div class="stats" id="sp_stats"></div>
+    <div class="grid2">
+      <figure class="fig" id="sp_fig1"><div class="tl-scroll"></div><figcaption>Precio ronda a ronda para L = 2, 3, 4, 5 y 8 (finas) y el del control (negra). En este modelo lineal el precio se corta en cero.</figcaption></figure>
+      <figure class="fig" id="sp_fig2"><div class="tl-scroll"></div><figcaption>Caída total frente al apalancamiento: poco sensible hasta el punto crítico y sin límite pasado él.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="tiempo">
-  <div class="sec-head"><div class="eyebrow">Cómo llegamos aquí</div><h2>Línea del tiempo del seguro</h2></div>
-  <p class="note">Siete siglos de lugares pintorescos, errores caros y matemáticos con mala suerte. Cada hito pesa en las fórmulas de las paradas anteriores.</p>
+  <div class="sec-head"><div class="eyebrow">Cómo llegamos aquí</div><h2>Línea del tiempo: seguro, crédito y burbujas</h2></div>
+  <p class="note">Tres historias que se cruzan. Cuando un hecho del crédito o de las burbujas ocurre entre dos del seguro, aparece en su sitio; cuando coincide con uno del seguro, se comenta dentro de la misma tarjeta. Puedes apagar cada hilo con los botones.</p>
+  <div class="tl-filter" role="group" aria-label="Filtrar la línea del tiempo"><button type="button" class="on" data-k="seg">Seguro</button><button type="button" class="on" data-k="cre">Crédito</button><button type="button" class="on" data-k="bur">Burbujas</button></div>
   <ol class="timeline">
-    <li class="tl-item"><div class="tl-year"><b>1347</b><span>Génova</span></div><div class="tl-card"><h3>El contrato de seguro más antiguo que se conserva</h3><p>Se firma en Génova un contrato de seguro marítimo para un barco, el <i>Santa Clara</i>, que iba a Mallorca. Es ya un seguro de verdad: un tercero asume el riesgo del viaje a cambio de una prima.</p></div></li>
-    <li class="tl-item"><div class="tl-year"><b>1666</b><span>Londres</span></div><div class="tl-card"><h3>El Gran Incendio</h3><p>Cuatro días de fuego y miles de casas destruidas. Pocos años después Nicholas Barbon empieza a asegurar casas según el material de la fachada: madera cara, ladrillo barato.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:William_Russell_Birch_-_The_Great_Fire_of_London_in_the_Year_1666.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/William_Russell_Birch_-_The_Great_Fire_of_London_in_the_Year_1666.jpg?width=480" alt="El Gran Incendio, grabado de W. R. Birch" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>El Gran Incendio, grabado de W. R. Birch</figcaption></figure></div></li>
-    <li class="tl-item"><div class="tl-year"><b>1688</b><span>Londres</span></div><div class="tl-card"><h3>Edward Lloyd abre su café</h3><p>Marinos y mercaderes se reúnen para saber qué barcos llegan. Los aseguradores firman «debajo» de cada riesgo y nace la palabra <i>underwriter</i>.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Lloyds-coffee-house-london-by-william-holland.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lloyds-coffee-house-london-by-william-holland.jpg?width=480" alt="Interior de un café de Lloyd's, 1789" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Interior de un café de Lloyd's, 1789</figcaption></figure></div></li>
-    <li class="tl-item"><div class="tl-year"><b>1693</b><span>Breslau</span></div><div class="tl-card"><h3>La primera tabla de vida</h3><p>Halley, el del cometa, usa los registros parroquiales de Breslau para calcular la probabilidad de sobrevivir a cada edad.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Thomas_Murray_(1663-1735)_-_Edmond_Halley_(1656%E2%80%931742)_-_RS.9284_-_Royal_Society.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thomas_Murray_(1663-1735)_-_Edmond_Halley_(1656%E2%80%931742)_-_RS.9284_-_Royal_Society.jpg?width=480" alt="Edmond Halley, por Thomas Murray" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Edmond Halley, por Thomas Murray</figcaption></figure></div></li>
-    <li class="tl-item"><div class="tl-year"><b>1706</b><span>Londres</span></div><div class="tl-card"><h3>La primera mutua de vida</h3><p>Se funda la <i>Amicable Society</i>, una sociedad en la que los socios pagan una cuota fija y los herederos de los fallecidos cobran un reparto. Aún sin tablas: todos pagaban lo mismo, jóvenes y viejos.</p></div></li>
-    <li class="tl-item"><div class="tl-year"><b>1720</b><span>Londres</span></div><div class="tl-card"><h3>La burbuja de los Mares del Sur y dos privilegios</h3><p>Tras la burbuja, el Parlamento concede el monopolio del seguro marítimo en sociedad por acciones a dos compañías, la Royal Exchange y la London Assurance. Los suscriptores individuales de los cafés, Lloyd's entre ellos, siguen aceptando riesgos como personas, no como sociedades. De Moivre, mientras tanto, publica en 1718 su <i>Doctrine of Chances</i>.</p></div></li>
-    <li class="tl-item"><div class="tl-year"><b>1762</b><span>Londres</span></div><div class="tl-card"><h3>Equitable: el matemático al que no aseguraron</h3><p>Se funda la <i>Equitable Society</i>, la primera en calcular la prima según la edad con tablas de mortalidad. Su impulsor, el matemático James Dodson, había intentado asegurarse y le habían rechazado por ser demasiado mayor. Murió antes de que la sociedad se constituyera: el actuario inventó el producto que no pudo comprar.</p></div></li>
-    <li class="tl-item"><div class="tl-year"><b>1825</b><span>Londres</span></div><div class="tl-card"><h3>Gompertz y la ley de la mortalidad</h3><p>Benjamin Gompertz observa que la fuerza de mortalidad crece de forma exponencial con la edad. Una fórmula de tres símbolos que todavía se usa. Por ser judío no pudo ir a la universidad, y aun así llegó a la Royal Society y a actuario de una aseguradora.</p></div></li>
-    <li class="tl-item"><div class="tl-year"><b>1871</b><span>Chicago</span></div><div class="tl-card"><h3>El fuego que quebró a decenas de aseguradoras</h3><p>Las pérdidas llegan todas a la vez. En el mismo año, el Parlamento británico aprueba la Ley de Lloyd's, que convierte la sociedad de suscriptores en una corporación.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Chicago_in_Flames_by_Currier_&_Ives,_1871.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chicago_in_Flames_by_Currier_&_Ives,_1871.jpg?width=480" alt="Chicago en llamas, Currier & Ives" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Chicago en llamas, Currier & Ives</figcaption></figure></div></li>
-    <li class="tl-item"><div class="tl-year"><b>1903</b><span>Uppsala</span></div><div class="tl-card"><h3>La tesis de Lundberg</h3><p>Un doctorando sueco plantea la caja de la aseguradora como un proceso aleatorio. Casi nadie lo lee. Treinta años después Cramér lo pone en rigor.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Filip_Lundberg.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Filip_Lundberg.jpg?width=480" alt="Filip Lundberg" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Filip Lundberg</figcaption></figure></div></li>
-    <li class="tl-item"><div class="tl-year"><b>1906</b><span>San Francisco</span></div><div class="tl-card"><h3>«Paguen a todos los asegurados en su totalidad»</h3><p>Tras el terremoto y el incendio, Cuthbert Heath, suscriptor de Lloyd's, habría cablegrafiado a su agente: que se pagara a todos sus asegurados en su totalidad, aunque las pólizas dejaran escapatorias. Las compañías que pagaron ganaron una reputación que dura todavía; el episodio se cuenta como el origen del prestigio de Lloyd's en Estados Unidos.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Sanfranciscoearthquake1906.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sanfranciscoearthquake1906.jpg?width=480" alt="San Francisco tras el terremoto de 1906" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>San Francisco tras el terremoto de 1906</figcaption></figure></div></li>
-    <li class="tl-item"><div class="tl-year"><b>1912</b><span>Atlántico Norte</span></div><div class="tl-card"><h3>El Titanic</h3><p>Un barco «insumergible» asegurado en el mercado de Londres por una suma del orden del millón de libras, repartida entre muchos suscriptores. Repartir una pérdida enorme entre muchos suscriptores es justo lo que hace posible pagarla.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/RMS_Titanic_3.jpg?width=480" alt="El Titanic saliendo de Southampton" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>El Titanic saliendo de Southampton</figcaption></figure></div></li>
-    <li class="tl-item"><div class="tl-year"><b>1992</b><span>Florida</span></div><div class="tl-card"><h3>El huracán Andrew y el nacimiento de los modelos catastróficos</h3><p>Las pérdidas aseguradas fueron mucho mayores de lo que decían las estadísticas históricas y varias aseguradoras de Florida quebraron. Desde entonces el sector simula miles de huracanes con ordenador, en vez de fiarse del pasado, y aparecen los bonos catastróficos.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Andrew_1992-08-24_0916Z.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Andrew_1992-08-24_0916Z.jpg?width=480" alt="El huracán Andrew, imagen de satélite (NOAA)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>El huracán Andrew, imagen de satélite (NOAA)</figcaption></figure></div></li>
-    <li class="tl-item"><div class="tl-year"><b>1990s</b><span>Londres</span></div><div class="tl-card"><h3>Los «Names» y el amianto</h3><p>Particulares de fortuna respondían con todo su patrimonio de las pólizas que firmaban. Cuando llegaron las reclamaciones por amianto y contaminación, miles sufrieron pérdidas y algunos lo perdieron casi todo. Es el caso extremo de una cola pesada que nadie había modelado: pérdidas que aparecen décadas después de firmar el contrato. Se creó Equitas para aislar el pasivo antiguo.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Lloyd's_Building_-_Escalators_fisheye.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lloyd's_Building_-_Escalators_fisheye.jpg?width=480" alt="Edificio de Lloyd's, Londres" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Edificio de Lloyd's, Londres</figcaption></figure></div></li>
-    <li class="tl-item"><div class="tl-year"><b>2016</b><span>Europa</span></div><div class="tl-card"><h3>Solvencia II</h3><p>Entra en vigor Solvencia II. Las aseguradoras europeas deben tener capital suficiente para que la probabilidad de ruina en un año sea, como máximo, del 0,5 %. Es la idea de Lundberg convertida en regla.</p></div></li>
+    <li class="tl-item k-cre"><div class="tl-year"><b>c. 1750 a. C.</b><span>Babilonia</span></div><div class="tl-card"><span class="kt">Crédito</span><h3>Tablillas de arcilla y topes a los intereses</h3><p>Los préstamos de plata aparecen en tablillas de arcilla de hace casi 4.000 años, y el Código de Hammurabi regula los intereses. El crédito es mucho más antiguo que el seguro: el dinero acuñado todavía tardaría más de mil años en llegar.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Code_of_Hammurabi_Louvre_Sb8_-_01a.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Code_of_Hammurabi_Louvre_Sb8_-_01a.jpg?width=480" alt="Código de Hammurabi, Museo del Louvre (CC BY-SA 3.0)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Código de Hammurabi, Museo del Louvre (CC BY-SA 3.0)</figcaption></figure></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1347</b><span>Génova</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>El contrato de seguro más antiguo que se conserva</h3><p>Se firma en Génova un contrato de seguro marítimo para un barco, el <i>Santa Clara</i>, que iba a Mallorca. Es ya un seguro de verdad: un tercero asume el riesgo del viaje a cambio de una prima.</p></div></li>
+    <li class="tl-item k-cre"><div class="tl-year"><b>1397</b><span>Florencia</span></div><div class="tl-card"><span class="kt">Crédito</span><h3>El banco de los Medici</h3><p>Giovanni de' Medici abre en Florencia el banco que financiará a papas y reyes. Su contabilidad por partida doble y sus sucursales por Europa hacen del crédito un negocio de red.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Medici_Bank_mark,_Firenze,_Panciatichi_71.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Medici_Bank_mark,_Firenze,_Panciatichi_71.jpg?width=480" alt="Marca del Banco de los Medici (dominio público)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Marca del Banco de los Medici (dominio público)</figcaption></figure></div></li>
+    <li class="tl-item k-cre"><div class="tl-year"><b>1514–1519</b><span>Augsburgo y Amberes</span></div><div class="tl-card"><span class="kt">Crédito</span><h3>Fugger, prestamista de emperadores</h3><p>Quentin Massys pinta en 1514 al prestamista que pesa monedas. Jakob Fugger presta a los Habsburgo tanto que su dinero compra la elección de Carlos V como emperador (1519). Un solo deudor poderoso concentraba todo el riesgo: nadie podía diversificar un préstamo así.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Jakob_Fugger,_the_Wealthy_-_WGA07011.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Albrecht_D%C3%BCrer_-_Jakob_Fugger,_the_Wealthy_-_WGA07011.jpg?width=480" alt="Jakob Fugger, por Dürer (dominio público)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Jakob Fugger, por Dürer (dominio público)</figcaption></figure></div></li>
+    <li class="tl-item k-bur"><div class="tl-year"><b>1602–1637</b><span>Ámsterdam</span></div><div class="tl-card"><span class="kt">Burbujas</span><h3>La primera bolsa y el tulipán</h3><p>La Compañía de las Indias Orientales (1602) es la primera sociedad cuyas acciones cotizan en un mercado. Treinta y cinco años después, en febrero de 1637, los precios de los bulbos de tulipán se hunden; los historiadores discuten cuánta gente perdió de verdad, pero el relato ya está escrito.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Jan_Brueghel_the_Younger,_Satire_on_Tulip_Mania,_c._1640.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jan_Brueghel_the_Younger,_Satire_on_Tulip_Mania,_c._1640.jpg?width=480" alt="Sátira de la tulipomanía, Brueghel el Joven (dominio público)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Sátira de la tulipomanía, Brueghel el Joven (dominio público)</figcaption></figure></div></li>
+    <li class="tl-item k-cre"><div class="tl-year"><b>1648</b><span>Países Bajos</span></div><div class="tl-card"><span class="kt">Crédito</span><h3>El bono más viejo que aún paga</h3><p>Un bono de 1648 de un consorcio de diques neerlandés se conserva hoy en la Universidad de Yale y todavía paga intereses. Hace más de tres siglos que el crédito tiene vida propia.</p></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1666</b><span>Londres</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>El Gran Incendio</h3><p>Cuatro días de fuego y miles de casas destruidas. Pocos años después Nicholas Barbon empieza a asegurar casas según el material de la fachada: madera cara, ladrillo barato.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:William_Russell_Birch_-_The_Great_Fire_of_London_in_the_Year_1666.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/William_Russell_Birch_-_The_Great_Fire_of_London_in_the_Year_1666.jpg?width=480" alt="El Gran Incendio, grabado de W. R. Birch (dominio público)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>El Gran Incendio, grabado de W. R. Birch (dominio público)</figcaption></figure></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1688</b><span>Londres</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>Edward Lloyd abre su café</h3><p>Marinos y mercaderes se reúnen para saber qué barcos llegan. Los aseguradores firman «debajo» de cada riesgo y nace la palabra <i>underwriter</i>.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Lloyds-coffee-house-london-by-william-holland.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lloyds-coffee-house-london-by-william-holland.jpg?width=480" alt="Interior de un café de Lloyd's, 1789 (dominio público)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Interior de un café de Lloyd's, 1789 (dominio público)</figcaption></figure></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1693</b><span>Breslau</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>La primera tabla de vida</h3><p>Halley, el del cometa, usa los registros parroquiales de Breslau para calcular la probabilidad de sobrevivir a cada edad.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Thomas_Murray_(1663-1735)_-_Edmond_Halley_(1656%E2%80%931742)_-_RS.9284_-_Royal_Society.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thomas_Murray_(1663-1735)_-_Edmond_Halley_(1656%E2%80%931742)_-_RS.9284_-_Royal_Society.jpg?width=480" alt="Edmond Halley, por Thomas Murray (dominio público)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Edmond Halley, por Thomas Murray (dominio público)</figcaption></figure><p class="tl-also k-cre"><span class="kt">Crédito</span>Al año siguiente, 1694, nace el Banco de Inglaterra para prestar 1,2 millones de libras a la Corona en guerra con Francia. El mismo Londres que aprende a calcular la vida de las personas empieza a medir el crédito de un Estado.</p></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1706</b><span>Londres</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>La primera mutua de vida</h3><p>Se funda la <i>Amicable Society</i>, una sociedad en la que los socios pagan una cuota fija y los herederos de los fallecidos cobran un reparto. Aún sin tablas: todos pagaban lo mismo, jóvenes y viejos.</p></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1720</b><span>Londres</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>Dos privilegios para el seguro marítimo</h3><p>Tras la burbuja de los Mares del Sur, el Parlamento concede el monopolio del seguro marítimo en sociedad por acciones a dos compañías, la Royal Exchange y la London Assurance. Los suscriptores individuales de los cafés, Lloyd's entre ellos, siguen aceptando riesgos como personas, no como sociedades. De Moivre publica en 1718 su <i>Doctrine of Chances</i>.</p><p class="tl-also k-bur"><span class="kt">Burbujas</span><b>En ese mismo año</b>, las acciones de los Mares del Sur pasan de unas 130 libras en enero a cerca de 1.000 en verano y vuelven a unas 130 en diciembre, y en París la compañía del Misisipi de John Law se hunde. Las dos aseguradoras con privilegio se crean precisamente en medio de esa fiebre, con una ley (la <i>Bubble Act</i>) que intentó limitar las sociedades por acciones.</p></div></li>
+    <li class="tl-item k-bur"><div class="tl-year"><b>1721</b><span>Londres</span></div><div class="tl-card"><span class="kt">Burbujas</span><h3>Hogarth dibuja la burbuja</h3><p>Newton, que había vendido con beneficio, volvió a comprar en lo más alto y perdió una fortuna. Se le atribuye la frase de que sabe calcular el movimiento de los astros, pero no la locura de la gente.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:William_Hogarth_-_The_South_Sea_Scheme.png" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/William_Hogarth_-_The_South_Sea_Scheme.png?width=480" alt="The South Sea Scheme, Hogarth (dominio público)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><i>The South Sea Scheme</i>, Hogarth (dominio público)</figcaption></figure></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1762</b><span>Londres</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>Equitable: el matemático al que no aseguraron</h3><p>Se funda la <i>Equitable Society</i>, la primera en calcular la prima según la edad con tablas de mortalidad. Su impulsor, el matemático James Dodson, había intentado asegurarse y le habían rechazado por ser demasiado mayor. Murió antes de que la sociedad se constituyera: el actuario inventó el producto que no pudo comprar.</p></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1825</b><span>Londres</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>Gompertz y la ley de la mortalidad</h3><p>Benjamin Gompertz observa que la fuerza de mortalidad crece de forma exponencial con la edad. Una fórmula de tres símbolos que todavía se usa. Por ser judío no pudo ir a la universidad, y aun así llegó a la Royal Society y a actuario de una aseguradora.</p></div></li>
+    <li class="tl-item k-cre"><div class="tl-year"><b>1841</b><span>Nueva York</span></div><div class="tl-card"><span class="kt">Crédito</span><h3>La primera agencia de informes de crédito</h3><p>Lewis Tappan abre una agencia mercantil que vende informes sobre la solvencia de los comerciantes: la confianza personal del prestamista de Massys se convierte en información que se compra. De ella descienden las agencias de información comercial actuales.</p></div></li>
+    <li class="tl-item k-bur"><div class="tl-year"><b>1845</b><span>Reino Unido</span></div><div class="tl-card"><span class="kt">Burbujas</span><h3>La fiebre del ferrocarril</h3><p>Miles de kilómetros de vías se prometen en el Parlamento y las acciones de ferrocarriles se disparan. Cuando el dinero escasea, muchas compañías quedan sin terminar. Es una burbuja con activos reales, pero el patrón es el mismo.</p></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1871</b><span>Chicago</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>El fuego que quebró a decenas de aseguradoras</h3><p>Las pérdidas llegan todas a la vez. En el mismo año, el Parlamento británico aprueba la Ley de Lloyd's, que convierte la sociedad de suscriptores en una corporación.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Chicago_in_Flames_by_Currier_%26_Ives,_1871.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chicago_in_Flames_by_Currier_%26_Ives,_1871.jpg?width=480" alt="Chicago en llamas, Currier & Ives (dominio público)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Chicago en llamas, Currier & Ives (dominio público)</figcaption></figure><p class="tl-also k-cre"><span class="kt">Crédito</span><b>Chicago 1871 es también el ejemplo del crédito</b>: un incendio con una gran cantidad de reclamaciones a la vez, pérdidas con una causa común que no se compensan. Es el caso de la parada 7, con el factor \(Z\) compartido por todos los deudores.</p></div></li>
+    <li class="tl-item k-cre"><div class="tl-year"><b>1873</b><span>Nueva York</span></div><div class="tl-card"><span class="kt">Crédito</span><h3>El pánico: quiebra Jay Cooke</h3><p>La quiebra del banco Jay Cooke &amp; Co. desata un pánico bancario y la Bolsa de Nueva York cierra diez días. Ese año Degas pinta en Nueva Orleans la oficina de algodón de su tío, cuya empresa también quebró.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Cottonexchange1873-Degas.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cottonexchange1873-Degas.jpg?width=480" alt="Degas, Una oficina de algodón en Nueva Orleans, 1873 (dominio público)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Degas, <i>Una oficina de algodón en Nueva Orleans</i>, 1873 (dominio público)</figcaption></figure></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1903</b><span>Uppsala</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>La tesis de Lundberg</h3><p>Un doctorando sueco plantea la caja de la aseguradora como un proceso aleatorio. Casi nadie lo lee. Treinta años después Cramér lo pone en rigor.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Filip_Lundberg.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Filip_Lundberg.jpg?width=480" alt="Filip Lundberg (CC BY-SA 4.0)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Filip Lundberg (CC BY-SA 4.0)</figcaption></figure></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1906</b><span>San Francisco</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>«Paguen a todos los asegurados en su totalidad»</h3><p>Tras el terremoto y el incendio, Cuthbert Heath, suscriptor de Lloyd's, habría cablegrafiado a su agente: que se pagara a todos sus asegurados en su totalidad, aunque las pólizas dejaran escapatorias. Las compañías que pagaron ganaron una reputación que dura todavía; el episodio se cuenta como el origen del prestigio de Lloyd's en Estados Unidos.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Sanfranciscoearthquake1906.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sanfranciscoearthquake1906.jpg?width=480" alt="San Francisco tras el terremoto de 1906 (dominio público)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>San Francisco tras el terremoto de 1906 (dominio público)</figcaption></figure><p class="tl-also k-bur"><span class="kt">Burbujas</span><b>El mismo año</b> la bolsa estadounidense marca uno de los cuatro grandes máximos del siglo. Recuperarlo costó 264 meses sin contar dividendos (32 con ellos). Entre 1905 y 1906 la investigación Armstrong en Nueva York, además, destapó los excesos de las grandes aseguradoras de vida.</p></div></li>
+    <li class="tl-item k-cre"><div class="tl-year"><b>1909</b><span>Nueva York</span></div><div class="tl-card"><span class="kt">Crédito</span><h3>Moody califica los bonos de ferrocarril</h3><p>John Moody publica sus primeras calificaciones con letras de la calidad crediticia de los bonos de ferrocarril. Un diferencial de crédito se resume por primera vez en una letra.</p></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1912</b><span>Atlántico Norte</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>El Titanic</h3><p>Un barco «insumergible» asegurado en el mercado de Londres por una suma del orden del millón de libras, repartida entre muchos suscriptores. Repartir una pérdida enorme entre muchos suscriptores es justo lo que hace posible pagarla.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/RMS_Titanic_3.jpg?width=480" alt="El Titanic saliendo de Southampton (dominio público)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>El Titanic saliendo de Southampton (dominio público)</figcaption></figure></div></li>
+    <li class="tl-item k-bur"><div class="tl-year"><b>1929</b><span>Nueva York</span></div><div class="tl-card"><span class="kt">Burbujas</span><h3>El martes negro</h3><p>El 29 de octubre de 1929 se negocian más de 16 millones de acciones, un récord de la época. En términos reales el S&amp;P 500 tarda 350 meses, casi 29 años, en volver a su precio máximo. Irving Fisher, que había dicho semanas antes que las acciones parecían haber alcanzado una meseta permanente, pierde su fortuna.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Crowd_outside_nyse.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Crowd_outside_nyse.jpg?width=480" alt="Multitud ante la Bolsa de Nueva York tras el crash (dominio público)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Multitud ante la Bolsa de Nueva York tras el crash (dominio público)</figcaption></figure><p class="tl-also k-cre"><span class="kt">Crédito</span>En 1936, en plena Gran Depresión, Fisher (otro, R. A.) publica el análisis discriminante, que treinta años después Altman aplicará a las quiebras.</p></div></li>
+    <li class="tl-item k-cre"><div class="tl-year"><b>1968–1974</b><span>Nueva York y Cambridge (EE. UU.)</span></div><div class="tl-card"><span class="kt">Crédito</span><h3>Altman y Merton</h3><p>Edward Altman publica el <i>Z-score</i> en 1968 (pasada la discriminante de Fisher) y Robert Merton, en 1974, trata la deuda de una empresa como una opción, aplicando la fórmula que Black y Scholes habían publicado en 1973. El crédito ya tiene dos lenguajes: el estadístico y el de las opciones.</p></div></li>
+    <li class="tl-item k-bur"><div class="tl-year"><b>1989</b><span>Tokio</span></div><div class="tl-card"><span class="kt">Burbujas</span><h3>El máximo del Nikkei</h3><p>El índice japonés toca su máximo en diciembre de 1989, tras una escalada de acciones y suelo urbano, y tarda más de tres décadas en recuperarlo. Fue una burbuja de acciones y de suelo urbano cuyo estallido dejó una larga estela de deuda incobrable.</p><p class="tl-also k-cre"><span class="kt">Crédito</span><b>Ese mismo año</b> aparece el FICO score: la puntuación de crédito, un número entre 300 y 850 que pone en un solo valor la regresión logística de la parada 7.</p></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1992</b><span>Florida</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>El huracán Andrew y el nacimiento de los modelos catastróficos</h3><p>Las pérdidas aseguradas fueron mucho mayores de lo que decían las estadísticas históricas y varias aseguradoras de Florida quebraron. Desde entonces el sector simula miles de huracanes con ordenador, en vez de fiarse del pasado, y aparecen los bonos catastróficos.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Andrew_1992-08-24_0916Z.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Andrew_1992-08-24_0916Z.jpg?width=480" alt="El huracán Andrew, imagen de satélite (NOAA, dominio público)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>El huracán Andrew, imagen de satélite (NOAA, dominio público)</figcaption></figure></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>1990s</b><span>Londres</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>Los «Names» y el amianto</h3><p>Particulares de fortuna respondían con todo su patrimonio de las pólizas que firmaban. Cuando llegaron las reclamaciones por amianto y contaminación, miles sufrieron pérdidas y algunos lo perdieron casi todo. Es el caso extremo de una cola pesada que nadie había modelado: pérdidas que aparecen décadas después de firmar el contrato. Se creó Equitas para aislar el pasivo antiguo.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Lloyd's_Building_-_Escalators_fisheye.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lloyd's_Building_-_Escalators_fisheye.jpg?width=480" alt="Edificio de Lloyd's, Londres (CC BY-SA 4.0)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Edificio de Lloyd's, Londres (CC BY-SA 4.0)</figcaption></figure></div></li>
+    <li class="tl-item k-bur"><div class="tl-year"><b>2000</b><span>Nueva York y Londres</span></div><div class="tl-card"><span class="kt">Burbujas</span><h3>Las puntocom</h3><p>El Nasdaq toca su máximo en marzo de 2000 y pierde buena parte de su valor en los dos años siguientes. Es el ejemplo favorito para ajustar una ley de potencias log-periódica, y también la prueba de lo difícil que es fechar el estallido.</p><p class="tl-also k-cre"><span class="kt">Crédito</span><b>El mismo año</b> David Li publica su cópula gaussiana, que permite valorar carteras de deuda con un solo parámetro de correlación. Siete años después, ese número fallará.</p></div></li>
+    <li class="tl-item k-cre"><div class="tl-year"><b>2007–2008</b><span>Birmingham y Nueva York</span></div><div class="tl-card"><span class="kt">Crédito</span><h3>De Northern Rock a Lehman</h3><p>Colas de ahorradores en Northern Rock (septiembre de 2007), Bear Stearns (marzo de 2008) y la quiebra de Lehman el 15 de septiembre. El diferencial de los bonos Baa llega al 6,16 % sobre el Tesoro. No fue un fallo de la puntuación de cada deudor, sino de la correlación entre todos.</p><figure class="tl-img"><a href="https://commons.wikimedia.org/wiki/File:Lehman_Brothers-NYC-20080915.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lehman_Brothers-NYC-20080915.jpg?width=480" alt="Sede de Lehman Brothers, 15-sep-2008. Foto: Robert Scoble (CC BY 2.0)" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Sede de Lehman Brothers, 15-sep-2008. Foto: Robert Scoble (CC BY 2.0)</figcaption></figure><p class="tl-also k-seg"><span class="kt">Seguro</span><b>El seguro entra en la crisis por la puerta de atrás:</b> AIG, nacida en 1919 como aseguradora en Shanghái, había vendido permutas de impago sobre deuda hipotecaria sin reservas para una caída simultánea. Necesitó un rescate público de unos 85.000 millones de dólares.</p></div></li>
+    <li class="tl-item k-seg"><div class="tl-year"><b>2016</b><span>Europa</span></div><div class="tl-card"><span class="kt">Seguro</span><h3>Solvencia II</h3><p>Entra en vigor Solvencia II. Las aseguradoras europeas deben tener capital suficiente para que la probabilidad de ruina en un año sea, como máximo, del 0,5 %. Es la idea de Lundberg convertida en regla.</p></div></li>
   </ol>
 </section>
 
@@ -533,6 +721,7 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
   <div class="sec-head"><div class="eyebrow">Orden de aparición</div><h2>Quién fue la primera: el surgimiento de las aseguradoras</h2></div>
   <p class="note">Las fechas de «primera» dependen de qué se cuente (mutua, sociedad por acciones, empresa que sigue hoy), así que cada entrada dice lo que fue. Los números cuentan el orden dentro de cada grupo.</p>
   <div class="sub"><h3>Europa: del mar al fuego y a la vida</h3><ol class="orden"><li><div class="ord-n"><b>1</b></div><div class="ord-y">1347<span>Génova</span></div><div class="ord-t"><h4>Los primeros contratos de seguro marítimo</h4><p>Un comerciante o banquero asume por escrito el riesgo del viaje a cambio de una prima. El asegurador es una persona, no una empresa.</p></div></li><li><div class="ord-n"><b>2</b></div><div class="ord-y">1676<span>Hamburgo</span></div><div class="ord-t"><h4><i>Hamburger Feuerkasse</i></h4><p>Una caja pública de incendios creada por los gremios de la ciudad tras varios incendios graves. Es una de las aseguradoras más antiguas de Alemania y un ejemplo de seguro mutuo de comunidad.</p></div></li><li><div class="ord-n"><b>3</b></div><div class="ord-y">1680<span>Londres</span></div><div class="ord-t"><h4><i>Fire Office</i> de Barbon</h4><p>La primera compañía de incendios de Inglaterra, una empresa con ánimo de lucro, nacida del Gran Incendio de 1666.</p></div></li><li><div class="ord-n"><b>4</b></div><div class="ord-y">1696<span>Londres</span></div><div class="ord-t"><h4><i>Hand in Hand</i></h4><p>La primera mutua de incendios inglesa: los vecinos aportan una cuota y se reparten las pérdidas. Su emblema, dos manos entrelazadas, aparecía en una placa de metal en la fachada de las casas aseguradas.</p></div></li><li><div class="ord-n"><b>5</b></div><div class="ord-y">1706<span>Londres</span></div><div class="ord-t"><h4><i>Amicable Society</i></h4><p>La primera sociedad de seguros de vida del Reino Unido, con reparto entre los herederos.</p></div></li><li><div class="ord-n"><b>6</b></div><div class="ord-y">1710<span>Londres</span></div><div class="ord-t"><h4><i>Sun Fire Office</i></h4><p>Una de las aseguradoras más antiguas de las que hoy conservan continuidad: sus sucesores siguen operando. Tenía sus propias brigadas de bomberos, que apagaban solo las casas que llevaban su placa.</p></div></li><li><div class="ord-n"><b>7</b></div><div class="ord-y">1720<span>Londres</span></div><div class="ord-t"><h4><i>Royal Exchange</i> y <i>London Assurance</i></h4><p>Las primeras sociedades por acciones con privilegio real para el seguro marítimo.</p></div></li><li><div class="ord-n"><b>8</b></div><div class="ord-y">1762<span>Londres</span></div><div class="ord-t"><h4><i>Equitable Life</i></h4><p>La primera mutua de vida con primas según la edad, basadas en tablas de mortalidad. Siguió operando 238 años, hasta cerrar a nuevos clientes en 2000 tras un problema de garantías de rentas.</p></div></li><li><div class="ord-n"><b>9</b></div><div class="ord-y">1771<span>Londres</span></div><div class="ord-t"><h4><i>Society of Lloyd's</i></h4><p>79 suscriptores de la cafetería crean una sociedad formal. En 1871 una ley del Parlamento la convierte en corporación.</p></div></li><li><div class="ord-n"><b>10</b></div><div class="ord-y">1819–1831<span>París y Trieste</span></div><div class="ord-t"><h4><i>Assurances Générales</i> y <i>Generali</i></h4><p>Las compañías aseguradoras del continente crecen con el comercio. Generali nace en Trieste en 1831 para asegurar el tráfico marítimo del Imperio austríaco.</p></div></li><li><div class="ord-n"><b>11</b></div><div class="ord-y">1820–1827<span>Gotha</span></div><div class="ord-t"><h4>Arnoldi y la mutua alemana</h4><p>El comerciante Ernst Wilhelm Arnoldi funda en Gotha un banco de seguros de incendios (1820) y otro de vida (1827), ambos mutuos: los socios son los dueños.</p></div></li></ol></div><div class="sub"><h3>Estados Unidos: de Franklin a los coches</h3><ol class="orden"><li><div class="ord-n"><b>1</b></div><div class="ord-y">1735<span>Charleston</span></div><div class="ord-t"><h4><i>Friendly Society</i></h4><p>El primer intento de seguro de incendios de las colonias americanas. El fuego de 1740 destruyó la ciudad y la sociedad quebró: no había reservas para una pérdida tan concentrada.</p></div></li><li><div class="ord-n"><b>2</b></div><div class="ord-y">1752<span>Filadelfia</span></div><div class="ord-t"><h4><i>Philadelphia Contributionship</i></h4><p>Fundada por Benjamin Franklin y otros vecinos, copiando el modelo del <i>Hand in Hand</i>. Es la aseguradora de propiedades más antigua de Estados Unidos aún en activo.</p></div></li><li><div class="ord-n"><b>3</b></div><div class="ord-y">1759<span>Filadelfia</span></div><div class="ord-t"><h4><i>Presbyterian Ministers' Fund</i></h4><p>El primer seguro de vida de Estados Unidos: una sociedad para sostener a las viudas y huérfanos de pastores presbiterianos.</p></div></li><li><div class="ord-n"><b>4</b></div><div class="ord-y">1792<span>Filadelfia</span></div><div class="ord-t"><h4><i>Insurance Company of North America</i></h4><p>La primera compañía por acciones de Estados Unidos, para seguro marítimo e incendios. Abre la puerta a las grandes aseguradoras comerciales.</p></div></li><li><div class="ord-n"><b>5</b></div><div class="ord-y">1810–1819<span>Hartford</span></div><div class="ord-t"><h4><i>Hartford Fire</i> y <i>Aetna</i></h4><p>Connecticut se convierte en la capital del seguro, porque su banca estaba cerca de los puertos. Hartford sigue siendo hoy un símbolo del sector.</p></div></li><li><div class="ord-n"><b>6</b></div><div class="ord-y">1842–1859<span>Nueva York</span></div><div class="ord-t"><h4>Las grandes mutuas de vida</h4><p><i>Mutual Life</i> (1842), <i>New York Life</i> (1845) y <i>Equitable</i> (1859). Con la expansión llegaron los excesos, y en 1905 la investigación Armstrong en Nueva York destapó gastos desmesurados y reformó el sector.</p></div></li><li><div class="ord-n"><b>7</b></div><div class="ord-y">1864<span>Hartford</span></div><div class="ord-t"><h4><i>Travelers</i></h4><p>Empieza vendiendo seguros contra accidentes para viajeros de ferrocarril y de ahí toma el nombre.</p></div></li><li><div class="ord-n"><b>8</b></div><div class="ord-y">1875<span>Newark</span></div><div class="ord-t"><h4><i>Prudential</i> de América</h4><p>Importa del Reino Unido el seguro popular: pólizas pequeñas, cobradas cada semana en la puerta de casa de los obreros.</p></div></li><li><div class="ord-n"><b>9</b></div><div class="ord-y">1919–1936<span>EE. UU.</span></div><div class="ord-t"><h4>AIG, USAA, State Farm y GEICO</h4><p>Cornelius Starr funda en Shanghái en 1919 la empresa que será AIG. En 1922 un grupo de oficiales del ejército en San Antonio, a quienes los aseguradores no querían cubrir el coche, crea USAA. State Farm nace en 1922 como mutua de automóviles para granjeros, y GEICO en 1936 para funcionarios públicos.</p></div></li></ol></div><div class="sub"><h3>Reaseguro y resto del mundo</h3><ol class="orden"><li><div class="ord-n"><b>1</b></div><div class="ord-y">1846<span>Colonia</span></div><div class="ord-t"><h4><i>Kölnische Rück</i></h4><p>Considerada la primera reaseguradora profesional: tras el incendio de Hamburgo de 1842, las aseguradoras alemanas buscan quién cargue con las pérdidas de las grandes catástrofes.</p></div></li><li><div class="ord-n"><b>2</b></div><div class="ord-y">1863<span>Zúrich</span></div><div class="ord-t"><h4><i>Swiss Re</i></h4><p>Se funda dos años después del incendio de Glaris de 1861, que arrasó un pueblo suizo entero y mostró que las aseguradoras pequeñas no podían soportar un solo desastre.</p></div></li><li><div class="ord-n"><b>3</b></div><div class="ord-y">1879<span>Tokio</span></div><div class="ord-t"><h4><i>Tokio Marine</i></h4><p>La primera aseguradora de Japón, creada por empresarios que querían cubrir el comercio marítimo del nuevo país abierto al exterior.</p></div></li><li><div class="ord-n"><b>4</b></div><div class="ord-y">1880<span>Múnich</span></div><div class="ord-t"><h4><i>Munich Re</i></h4><p>Carl von Thieme funda una reaseguradora porque las aseguradoras alemanas necesitaban repartir sus riesgos fuera de su mercado.</p></div></li></ol></div>
+  <div class="sub"><h3>Crédito y mercados: el otro lado del libro</h3><ol class="orden"><li><div class="ord-n"><b>1</b></div><div class="ord-y">c. 1750 a. C.<span>Babilonia</span></div><div class="ord-t"><h4>Los primeros préstamos regulados</h4><p>Préstamos de plata en tablillas de arcilla y topes a los intereses en el Código de Hammurabi.</p></div></li><li><div class="ord-n"><b>2</b></div><div class="ord-y">1397<span>Florencia</span></div><div class="ord-t"><h4>Banco de los Medici</h4><p>El banco más influyente del siglo XV, con sucursales en varias ciudades de Europa.</p></div></li><li><div class="ord-n"><b>3</b></div><div class="ord-y">1602<span>Ámsterdam</span></div><div class="ord-t"><h4>Compañía de las Indias Orientales</h4><p>La primera sociedad cuyas acciones se negocian en un mercado de forma continua. Sin ella no habría burbujas bursátiles que estudiar.</p></div></li><li><div class="ord-n"><b>4</b></div><div class="ord-y">1694<span>Londres</span></div><div class="ord-t"><h4>Banco de Inglaterra</h4><p>Nace para prestar a la Corona. Un banco central con la deuda del Estado como razón de ser.</p></div></li><li><div class="ord-n"><b>5</b></div><div class="ord-y">1841<span>Nueva York</span></div><div class="ord-t"><h4>Agencia mercantil de Tappan</h4><p>La primera empresa que vende informes de solvencia: información sobre deudores como negocio.</p></div></li><li><div class="ord-n"><b>6</b></div><div class="ord-y">1909<span>Nueva York</span></div><div class="ord-t"><h4>Moody's</h4><p>Las primeras calificaciones con letras de bonos de ferrocarril, que acabarían siendo el lenguaje del crédito.</p></div></li><li><div class="ord-n"><b>7</b></div><div class="ord-y">1956–1989<span>California</span></div><div class="ord-t"><h4>Fair Isaac y el FICO score</h4><p>La empresa se funda en 1956 y en 1989 lanza la puntuación de crédito que hoy usan los bancos de Estados Unidos.</p></div></li></ol></div>
 </section>
 
 <section id="formulas">
@@ -551,6 +740,16 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
     <tr><td>5</td><td>Coeficiente de ajuste y cota</td><td>\(\lambda(M_X(R)-1)=cR\); \(\psi(u)\le e^{-Ru}\)</td></tr>
     <tr><td>5</td><td>Ruina con colas pesadas</td><td>\(\psi(u)\sim\frac1\theta\bar F_I(u)\)</td></tr>
     <tr><td>6</td><td>Varianza con correlación \(\rho\)</td><td>\(\operatorname{Var}(\bar X_N)=\sigma^2\big(\rho+\frac{1-\rho}N\big)\)</td></tr>
+      <tr><td>7</td><td>Capital propio (Merton)</td><td>\(E=VN(d_1)-De^{-rT}N(d_2)\)</td></tr>
+    <tr><td>7</td><td>Distancia al impago y PD</td><td>\(\mathrm{DD}=\frac{\ln(V/D)+(\mu-\sigma^2/2)T}{\sigma\sqrt T}\), \(\mathrm{PD}=N(-\mathrm{DD})\)</td></tr>
+    <tr><td>7</td><td>Z de Altman</td><td>\(Z=1{,}2X_1+1{,}4X_2+3{,}3X_3+0{,}6X_4+1{,}0X_5\)</td></tr>
+    <tr><td>7</td><td>Supervivencia y diferencial</td><td>\(S(t)=e^{-\int_0^t\lambda}\), \(s\approx(1-R)\lambda\)</td></tr>
+    <tr><td>7</td><td>Cópula de un factor</td><td>\(p(Z)=N\big(\frac{N^{-1}(p)-\sqrt\rho Z}{\sqrt{1-\rho}}\big)\)</td></tr>
+    <tr><td>8</td><td>Valor de Gordon</td><td>\(f=d_1/(r-g)\), \(g<r\)</td></tr>
+    <tr><td>8</td><td>Burbuja racional</td><td>\(p_t=f_t+b_t\), \(E_t\,b_{t+1}=(1+r)b_t\)</td></tr>
+    <tr><td>8</td><td>Burbuja de Blanchard</td><td>\(b_{t+1}=\frac{(1+r)b_t-(1-q)\delta}{q}\) con prob. \(q\); \(\delta\) con prob. \(1-q\)</td></tr>
+    <tr><td>8</td><td>Espiral de ventas</td><td>\(g=\phi(L-1)\); caída total \(s/(1-g)\)</td></tr>
+    <tr><td>8</td><td>Ley log-periódica (LPPLS)</td><td>\(\ln p=A+B(t_c-t)^m[1+C\cos(\omega\ln(t_c-t)-\phi)]\)</td></tr>
   </tbody></table></div>
 </section>
 
@@ -674,6 +873,164 @@ def ruina_sim(u, theta, lam=1.0, mu=1.0, T=200, n=5000, seed=7):
 print(ruina_sim(10, 0.2))                                     # cerca de 0.157 (horizonte finito)
 </script>
   </div>
+  <div class="codepair" data-file="Parada 7 · Merton, Altman y probabilidad de impago" data-src="complemento">
+<script type="text/x-r">
+merton <- function(V, D, s, r, mu, T) {
+  d2 <- (log(V / D) + (r - s^2 / 2) * T) / (s * sqrt(T)); d1 <- d2 + s * sqrt(T)
+  E  <- V * pnorm(d1) - D * exp(-r * T) * pnorm(d2)           # capital propio = opción de compra
+  B  <- V - E                                                  # valor de la deuda
+  dd <- (log(V / D) + (mu - s^2 / 2) * T) / (s * sqrt(T))
+  c(E = E, B = B, spread_pb = 1e4 * (-log(B / D) / T - r), PD_real = pnorm(-dd), PD_neutra = pnorm(-d2))
+}
+round(merton(100, 60, 0.25, 0.03, 0.08, 5), 4)   # E 50.63  B 49.37  spread 90.2 pb  PD 0.0885  neutra 0.1834
+
+altman <- function(x) sum(c(1.2, 1.4, 3.3, 0.6, 1.0) * x)
+altman(c(0.05, 0.10, 0.04, 0.6, 1.0))             # 1.692: zona de peligro (< 1.81)
+
+# Matriz de transición anual (A, BBB, BB, B, CCC, impago) y impago acumulado
+M <- rbind(c(93, 5.5, 1, .3, .1, .1), c(5, 88, 5, 1.2, .5, .3), c(1, 7, 80, 9, 2, 1),
+           c(.3, 1.2, 7, 81, 6, 4.5), c(.1, .9, 3, 11, 60, 25), c(0, 0, 0, 0, 0, 100)) / 100
+mpow <- function(M, t) Reduce(`%*%`, replicate(t, M, simplify = FALSE))
+round(mpow(M, 5)[1:5, 6] * 100, 2)               # 1.14 3.26 10.04 24.71 61.71 (% a 5 años)
+
+lambda <- 0.03 / (1 - 0.40)                       # diferencial 300 pb, recuperación 40 %
+exp(-lambda * c(5, 10))                           # 0.779 0.607
+</script>
+<script type="text/x-py">
+import numpy as np
+from math import log, sqrt, exp
+from scipy.stats import norm
+
+def merton(V, D, s, r, mu, T):
+    d2 = (log(V / D) + (r - s**2 / 2) * T) / (s * sqrt(T)); d1 = d2 + s * sqrt(T)
+    E = V * norm.cdf(d1) - D * exp(-r * T) * norm.cdf(d2)       # capital propio = opción de compra
+    B = V - E                                                     # valor de la deuda
+    dd = (log(V / D) + (mu - s**2 / 2) * T) / (s * sqrt(T))
+    return dict(E=E, B=B, spread_pb=1e4 * (-log(B / D) / T - r), PD_real=norm.cdf(-dd), PD_neutra=norm.cdf(-d2))
+print(merton(100, 60, 0.25, 0.03, 0.08, 5))   # E 50.63  B 49.37  spread 90.2 pb  PD 0.0885  neutra 0.1834
+
+altman = lambda x: float(np.dot([1.2, 1.4, 3.3, 0.6, 1.0], x))
+print(altman([0.05, 0.10, 0.04, 0.6, 1.0]))   # 1.692: zona de peligro (< 1.81)
+
+M = np.array([[93, 5.5, 1, .3, .1, .1], [5, 88, 5, 1.2, .5, .3], [1, 7, 80, 9, 2, 1],
+              [.3, 1.2, 7, 81, 6, 4.5], [.1, .9, 3, 11, 60, 25], [0, 0, 0, 0, 0, 100]]) / 100
+print(np.round(np.linalg.matrix_power(M, 5)[:5, 5] * 100, 2))   # 1.14 3.26 10.04 24.71 61.71
+
+lam = 0.03 / (1 - 0.40)                         # diferencial 300 pb, recuperación 40 %
+print(np.exp(-lam * np.array([5, 10])))         # 0.779 0.607
+</script>
+  </div>
+  <div class="codepair" data-file="Parada 7 · cartera de préstamos con cópula gaussiana" data-src="complemento">
+<script type="text/x-r">
+mezcla <- function(N, p, rho, paso = 0.05) {                  # P(k impagos), mezcla sobre el factor común Z
+  z <- seq(-8, 8, by = paso); w <- dnorm(z) * paso; w <- w / sum(w)
+  pz <- pnorm((qnorm(p) - sqrt(rho) * z) / sqrt(1 - rho))
+  sapply(0:N, function(k) sum(w * dbinom(k, N, pz)))
+}
+N <- 125; lgd <- 0.6; L <- (0:N) * lgd / N
+for (rho in c(0.05, 0.5)) {
+  pm <- mezcla(N, 0.05, rho)
+  tramo <- function(a, b) sum(pm * pmin(pmax(L - a, 0), b - a)) / (b - a)
+  cat(sprintf("rho = %.2f  P(sin pérdida) = %.3f  P(pérdida > 10%%) = %.4f  E = %.3f\n", rho, pm[1], sum(pm[L > 0.10]), sum(pm * L)))
+  cat("  capital", round(tramo(0, .03), 3), " mezzanine", round(tramo(.03, .10), 3), " sénior", round(tramo(.10, .15), 4), "\n")
+}
+# rho = 0.05: 0.017  0.0038  0.030  | capital 0.760  mezzanine 0.102  sénior 0.0008
+# rho = 0.50: 0.407  0.0904  0.030  | capital 0.387  mezzanine 0.149  sénior 0.0674
+</script>
+<script type="text/x-py">
+import numpy as np
+from scipy.stats import norm, binom
+
+def mezcla(N, p, rho, paso=0.05):                # P(k impagos), mezcla sobre el factor común Z
+    z = np.arange(-8, 8 + 1e-9, paso); w = norm.pdf(z) * paso; w /= w.sum()
+    pz = norm.cdf((norm.ppf(p) - np.sqrt(rho) * z) / np.sqrt(1 - rho))
+    k = np.arange(N + 1)
+    return (w[:, None] * binom.pmf(k[None, :], N, pz[:, None])).sum(axis=0)
+
+N, lgd = 125, 0.6; L = np.arange(N + 1) * lgd / N
+for rho in (0.05, 0.5):
+    pm = mezcla(N, 0.05, rho)
+    tramo = lambda a, b: (pm * np.clip(L - a, 0, b - a)).sum() / (b - a)
+    print(f"rho={rho}: P0={pm[0]:.3f}  P(>10%)={pm[L > 0.10].sum():.4f}  E={np.dot(pm, L):.3f}",
+          f"capital={tramo(0, .03):.3f} mezz={tramo(.03, .10):.3f} sénior={tramo(.10, .15):.4f}")
+# rho=0.05: 0.017  0.0038  0.030  | 0.760  0.102  0.0008
+# rho=0.50: 0.407  0.0904  0.030  | 0.387  0.149  0.0674
+</script>
+  </div>
+  <div class="codepair" data-file="Parada 8 · Gordon, burbuja de Blanchard y espiral de ventas" data-src="complemento">
+<script type="text/x-r">
+4 / (0.07 - 0.03)                                  # 100: valor fundamental
+4 / (0.06 - 0.03)                                  # 133.3: un punto de tipo mueve el valor un 33 %
+
+blanchard <- function(f, r, q, delta, T, seed = 5) {
+  set.seed(seed); b <- numeric(T + 1); b[1] <- delta
+  for (t in 2:(T + 1)) b[t] <- if (runif(1) < q) ((1 + r) * b[t - 1] - (1 - q) * delta) / q else delta
+  f + b
+}
+p <- blanchard(100, 0.07, 0.9, 2, 80)
+max(p) - 100                                        # tamaño de la mayor burbuja de esta trayectoria
+mean(rgeom(1e5, 0.1) + 1)                           # duración media ≈ 1 / (1 - q) = 10 periodos
+
+espiral <- function(s, phi, L, rondas = 16) 100 * (1 - s * cumsum((phi * (L - 1))^(0:(rondas - 1))))
+1 + 1 / 0.3                                         # apalancamiento crítico 4.33
+0.03 / (1 - 0.3 * (3 - 1))                          # L = 3: caída total del 7.5 %
+</script>
+<script type="text/x-py">
+import numpy as np
+print(4 / (0.07 - 0.03), 4 / (0.06 - 0.03))        # 100 y 133.3
+
+def blanchard(f, r, q, delta, T, seed=5):
+    rng = np.random.default_rng(seed); b = np.empty(T + 1); b[0] = delta
+    for t in range(1, T + 1):
+        b[t] = ((1 + r) * b[t - 1] - (1 - q) * delta) / q if rng.random() < q else delta
+    return f + b
+p = blanchard(100, 0.07, 0.9, 2, 80)
+print(p.max() - 100)                                # tamaño de la mayor burbuja de esta trayectoria
+print((np.random.default_rng(1).geometric(0.1, 100000)).mean())   # duración media ≈ 1 / (1 - q) = 10
+
+def espiral(s, phi, L, rondas=16):
+    return 100 * (1 - s * np.cumsum((phi * (L - 1)) ** np.arange(rondas)))
+print(1 + 1 / 0.3)                                  # apalancamiento crítico 4.33
+print(0.03 / (1 - 0.3 * (3 - 1)))                   # L = 3: caída total del 7.5 %
+</script>
+  </div>
+  <div class="codepair" data-file="Parada 8 · detección: ADF expansivo (SADF)" data-src="complemento">
+<script type="text/x-r">
+adf_t <- function(y) {                               # Δy_t = a + ρ y_{t-1} + e: estadístico t de ρ
+  dy <- diff(y); x <- y[-length(y)]
+  summary(lm(dy ~ x))$coefficients["x", "t value"]
+}
+sadf <- function(y, w0 = 40) max(sapply(w0:length(y), function(k) adf_t(y[1:k])))
+
+con_burbuja <- function(T = 200, t0 = 120, dur = 40, rho = 1.04) {
+  y <- numeric(T); y[1] <- 10
+  for (t in 2:T) y[t] <- (if (t >= t0 && t < t0 + dur) rho * y[t - 1] else y[t - 1]) + rnorm(1)
+  y
+}
+set.seed(1)
+crit <- quantile(replicate(300, sadf(cumsum(rnorm(200)))), 0.95)   # valor crítico simulado (paseo aleatorio)
+c(critico = crit, con_burbuja = sadf(con_burbuja()))                # el segundo supera al primero
+</script>
+<script type="text/x-py">
+import numpy as np
+rng = np.random.default_rng(1)
+
+def adf_t(y):                                        # Δy_t = a + ρ y_{t-1} + e: estadístico t de ρ
+    dy = np.diff(y); x = y[:-1]
+    X = np.column_stack([np.ones_like(x), x]); b = np.linalg.lstsq(X, dy, rcond=None)[0]
+    e = dy - X @ b; s2 = e @ e / (len(dy) - 2)
+    return b[1] / np.sqrt(s2 * np.linalg.inv(X.T @ X)[1, 1])
+sadf = lambda y, w0=40: max(adf_t(y[:k]) for k in range(w0, len(y) + 1))
+
+def con_burbuja(T=200, t0=120, dur=40, rho=1.04):
+    y = np.zeros(T); y[0] = 10
+    for t in range(1, T):
+        y[t] = (rho * y[t - 1] if t0 <= t < t0 + dur else y[t - 1]) + rng.normal()
+    return y
+crit = np.quantile([sadf(rng.normal(size=200).cumsum()) for _ in range(300)], 0.95)  # crítico simulado
+print(crit, sadf(con_burbuja()))                     # el segundo supera al primero
+</script>
+  </div>
 </section>
 
 <section id="preguntas">
@@ -694,6 +1051,24 @@ print(ruina_sim(10, 0.2))                                     # cerca de 0.157 (
     <details class="fc"><summary>Resolución</summary><div class="ans"><p>La función generatriz \(M_X(r)=E[e^{rX}]\) es infinita para todo \(r>0\) cuando la cola decae como una potencia, así que la ecuación de Lundberg no tiene raíz positiva. La ruina cae como \(\frac1\theta\bar F_I(u)\propto u^{1-\alpha}\): aumentar el capital ayuda mucho menos que con colas ligeras.</p></div></details></div>
   <div class="q"><span class="qn">P8</span><p class="stmt">Cada par de pólizas tiene correlación 0,05. ¿A qué se acerca la desviación típica de la pérdida media con un millón de pólizas?</p>
     <details class="fc"><summary>Resolución</summary><div class="ans"><p>\(\operatorname{Var}(\bar X_N)=\sigma^2(\rho+\frac{1-\rho}N)\to0{,}05\,\sigma^2\), así que \(\sigma_{\bar X}\to\sqrt{0{,}05}\,\sigma=0{,}22\,\sigma\). Con independencia sería \(\sigma/1000\): una correlación pequeña domina por completo.</p></div></details></div>
+  <div class="q"><span class="qn">P9</span><p class="stmt">Un activo de 100 tiene deuda de 60 a cinco años, \(\sigma=25\,\%\), \(r=3\,\%\), \(\mu=8\,\%\). Con el modelo de Merton, ¿cuál es la probabilidad de impago real y el diferencial? ¿Qué pasa si \(\sigma\) sube al 40 %?</p>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>Con \(\sigma=25\,\%\): \(\mathrm{DD}=1{,}35\), probabilidad de impago real del 8,9 % (neutra, del 18,3 %), diferencial de unos 90 pb. Con \(\sigma=40\,\%\) la probabilidad real sube al 28,4 % y el diferencial a unos 342 pb. La deuda vale menos (el capital propio sube de 50,6 a 56,5): los accionistas se benefician de la volatilidad porque su opción vale más, y los acreedores pagan esa ganancia.</p></div></details></div>
+  <div class="q"><span class="qn">P10</span><p class="stmt">Una empresa tiene \(X=(0{,}15;\,0{,}20;\,0{,}12;\,1{,}0;\,1{,}2)\). Calcula el Z de Altman y la zona.</p>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>\(Z=1{,}2\cdot0{,}15+1{,}4\cdot0{,}20+3{,}3\cdot0{,}12+0{,}6\cdot1{,}0+1{,}0\cdot1{,}2=0{,}18+0{,}28+0{,}396+0{,}6+1{,}2=2{,}656\). Está entre 1,81 y 2,99: zona gris. No se puede decir que sea segura ni que esté en peligro.</p></div></details></div>
+  <div class="q"><span class="qn">P11</span><p class="stmt">Un bono tiene un diferencial de 300 pb y una recuperación del 40 %. ¿Qué intensidad de impago implica y qué probabilidad hay de que siga pagando a 5 y a 10 años?</p>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>\(\lambda=s/(1-R)=0{,}03/0{,}6=5\,\%\) al año. Supervivencia \(e^{-0{,}05\cdot5}=77{,}9\,\%\) a cinco años y \(e^{-0{,}5}=60{,}7\,\%\) a diez. Con intensidad constante es una exponencial: el análogo de una mortalidad independiente de la edad (en la vida real \(\lambda\) cambia con el plazo y con el ciclo).</p></div></details></div>
+  <div class="q"><span class="qn">P12</span><p class="stmt">Con la matriz anual de la parada 7, ¿cuál es la probabilidad de que una empresa BBB esté en impago a los dos años?</p>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>Es el elemento (BBB, D) de \(M^2\): \(0{,}05\cdot0{,}001+0{,}88\cdot0{,}003+0{,}05\cdot0{,}01+0{,}012\cdot0{,}045+0{,}005\cdot0{,}25+0{,}003\cdot1=0{,}798\,\%\). Un poco menos del doble del 0,3 % del primer año, porque a la probabilidad directa se suman los que primero bajan de calificación.</p></div></details></div>
+  <div class="q"><span class="qn">P13</span><p class="stmt">Misma cartera de 125 préstamos con \(p=5\,\%\) y pérdida del 60 %. ¿Cambia la pérdida esperada al pasar de \(\rho=0{,}05\) a \(\rho=0{,}5\)? ¿Y la probabilidad de perder más del 10 %?</p>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>La pérdida esperada no cambia: \(0{,}05\cdot0{,}6=3\,\%\) en los dos casos, porque la correlación no mueve las medias. La probabilidad de perder más del 10 % pasa del 0,38 % al 9,0 %, y la de no perder nada, del 1,7 % al 40,7 %. Con correlación alta la mayoría de los años son buenos y unos pocos catastróficos.</p></div></details></div>
+  <div class="q"><span class="qn">P14</span><p class="stmt">Con \(d_1=4\), \(r=7\,\%\), \(g=3\,\%\), calcula el valor de Gordon. ¿Cuánto cambia si \(r\) baja al 6 %?</p>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>\(f=4/(0{,}07-0{,}03)=100\). Con \(r=6\,\%\), \(f=4/0{,}03=133{,}3\): sube un 33 % por un solo punto, porque \(r\) está cerca de \(g\). Cerca de \(g\) el valor explota, y de ahí que las valoraciones sean tan sensibles al tipo de interés.</p></div></details></div>
+  <div class="q"><span class="qn">P15</span><p class="stmt">En la burbuja de Blanchard con \(q=0{,}9\) y \(r=7\,\%\), ¿cuánto crece la burbuja en un periodo en que sobrevive y cuánto dura en media?</p>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>Si sobrevive, \(b\) se multiplica por unos \((1+r)/q=1{,}07/0{,}9=1{,}19\) (algo menos por el término \(\delta\)): casi un 19 % por periodo, más que \(r\). Compensa el riesgo de estallido para que \(E[b_{t+1}]=(1+r)b_t\). La duración media es \(1/(1-q)=10\) periodos, pero la mediana es menor: muchas burbujas estallan pronto y unas pocas duran mucho.</p></div></details></div>
+  <div class="q"><span class="qn">P16</span><p class="stmt">Con \(\phi=0{,}3\) y un golpe inicial del 3 %, ¿qué caída total hay con \(L=3\) y cuál es el apalancamiento crítico?</p>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>\(g=0{,}3\cdot(3-1)=0{,}6\), caída total \(3/(1-0{,}6)=7{,}5\,\%\) (multiplicador 2,5). El punto crítico es \(L^*=1+1/\phi=4{,}33\): por encima, \(g>1\) y cada ronda de ventas es mayor que la anterior.</p></div></details></div>
+  <div class="q"><span class="qn">P17</span><p class="stmt">En el modelo de Kirman con \(N=100\), \(\varepsilon=0{,}0005\) y \(\delta=0{,}2\), ¿la ley estacionaria es de campana o en U?</p>
+    <details class="fc"><summary>Resolución</summary><div class="ans"><p>\(\varepsilon(N-1)/\delta=0{,}0005\cdot99/0{,}2=0{,}25<1\): ley en U. El grupo pasa la mayor parte del tiempo cerca de la unanimidad y salta de un campo al otro. Con \(\varepsilon\) diez veces mayor el cociente sería 2,5 y la ley sería una campana centrada en el 50 %.</p></div></details></div>
 </section>
 
 <section id="tarjetas">
@@ -711,6 +1086,17 @@ print(ruina_sim(10, 0.2))                                     # cerca de 0.157 (
     <details class="fc"><summary>Ruina con siniestros exponenciales</summary><div class="ans"><div class="math">\[ \psi(u)=\tfrac1{1+\theta}e^{-\theta u/\mu(1+\theta)} \]</div></div></details>
     <details class="fc"><summary>Cota de Lundberg</summary><div class="ans"><p>\(\psi(u)\le e^{-Ru}\), con \(R\) raíz de \(\lambda(M_X(r)-1)=cr\). Solo con colas ligeras.</p></div></details>
     <details class="fc"><summary>Choque común</summary><div class="ans"><p>Un factor que afecta a todas las pólizas no se diversifica: \(\operatorname{Var}(\bar X_N)\to\rho\sigma^2\).</p></div></details>
+      <details class="fc"><summary>Capital propio como opción de compra</summary><div class="ans"><div class="math">\[ E=V\,N(d_1)-D\,e^{-rT}N(d_2) \]</div><p>La deuda es un bono sin riesgo menos una opción de venta de los accionistas. Los accionistas ganan con la volatilidad.</p></div></details>
+    <details class="fc"><summary>Distancia al impago</summary><div class="ans"><div class="math">\[ \mathrm{DD}=\tfrac{\ln(V/D)+(\mu-\sigma^2/2)T}{\sigma\sqrt T},\quad \mathrm{PD}=N(-\mathrm{DD}) \]</div><p>Con \(r\) en lugar de \(\mu\) sale la probabilidad neutra al riesgo, que es la que fija el precio.</p></div></details>
+    <details class="fc"><summary>Z de Altman</summary><div class="ans"><p>\(Z=1{,}2X_1+1{,}4X_2+3{,}3X_3+0{,}6X_4+1{,}0X_5\). Peligro por debajo de 1,81, seguro por encima de 2,99. Nace del análisis discriminante de Fisher (1936).</p></div></details>
+    <details class="fc"><summary>Diferencial de crédito</summary><div class="ans"><div class="math">\[ s\approx(1-R)\,\lambda \]</div><p>La intensidad de impago \(\lambda\) es el análogo de la fuerza de mortalidad. \(S(t)=e^{-\int\lambda}\).</p></div></details>
+    <details class="fc"><summary>Cópula gaussiana de un factor</summary><div class="ans"><p>\(X_i=\sqrt\rho Z+\sqrt{1-\rho}\,\varepsilon_i\). Dado \(Z\), los impagos son independientes. La correlación no cambia la pérdida esperada, pero sí la cola y el reparto entre tramos.</p></div></details>
+    <details class="fc"><summary>Qué falló en 2008</summary><div class="ans"><p>Un solo número para la correlación, tramos AAA que solo aguantaban si los impagos eran casi independientes y vendedores de protección sin reservas. Es el choque común de la parada 6 en el crédito.</p></div></details>
+    <details class="fc"><summary>Valor fundamental y burbuja</summary><div class="ans"><div class="math">\[ p_t=f_t+b_t,\quad E_t\,b_{t+1}=(1+r)\,b_t \]</div><p>La burbuja racional crece a la tasa de descuento. No puede estallar en fecha conocida ni ser negativa.</p></div></details>
+    <details class="fc"><summary>Modelo de Gordon</summary><div class="ans"><p>\(f=d_1/(r-g)\), con \(g<r\). Muy sensible cuando \(r\) se acerca a \(g\).</p></div></details>
+    <details class="fc"><summary>Modelo de Kirman</summary><div class="ans"><p>Contagio entre agentes con opiniones A y B. Si \(\varepsilon(N-1)/\delta<1\), la ley estacionaria tiene forma de U: la multitud oscila entre dos campos.</p></div></details>
+    <details class="fc"><summary>Detección de burbujas</summary><div class="ans"><p>BSADF: contraste de raíz unitaria hacia atrás sobre todas las ventanas. Fecha episodios explosivos a posteriori. LPPLS ajusta oscilaciones log-periódicas hacia una fecha crítica, pero es muy inestable.</p></div></details>
+    <details class="fc"><summary>Espiral de desapalancamiento</summary><div class="ans"><div class="math">\[ g=\phi(L-1),\quad \text{caída total}=\tfrac{s}{1-g} \]</div><p>Con \(g>1\) las ventas alimentan las ventas. Apalancamiento crítico \(L^*=1+1/\phi\).</p></div></details>
   </div>
 </section>
 
@@ -726,6 +1112,14 @@ print(ruina_sim(10, 0.2))                                     # cerca de 0.157 (
     <li>Asmussen, S. y Albrecher, H. (2010). <i>Ruin Probabilities</i>, 2.ª ed. World Scientific.</li>
     <li>Klugman, Panjer y Willmot (2019). <i>Loss Models: From Data to Decisions</i>, 5.ª ed. Wiley.</li>
     <li>Imágenes (Wikimedia Commons): Thomas Murray, <i>Edmond Halley</i> (Royal Society, dominio público); William Holland, <i>Lloyd's Coffee House</i> (1789, dominio público); William Russell Birch, <i>The Great Fire of London in the Year 1666</i> (dominio público); Currier &amp; Ives, <i>Chicago in Flames</i> (1871, dominio público); <i>Abraham de Moivre</i> (dominio público); <i>Filip Lundberg</i>, foto de «1876 års män» (CC BY-SA 4.0). Imágenes de la línea temporal (Wikimedia Commons): «RMS Titanic 3» (dominio público); «Sanfranciscoearthquake1906» (dominio público); huracán Andrew, NOAA (dominio público); edificio de Lloyd's (CC BY-SA 4.0). Cada imagen enlaza a su ficha original.</li>
+    <li>@convexita (2026). <i>The mathematics of credit</i> (18-dic-2026) y <i>The mathematics of bubbles</i> (16-dic-2026), carruseles de seis láminas en Instagram: historia del crédito, modelo de Merton, scoring, probabilidad de impago, riesgo de cartera y 2008; historia de las burbujas, valor fundamental, imitación, detección y caídas.</li>
+    <li>Merton, R. C. (1974). On the pricing of corporate debt: the risk structure of interest rates. <i>Journal of Finance</i>. Black, F. y Scholes, M. (1973). The pricing of options and corporate liabilities. <i>Journal of Political Economy</i>.</li>
+    <li>Altman, E. I. (1968). Financial ratios, discriminant analysis and the prediction of corporate bankruptcy. <i>Journal of Finance</i>. Fisher, R. A. (1936). The use of multiple measurements in taxonomic problems. <i>Annals of Eugenics</i>.</li>
+    <li>Vasicek, O. (2002). The distribution of loan portfolio value. <i>Risk</i>. Li, D. X. (2000). On default correlation: a copula function approach. <i>Journal of Fixed Income</i>.</li>
+    <li>Blanchard, O. J. y Watson, M. W. (1982). Bubbles, rational expectations and financial markets. Kirman, A. (1993). Ants, rationality and recruitment. <i>Quarterly Journal of Economics</i>.</li>
+    <li>Minsky, H. (1986). <i>Stabilizing an Unstable Economy</i>. Kindleberger, C. (1978). <i>Manias, Panics and Crashes</i>. Brunnermeier, M. y Pedersen, L. (2009). Market liquidity and funding liquidity. <i>Review of Financial Studies</i>.</li>
+    <li>Phillips, P., Shi, S. y Yu, J. (2015). Testing for multiple bubbles. <i>International Economic Review</i>. Sornette, D. (2003). <i>Why Stock Markets Crash</i>. Shiller, R. Datos del S&amp;P 500.</li>
+    <li>Imágenes añadidas (Wikimedia Commons): Quentin Massys, <i>El prestamista y su mujer</i>; Jakob Fugger por Dürer; Brueghel el Joven, <i>Sátira de la tulipomanía</i>; Hogarth, <i>The South Sea Scheme</i>; Degas, <i>Cotton Office in New Orleans</i>; multitud ante la Bolsa de Nueva York, 1929; marca del Banco de los Medici (todas de dominio público); Código de Hammurabi del Louvre (CC BY-SA 3.0); Lehman Brothers, 15-sep-2008, Robert Scoble (CC BY 2.0).</li>
   </ul>
 </section>
 <footer class="foot"><div>Guía elaborada para Gedankenpalast a partir del carrusel «The mathematics of insurance» de @convexita. Las cifras de los ejemplos y de las tablas se han recalculado.</div></footer>
@@ -1194,6 +1588,295 @@ function labChoque() {
   bind(['ch_p', 'ch_q', 'ch_m', 'ch_k'], run); run();
 }
 
+/* ====================== 7 · Crédito: Merton ====================== */
+function mertonCalc(V, D, s, r, mu, T) {
+  const sq = s * Math.sqrt(T);
+  const d1 = (Math.log(V / D) + (r + s * s / 2) * T) / sq, d2 = d1 - sq;
+  const E = V * Phi(d1) - D * Math.exp(-r * T) * Phi(d2);
+  const B = V - E;
+  const y = -Math.log(B / D) / T;
+  const dd = (Math.log(V / D) + (mu - s * s / 2) * T) / sq;
+  return { d1, d2, E, B, spread: y - r, pdQ: Phi(-d2), dd, pd: Phi(-dd) };
+}
+function labMerton() {
+  const run = () => {
+    const V = 100, Dr = clampNum('mt_D', 10, 150, 60), s = clampNum('mt_s', 5, 80, 25) / 100, r = clampNum('mt_r', 0, 10, 3) / 100;
+    const mu = clampNum('mt_mu', 0, 20, 8) / 100, T = clampNum('mt_T', 0.5, 30, 5);
+    const m = mertonCalc(V, Dr, s, r, mu, T);
+    setStats('mt_stats', [
+      ['Capital propio E (opción de compra)', fmt(m.E, 2)],
+      ['Valor de la deuda B = V − E', fmt(m.B, 2)],
+      ['Distancia al impago DD', fmt(m.dd, 2)],
+      ['Prob. de impago real N(−DD)', pct(m.pd, 1), m.pd > 0.1 ? 'bad' : 'ok'],
+      ['Prob. de impago neutra al riesgo N(−d₂)', pct(m.pdQ, 1)],
+      ['Diferencial de crédito', fmt(m.spread * 10000, 0) + ' pb', m.spread > 0.03 ? 'bad' : '']
+    ]);
+    // Gráfico 1: densidad del valor de los activos a T, con la zona de impago
+    const m1 = Math.log(V) + (mu - s * s / 2) * T, sd = s * Math.sqrt(T);
+    const dens = (v) => Math.exp(-0.5 * ((Math.log(v) - m1) / sd) ** 2) / (v * sd * Math.sqrt(2 * Math.PI));
+    const vmax = Math.max(250, Dr * 2.2), pts = curvePts(dens, 1, vmax, 240);
+    const ymax = Math.max(...pts.map(p => p[1])) * 1.15;
+    const tail = pts.filter(p => p[0] <= Dr);
+    const items1 = [
+      { k: 'poly', pts: [[1, 0], ...tail, [Dr, 0]], cls: 'f-bad o50' },
+      { k: 'line', pts, cls: 's-a' },
+      { k: 'vline', x: Dr, cls: 's-w' },
+      { k: 'text', x: Dr, y: ymax, dx: 6, dy: 12, t: 'deuda D', cls: 'tx-w' },
+      { k: 'text', x: vmax * 0.55, y: ymax * 0.8, t: 'impago: ' + pct(m.pd, 1), cls: 'tx-bad' }
+    ];
+    setFig('#mt_fig1', chart({ w: 520, h: 270, x: [0, vmax], y: [0, ymax], yfmt: () => '', yticks: [], xl: 'valor de los activos a vencimiento', aria: 'Densidad del valor de los activos', items: items1 }));
+    // Gráfico 2: diferencial por vencimiento y apalancamiento
+    const Ts = Array.from({ length: 37 }, (_, i) => 1 + i * 0.25);
+    const levs = [0.4, 0.6, 0.8, 1.0], cls2 = ['s-a', 's-ok', 's-p', 's-bad'];
+    const items2 = [];
+    let top = 0;
+    levs.forEach((l, i) => {
+      const p = Ts.map(t => [t, mertonCalc(V, V * l, s, r, mu, t).spread * 10000]);
+      top = Math.max(top, ...p.map(z => z[1])); items2.push({ k: 'line', pts: p, cls: cls2[i] });
+    });
+    const mine = Ts.map(t => [t, mertonCalc(V, Dr, s, r, mu, t).spread * 10000]);
+    top = Math.max(top, ...mine.map(z => z[1]));
+    items2.push({ k: 'line', pts: mine, cls: 's-w', dash: true });
+    if (T >= 1) items2.push({ k: 'dot', p: [Math.min(T, 10), T <= 10 ? m.spread * 10000 : mine[mine.length - 1][1]], cls: 'f-w', r: 4 });
+    const sep = top * 0.09; let prevY = Infinity;
+    levs.map((l, i) => ({ l, i, y: items2[i].pts[items2[i].pts.length - 1][1] })).sort((a, b) => b.y - a.y).forEach(o => {
+      const y = Math.min(o.y, prevY - sep); prevY = y;
+      items2.push({ k: 'text', x: 10, y, dy: -4, anchor: 'end', t: 'D = ' + fmt(o.l, 1) + ' V', cls: ['tx-a', 'tx-ok', 'tx-p', 'tx-bad'][o.i] });
+    });
+    setFig('#mt_fig2', chart({ w: 520, h: 270, x: [1, 10], y: [0, top * 1.08], xl: 'años hasta el vencimiento', yl: 'diferencial (pb)', aria: 'Diferencial de crédito por vencimiento', items: items2 }));
+  };
+  bind(['mt_D', 'mt_s', 'mt_r', 'mt_mu', 'mt_T'], run); run();
+}
+
+/* ====================== 7 · Crédito: scoring de Altman ====================== */
+function labZ() {
+  const run = () => {
+    const x = [1, 2, 3, 4, 5].map(i => num('zs_x' + i)), w = [1.2, 1.4, 3.3, 0.6, 1.0];
+    const parts = x.map((v, i) => v * w[i]);
+    const Z = sum(parts);
+    const zona = Z < 1.81 ? 'zona de peligro' : Z > 2.99 ? 'zona segura' : 'zona gris';
+    setStats('zs_stats', [
+      ['Z de Altman', fmt(Z, 2), Z < 1.81 ? 'bad' : Z > 2.99 ? 'ok' : ''],
+      ['Zona', zona, Z < 1.81 ? 'bad' : Z > 2.99 ? 'ok' : ''],
+      ['Aportación de cada razón', parts.map(v => fmt(v, 2)).join(' · ')],
+      ['Falta para salir de peligro (1,81)', Z < 1.81 ? fmt(1.81 - Z, 2) : 'ya fuera']
+    ]);
+  };
+  bind(['zs_x1', 'zs_x2', 'zs_x3', 'zs_x4', 'zs_x5'], run); run();
+}
+
+/* ====================== 7 · Crédito: matriz de transición y supervivencia ====================== */
+const RATINGS = ['A', 'BBB', 'BB', 'B', 'CCC'];
+const TRANS = [
+  [93, 5.5, 1, 0.3, 0.1, 0.1],
+  [5, 88, 5, 1.2, 0.5, 0.3],
+  [1, 7, 80, 9, 2, 1],
+  [0.3, 1.2, 7, 81, 6, 4.5],
+  [0.1, 0.9, 3, 11, 60, 25],
+  [0, 0, 0, 0, 0, 100]
+].map(r => r.map(v => v / 100));
+function matMul(A, B) { return A.map(row => B[0].map((_, j) => row.reduce((s, v, k) => s + v * B[k][j], 0))); }
+function matPows(M, n) { const out = []; let P = M; for (let t = 1; t <= n; t++) { out.push(P); P = matMul(P, M); } return out; }
+function labRating() {
+  const run = () => {
+    const years = Math.round(clampNum('rt_t', 1, 10, 5)), spread = clampNum('rt_s', 10, 3000, 300) / 10000, R = clampNum('rt_R', 0, 90, 40) / 100;
+    const P = matPows(TRANS, 10);
+    const cum = RATINGS.map((_, i) => P.map(Pt => Pt[i][5]));
+    const lam = spread / (1 - R), surv = (t) => Math.exp(-lam * t);
+    setStats('rt_stats', [
+      ...RATINGS.map((n, i) => ['Impago acumulado de ' + n + ' en ' + years + ' años', pct(cum[i][years - 1], 1), i >= 3 ? 'bad' : '']),
+      ['Intensidad de impago λ = s/(1−R)', pct(lam, 2)],
+      ['Supervivencia a ' + years + ' años con ese diferencial', pct(surv(years), 1)]
+    ]);
+    const cls = ['s-ok', 's-a', 's-p', 's-w', 's-bad'], tx = ['tx-ok', 'tx-a', 'tx-p', 'tx-w', 'tx-bad'];
+    const items = [];
+    RATINGS.forEach((n, i) => {
+      const pts = [[0, 0], ...cum[i].map((v, t) => [t + 1, v])];
+      items.push({ k: 'line', pts, cls: cls[i] }); items.push({ k: 'text', x: 10, y: cum[i][9], dx: 4, t: n, cls: tx[i] });
+    });
+    items.push({ k: 'vline', x: years, cls: 's-w' });
+    setFig('#rt_fig1', chart({ w: 520, h: 270, x: [0, 11], y: [0, 0.8], xticks: [0, 2, 4, 6, 8, 10], yfmt: v => Math.round(v * 100) + ' %', xl: 'años', yl: 'impago acumulado', aria: 'Impago acumulado por calificación', items }));
+    const ref = [0.01, 0.03, 0.08, spread], clsS = ['s-a', 's-p', 's-bad', 's-w'];
+    const items2 = ref.map((s, i) => ({ k: 'line', pts: curvePts(t => Math.exp(-s / (1 - R) * t), 0, 10, 60), cls: clsS[i], dash: i === 3 }));
+    ref.slice(0, 3).forEach((s, i) => items2.push({ k: 'text', x: 10, y: Math.exp(-s / (1 - R) * 10), dy: -5, anchor: 'end', t: Math.round(s * 10000) + ' pb', cls: ['tx-a', 'tx-p', 'tx-bad'][i] }));
+    setFig('#rt_fig2', chart({ w: 520, h: 270, x: [0, 10], y: [0, 1], yfmt: v => Math.round(v * 100) + ' %', xl: 'años', yl: 'supervivencia', aria: 'Supervivencia con diferencial constante', items: items2 }));
+  };
+  bind(['rt_t', 'rt_s', 'rt_R'], run); run();
+}
+
+/* ====================== 7 · Crédito: cartera y cópula gaussiana ====================== */
+function copulaMix(N, p, rho, lgd) {
+  // Mezcla exacta de binomiales sobre el factor común Z (rejilla fina)
+  const pm = new Float64Array(N + 1), c = probit(p);
+  let wsum = 0;
+  for (let z = -8; z <= 8.0001; z += 0.05) {
+    const w = phi(z) * 0.05; wsum += w;
+    let pz = Phi((c - Math.sqrt(rho) * z) / Math.sqrt(1 - rho));
+    pz = Math.min(1 - 1e-12, Math.max(1e-12, pz));
+    const b = binomPmf(N, pz);
+    for (let k = 0; k <= N; k++) pm[k] += w * b[k];
+  }
+  for (let k = 0; k <= N; k++) pm[k] /= wsum;
+  return pm;
+}
+function trancheEL(pm, N, lgd, a, b) {
+  let el = 0; for (let k = 0; k <= N; k++) { const L = k * lgd / N; el += pm[k] * Math.min(Math.max(L - a, 0), b - a); }
+  return el / (b - a);
+}
+function labCopula() {
+  const run = () => {
+    const N = Math.round(clampNum('cp_N', 20, 500, 125)), p = clampNum('cp_p', 0.5, 30, 5) / 100, lgd = clampNum('cp_L', 10, 100, 60) / 100;
+    const rho = clampNum('cp_rho', 0, 95, 50) / 100, thr = clampNum('cp_u', 1, 50, 10) / 100;
+    const pm = copulaMix(N, p, Math.max(rho, 0.0001), lgd), pm5 = copulaMix(N, p, 0.05, lgd);
+    const tailP = (pmf) => { let s = 0; for (let k = 0; k <= N; k++) if (k * lgd / N > thr + 1e-12) s += pmf[k]; return s; };
+    let cdf = 0, q99 = 0; for (let k = 0; k <= N; k++) { cdf += pm[k]; if (cdf >= 0.99) { q99 = k; break; } }
+    const mean = (() => { let s = 0; for (let k = 0; k <= N; k++) s += pm[k] * k * lgd / N; return s; })();
+    setStats('cp_stats', [
+      ['Pérdida esperada (no depende de ρ)', pct(mean, 2)],
+      ['Años sin ninguna pérdida', pct(pm[0], 1)],
+      ['Años con pérdida > ' + Math.round(thr * 100) + ' % (ρ elegido)', pct(tailP(pm), 2), 'bad'],
+      ['Años con pérdida > ' + Math.round(thr * 100) + ' % (ρ = 5 %)', pct(tailP(pm5), 2), 'ok'],
+      ['Impagos en el peor año de cada 100', q99 + ' de ' + N]
+    ]);
+    // Histograma de la pérdida (como fracción de la cartera)
+    const maxL = Math.min(lgd, 0.3), bins = 30, w = maxL / bins;
+    const dens = (pmf) => { const d = new Array(bins).fill(0); for (let k = 0; k <= N; k++) { const L = k * lgd / N; if (L < maxL) d[Math.floor(L / w)] += pmf[k]; } return d.map(v => v / w); };
+    const edges = Array.from({ length: bins + 1 }, (_, i) => i * w);
+    const d1 = dens(pm), d0 = dens(pm5);
+    const ymax = Math.max(...d1, ...d0) * 1.05;
+    setFig('#cp_fig1', chart({ w: 520, h: 270, x: [0, maxL], y: [0, Math.min(ymax, 60)], xfmt: v => Math.round(v * 100) + ' %', yfmt: () => '', yticks: [], xl: 'pérdida de la cartera en un año', aria: 'Distribución de la pérdida de cartera', items: [
+      { k: 'hist', edges, dens: d0.map(v => Math.min(v, 60)), cls: 'f-a o25' },
+      { k: 'line', pts: edges.slice(0, -1).map((e, i) => [e + w / 2, Math.min(d1[i], 60)]), cls: 's-bad' },
+      { k: 'vline', x: thr, cls: 's-w' },
+      { k: 'text', x: thr, y: Math.min(ymax, 60), dx: 5, dy: 12, t: 'umbral', cls: 'tx-w' }
+    ] }));
+    // Pérdida esperada de cada tramo según ρ
+    const rhos = [0.001, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8];
+    const tr = [[0, 0.03], [0.03, 0.10], [0.10, 0.15]];
+    const cur = tr.map(() => []);
+    rhos.forEach(r => { const m = copulaMix(N, p, r, lgd); tr.forEach((t, i) => cur[i].push([r, trancheEL(m, N, lgd, t[0], t[1])])); });
+    const items = cur.map((pts, i) => ({ k: 'line', pts, cls: ['s-bad', 's-p', 's-a'][i] }));
+    items.push({ k: 'vline', x: rho, cls: 's-w' });
+    items.push({ k: 'text', x: 0.8, y: cur[0][9][1], dy: -6, anchor: 'end', t: 'capital 0–3 %', cls: 'tx-bad' });
+    items.push({ k: 'text', x: 0.8, y: cur[1][9][1], dy: -6, anchor: 'end', t: 'mezzanine 3–10 %', cls: 'tx-p' });
+    items.push({ k: 'text', x: 0.8, y: cur[2][9][1], dy: 14, anchor: 'end', t: 'sénior 10–15 %', cls: 'tx-a' });
+    setFig('#cp_fig2', chart({ w: 520, h: 270, x: [0, 0.8], y: [0, Math.min(1, Math.max(...cur[0].map(z => z[1])) * 1.1)], yfmt: v => Math.round(v * 100) + ' %', xfmt: v => fmt(v, 1), xl: 'correlación ρ', yl: 'pérdida esperada del tramo', aria: 'Pérdida esperada por tramo según la correlación', items }));
+  };
+  bind(['cp_N', 'cp_p', 'cp_L', 'cp_rho', 'cp_u'], run); run();
+}
+
+/* ====================== 8 · Burbujas: Gordon y Blanchard ====================== */
+function labBurbuja() {
+  const run = () => {
+    const d1 = clampNum('bl_d', 0.5, 20, 4), r = clampNum('bl_r', 2, 20, 7) / 100, g = clampNum('bl_g', 0, 10, 3) / 100;
+    const q = clampNum('bl_q', 50, 99, 90) / 100, delta = clampNum('bl_dl', 0.1, 20, 2), T = Math.round(clampNum('bl_T', 20, 300, 80)), seed = Math.round(clampNum('bl_s', 1, 9999, 5));
+    if (g >= r) { setStats('bl_stats', [['Aviso', 'Hace falta g < r', 'bad']]); return; }
+    const f = d1 / (r - g);
+    const rn = rng(seed);
+    const b = [delta]; let bursts = 0, run0 = 0, longest = 0;
+    for (let t = 1; t <= T; t++) {
+      const prev = b[t - 1];
+      if (rn() < q) { b.push(((1 + r) * prev - (1 - q) * delta) / q); run0++; }
+      else { b.push(delta); bursts++; longest = Math.max(longest, run0); run0 = 0; }
+    }
+    longest = Math.max(longest, run0);
+    const price = b.map(v => f + v);
+    const peak = Math.max(...b);
+    let maxDD = 0, top = price[0]; price.forEach(v => { top = Math.max(top, v); maxDD = Math.max(maxDD, 1 - v / top); });
+    setStats('bl_stats', [
+      ['Valor fundamental f = d₁/(r−g)', fmt(f, 1)],
+      ['Duración media de una burbuja 1/(1−q)', fmt(1 / (1 - q), 1) + ' periodos'],
+      ['Estallidos en la simulación', String(bursts)],
+      ['Burbuja máxima (sobre el fundamental)', fmt(peak, 1) + ' (' + pct(peak / f, 0) + ')', peak / f > 0.5 ? 'bad' : ''],
+      ['Racha más larga sin estallar', longest + ' periodos'],
+      ['Mayor caída desde un máximo', pct(maxDD, 1), 'bad']
+    ]);
+    const ymax = Math.max(...price) * 1.05, ymin = f * 0.9;
+    setFig('#bl_fig1', chart({ w: 520, h: 270, x: [0, T], y: [ymin, ymax], xl: 'periodo', yl: 'precio', aria: 'Precio con burbuja de Blanchard', items: [
+      { k: 'poly', pts: [[0, ymin], [0, f], [T, f], [T, ymin]], cls: 'f-a o25' },
+      { k: 'line', pts: price.map((v, i) => [i, v]), cls: 's-bad' },
+      { k: 'hline', y: f, cls: 's-a', dash: false },
+      { k: 'text', x: 2, y: f, dy: 14, t: 'fundamental f', cls: 'tx-a' }
+    ] }));
+    // Gordon: p/d frente a r
+    const curves = [0, 0.02, 0.04], cl = ['s-a', 's-p', 's-bad'], tx = ['tx-a', 'tx-p', 'tx-bad'];
+    const items = [];
+    curves.forEach((gg, i) => {
+      const pts = curvePts(x => 1 / (x - gg), gg + 0.004, 0.12, 120).filter(p => p[1] <= 60);
+      items.push({ k: 'line', pts, cls: cl[i] }); items.push({ k: 'text', x: gg + 1 / 52, y: 52, dx: 6, t: 'g = ' + Math.round(gg * 100) + ' %', cls: tx[i] });
+    });
+    const pd = 1 / (r - g);
+    if (pd <= 60) items.push({ k: 'dot', p: [r, pd], cls: 'f-w', r: 4.5 });
+    setFig('#bl_fig2', chart({ w: 520, h: 270, x: [0.02, 0.12], y: [0, 60], xfmt: v => Math.round(v * 100) + ' %', xl: 'tasa de descuento r', yl: 'precio / dividendo siguiente', aria: 'Razón precio dividendo de Gordon', items }));
+  };
+  bind(['bl_d', 'bl_r', 'bl_g', 'bl_q', 'bl_dl', 'bl_T', 'bl_s'], run); run();
+}
+
+/* ====================== 8 · Burbujas: modelo de las hormigas de Kirman ====================== */
+function labKirman() {
+  const run = () => {
+    const N = Math.round(clampNum('ki_N', 10, 400, 100)), eps = clampNum('ki_e', 0.00001, 0.1, 0.0005), del = clampNum('ki_d', 0.01, 1, 0.2);
+    const steps = Math.round(clampNum('ki_T', 50000, 1000000, 400000)), seed = Math.round(clampNum('ki_s', 1, 9999, 3));
+    const up = (k) => (1 - k / N) * (eps + del * k / (N - 1)), dn = (k) => (k / N) * (eps + del * (N - k) / (N - 1));
+    // Ley estacionaria exacta por balance detallado
+    const lp = [0]; for (let k = 0; k < N; k++) lp.push(lp[k] + Math.log(up(k)) - Math.log(dn(k + 1)));
+    const mx = Math.max(...lp), pi = lp.map(v => Math.exp(v - mx)), z = sum(pi); pi.forEach((v, i) => { pi[i] = v / z; });
+    // Simulación
+    const rn = rng(seed); let k = Math.round(N / 2); const path = [], every = Math.max(1, Math.floor(steps / 400)), cnt = new Array(N + 1).fill(0);
+    for (let t = 0; t < steps; t++) {
+      const u = rn(), pu = up(k), pd = dn(k);
+      if (u < pu) k++; else if (u < pu + pd) k--;
+      cnt[k]++; if (t % every === 0) path.push([t / 1000, k / N]);
+    }
+    const ext = (a) => { let s = 0; for (let i = 0; i <= N; i++) if (i < 0.1 * N || i > 0.9 * N) s += a[i]; return s; };
+    const sCnt = ext(cnt) / steps, sPi = ext(pi);
+    const bimodal = eps / del * (N - 1) < 1;
+    setStats('ki_stats', [
+      ['Parámetro ε(N−1)/δ', fmt(eps / del * (N - 1), 2) + (bimodal ? ' < 1: ley en U' : ' ≥ 1: ley en campana'), bimodal ? 'bad' : 'ok'],
+      ['Tiempo con >90 % o <10 % en un campo (exacto)', pct(sPi, 1)],
+      ['Tiempo con >90 % o <10 % en un campo (simulado)', pct(sCnt, 1)],
+      ['Estado más probable', fmt(pi.indexOf(Math.max(...pi)) / N, 2)]
+    ]);
+    setFig('#ki_fig1', chart({ w: 520, h: 250, x: [0, steps / 1000], y: [0, 1], xl: 'miles de encuentros', yl: 'proporción con la opinión A', aria: 'Trayectoria del modelo de Kirman', items: [{ k: 'line', pts: path, cls: 's-a', thin: true }, { k: 'hline', y: 0.5, cls: 's-w' }] }));
+    const bins = Math.min(N, 40), per = (N + 1) / bins, dens = new Array(bins).fill(0);
+    for (let i = 0; i <= N; i++) dens[Math.min(bins - 1, Math.floor(i / per))] += pi[i];
+    const w = 1 / bins, edges = Array.from({ length: bins + 1 }, (_, i) => i * w);
+    setFig('#ki_fig2', chart({ w: 520, h: 250, x: [0, 1], y: [0, Math.max(...dens) / w * 1.1], yfmt: () => '', yticks: [], xl: 'proporción con la opinión A', aria: 'Ley estacionaria de Kirman', items: [{ k: 'hist', edges, dens: dens.map(v => v / w), cls: 'f-a o50' }] }));
+  };
+  bind(['ki_N', 'ki_e', 'ki_d', 'ki_T', 'ki_s'], run); run();
+}
+
+/* ====================== 8 · Burbujas: espiral de desapalancamiento ====================== */
+function labEspiral() {
+  const run = () => {
+    const s = clampNum('sp_s', 0.5, 20, 3) / 100, ph = clampNum('sp_f', 0.05, 1, 0.3), L = clampNum('sp_L', 1.5, 12, 4);
+    const g = ph * (L - 1), Lc = 1 + 1 / ph, rounds = 16;
+    const path = (LL) => { const gg = ph * (LL - 1); const out = [[0, 100]]; let loss = s, p = 100; for (let n = 1; n <= rounds; n++) { p = Math.max(0, p - 100 * loss); out.push([n, p]); loss *= gg; } return out; };
+    setStats('sp_stats', [
+      ['Factor de amplificación g = φ(L−1)', fmt(g, 2), g >= 1 ? 'bad' : 'ok'],
+      ['Apalancamiento crítico L* = 1 + 1/φ', fmt(Lc, 2)],
+      ['Caída total del precio', g < 1 ? pct(s / (1 - g), 1) : 'sin límite: el precio se hunde', g < 1 ? '' : 'bad'],
+      ['Multiplicador sobre el golpe inicial', g < 1 ? '×' + fmt(1 / (1 - g), 2) : '∞', g < 1 ? '' : 'bad']
+    ]);
+    const Ls = [2, 3, 4, 5, 8], cls = ['s-ok', 's-a', 's-p', 's-w', 's-bad'];
+    const items = Ls.map((l, i) => ({ k: 'line', pts: path(l), cls: cls[i], thin: true }));
+    items.push({ k: 'line', pts: path(L), cls: 's-ink' });
+    setFig('#sp_fig1', chart({ w: 520, h: 270, x: [0, rounds], y: [0, 100], xl: 'ronda de ventas forzadas', yl: 'precio (inicio = 100)', aria: 'Precio tras las rondas de ventas', items }));
+    const pts = []; for (let l = 1.5; l <= 8; l += 0.1) { const gg = ph * (l - 1); pts.push([l, gg < 1 ? Math.min(100, 100 * s / (1 - gg)) : 100]); }
+    setFig('#sp_fig2', chart({ w: 520, h: 270, x: [1.5, 8], y: [0, 100], xl: 'apalancamiento L', yl: 'caída total del precio (%)', aria: 'Caída total frente al apalancamiento', items: [
+      { k: 'line', pts, cls: 's-bad' }, { k: 'vline', x: Lc, cls: 's-w' }, { k: 'dot', p: [L, g < 1 ? Math.min(100, 100 * s / (1 - g)) : 100], cls: 'f-ink', r: 4.5 },
+      { k: 'text', x: Lc, y: 8, dx: 5, t: 'L* = ' + fmt(Lc, 1), cls: 'tx-w' }
+    ] }));
+  };
+  bind(['sp_s', 'sp_f', 'sp_L'], run); run();
+}
+
+
+function mountFiltro() {
+  const bs = $$('.tl-filter button');
+  const apply = () => { const on = new Set(bs.filter(b => b.classList.contains('on')).map(b => b.dataset.k)); $$('.tl-item').forEach(li => { const k = ['seg', 'cre', 'bur'].find(x => li.classList.contains('k-' + x)); li.classList.toggle('hid', !on.has(k)); }); };
+  bs.forEach(b => b.addEventListener('click', () => { b.classList.toggle('on'); apply(); }));
+}
 /* ====================== Tarjetas e inicio ====================== */
 function mountCards() {
   const a = $('#openAll'), b = $('#closeAll');
@@ -1201,8 +1884,8 @@ function mountCards() {
   if (b) b.addEventListener('click', () => $$('#cards details').forEach(d => { d.open = false; }));
 }
 function init() {
-  mountCode(); mountCards();
-  [labPrima, labPool, labVida, labXL, labCola, labRuina, labChoque].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
+  mountCode(); mountCards(); mountFiltro();
+  [labPrima, labPool, labVida, labXL, labCola, labRuina, labChoque, labMerton, labZ, labRating, labCopula, labBurbuja, labKirman, labEspiral].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
   typeset();
 }
 init();

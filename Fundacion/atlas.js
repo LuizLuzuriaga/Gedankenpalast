@@ -155,8 +155,8 @@ const TOPICS = [
         knowledge: 'deontologia'
     },
     {
-        id: 'act_matematicas_seguro', cluster: 'act', name: 'Las matemáticas del seguro',
-        desc: 'De Lloyd\'s a la teoría de la ruina: prima con recargo, mutualización y ley de los grandes números, tablas de vida de Gompertz y rentas vitalicias, colas pesadas y reaseguro de exceso de pérdida, proceso de Cramér–Lundberg y por qué la correlación rompe la diversificación.',
+        id: 'act_matematicas_seguro', cluster: 'act', name: 'Las matemáticas del seguro, del crédito y de las burbujas',
+        desc: 'De Lloyd\'s a la teoría de la ruina: prima con recargo, mutualización y ley de los grandes números, tablas de vida de Gompertz y rentas vitalicias, colas pesadas y reaseguro de exceso de pérdida, proceso de Cramér–Lundberg y por qué la correlación rompe la diversificación. Después, las mismas herramientas en el crédito (Merton, Z de Altman, probabilidad de impago, cópula gaussiana y 2008) y en las burbujas (Gordon, burbuja racional, Kirman, BSADF, espirales de ventas), con una línea del tiempo común.',
         related: ['act_no_vida', 'act_biometria', 'act_mat_estabilidad_solvencia', 'act_solvencia', 'lundberg', 'mat_probabilidad'],
         knowledge: 'matematicas_seguro'
     },
