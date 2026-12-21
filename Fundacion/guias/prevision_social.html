@@ -1602,7 +1602,7 @@ html { scroll-behavior: smooth; }
 
   <div class="sub" id="t1-excel">
     <h3>La calculadora</h3>
-    <p>Se rellenan las celdas amarillas (listas desplegables para la renta, el sexo, la frecuencia, el momento del pago, la clase de interés y la tabla). Al lado de los datos y del resultado hay notas cortas, y los cuadros con flecha explican qué hacer. El botón <b>Calcular</b> da el valor de la renta elegida, las siete rentas con los mismos datos y las cuatro comprobaciones; los datos que la renta no usa (la persona \(y\), la duración \(n\)) se ven en gris.</p>
+    <p>Se rellenan las celdas de borde grueso; las que llevan una flecha ▼ son listas desplegables (la renta, el sexo, la frecuencia, el momento del pago, la clase de interés, la tabla y el uso de la tabla). Al lado de los datos y del resultado hay notas cortas. El botón <b>Calcular</b> da el valor de la renta elegida, las siete rentas con los mismos datos y las cuatro comprobaciones; los datos que la renta no usa (la persona \(y\), la duración \(n\)) se ven en gris.</p>
     <figure class="tl"><img class="t1-img" src="psc_trabajos/t1_calculadora.png" alt="Hoja Calculadora del libro de Excel" loading="lazy">
       <figcaption>Hoja Calculadora con el ejemplo de partida: renta vitalicia mensual prepagable, \(x=65\) hombre, \(i=4\,\%\) efectivo, PER2020_Col_1er.orden de 2023.</figcaption></figure>
     <figure class="tl"><img class="t1-img" src="psc_trabajos/t1_flujos_reversible.png" alt="Hoja Flujos de la renta reversible" loading="lazy">
@@ -1845,7 +1845,7 @@ En la reversible, prepagable y pospagable coinciden porque solo se distinguen en
 <span class="k">\end</span>{figure}
 
 <span class="k">\section</span>{El programa}
-El libro <span class="k">\texttt</span>{Trabajo1\_CalculadoraRentas\_PSC.xlsm} tiene cuatro hojas: <span class="k">\textit</span>{Calculadora} (datos en celdas amarillas, resultado, las siete rentas y cuatro comprobaciones), <span class="k">\textit</span>{Flujos} (cada pago con su probabilidad y su valor actual, y un gráfico de $P_k$), <span class="k">\textit</span>{Tablas PER2020} y <span class="k">\textit</span>{Listas}, oculta, que guarda los textos de los desplegables.
+El libro <span class="k">\texttt</span>{Trabajo1\_CalculadoraRentas\_PSC.xlsm} tiene cuatro hojas: <span class="k">\textit</span>{Calculadora} (datos en celdas de borde grueso, resultado, las siete rentas y cuatro comprobaciones), <span class="k">\textit</span>{Flujos} (cada pago con su probabilidad y su valor actual, y un gráfico de $P_k$), <span class="k">\textit</span>{Tablas PER2020} y <span class="k">\textit</span>{Listas}, oculta, que guarda los textos de los desplegables.
 
 El cálculo está en un único módulo, <span class="k">\texttt</span>{Rentas}, que lee la hoja por nombres de rango (<span class="k">\texttt</span>{EdadX}, <span class="k">\texttt</span>{Interes}<span class="k">\dots</span>); la hoja <span class="k">\textit</span>{Calculadora} solo añade un aviso si se cambia un dato sin recalcular, y las temporales admiten hasta 1500 pagos, los que caben en la hoja <span class="k">\textit</span>{Flujos}: con pagos mensuales son unos 124 años de duración, más que cualquier caso real. La Tabla~<span class="k">\ref</span>{tab:vba} enlaza cada expresión con su instrucción.
 

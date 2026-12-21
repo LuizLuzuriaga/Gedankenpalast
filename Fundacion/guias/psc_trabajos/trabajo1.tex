@@ -177,7 +177,7 @@ En la reversible, prepagable y pospagable coinciden porque solo se distinguen en
 \end{figure}
 
 \section{El programa}
-El libro \texttt{Trabajo1\_CalculadoraRentas\_PSC.xlsm} tiene cuatro hojas: \textit{Calculadora} (datos en celdas amarillas, resultado, las siete rentas y cuatro comprobaciones), \textit{Flujos} (cada pago con su probabilidad y su valor actual, y un gráfico de $P_k$), \textit{Tablas PER2020} y \textit{Listas}, oculta, que guarda los textos de los desplegables.
+El libro \texttt{Trabajo1\_CalculadoraRentas\_PSC.xlsm} tiene cuatro hojas: \textit{Calculadora} (datos en celdas de borde grueso, resultado, las siete rentas y cuatro comprobaciones), \textit{Flujos} (cada pago con su probabilidad y su valor actual, y un gráfico de $P_k$), \textit{Tablas PER2020} y \textit{Listas}, oculta, que guarda los textos de los desplegables.
 
 El cálculo está en un único módulo, \texttt{Rentas}, que lee la hoja por nombres de rango (\texttt{EdadX}, \texttt{Interes}\dots); la hoja \textit{Calculadora} solo añade un aviso si se cambia un dato sin recalcular, y las temporales admiten hasta 1500 pagos, los que caben en la hoja \textit{Flujos}: con pagos mensuales son unos 124 años de duración, más que cualquier caso real. La Tabla~\ref{tab:vba} enlaza cada expresión con su instrucción.
 
