@@ -221,6 +221,16 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
 .mini td.num, .mini th { text-align: center; }
 
 @media (max-width: 760px) { nav.toc { position: static; } }
+
+.story { display: grid; grid-template-columns: minmax(180px, 290px) 1fr; gap: 20px; align-items: start; margin: 18px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: 10px; }
+.story-img { margin: 0; display: grid; gap: 6px; }
+.story-img img { width: 100%; height: auto; display: block; border-radius: 6px; background: #0003; filter: sepia(.18) contrast(1.03); }
+.story-img figcaption { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.story-img .lic { display: inline-block; opacity: .75; }
+.story-txt { display: grid; gap: 10px; min-width: 0; }
+.story-txt h3 { font-size: 19px; margin: 0; }
+.story-txt p { margin: 0; line-height: 1.6; }
+@media (max-width: 720px) { .story { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -272,6 +282,10 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
 <section id="historia">
   <div class="sec-head"><div class="eyebrow">Parada 1</div><h2>Una historia del seguro: riesgo en el mar</h2></div>
   <p class="note">De una cafetería de Londres a Trafalgar: el seguro marítimo fija por primera vez de forma sistemática un precio para la probabilidad de pérdida.</p>
+  <article class="story">
+    <figure class="story-img"><a href="https://commons.wikimedia.org/wiki/File:Lloyds-coffee-house-london-by-william-holland.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lloyds-coffee-house-london-by-william-holland.jpg?width=720" alt="Interior del café de Lloyd's en Londres, grabado de 1789" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Café de Lloyd's, Londres. Grabado de William Holland, 1789. <span class="lic">Dominio público</span></figcaption></figure>
+    <div class="story-txt"><span class="tag">Relato histórico</span><h3>Un café, una lista de barcos y una campana</h3><p>Hacia 1688 Edward Lloyd abrió un café junto a la Torre de Londres, y en 1691 lo trasladó a Lombard Street, cerca de la Bolsa. Allí se reunían capitanes, armadores y mercaderes, y era el mejor sitio de la ciudad para saber qué barco había llegado o se había hundido. Lloyd empezó a vender una hoja de noticias marítimas, la antecesora de la <i>Lloyd's List</i>.</p><p>Quien quería asegurar un viaje dejaba una hoja con los datos del barco y la carga. Cada inversor escribía <b>debajo</b> el riesgo que aceptaba y firmaba: de ahí el nombre <i>underwriter</i> («el que firma debajo»). Nadie respondía por todo el barco; cada uno cubría una fracción, que es mutualización en su forma más simple.</p><p>En 1799 la fragata <i>HMS Lutine</i> se hundió frente a la costa holandesa con un cargamento de oro y plata asegurado en Lloyd's. La campana del barco se recuperó y todavía cuelga en el salón de contratación. Se hacía sonar una vez para anunciar una mala noticia, un barco perdido, y dos veces para una buena.</p></div>
+  </article>
   <div class="sub">
     <h3>1.1 El precio del riesgo marítimo</h3>
     <p>Un asegurador de Lloyd's que cubría un barco de valor \(V\) con probabilidad de pérdida \(p\) en el viaje cobraba la pérdida esperada más un <b>recargo de seguridad</b> \(\theta\):</p>
@@ -307,6 +321,10 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
 <section id="pooling">
   <div class="sec-head"><div class="eyebrow">Parada 2</div><h2>Mutualizar riesgos independientes</h2></div>
   <p class="note">Por qué una mutua de muchas casas es más segura que una sola. El Gran Incendio de Londres de 1666 destruyó más de 13.000 casas y dio lugar a las primeras oficinas de seguro contra incendios.</p>
+  <article class="story">
+    <figure class="story-img"><a href="https://commons.wikimedia.org/wiki/File:William_Russell_Birch_-_The_Great_Fire_of_London_in_the_Year_1666.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/William_Russell_Birch_-_The_Great_Fire_of_London_in_the_Year_1666.jpg?width=720" alt="El Gran Incendio de Londres de 1666, grabado de W. R. Birch" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>El Gran Incendio de Londres de 1666. Grabado de William Russell Birch. <span class="lic">Dominio público</span></figcaption></figure>
+    <div class="story-txt"><span class="tag">Relato histórico</span><h3>Pudding Lane: el incendio que inventó el seguro de casas</h3><p>En la madrugada del 2 de septiembre de 1666 se declaró fuego en la panadería de Thomas Farriner, en Pudding Lane. Con casas de madera pegadas unas a otras y viento del este, el incendio ardió cuatro días: destruyó unas 13.000 viviendas, 87 iglesias parroquiales y la catedral de San Pablo. Casi nadie tenía seguro, porque no existía.</p><p>Después de la catástrofe, el promotor Nicholas Barbon montó hacia 1680 una «oficina de seguros de casas», que dio origen al <i>Fire Office</i>. Cobraba una prima según el alquiler de la casa y el material: las de ladrillo pagaban menos que las de madera, porque ardían menos. Es la primera vez que se discrimina el precio por el riesgo de cada vivienda.</p><p>La idea matemática ya es la de esta parada: una casa arde con probabilidad pequeña, pero con miles de casas de calles distintas la pérdida media por casa se vuelve muy predecible. La debilidad también estaba a la vista: un incendio que se extiende rompe la independencia.</p></div>
+  </article>
   <div class="sub">
     <h3>2.1 La ley de los grandes números</h3>
     <p>Sea \(X_i\in\{0,1\}\) la pérdida de la casa \(i\) (1 si se quema), independientes con probabilidad \(p\). La pérdida media por casa \(\bar X_N\) tiene media \(p\) y desviación típica</p>
@@ -332,6 +350,10 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
 <section id="vida">
   <div class="sec-head"><div class="eyebrow">Parada 3</div><h2>Tablas de vida y rentas vitalicias</h2></div>
   <p class="note">Convertir la mortalidad en un precio. Edmond Halley construyó en 1693 una tabla de vida con los registros de Breslau y la usó para valorar rentas; De Moivre sistematizó el cálculo en <i>Annuities on Lives</i> (cuarta edición, Londres, 1752).</p>
+  <article class="story">
+    <figure class="story-img"><a href="https://commons.wikimedia.org/wiki/File:Thomas_Murray_(1663-1735)_-_Edmond_Halley_(1656%E2%80%931742)_-_RS.9284_-_Royal_Society.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thomas_Murray_(1663-1735)_-_Edmond_Halley_(1656%E2%80%931742)_-_RS.9284_-_Royal_Society.jpg?width=720" alt="Retrato de Edmond Halley por Thomas Murray" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Edmond Halley, por Thomas Murray. Royal Society. <span class="lic">Dominio público</span></figcaption></figure>
+    <div class="story-txt"><span class="tag">Relato histórico</span><h3>Breslau, 1693: Halley pone precio a la vida</h3><p>En 1662 John Graunt había analizado las listas de defunciones de Londres y demostrado que la mortalidad seguía regularidades. Pero Londres crecía por la inmigración, y eso falseaba cualquier cálculo de supervivencia. Halley, el del cometa, buscó una población más estable.</p><p>La encontró en Breslau (hoy Wrocław), donde el pastor Caspar Neumann anotaba con cuidado nacimientos y entierros. Con esos registros Halley publicó en 1693 en las <i>Philosophical Transactions</i> la primera tabla de vida rigurosa. La usó para algo muy práctico: mostrar que una renta vitalicia debe costar más a los jóvenes que a los viejos, cosa que los gobiernos de la época ignoraban al vender rentas a precio único.</p><p>Con la tabla, el valor de una renta es \(a_x=\sum_t v^t\,{}_tp_x\), el cálculo que haces en el control de esta parada. Más de un siglo después, Gompertz (1825) encontró que la fuerza de mortalidad crece de forma exponencial con la edad.</p></div>
+  </article>
   <div class="sub">
     <h3>3.1 La ley de Gompertz (1825)</h3>
     <p>Benjamin Gompertz observó que el tanto instantáneo de mortalidad crece de forma geométrica con la edad:</p>
@@ -369,6 +391,10 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
 <section id="cat">
   <div class="sec-head"><div class="eyebrow">Parada 4</div><h2>Riesgo catastrófico y reaseguro</h2></div>
   <p class="note">Colas pesadas y quién paga cada tramo. El incendio de Chicago de 1871 arruinó a decenas de aseguradoras a la vez: un solo suceso tocó a muchas pólizas.</p>
+  <article class="story">
+    <figure class="story-img"><a href="https://commons.wikimedia.org/wiki/File:Chicago_in_Flames_by_Currier_%26_Ives,_1871.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chicago_in_Flames_by_Currier_%26_Ives,_1871.jpg?width=720" alt="Litografía de Currier & Ives del incendio de Chicago de 1871" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Chicago en llamas. Litografía de Currier &amp; Ives, 1871. <span class="lic">Dominio público</span></figcaption></figure>
+    <div class="story-txt"><span class="tag">Relato histórico</span><h3>Chicago, 1871: cuando se quemó la cartera entera</h3><p>El 8 de octubre de 1871 comenzó un fuego en Chicago que, empujado por el viento y las construcciones de madera, ardió dos días. Murieron unas 300 personas, unas 100.000 se quedaron sin casa y se destruyeron más de 17.000 edificios, casi todo el centro de la ciudad.</p><p>Para el seguro el problema fue otro: casi todas las aseguradoras de la ciudad, y muchas de fuera, habían suscrito riesgos en las mismas calles. Las pérdidas no eran independientes sino una sola pérdida enorme. Decenas de compañías quebraron y otras pagaron solo una parte de lo debido.</p><p>La lección es la de esta parada. Hay que repartir el riesgo <b>geográficamente</b> y, sobre todo, ceder a otros las pérdidas extremas: así se consolidó el <b>reaseguro</b>, con contratos por capas como el exceso de pérdida que calculas en el control.</p></div>
+  </article>
   <div class="sub">
     <h3>4.1 Colas ligeras y colas pesadas</h3>
     <p>Dos leyes con la misma media pueden tener colas muy distintas. Con media 3: una exponencial tiene \(P(X>x)=e^{-x/3}\), que cae muy deprisa; una Pareto de índice \(\alpha=1{,}5\) y mínimo 1 tiene \(P(X>x)=x^{-1{,}5}\), que cae solo como una potencia.</p>
@@ -401,6 +427,10 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
 <section id="ruina">
   <div class="sec-head"><div class="eyebrow">Parada 5</div><h2>Teoría de la ruina: Cramér y Lundberg</h2></div>
   <p class="note">Filip Lundberg (tesis de 1903) y Harald Cramér (años treinta) añadieron el tiempo: no basta con cubrir la media de un año, hay que sobrevivir a todos.</p>
+  <article class="story">
+    <figure class="story-img"><a href="https://commons.wikimedia.org/wiki/File:Filip_Lundberg.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Filip_Lundberg.jpg?width=720" alt="Retrato de Filip Lundberg" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Filip Lundberg (1876–1965). Foto: «1876 års män». <span class="lic">CC BY-SA 4.0</span></figcaption></figure>
+    <div class="story-txt"><span class="tag">Relato histórico</span><h3>Lundberg, el actuario que escribió demasiado pronto</h3><p>En 1903 el sueco Filip Lundberg presentó en Uppsala una tesis que proponía algo nuevo: modelar la caja de una aseguradora como un capital inicial que crece con las primas y baja con siniestros que llegan en instantes aleatorios, un proceso de Poisson compuesto. Con él se podía calcular la probabilidad de que el superávit alguna vez fuera negativo.</p><p>Su trabajo era muy original pero difícil de leer y casi nadie lo entendió. Tres décadas después, Harald Cramér lo reformuló con rigor en Estocolmo y probó el resultado que hoy lleva el nombre de los dos: con siniestros de cola ligera, la probabilidad de ruina decae exponencialmente con el capital, \(\psi(u)\le e^{-Ru}\).</p><p>Es el punto de partida de la <i>teoría colectiva del riesgo</i>. Responde a una pregunta que el seguro se había hecho a ciegas durante siglos: cuánto capital hace falta para que la ruina sea rara.</p></div>
+  </article>
   <div class="sub">
     <h3>5.1 El proceso de superávit</h3>
     <div class="math">\[ U(t)=u+ct-\sum_{i=1}^{N(t)}X_i \]</div>
@@ -427,6 +457,10 @@ footer.foot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 
 <section id="limites">
   <div class="sec-head"><div class="eyebrow">Parada 6</div><h2>Correlación y colas pesadas: donde fallan las fórmulas</h2></div>
   <p class="note">La mutualización y las fórmulas de ruina se apoyan en dos supuestos: riesgos independientes y colas ligeras. Abraham de Moivre, autor de <i>The Doctrine of Chances</i>, ya sabía que la ley de los grandes números necesita independencia.</p>
+  <article class="story">
+    <figure class="story-img"><a href="https://commons.wikimedia.org/wiki/File:Abraham_de_moivre.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Abraham_de_moivre.jpg?width=720" alt="Retrato de Abraham de Moivre" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Abraham de Moivre (1667–1754). <span class="lic">Dominio público</span></figcaption></figure>
+    <div class="story-txt"><span class="tag">Relato histórico</span><h3>De Moivre, el matemático de los cafés</h3><p>Abraham de Moivre, hugonote francés refugiado en Londres, no consiguió nunca una cátedra. Se ganaba la vida dando clases particulares y resolviendo problemas de azar y de rentas para jugadores y aseguradores en los cafés de la ciudad, los mismos sitios donde nacía el seguro moderno.</p><p>En <i>The Doctrine of Chances</i> (1718) y en <i>Annuities upon Lives</i> (1725) dio el cálculo de probabilidades a quienes lo necesitaban. En 1733 descubrió que la binomial, con muchos ensayos, se parece a una campana: el primer teorema central del límite. De ahí sale la regla de la \(\sqrt N\) que usamos para medir lo que se gana al mutualizar.</p><p>Se cuenta que, ya muy mayor, notó que dormía cada día un cuarto de hora más y calculó, con una progresión aritmética, el día en que dormiría 24 horas: el 27 de noviembre de 1754, fecha en que murió. La anécdota quizá sea ficción, pero ilustra lo mismo que esta parada: las fórmulas valen mientras valgan sus supuestos.</p></div>
+  </article>
   <div class="sub">
     <h3>6.1 Un choque común no se diversifica</h3>
     <p>Supón que cada póliza tiene pérdida \(X_i=Z\,Y_i\), con \(Y_i\) independientes y un factor común \(Z\) (una pandemia, una helada, un ciberataque) que afecta a todas a la vez. Entonces</p>
@@ -639,6 +673,7 @@ print(ruina_sim(10, 0.2))                                     # cerca de 0.157 (
     <li>Lundberg, F. (1903). <i>Approximerad framställning af sannolikhetsfunktionen</i>. Upsala. Cramér, H. (1930). <i>On the Mathematical Theory of Risk</i>. Estocolmo.</li>
     <li>Asmussen, S. y Albrecher, H. (2010). <i>Ruin Probabilities</i>, 2.ª ed. World Scientific.</li>
     <li>Klugman, Panjer y Willmot (2019). <i>Loss Models: From Data to Decisions</i>, 5.ª ed. Wiley.</li>
+    <li>Imágenes (Wikimedia Commons): Thomas Murray, <i>Edmond Halley</i> (Royal Society, dominio público); William Holland, <i>Lloyd's Coffee House</i> (1789, dominio público); William Russell Birch, <i>The Great Fire of London in the Year 1666</i> (dominio público); Currier &amp; Ives, <i>Chicago in Flames</i> (1871, dominio público); <i>Abraham de Moivre</i> (dominio público); <i>Filip Lundberg</i>, foto de «1876 års män» (CC BY-SA 4.0). Cada imagen enlaza a su ficha original.</li>
   </ul>
 </section>
 <footer class="foot"><div>Guía elaborada para Gedankenpalast a partir del carrusel «The mathematics of insurance» de @convexita. Las cifras de los ejemplos y de las tablas se han recalculado.</div></footer>
