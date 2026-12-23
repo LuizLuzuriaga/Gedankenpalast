@@ -49,10 +49,22 @@ const Acceso = (() => {
         const boton = form.querySelector('button');
         boton.disabled = true;
         aviso.textContent = '';
-        const { error } = await sb.auth.signInWithPassword({ email: form.email.value.trim(), password: form.password.value });
+        // La función «entrar» de Supabase conoce el correo del único usuario: aquí solo viaja la contraseña
+        let error = null;
+        try {
+            const r = await fetch(URL_SB + '/functions/v1/entrar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', apikey: CLAVE_PUBLICA },
+                body: JSON.stringify({ password: form.password.value })
+            });
+            if (r.ok) ({ error } = await sb.auth.setSession(await r.json()));
+            else error = { status: r.status };
+        } catch (fallo) {
+            error = fallo;
+        }
         boton.disabled = false;
         if (error) {
-            aviso.textContent = error.status === 400 ? 'El correo o la contraseña no son correctos.'
+            aviso.textContent = error.status === 401 ? 'La contraseña no es correcta.'
                 : 'No se ha podido entrar. Si llevas días sin usar la web, puede que Supabase esté en pausa.';
             return;
         }
