@@ -22,7 +22,7 @@ const Vistas = (() => {
     // --- Datos visibles: filtros del cosmos + cúmulo de la vista + texto del buscador ---
     // Solo los temas de los cúmulos que tienen guía: el resto sigue en el cosmos y en el buscador.
     function groupOf(t) { return t.cluster; }
-    const listed = (t) => Boolean(t.cluster) && opts.resources(t.id).includes('Guía');
+    const listed = (t) => Boolean(t.book) || (Boolean(t.cluster) && opts.resources(t.id).includes('Guía'));
     // Todos los temas de la lista tienen guía, así que se muestran solo los demás recursos.
     const extras = (t) => opts.resources(t.id).filter(r => r !== 'Guía');
 
@@ -37,16 +37,17 @@ const Vistas = (() => {
         return opts.clusters.map(c => ({ id: c.id, name: c.name, hue: c.hue }));
     }
 
-    const typeOf = (t) => t.method ? 'Método' : 'Tema';
+    const typeOf = (t) => t.book ? 'Libro' : t.method ? 'Método' : 'Tema';
 
     // Estado de estudio: icono (círculo vacío, medio o lleno) y nombre, como en la página del tema
     const studyIcon = (t) => {
+        if (t.book) return '';
         const k = opts.study(t.id);
         return `<span class="st-icon is-${k}" role="img" aria-label="${opts.studyNames[k]}" title="${opts.studyNames[k]}"></span>`;
     };
     function progress(list) {
         const n = [0, 0, 0];
-        list.forEach(t => { n[opts.study(t.id)] += 1; });
+        list.filter(t => !t.book).forEach(t => { n[opts.study(t.id)] += 1; });
         const plural = (k, one, many) => `${n[k]} ${n[k] === 1 ? one : many}`;
         return `${plural(2, 'dominado', 'dominados')} · ${plural(1, 'estudiando', 'estudiando')} · ${plural(0, 'por estudiar', 'por estudiar')}`;
     }
@@ -135,7 +136,7 @@ const Vistas = (() => {
             <tbody>${sorted(list).map(t => `
                 <tr data-id="${t.id}"${t.id === selected ? ' class="is-selected"' : ''}>
                     <th scope="row"><button type="button" class="vw-link" data-id="${t.id}">${esc(t.name)}</button>${eventBadge(t)}</th>
-                    <td><button type="button" class="vw-study" data-study="${t.id}" title="Cambiar estado">${studyIcon(t)}<span class="vw-study-name">${opts.studyNames[opts.study(t.id)]}</span></button></td>
+                    <td>${t.book ? '<span class="vw-muted">—</span>' : `<button type="button" class="vw-study" data-study="${t.id}" title="Cambiar estado">${studyIcon(t)}<span class="vw-study-name">${opts.studyNames[opts.study(t.id)]}</span></button>`}</td>
                     <td><span class="vw-area" style="--hue:${opts.hueOf(t)}"><span class="dot"></span>${esc(opts.groupName(t))}</span></td>
                     <td class="vw-muted vw-col-extra">${typeOf(t)}</td>
                     <td class="vw-muted vw-col-extra">${esc(extras(t).join(' · ') || '—')}</td>
@@ -153,7 +154,7 @@ const Vistas = (() => {
         return `<div class="vw-cards">${items.map(t => `
             <button type="button" class="vw-card${t.id === selected ? ' is-selected' : ''}" data-id="${t.id}" style="--hue:${opts.hueOf(t)}">
                 <span class="vw-card-scope"><span class="dot"></span><span class="vw-card-area">${esc(opts.groupName(t))} · ${typeOf(t)}</span>${eventBadge(t)}
-                    <span class="vw-card-study">${studyIcon(t)}${opts.studyNames[opts.study(t.id)]}</span></span>
+                    ${t.book ? '' : `<span class="vw-card-study">${studyIcon(t)}${opts.studyNames[opts.study(t.id)]}</span>`}</span>
                 <span class="vw-card-name">${esc(t.name)}</span>
                 <span class="vw-card-desc">${esc(t.desc || '')}</span>
                 <span class="vw-tags">${tags(t)}</span>

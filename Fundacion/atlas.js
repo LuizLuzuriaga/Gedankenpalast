@@ -15,7 +15,8 @@ const CLUSTERS = [
     { id: 'ds', name: 'Data Science', hue: '#4cb3f0', center: [165, 35, -140], radius: 85 },
     { id: 'eco', name: 'Economía', hue: '#5cc98a', center: [-45, 165, -130], radius: 70 },
     { id: 'fin', name: 'Finanzas', hue: '#c08cf8', center: [-165, 115, 75], radius: 75 },
-    { id: 'mat', name: 'Matemáticas y Probabilidad', hue: '#e6e6e6', center: [105, -175, 45], radius: 70 }
+    { id: 'mat', name: 'Matemáticas y Probabilidad', hue: '#e6e6e6', center: [105, -175, 45], radius: 70 },
+    { id: 'cul', name: 'Cultura', hue: '#f2785c', center: [190, -40, 60], radius: 70 }
 ];
 
 // Lunas: temas que orbitan a otro tema en vez de al centro de su cúmulo

@@ -1006,7 +1006,7 @@ Agenda.init({
     groups: [{ label: 'Núcleo del atlas', topics: [TOPIC_BY_ID.gran_atractor] }].concat(CLUSTERS.map(c => ({
         label: c.name,
         topics: ALL_TOPICS.filter(t => t.cluster === c.id).sort((a, b) => a.name.localeCompare(b.name, 'es'))
-    }))),
+    })).filter(g => g.topics.length)),
     hueOf: (id) => TOPIC_BY_ID[id] ? hueOf(TOPIC_BY_ID[id]) : '#ffffff',
     onTopic: (id) => { if (state.scene === 'cosmos' && !state.transitioning) selectTopic(id); }
 });
@@ -1978,6 +1978,7 @@ function focusBranch(h) {
 function selectTopic(id) {
     const topic = TOPIC_BY_ID[id];
     if (!topic) return;
+    if (topic.book) { Cultura.abrir(topic.book); return; } // un libro se abre en el lector, no en el panel
     state.selected = id;
     state.focusCluster = topic.cluster;
     renderClusterNav();
@@ -2315,6 +2316,7 @@ const GUIDE_FRAME_S = 1 / 20;
 let idleAccum = 0;
 function animate() {
     requestAnimationFrame(animate);
+    if (document.documentElement.classList.contains('en-cultura')) return; // leyendo: el 3D descansa
     const raw = clock.getDelta();
     const guideShown = !guide.hidden;
     if (document.hidden || (guideShown && panel.classList.contains('is-full'))) { idleAccum = 0; return; }

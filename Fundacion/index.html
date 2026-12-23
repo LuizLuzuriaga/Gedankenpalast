@@ -10,9 +10,30 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=9.29">
+    <link rel="stylesheet" href="cultura.css?v=10.0">
+    <script>
+        // Sin sesión guardada en este aparato, la pantalla de acceso se ve desde el primer momento
+        try { if (!localStorage.getItem('sb-vgmbixacmoxhtshpooaa-auth-token')) document.documentElement.classList.add('bloqueada'); }
+        catch { document.documentElement.classList.add('bloqueada'); }
+    </script>
 </head>
 <body class="scene-portada">
+    <!-- ACCESO: encima de todo hasta iniciar sesión -->
+    <div id="puerta" class="puerta">
+        <form id="puerta-form" class="puerta-form">
+            <span class="puerta-punto" aria-hidden="true"></span>
+            <h2>Gedankenpalast</h2>
+            <p>Tu palacio privado.</p>
+            <label>Correo<input name="email" type="email" autocomplete="username" required></label>
+            <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+            <button type="submit">Entrar</button>
+            <p id="puerta-aviso" class="puerta-aviso" role="alert"></p>
+            <p class="puerta-nota">Este aparato te recordará.</p>
+        </form>
+    </div>
+    <section id="cultura" class="cultura" aria-label="Cultura" hidden></section>
     <div id="webgl-container"></div>
     <div class="portada-fx" aria-hidden="true"></div>
 
@@ -142,6 +163,10 @@
                     <span>Tarjetas</span>
                 </button>
                 <span class="edge-sep" aria-hidden="true"></span>
+                <button type="button" class="view-dock-btn cultura-tab" id="cultura-tab" title="Cultura: biblioteca">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.5C8.4 4.2 6 3.8 3 4.2v11c3-.4 5.4 0 7 1.3 1.6-1.3 4-1.7 7-1.3v-11c-3-.4-5.4 0-7 1.3zM10 5.5v11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                    <span>Cultura</span>
+                </button>
                 <button type="button" class="view-dock-btn agenda-tab" id="agenda-tab" aria-expanded="false" aria-controls="agenda-panel" title="Agenda">
                     <svg viewBox="0 0 20 20" aria-hidden="true">
                         <rect x="3" y="4.5" width="14" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -162,9 +187,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+    <script src="acceso.js?v=10.0"></script>
+
     <!-- Datos y escena -->
     <script src="knowledgeData.js?v=9.21"></script>
-    <script src="atlas.js?v=9.29"></script>
+    <script src="atlas.js?v=10.0"></script>
+    <script src="cultura-atlas.js?v=10.0"></script>
     <script src="conocimientos.js?v=9.25"></script>
     <script src="conocimientos_mucaf.js?v=9.21"></script>
     <script src="conocimientos_grado.js?v=9.21"></script>
@@ -174,8 +203,9 @@
     <script src="conocimientos_contabilidad.js?v=9.21"></script>
     <script src="eventos.js?v=9.30"></script>
     <script src="agenda.js?v=9.24"></script>
-    <script src="views.js?v=9.29"></script>
-    <script src="main.js?v=9.28"></script>
+    <script src="views.js?v=10.0"></script>
+    <script src="cultura.js?v=10.0"></script>
+    <script src="main.js?v=10.0"></script>
     <script src="python_runner.js?v=9.21"></script>
 </body>
 </html>
