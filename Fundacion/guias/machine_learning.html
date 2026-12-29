@@ -41,7 +41,7 @@ code { font-family:var(--mono); font-size:.9em; }
 <nav aria-label="Índice"><div>
   <a href="../" target="_top">← Gedanken Palast</a>
   <a href="#flujo">Flujo</a><a href="#mates">Matemáticas</a><a href="#datos">Datos</a><a href="#sql">SQL</a>
-  <a href="#modelo">Modelado</a><a href="#evaluacion">Evaluación</a><a href="#herramientas">Herramientas</a><a href="#fuentes">Fuentes</a>
+  <a href="#modelo">Modelado</a><a href="#evaluacion">Evaluación</a><a href="#herramientas">Herramientas</a><a href="#sesgos">Sesgos</a><a href="#asistente">IA</a><a href="#finanzas">Finanzas</a><a href="#carrera">Carrera</a><a href="#fuentes">Fuentes</a>
 </div></nav>
 
 <div class="wrap">
@@ -177,6 +177,12 @@ GROUP BY p.ramo;</code></pre>
 <div class="tbl"><table>
 <thead><tr><th>Herramienta</th><th>Uso habitual</th></tr></thead>
 <tbody>
+<tr><td>NumPy</td><td>Arrays y operaciones matemáticas; base de muchas otras</td></tr>
+<tr><td>pandas</td><td>Manipular, limpiar y transformar datos</td></tr>
+<tr><td>Matplotlib, Seaborn</td><td>Gráficos básicos y gráficos estadísticos</td></tr>
+<tr><td>Keras</td><td>Crear redes neuronales de forma sencilla</td></tr>
+<tr><td>XGBoost, LightGBM, CatBoost</td><td>Boosting para datos tabulares; CatBoost trata bien las categóricas</td></tr>
+<tr><td>Optuna</td><td>Optimizar hiperparámetros</td></tr>
 <tr><td>scikit-learn</td><td>Machine learning clásico</td></tr>
 <tr><td>PyTorch, TensorFlow</td><td>Aprendizaje profundo</td></tr>
 <tr><td>Statsmodels</td><td>Modelos estadísticos e inferencia</td></tr>
@@ -186,13 +192,78 @@ GROUP BY p.ramo;</code></pre>
 </tbody></table></div>
 </section>
 
+<section id="sesgos">
+<h2>8. Sesgo del superviviente</h2>
+<p>Si solo miras los casos que llegaron hasta tus datos, las conclusiones se distorsionan. El ejemplo clásico: los aviones que <b>vuelven</b> de combate tienen impactos en alas y fuselaje, pero lo que hay que reforzar son las zonas <b>sin</b> impactos, porque los alcanzados ahí no regresaron.</p>
+<figure>
+<svg viewBox="0 0 800 300" role="img" aria-label="Avión visto desde arriba con impactos en alas y fuselaje y ninguno en los motores, rodeados con línea discontinua">
+  <g fill="#101c2e" stroke="#9cc4f2"><path d="M400 20 L425 70 L425 120 L700 170 L700 195 L425 180 L418 240 L480 270 L480 285 L320 285 L320 270 L382 240 L375 180 L100 195 L100 170 L375 120 L375 70 Z"/><ellipse cx="260" cy="165" rx="18" ry="34"/><ellipse cx="540" cy="165" rx="18" ry="34"/></g>
+  <g fill="#f4968a"><circle cx="150" cy="182" r="5"/><circle cx="175" cy="176" r="5"/><circle cx="325" cy="162" r="5"/><circle cx="350" cy="150" r="5"/><circle cx="398" cy="100" r="5"/><circle cx="405" cy="150" r="5"/><circle cx="392" cy="200" r="5"/><circle cx="460" cy="155" r="5"/><circle cx="620" cy="172" r="5"/><circle cx="655" cy="184" r="5"/></g>
+  <g fill="none" stroke="#f2dc8a" stroke-width="2" stroke-dasharray="6 4"><circle cx="260" cy="165" r="45"/><circle cx="540" cy="165" r="45"/></g>
+  <text x="540" y="90">sin impactos = vulnerable</text>
+</svg>
+<figcaption>Antes de concluir, pregúntate qué falta en la muestra y por qué (clientes que se fueron, fondos que cerraron, solicitudes rechazadas).</figcaption>
+</figure>
+</section>
+
+<section id="asistente">
+<h2>9. Usar un asistente de IA en el análisis</h2>
+<div class="tbl"><table>
+<thead><tr><th>Ayuda bien con</th><th>Decide tú</th></tr></thead>
+<tbody>
+<tr><td>Escribir y depurar código (pandas, SQL, R, scikit-learn)</td><td>Si el tratamiento de valores perdidos tiene sentido</td></tr>
+<tr><td>Explicar métricas y resultados en lenguaje claro</td><td>Si hay causalidad o solo correlación</td></tr>
+<tr><td>Proponer un plan cuando no sabes por dónde empezar</td><td>Si se cumplen los supuestos estadísticos y la muestra basta</td></tr>
+<tr><td>Generar código de gráficos</td><td>Qué variables crear y qué hacer con los atípicos</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="finanzas">
+<h2>10. Aplicaciones en finanzas</h2>
+<div class="tbl"><table>
+<thead><tr><th>Área</th><th>Qué aporta el análisis</th></tr></thead>
+<tbody>
+<tr><td>Fraude</td><td>Detectar patrones sospechosos, también en tiempo real</td></tr>
+<tr><td>Mercados</td><td>Estudiar tendencias y señales; las predicciones son inciertas</td></tr>
+<tr><td>Riesgos</td><td>Medir la exposición y simular escenarios adversos</td></tr>
+<tr><td>Previsión</td><td>Proyectar ventas y demanda para decidir</td></tr>
+</tbody></table></div>
+<h3>Leer una vela japonesa</h3>
+<figure>
+<svg viewBox="0 0 800 220" role="img" aria-label="Vela alcista: abre abajo y cierra arriba. Vela bajista: abre arriba y cierra abajo">
+  <g stroke="#f2f2f2"><path d="M220 20v180M580 20v180"/></g>
+  <rect x="195" y="60" width="50" height="100" fill="#1f9d55"/><rect x="555" y="60" width="50" height="100" fill="#c0392b"/>
+  <text x="230" y="24">máximo</text><text x="255" y="66">cierre</text><text x="255" y="164">apertura</text><text x="230" y="200">mínimo</text>
+  <text x="590" y="24">máximo</text><text x="615" y="66">apertura</text><text x="615" y="164">cierre</text><text x="590" y="200">mínimo</text>
+  <text x="220" y="218" text-anchor="middle">alcista</text><text x="580" y="218" text-anchor="middle">bajista</text>
+</svg>
+</figure>
+</section>
+
+<section id="carrera">
+<h2>11. Junior y senior en ciencia de datos</h2>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Junior (0–3 años)</th><th>Senior (más de 3)</th></tr></thead>
+<tbody>
+<tr><th>Tareas</th><td>Limpieza, SQL básico, paneles, análisis exploratorio</td><td>Diseño de datos, SQL optimizado, automatización, métricas de negocio</td></tr>
+<tr><th>Sueldo citado</th><td>28.000–35.000 €</td><td>45.000–65.000 €</td></tr>
+</tbody></table></div>
+<p class="src">Las cifras son las de la publicación, que no indica fuente, país ni año: tómalas como orientativas.</p>
+</section>
+
 <section id="fuentes">
 <h2>Fuentes</h2>
 <p class="src">Elaborada con redacción y gráficos propios a partir de publicaciones de <a href="https://www.instagram.com/datogami/">@datogami</a> (2026):
 <a href="https://www.instagram.com/datogami/p/DTsb1rZDR_p/">modelos predictivos</a>,
 <a href="https://www.instagram.com/datogami/p/DT2toKjDfdA/">matemáticas para ML</a>,
-<a href="https://www.instagram.com/datogami/p/DUBFIGUDXjr/">matriz de confusión</a> y
-<a href="https://www.instagram.com/datogami/p/DUN9b4ZjemA/">SQL</a>.
+<a href="https://www.instagram.com/datogami/p/DUBFIGUDXjr/">matriz de confusión</a>,
+<a href="https://www.instagram.com/datogami/p/DUN9b4ZjemA/">SQL</a>,
+<a href="https://www.instagram.com/datogami/p/DUqJgGSDd7g/">bibliotecas</a>,
+<a href="https://www.instagram.com/datogami/p/DVGzSp9jfcQ/">datos en finanzas</a>,
+<a href="https://www.instagram.com/datogami/p/DVd3B4SDT2S/">sesgo del superviviente</a>,
+<a href="https://www.instagram.com/datogami/p/DVomAS4jd2y/">velas</a>,
+<a href="https://www.instagram.com/datogami/p/DV_jIZbjSRM/">junior y senior</a> y
+<a href="https://www.instagram.com/datogami/p/DWMK9XXjT9m/">asistentes de IA</a>.
 Los ejemplos numéricos de SQL y las métricas derivadas son nuestros.</p>
 </section>
 </div>

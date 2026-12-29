@@ -229,7 +229,7 @@ flowchart TD
 
 ## 12. Registro de publicaciones procesadas
 
-El orden es del más antiguo al más reciente. La cuenta tiene ahora 59 publicaciones (eran 53 al empezar); faltan 55 por procesar.
+El orden es del más antiguo al más reciente. La cuenta tiene ahora 59 publicaciones (eran 53 al empezar); faltan 49 por procesar. El contenido de P05–P10 está en Fundacion/guias/machine_learning.html.
 
 | Nº | Fecha | Enlace | Título | Fases que toca | Estado |
 |---|---|---|---|---|---|
@@ -237,7 +237,13 @@ El orden es del más antiguo al más reciente. La cuenta tiene ahora 59 publicac
 | P02 | 23-ene | [DT2toKjDfdA](https://www.instagram.com/datogami/p/DT2toKjDfdA/) | Matemáticas necesarias para el Machine Learning (carrusel, 8 diapositivas) | 0, 4, 6, 7 | ✅ Extraída |
 | P03 | 27-ene | [DUBFIGUDXjr](https://www.instagram.com/datogami/p/DUBFIGUDXjr/) | Breve introducción a la matriz de confusión (carrusel, 2 diapositivas) | 7 | ✅ Extraída |
 | P04 | 1-feb | [DUN9b4ZjemA](https://www.instagram.com/datogami/p/DUN9b4ZjemA/) | SQL es una necesidad si trabajas con datos (carrusel, 5 diapositivas) | 3, 11 | ✅ Extraída |
-| P05–P59 | | | | | ⏳ Pendiente |
+| P05 | 12-feb | [DUqJgGSDd7g](https://www.instagram.com/datogami/p/DUqJgGSDd7g/) | Bibliotecas necesarias para ML | 10 | ✅ Extraída |
+| P06 | 23-feb | [DVGzSp9jfcQ](https://www.instagram.com/datogami/p/DVGzSp9jfcQ/) | Análisis de datos para las finanzas | Aplicaciones | ✅ Extraída |
+| P07 | 4-mar | [DVd3B4SDT2S](https://www.instagram.com/datogami/p/DVd3B4SDT2S/) | Sesgo del superviviente | Sesgos | ✅ Extraída |
+| P08 | 8-mar | [DVomAS4jd2y](https://www.instagram.com/datogami/p/DVomAS4jd2y/) | Aprende a leer las velas | Finanzas | ✅ Extraída |
+| P09 | 17-mar | [DV_jIZbjSRM](https://www.instagram.com/datogami/p/DV_jIZbjSRM/) | Cuánto cobra un científico de datos (⚠ sin fuente) | Carrera | ✅ Extraída |
+| P10 | 22-mar | [DWMK9XXjT9m](https://www.instagram.com/datogami/p/DWMK9XXjT9m/) | Cómo usar Claude en análisis de datos | Asistentes de IA | ✅ Extraída |
+| P11–P59 | | | | | ⏳ Pendiente |
 
 ## 13. Huecos abiertos y decisiones
 
