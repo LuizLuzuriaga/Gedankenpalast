@@ -229,7 +229,7 @@ flowchart TD
 
 ## 12. Registro de publicaciones procesadas
 
-El orden es del más antiguo al más reciente. La cuenta tiene ahora 59 publicaciones (eran 53 al empezar); faltan 49 por procesar. El contenido de P05–P10 está en Fundacion/guias/machine_learning.html.
+El orden es del más antiguo al más reciente. La cuenta tiene ahora 59 publicaciones (eran 53 al empezar); faltan 37 por procesar. El contenido de P05–P10 está en Fundacion/guias/machine_learning.html.
 
 | Nº | Fecha | Enlace | Título | Fases que toca | Estado |
 |---|---|---|---|---|---|
@@ -243,7 +243,19 @@ El orden es del más antiguo al más reciente. La cuenta tiene ahora 59 publicac
 | P08 | 8-mar | [DVomAS4jd2y](https://www.instagram.com/datogami/p/DVomAS4jd2y/) | Aprende a leer las velas | Finanzas | ✅ Extraída |
 | P09 | 17-mar | [DV_jIZbjSRM](https://www.instagram.com/datogami/p/DV_jIZbjSRM/) | Cuánto cobra un científico de datos (⚠ sin fuente) | Carrera | ✅ Extraída |
 | P10 | 22-mar | [DWMK9XXjT9m](https://www.instagram.com/datogami/p/DWMK9XXjT9m/) | Cómo usar Claude en análisis de datos | Asistentes de IA | ✅ Extraída |
-| P11–P59 | | | | | ⏳ Pendiente |
+| P11 | 26-mar | [DWW8D1dDd85](https://www.instagram.com/datogami/p/DWW8D1dDd85/) | Cómo clasificar un sistema de ML | ver web | ✅ Solo pie de foto |
+| P12 | 31-mar | [DWjCT4djWql](https://www.instagram.com/datogami/p/DWjCT4djWql/) | Overfitting y underfitting | ver web | ✅ Solo pie de foto |
+| P13 | 5-abr | [DWvu1RQDXug](https://www.instagram.com/datogami/p/DWvu1RQDXug/) | Cleanlab y etiquetas erróneas | ver web | ✅ Solo pie de foto |
+| P14 | 9-abr | [DW6DBUUjXm_](https://www.instagram.com/datogami/p/DW6DBUUjXm_/) | Data drift | ver web | ✅ Solo pie de foto |
+| P15 | 16-abr | [DXM1pKnDRxO](https://www.instagram.com/datogami/p/DXM1pKnDRxO/) | RAG | ver web | ✅ Solo pie de foto |
+| P16 | 19-abr | [DXUoZaAjWGY](https://www.instagram.com/datogami/p/DXUoZaAjWGY/) | Estructura de un prompt | ver web | ✅ Solo pie de foto |
+| P17 | 24-abr | [DXhIi6EjfGt](https://www.instagram.com/datogami/p/DXhIi6EjfGt/) | Detección de fraude | ver web | ✅ Solo pie de foto |
+| P18 | 27-abr | [DXpWncVjfSy](https://www.instagram.com/datogami/p/DXpWncVjfSy/) | Recomendación en Netflix | ver web | ✅ Solo pie de foto |
+| P19 | 2-may | [DX1Lej3DWw5](https://www.instagram.com/datogami/p/DX1Lej3DWw5/) | Redes neuronales y bolsa | ver web | ✅ Solo pie de foto |
+| P20 | 6-may | [DYATrfbjVQy](https://www.instagram.com/datogami/p/DYATrfbjVQy/) | Embeddings | ver web | ✅ Solo pie de foto |
+| P21 | 10-may | [DYKZMvXDW6X](https://www.instagram.com/datogami/p/DYKZMvXDW6X/) | Backpropagation | ver web | ✅ Solo pie de foto |
+| P22 | 13-may | [DYSb1EKiFnj](https://www.instagram.com/datogami/p/DYSb1EKiFnj/) | Predecir el Mundial (⚠ dice 23 Mundiales; antes de 2026 eran 22) | ver web | ✅ Solo pie de foto |
+| P23–P59 | | | | | ⏳ Pendiente |
 
 ## 13. Huecos abiertos y decisiones
 

@@ -40,8 +40,8 @@ code { font-family:var(--mono); font-size:.9em; }
 <body>
 <nav aria-label="Índice"><div>
   <a href="../" target="_top">← Gedanken Palast</a>
-  <a href="#flujo">Flujo</a><a href="#mates">Matemáticas</a><a href="#datos">Datos</a><a href="#sql">SQL</a>
-  <a href="#modelo">Modelado</a><a href="#evaluacion">Evaluación</a><a href="#herramientas">Herramientas</a><a href="#sesgos">Sesgos</a><a href="#asistente">IA</a><a href="#finanzas">Finanzas</a><a href="#carrera">Carrera</a><a href="#fuentes">Fuentes</a>
+  <a href="#flujo">Flujo</a><a href="#tipos">Tipos</a><a href="#mates">Matemáticas</a><a href="#datos">Datos</a><a href="#sql">SQL</a>
+  <a href="#modelo">Modelado</a><a href="#evaluacion">Evaluación</a><a href="#ajuste">Sobreajuste</a><a href="#etiquetas">Etiquetas</a><a href="#drift">Drift</a><a href="#backprop">Redes</a><a href="#embeddings">Embeddings</a><a href="#rag">RAG</a><a href="#herramientas">Herramientas</a><a href="#sesgos">Sesgos</a><a href="#asistente">IA</a><a href="#finanzas">Finanzas</a><a href="#casos">Casos</a><a href="#carrera">Carrera</a><a href="#fuentes">Fuentes</a>
 </div></nav>
 
 <div class="wrap">
@@ -49,7 +49,7 @@ code { font-family:var(--mono); font-size:.9em; }
 <p class="lede">De los datos al modelo evaluado, con ejemplos visuales. Guía en construcción: crece a medida que incorporamos contenido.</p>
 
 <section id="flujo">
-<h2>1. El flujo de un proyecto</h2>
+<h2>El flujo de un proyecto</h2>
 <p>Un modelo predictivo se apoya en datos de calidad. Se trabaja en ciclo: se entrena un modelo sencillo, se evalúa y se mejora.</p>
 <figure>
 <svg viewBox="0 0 800 200" role="img" aria-label="Datos, preparación, división, modelo base, evaluación; desde la evaluación se vuelve a las características">
@@ -66,8 +66,20 @@ code { font-family:var(--mono); font-size:.9em; }
 </figure>
 </section>
 
+<section id="tipos">
+<h2>Tipos de sistemas de ML</h2>
+<p>Un sistema se clasifica por tres criterios independientes: puede ser supervisado, online y basado en modelo a la vez.</p>
+<div class="tbl"><table>
+<thead><tr><th>Criterio</th><th>Opciones</th><th>La pregunta</th></tr></thead>
+<tbody>
+<tr><td>Supervisión</td><td>Supervisado / no supervisado</td><td>¿Hay respuestas conocidas de las que aprender?</td></tr>
+<tr><td>Actualización</td><td>Por lotes (batch) / online</td><td>¿Se reentrena de golpe o aprende según llegan datos?</td></tr>
+<tr><td>Generalización</td><td>Por instancias / por modelo</td><td>¿Compara con ejemplos guardados o aprende una función?</td></tr>
+</tbody></table></div>
+</section>
+
 <section id="mates">
-<h2>2. Base matemática</h2>
+<h2>Base matemática</h2>
 <div class="tbl"><table>
 <thead><tr><th>Área</th><th>Conceptos</th><th>Para qué sirve en ML</th></tr></thead>
 <tbody>
@@ -91,7 +103,7 @@ code { font-family:var(--mono); font-size:.9em; }
 </section>
 
 <section id="datos">
-<h2>3. Datos: dónde conseguirlos</h2>
+<h2>Datos: dónde conseguirlos</h2>
 <div class="tbl"><table>
 <thead><tr><th>Fuente</th><th>Qué ofrece</th></tr></thead>
 <tbody>
@@ -106,7 +118,7 @@ code { font-family:var(--mono); font-size:.9em; }
 </section>
 
 <section id="sql">
-<h2>4. Preparar los datos con SQL</h2>
+<h2>Preparar los datos con SQL</h2>
 <p>Los datos rara vez llegan listos: hay que filtrar, agrupar, unir tablas, controlar la <b>granularidad</b> (qué representa cada fila) y definir bien las métricas.</p>
 <div class="tbl"><table>
 <caption><code>polizas</code>: una fila por póliza</caption>
@@ -135,7 +147,7 @@ GROUP BY p.ramo;</code></pre>
 </section>
 
 <section id="modelo">
-<h2>5. Elegir y entrenar el modelo</h2>
+<h2>Elegir y entrenar el modelo</h2>
 <ol>
 <li>Empieza con un <b>modelo base</b> sencillo.</li>
 <li>Divide los datos en entrenamiento, validación y prueba.</li>
@@ -153,7 +165,7 @@ GROUP BY p.ramo;</code></pre>
 </section>
 
 <section id="evaluacion">
-<h2>6. Evaluar un clasificador: matriz de confusión</h2>
+<h2>Evaluar un clasificador: matriz de confusión</h2>
 <p>Cruza lo que el modelo predice con lo que ocurrió, y muestra en qué se equivoca.</p>
 <div class="tbl"><table class="cm">
 <thead><tr><th></th><th>Real: positivo</th><th>Real: negativo</th></tr></thead>
@@ -172,8 +184,73 @@ GROUP BY p.ramo;</code></pre>
 </tbody></table></div>
 </section>
 
+<section id="ajuste">
+<h2>Sobreajuste y subajuste</h2>
+<p>Lo que importa no es el error de entrenamiento, sino que el modelo <b>generalice</b> a datos que no ha visto.</p>
+<figure>
+<svg viewBox="0 0 800 260" role="img" aria-label="Al aumentar la complejidad el error de entrenamiento baja siempre; el de validación baja y luego sube">
+  <path d="M60 20V220H770" fill="none" stroke="#b4b4b4"/>
+  <path d="M80 50C250 160 500 195 750 210" fill="none" stroke="#9cc4f2" stroke-width="2"/>
+  <path d="M80 40C220 170 330 175 420 170S640 110 750 50" fill="none" stroke="#f2dc8a" stroke-width="2"/>
+  <path d="M400 25V220" stroke="#b4b4b4" stroke-dasharray="4 4"/>
+  <text x="400" y="18" text-anchor="middle">punto óptimo</text><text x="150" y="245">subajuste</text><text x="580" y="245">sobreajuste</text>
+  <text x="640" y="200">entrenamiento</text><text x="625" y="40">validación</text>
+</svg>
+<figcaption>Eje horizontal: complejidad del modelo. Eje vertical: error.</figcaption>
+</figure>
+</section>
+
+<section id="etiquetas">
+<h2>Revisar las etiquetas</h2>
+<p>Si un modelo no mejora, quizá el problema no sea el modelo sino etiquetas mal puestas (la publicación habla de un 3–10 % en datos reales). <a href="https://github.com/cleanlab/cleanlab">Cleanlab</a> cruza las probabilidades del modelo con las etiquetas y ordena los ejemplos sospechosos para que los revises.</p>
+<figure>
+<svg viewBox="0 0 800 70" role="img" aria-label="Probabilidades, comparación, ranking y revisión"><rect x="0" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="91" y="39" text-anchor="middle">Probabilidades</text><path d="M184 34h14" stroke="#b4b4b4"/><path d="M204 34l-9-5v10z" fill="#b4b4b4"/><rect x="206" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="297" y="39" text-anchor="middle">Comparar etiqueta</text><path d="M390 34h14" stroke="#b4b4b4"/><path d="M410 34l-9-5v10z" fill="#b4b4b4"/><rect x="412" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="503" y="39" text-anchor="middle">Ranking</text><path d="M596 34h14" stroke="#b4b4b4"/><path d="M616 34l-9-5v10z" fill="#b4b4b4"/><rect x="618" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="709" y="39" text-anchor="middle">Revisión humana</text></svg>
+<figcaption>La herramienta señala; la corrección la decides tú.</figcaption>
+</figure>
+</section>
+
+<section id="drift">
+<h2>Data drift: el modelo envejece</h2>
+<p>Un modelo puede empezar a fallar sin que cambie el código, porque cambian los datos: el comportamiento de los usuarios, el mercado, la estación o el formato de una fuente.</p>
+<figure>
+<svg viewBox="0 0 800 70" role="img" aria-label="Vigilar entradas, vigilar métricas, detectar el cambio y reentrenar"><rect x="0" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="91" y="39" text-anchor="middle">Vigilar entradas</text><path d="M184 34h14" stroke="#b4b4b4"/><path d="M204 34l-9-5v10z" fill="#b4b4b4"/><rect x="206" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="297" y="39" text-anchor="middle">Vigilar métricas</text><path d="M390 34h14" stroke="#b4b4b4"/><path d="M410 34l-9-5v10z" fill="#b4b4b4"/><rect x="412" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="503" y="39" text-anchor="middle">Detectar cambio</text><path d="M596 34h14" stroke="#b4b4b4"/><path d="M616 34l-9-5v10z" fill="#b4b4b4"/><rect x="618" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="709" y="39" text-anchor="middle">Reentrenar</text></svg>
+<figcaption>Un modelo en producción necesita seguimiento.</figcaption>
+</figure>
+</section>
+
+<section id="backprop">
+<h2>Redes neuronales: retropropagación</h2>
+<figure>
+<svg viewBox="0 0 800 70" role="img" aria-label="Paso hacia delante, error, paso hacia atrás y actualización"><rect x="0" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="91" y="39" text-anchor="middle">Forward</text><path d="M184 34h14" stroke="#b4b4b4"/><path d="M204 34l-9-5v10z" fill="#b4b4b4"/><rect x="206" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="297" y="39" text-anchor="middle">Error</text><path d="M390 34h14" stroke="#b4b4b4"/><path d="M410 34l-9-5v10z" fill="#b4b4b4"/><rect x="412" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="503" y="39" text-anchor="middle">Backward</text><path d="M596 34h14" stroke="#b4b4b4"/><path d="M616 34l-9-5v10z" fill="#b4b4b4"/><rect x="618" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="709" y="39" text-anchor="middle">Actualizar pesos</text></svg>
+<figcaption>El ciclo se repite hasta que el error deja de bajar.</figcaption>
+</figure>
+<ul><li>Con todos los pesos iniciados a cero, las neuronas de una capa aprenden lo mismo.</li><li>Con sigmoide en redes profundas el gradiente se desvanece; por eso se usa ReLU.</li><li>No garantiza el mínimo global, sino uno suficientemente bueno.</li></ul>
+</section>
+
+<section id="embeddings">
+<h2>Embeddings</h2>
+<p>Un embedding convierte un dato (texto, imagen, usuario, transacción) en un vector; lo parecido queda cerca.</p>
+<figure>
+<svg viewBox="0 0 800 220" role="img" aria-label="Rey, hombre, mujer y reina forman un paralelogramo">
+  <g stroke="#9cc4f2" fill="none"><path d="M230 180L330 50M520 180L620 50"/></g><g stroke="#f2dc8a" fill="none" stroke-dasharray="6 4"><path d="M230 180H520M330 50H620"/></g>
+  <g fill="#f2f2f2"><circle cx="230" cy="180" r="6"/><circle cx="520" cy="180" r="6"/><circle cx="330" cy="50" r="6"/><circle cx="620" cy="50" r="6"/></g>
+  <text x="230" y="205" text-anchor="middle">hombre</text><text x="520" y="205" text-anchor="middle">mujer</text><text x="330" y="32" text-anchor="middle">rey</text><text x="620" y="32" text-anchor="middle">reina</text>
+</svg>
+<figcaption>rey − hombre + mujer ≈ reina (ejemplo clásico, aproximado).</figcaption>
+</figure>
+</section>
+
+<section id="rag">
+<h2>RAG: responder con tus documentos</h2>
+<p>Un modelo de lenguaje solo sabe lo que vio al entrenarse. RAG busca primero los fragmentos relevantes y los añade al prompt. Reduce las alucinaciones, aunque no las elimina.</p>
+<figure>
+<svg viewBox="0 0 800 70" role="img" aria-label="Indexar documentos, vectorizar la pregunta, recuperar y generar"><rect x="0" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="91" y="39" text-anchor="middle">Indexar</text><path d="M184 34h14" stroke="#b4b4b4"/><path d="M204 34l-9-5v10z" fill="#b4b4b4"/><rect x="206" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="297" y="39" text-anchor="middle">Pregunta a vector</text><path d="M390 34h14" stroke="#b4b4b4"/><path d="M410 34l-9-5v10z" fill="#b4b4b4"/><rect x="412" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="503" y="39" text-anchor="middle">Recuperar</text><path d="M596 34h14" stroke="#b4b4b4"/><path d="M616 34l-9-5v10z" fill="#b4b4b4"/><rect x="618" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="709" y="39" text-anchor="middle">Generar</text></svg>
+<figcaption>Para actualizar el conocimiento basta con reindexar, sin reentrenar.</figcaption>
+</figure>
+</section>
+
 <section id="herramientas">
-<h2>7. Herramientas</h2>
+<h2>Herramientas</h2>
 <div class="tbl"><table>
 <thead><tr><th>Herramienta</th><th>Uso habitual</th></tr></thead>
 <tbody>
@@ -193,7 +270,7 @@ GROUP BY p.ramo;</code></pre>
 </section>
 
 <section id="sesgos">
-<h2>8. Sesgo del superviviente</h2>
+<h2>Sesgo del superviviente</h2>
 <p>Si solo miras los casos que llegaron hasta tus datos, las conclusiones se distorsionan. El ejemplo clásico: los aviones que <b>vuelven</b> de combate tienen impactos en alas y fuselaje, pero lo que hay que reforzar son las zonas <b>sin</b> impactos, porque los alcanzados ahí no regresaron.</p>
 <figure>
 <svg viewBox="0 0 800 300" role="img" aria-label="Avión visto desde arriba con impactos en alas y fuselaje y ninguno en los motores, rodeados con línea discontinua">
@@ -207,7 +284,7 @@ GROUP BY p.ramo;</code></pre>
 </section>
 
 <section id="asistente">
-<h2>9. Usar un asistente de IA en el análisis</h2>
+<h2>Usar un asistente de IA en el análisis</h2>
 <div class="tbl"><table>
 <thead><tr><th>Ayuda bien con</th><th>Decide tú</th></tr></thead>
 <tbody>
@@ -218,8 +295,21 @@ GROUP BY p.ramo;</code></pre>
 </tbody></table></div>
 </section>
 
+<section id="prompts">
+<h2>Un buen prompt técnico</h2>
+<div class="tbl"><table>
+<thead><tr><th>Bloque</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td>Rol</td><td>Eres analista de datos</td></tr>
+<tr><td>Contexto</td><td>Tengo 50.000 pólizas con un 4 % de nulos en la edad</td></tr>
+<tr><td>Tarea</td><td>Propón cómo imputarlos y justifica</td></tr>
+<tr><td>Formato</td><td>Código en pandas comentado</td></tr>
+</tbody></table></div>
+<p class="src">El ejemplo es nuestro.</p>
+</section>
+
 <section id="finanzas">
-<h2>10. Aplicaciones en finanzas</h2>
+<h2>Aplicaciones en finanzas</h2>
 <div class="tbl"><table>
 <thead><tr><th>Área</th><th>Qué aporta el análisis</th></tr></thead>
 <tbody>
@@ -240,8 +330,20 @@ GROUP BY p.ramo;</code></pre>
 </figure>
 </section>
 
+<section id="casos">
+<h2>Casos reales</h2>
+<h3>Fraude con tarjeta: clases desbalanceadas</h3>
+<p>Si menos del 0,1 % de las operaciones son fraude, decir siempre «no fraude» acierta el 99,9 % y no sirve de nada. Se mira precisión y <i>recall</i> según lo que cueste cada error, y se reentrena porque los patrones cambian.</p>
+<h3>Recomendación</h3>
+<p>No solo cuenta lo que ves: también pausas, abandonos y lo que ignoras. Los cambios se prueban con tests A/B, y el objetivo de negocio (que no canceles) puede no coincidir con tu interés.</p>
+<h3>Predecir la bolsa</h3>
+<p>Hay modelos (LSTM, Transformers, redes de grafos) que lucen bien en pruebas históricas y fallan después: por <i>look-ahead bias</i> (usan información futura), por sobreajuste al ruido y porque una ventaja conocida tiende a desaparecer.</p>
+<h3>Predecir un Mundial</h3>
+<p>Se pueden estimar probabilidades, no certezas: antes de 2026 solo se habían jugado 22 Mundiales y el azar pesa mucho.</p>
+</section>
+
 <section id="carrera">
-<h2>11. Junior y senior en ciencia de datos</h2>
+<h2>Junior y senior en ciencia de datos</h2>
 <div class="tbl"><table>
 <thead><tr><th></th><th>Junior (0–3 años)</th><th>Senior (más de 3)</th></tr></thead>
 <tbody>
@@ -265,6 +367,7 @@ GROUP BY p.ramo;</code></pre>
 <a href="https://www.instagram.com/datogami/p/DV_jIZbjSRM/">junior y senior</a> y
 <a href="https://www.instagram.com/datogami/p/DWMK9XXjT9m/">asistentes de IA</a>.
 Los ejemplos numéricos de SQL y las métricas derivadas son nuestros.</p>
+<p class="src">Publicaciones 11 a 22: <a href="https://www.instagram.com/datogami/p/DWW8D1dDd85/">11</a>, <a href="https://www.instagram.com/datogami/p/DWjCT4djWql/">12</a>, <a href="https://www.instagram.com/datogami/p/DWvu1RQDXug/">13</a>, <a href="https://www.instagram.com/datogami/p/DW6DBUUjXm_/">14</a>, <a href="https://www.instagram.com/datogami/p/DXM1pKnDRxO/">15</a>, <a href="https://www.instagram.com/datogami/p/DXUoZaAjWGY/">16</a>, <a href="https://www.instagram.com/datogami/p/DXhIi6EjfGt/">17</a>, <a href="https://www.instagram.com/datogami/p/DXpWncVjfSy/">18</a>, <a href="https://www.instagram.com/datogami/p/DX1Lej3DWw5/">19</a>, <a href="https://www.instagram.com/datogami/p/DYATrfbjVQy/">20</a>, <a href="https://www.instagram.com/datogami/p/DYKZMvXDW6X/">21</a>, <a href="https://www.instagram.com/datogami/p/DYSb1EKiFnj/">22</a>.</p>
 </section>
 </div>
 <script>if (window.top !== window) document.querySelectorAll('a[target="_top"]').forEach(function (a) { a.style.display = 'none'; });</script>
