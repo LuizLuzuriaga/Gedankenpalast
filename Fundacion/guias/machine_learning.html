@@ -41,7 +41,7 @@ code { font-family:var(--mono); font-size:.9em; }
 <nav aria-label="Índice"><div>
   <a href="../" target="_top">← Gedanken Palast</a>
   <a href="#flujo">Flujo</a><a href="#tipos">Tipos</a><a href="#mates">Matemáticas</a><a href="#datos">Datos</a><a href="#sql">SQL</a>
-  <a href="#modelo">Modelado</a><a href="#evaluacion">Evaluación</a><a href="#ajuste">Sobreajuste</a><a href="#etiquetas">Etiquetas</a><a href="#drift">Drift</a><a href="#backprop">Redes</a><a href="#embeddings">Embeddings</a><a href="#rag">RAG</a><a href="#herramientas">Herramientas</a><a href="#sesgos">Sesgos</a><a href="#asistente">IA</a><a href="#finanzas">Finanzas</a><a href="#casos">Casos</a><a href="#carrera">Carrera</a><a href="#fuentes">Fuentes</a>
+  <a href="#modelo">Modelado</a><a href="#evaluacion">Evaluación</a><a href="#ajuste">Sobreajuste</a><a href="#regular">Regularización</a><a href="#etiquetas">Etiquetas</a><a href="#drift">Drift</a><a href="#algoritmos">Algoritmos</a><a href="#backprop">Redes</a><a href="#embeddings">Embeddings</a><a href="#rag">RAG</a><a href="#probabilidad">Probabilidad</a><a href="#produccion">Producción</a><a href="#llm">LLM</a><a href="#herramientas">Herramientas</a><a href="#sesgos">Sesgos</a><a href="#asistente">IA</a><a href="#finanzas">Finanzas</a><a href="#casos">Casos</a><a href="#ruta">Empezar</a><a href="#carrera">Carrera</a><a href="#fuentes">Fuentes</a>
 </div></nav>
 
 <div class="wrap">
@@ -200,6 +200,19 @@ GROUP BY p.ramo;</code></pre>
 </figure>
 </section>
 
+<section id="regular">
+<h2>Frenar el sobreajuste</h2>
+<div class="tbl"><table>
+<thead><tr><th>Técnica</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td>L1</td><td>Empuja pesos a cero; selecciona variables</td></tr>
+<tr><td>L2 (weight decay)</td><td>Reduce los pesos sin anularlos</td></tr>
+<tr><td>Dropout</td><td>Apaga neuronas al azar al entrenar; hay que desactivarlo al predecir (<code>model.eval()</code>)</td></tr>
+<tr><td>Parada temprana</td><td>Detiene el entrenamiento cuando la validación deja de mejorar</td></tr>
+</tbody></table></div>
+<p>Para detectarlo, compara entrenamiento y validación: ambos bajos es subajuste; entrenamiento alto y validación muy por debajo, sobreajuste. Un modelo sencillo también puede fallar si los datos de entrenamiento no representan los reales.</p>
+</section>
+
 <section id="etiquetas">
 <h2>Revisar las etiquetas</h2>
 <p>Si un modelo no mejora, quizá el problema no sea el modelo sino etiquetas mal puestas (la publicación habla de un 3–10 % en datos reales). <a href="https://github.com/cleanlab/cleanlab">Cleanlab</a> cruza las probabilidades del modelo con las etiquetas y ordena los ejemplos sospechosos para que los revises.</p>
@@ -215,6 +228,27 @@ GROUP BY p.ramo;</code></pre>
 <figure>
 <svg viewBox="0 0 800 70" role="img" aria-label="Vigilar entradas, vigilar métricas, detectar el cambio y reentrenar"><rect x="0" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="91" y="39" text-anchor="middle">Vigilar entradas</text><path d="M184 34h14" stroke="#b4b4b4"/><path d="M204 34l-9-5v10z" fill="#b4b4b4"/><rect x="206" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="297" y="39" text-anchor="middle">Vigilar métricas</text><path d="M390 34h14" stroke="#b4b4b4"/><path d="M410 34l-9-5v10z" fill="#b4b4b4"/><rect x="412" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="503" y="39" text-anchor="middle">Detectar cambio</text><path d="M596 34h14" stroke="#b4b4b4"/><path d="M616 34l-9-5v10z" fill="#b4b4b4"/><rect x="618" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="709" y="39" text-anchor="middle">Reentrenar</text></svg>
 <figcaption>Un modelo en producción necesita seguimiento.</figcaption>
+</figure>
+</section>
+
+<section id="algoritmos">
+<h2>Algoritmos que conviene conocer</h2>
+<div class="tbl"><table>
+<thead><tr><th>Algoritmo</th><th>Idea</th><th>Cuidado con</th></tr></thead>
+<tbody>
+<tr><td>K-means</td><td>Reparte puntos entre <i>k</i> centroides y los recoloca hasta que no cambian</td><td>Hay que elegir <i>k</i>; falla con formas no redondas</td></tr>
+<tr><td>DBSCAN</td><td>Agrupa zonas densas y marca el ruido</td><td>Muy sensible al radio <i>eps</i>; con densidades distintas, HDBSCAN</td></tr>
+<tr><td>SVM</td><td>Busca la frontera con el margen más ancho; el kernel permite curvarla</td><td>Escala mal con muchas muestras</td></tr>
+<tr><td>XGBoost</td><td>Árboles en cadena, cada uno corrige el error de los anteriores</td><td>Sobreajuste sin parada temprana</td></tr>
+</tbody></table></div>
+<figure>
+<svg viewBox="0 0 800 240" role="img" aria-label="A la izquierda tres grupos con su centroide; a la derecha dos clases separadas por una frontera con margen">
+  <g fill="#9cc4f2"><circle cx="60" cy="60" r="6"/><circle cx="90" cy="45" r="6"/><circle cx="85" cy="80" r="6"/></g><g fill="#f2dc8a"><circle cx="260" cy="70" r="6"/><circle cx="295" cy="55" r="6"/><circle cx="290" cy="95" r="6"/></g><g fill="#f4968a"><circle cx="150" cy="165" r="6"/><circle cx="190" cy="180" r="6"/><circle cx="180" cy="145" r="6"/></g>
+  <g stroke="#fff" stroke-width="3"><path d="M72 56l14 14M86 56l-14 14M275 67l14 14M289 67l-14 14M166 157l14 14M180 157l-14 14"/></g>
+  <path d="M560 20L680 210" stroke="#f2f2f2" stroke-width="2"/><path d="M515 20L635 210M605 20L725 210" stroke="#b4b4b4" stroke-dasharray="6 4"/>
+  <g fill="#9cc4f2"><circle cx="555" cy="83" r="7"/><circle cx="480" cy="110" r="6"/><circle cx="520" cy="170" r="6"/><circle cx="470" cy="60" r="6"/></g><g fill="#f2dc8a"><circle cx="668" cy="120" r="7"/><circle cx="740" cy="80" r="6"/><circle cx="760" cy="150" r="6"/><circle cx="700" cy="50" r="6"/></g>
+  <text x="180" y="225" text-anchor="middle">K-means: centroides ×</text><text x="610" y="232" text-anchor="middle">SVM: margen máximo</text>
+</svg>
 </figure>
 </section>
 
@@ -247,6 +281,76 @@ GROUP BY p.ramo;</code></pre>
 <svg viewBox="0 0 800 70" role="img" aria-label="Indexar documentos, vectorizar la pregunta, recuperar y generar"><rect x="0" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="91" y="39" text-anchor="middle">Indexar</text><path d="M184 34h14" stroke="#b4b4b4"/><path d="M204 34l-9-5v10z" fill="#b4b4b4"/><rect x="206" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="297" y="39" text-anchor="middle">Pregunta a vector</text><path d="M390 34h14" stroke="#b4b4b4"/><path d="M410 34l-9-5v10z" fill="#b4b4b4"/><rect x="412" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="503" y="39" text-anchor="middle">Recuperar</text><path d="M596 34h14" stroke="#b4b4b4"/><path d="M616 34l-9-5v10z" fill="#b4b4b4"/><rect x="618" y="10" width="182" height="48" rx="6" fill="#101c2e" stroke="#9cc4f2"/><text x="709" y="39" text-anchor="middle">Generar</text></svg>
 <figcaption>Para actualizar el conocimiento basta con reindexar, sin reentrenar.</figcaption>
 </figure>
+</section>
+
+<section id="probabilidad">
+<h2>Probabilidad y estadística aplicadas</h2>
+<h3>Teorema de Bayes</h3>
+<p>Enfermedad con prevalencia del 1 %, prueba que detecta el 90 % de los casos y da un 5 % de falsos positivos (ejemplo nuestro). De 1.000 personas:</p>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Positivo</th><th>Negativo</th></tr></thead>
+<tbody>
+<tr><td>Enfermos (10)</td><td>9</td><td>1</td></tr>
+<tr><td>Sanos (990)</td><td>49,5</td><td>940,5</td></tr>
+</tbody></table></div>
+<p>Con un positivo, la probabilidad de estar enfermo es 9 / 58,5 ≈ <b>15 %</b>.</p>
+<h3>La media engaña</h3>
+<p>Nueve personas ganan 20.000 € y una 1.000.000 €: la media es 118.000 € y la mediana 20.000 €. Usa mediana o percentiles con atípicos o distribuciones asimétricas.</p>
+<h3>Otras ideas</h3>
+<div class="tbl"><table>
+<thead><tr><th>Concepto</th><th>Idea</th></tr></thead>
+<tbody>
+<tr><td>Valor esperado</td><td>Ruleta europea: cada euro apostado pierde de media 1/37 (2,7 %), sea cual sea la estrategia</td></tr>
+<tr><td>Paseo aleatorio</td><td>Pasos al azar que se acumulan; la incertidumbre crece con √t. Está detrás de PageRank</td></tr>
+<tr><td>Monte Carlo</td><td>Simular miles de futuros y medir sobre ellos, por ejemplo el valor en riesgo (VaR)</td></tr>
+<tr><td>Divergencia KL</td><td>Cuánto se aleja la distribución predicha de la real; no es simétrica</td></tr>
+<tr><td>Supervivencia</td><td>Predice <i>cuándo</i> ocurre algo y usa los casos censurados (Kaplan-Meier, Cox)</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="produccion">
+<h2>Llevarlo a producción</h2>
+<h3>Git: lo mínimo</h3>
+<pre><code>git init
+git switch -c experimento-1
+git add modelo.py
+git commit -m "Prueba XGBoost con parada temprana"</code></pre>
+<p class="src">Usa <code>.gitignore</code> para no subir datos, modelos ni claves.</p>
+<div class="tbl"><table>
+<thead><tr><th>Pieza</th><th>Para qué</th></tr></thead>
+<tbody>
+<tr><td>Registro de modelos (MLflow)</td><td>Saber qué versión sirve y poder volver a la anterior; guarda también datos y commit. Las versiones recientes de MLflow usan alias en lugar de etapas</td></tr>
+<tr><td>API</td><td>Pedir datos o predicciones por HTTP; 200 correcto, 404 no encontrado, 429 demasiadas peticiones. Nunca subas la clave</td></tr>
+</tbody></table></div>
+<h3>Coste de un algoritmo</h3>
+<div class="tbl"><table>
+<thead><tr><th>Orden</th><th>Si duplicas los datos</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td>O(1)</td><td>Igual</td><td>Buscar en un diccionario</td></tr>
+<tr><td>O(n)</td><td>El doble</td><td>Recorrer una tabla</td></tr>
+<tr><td>O(n²)</td><td>Cuatro veces más</td><td>Comparar todos con todos (atención en Transformers)</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="llm">
+<h2>Modelos de lenguaje</h2>
+<div class="tbl"><table>
+<thead><tr><th>Tema</th><th>Idea</th></tr></thead>
+<tbody>
+<tr><td>Fine-tuning</td><td>SFT enseña formato y dominio; LoRA entrena solo unas pocas matrices; QLoRA lo hace sobre un modelo cuantizado; DPO ajusta a preferencias. Si solo faltan conocimientos, mira antes RAG</td></tr>
+<tr><td>Librerías</td><td>Unsloth, LlamaFactory, Axolotl, TRL y PEFT</td></tr>
+<tr><td>Cuantización</td><td>Guardar cada peso en menos bytes; se pierde algo de calidad</td></tr>
+<tr><td>LLM o agente</td><td>El LLM responde en una llamada; el agente usa herramientas en bucle</td></tr>
+<tr><td>Colapso de modelo</td><td>Entrenar solo con texto generado por otros modelos borra los casos raros; mezclar con datos reales lo evita</td></tr>
+</tbody></table></div>
+<p>Memoria de los pesos de un modelo de 8.000 millones de parámetros (cálculo nuestro):</p>
+<div class="tbl"><table>
+<thead><tr><th>Formato</th><th>Bytes por peso</th><th>Tamaño aprox.</th></tr></thead>
+<tbody>
+<tr><td>float32</td><td>4</td><td>32 GB</td></tr>
+<tr><td>int8</td><td>1</td><td>8 GB</td></tr>
+<tr><td>int4</td><td>0,5</td><td>4 GB</td></tr>
+</tbody></table></div>
 </section>
 
 <section id="herramientas">
@@ -336,10 +440,31 @@ GROUP BY p.ramo;</code></pre>
 <p>Si menos del 0,1 % de las operaciones son fraude, decir siempre «no fraude» acierta el 99,9 % y no sirve de nada. Se mira precisión y <i>recall</i> según lo que cueste cada error, y se reentrena porque los patrones cambian.</p>
 <h3>Recomendación</h3>
 <p>No solo cuenta lo que ves: también pausas, abandonos y lo que ignoras. Los cambios se prueban con tests A/B, y el objetivo de negocio (que no canceles) puede no coincidir con tu interés.</p>
+<h3>Más casos</h3>
+<div class="tbl"><table>
+<thead><tr><th>Problema</th><th>Enfoque</th></tr></thead>
+<tbody>
+<tr><td>Vídeos cortos</td><td>Embeddings de vídeo y usuario; optimiza tiempo de sesión y prueba cada vídeo con un grupo pequeño</td></tr>
+<tr><td>Precio de vivienda</td><td>Boosting con variables de localización; los precios reales de venta no siempre son públicos</td></tr>
+<tr><td>Meteorología</td><td>Redes de grafos y Transformers entrenados con ERA5 compiten con los modelos físicos</td></tr>
+<tr><td>Elecciones</td><td>Monte Carlo sobre encuestas; ignorar que los errores van correlacionados infla la confianza</td></tr>
+<tr><td>Reconocer canciones</td><td>No es ML: huellas (<i>hashing</i>) de los picos del espectrograma</td></tr>
+</tbody></table></div>
 <h3>Predecir la bolsa</h3>
 <p>Hay modelos (LSTM, Transformers, redes de grafos) que lucen bien en pruebas históricas y fallan después: por <i>look-ahead bias</i> (usan información futura), por sobreajuste al ruido y porque una ventaja conocida tiende a desaparecer.</p>
 <h3>Predecir un Mundial</h3>
 <p>Se pueden estimar probabilidades, no certezas: antes de 2026 solo se habían jugado 22 Mundiales y el azar pesa mucho.</p>
+</section>
+
+<section id="ruta">
+<h2>Por dónde empezar</h2>
+<p>Cinco habilidades de cada semana: SQL, pandas, estadística, validación y visualizar antes de modelar.</p>
+<div class="tbl"><table>
+<thead><tr><th>Si quieres…</th><th>Empieza por</th></tr></thead>
+<tbody>
+<tr><td>Trabajar pronto como analista</td><td>SQL y después Python</td></tr>
+<tr><td>Hacer machine learning</td><td>Python; SQL cuando lo necesites</td></tr>
+</tbody></table></div>
 </section>
 
 <section id="carrera">
@@ -368,6 +493,7 @@ GROUP BY p.ramo;</code></pre>
 <a href="https://www.instagram.com/datogami/p/DWMK9XXjT9m/">asistentes de IA</a>.
 Los ejemplos numéricos de SQL y las métricas derivadas son nuestros.</p>
 <p class="src">Publicaciones 11 a 22: <a href="https://www.instagram.com/datogami/p/DWW8D1dDd85/">11</a>, <a href="https://www.instagram.com/datogami/p/DWjCT4djWql/">12</a>, <a href="https://www.instagram.com/datogami/p/DWvu1RQDXug/">13</a>, <a href="https://www.instagram.com/datogami/p/DW6DBUUjXm_/">14</a>, <a href="https://www.instagram.com/datogami/p/DXM1pKnDRxO/">15</a>, <a href="https://www.instagram.com/datogami/p/DXUoZaAjWGY/">16</a>, <a href="https://www.instagram.com/datogami/p/DXhIi6EjfGt/">17</a>, <a href="https://www.instagram.com/datogami/p/DXpWncVjfSy/">18</a>, <a href="https://www.instagram.com/datogami/p/DX1Lej3DWw5/">19</a>, <a href="https://www.instagram.com/datogami/p/DYATrfbjVQy/">20</a>, <a href="https://www.instagram.com/datogami/p/DYKZMvXDW6X/">21</a>, <a href="https://www.instagram.com/datogami/p/DYSb1EKiFnj/">22</a>.</p>
+<p class="src">Publicaciones 23 a 59: <a href="https://www.instagram.com/datogami/p/DYc7oO1jZ-L/">23</a>, <a href="https://www.instagram.com/datogami/p/DYpTQRxDRe3/">24</a>, <a href="https://www.instagram.com/datogami/p/DZXsJzQDRoX/">26</a>, <a href="https://www.instagram.com/datogami/p/DZu3ZKSDVK5/">28</a>, <a href="https://www.instagram.com/datogami/p/DZ8cN3uDYQh/">29</a>, <a href="https://www.instagram.com/datogami/p/DaF-aNDjXi1/">30</a>, <a href="https://www.instagram.com/datogami/p/Daft5KbDQ3i/">32</a>, <a href="https://www.instagram.com/datogami/p/Da1PZ-dDQkr/">34</a>, <a href="https://www.instagram.com/datogami/p/Da-r4riDXu_/">35</a>, <a href="https://www.instagram.com/datogami/p/DbJnWmUlYzG/">36</a>, <a href="https://www.instagram.com/datogami/p/DbWGkxyFaby/">37</a>, <a href="https://www.instagram.com/datogami/p/DbgRUwSFU1L/">38</a>, <a href="https://www.instagram.com/datogami/p/DbsnoHhDf-U/">39</a>, <a href="https://www.instagram.com/datogami/p/Db5QaubjcT8/">40</a>, <a href="https://www.instagram.com/datogami/p/DcDgZqYjS2m/">41</a>, <a href="https://www.instagram.com/datogami/p/DcMAtzojT_e/">42</a>, <a href="https://www.instagram.com/datogami/p/DcWi96UDUD1/">43</a>, <a href="https://www.instagram.com/datogami/p/DcoRAnJjRJp/">44</a>, <a href="https://www.instagram.com/datogami/p/Dc5Qnb0jY8D/">45</a>, <a href="https://www.instagram.com/datogami/p/DdJ19GVjbhw/">46</a>, <a href="https://www.instagram.com/datogami/p/DdaET8kCPcc/">47</a>, <a href="https://www.instagram.com/datogami/p/DetopZRDf7m/">50</a>, <a href="https://www.instagram.com/datogami/p/De74Eq1DRa6/">51</a>, <a href="https://www.instagram.com/datogami/p/DfIQNbLjbl3/">52</a>, <a href="https://www.instagram.com/datogami/p/DfXDpVtjXLK/">53</a>, <a href="https://www.instagram.com/datogami/p/Dfk-fccDWKZ/">54</a>, <a href="https://www.instagram.com/datogami/p/DfpyhzODX75/">55</a>, <a href="https://www.instagram.com/datogami/p/DgFbr9YDale/">56</a>, <a href="https://www.instagram.com/datogami/p/DgPl7rYjYNi/">57</a>, <a href="https://www.instagram.com/datogami/p/DhaaQPRCDQx/">58</a>, <a href="https://www.instagram.com/datogami/p/Dhfj241Ddcl/">59</a>. Desde la 11 se ha usado el texto de cada publicación, sin revisar sus diapositivas.</p>
 </section>
 </div>
 <script>if (window.top !== window) document.querySelectorAll('a[target="_top"]').forEach(function (a) { a.style.display = 'none'; });</script>

@@ -229,7 +229,7 @@ flowchart TD
 
 ## 12. Registro de publicaciones procesadas
 
-El orden es del más antiguo al más reciente. La cuenta tiene ahora 59 publicaciones (eran 53 al empezar); faltan 37 por procesar. El contenido de P05–P10 está en Fundacion/guias/machine_learning.html.
+El orden es del más antiguo al más reciente. La cuenta tiene ahora 59 publicaciones (eran 53 al empezar); no queda ninguna por procesar. El contenido de P05–P10 está en Fundacion/guias/machine_learning.html.
 
 | Nº | Fecha | Enlace | Título | Fases que toca | Estado |
 |---|---|---|---|---|---|
@@ -255,7 +255,43 @@ El orden es del más antiguo al más reciente. La cuenta tiene ahora 59 publicac
 | P20 | 6-may | [DYATrfbjVQy](https://www.instagram.com/datogami/p/DYATrfbjVQy/) | Embeddings | ver web | ✅ Solo pie de foto |
 | P21 | 10-may | [DYKZMvXDW6X](https://www.instagram.com/datogami/p/DYKZMvXDW6X/) | Backpropagation | ver web | ✅ Solo pie de foto |
 | P22 | 13-may | [DYSb1EKiFnj](https://www.instagram.com/datogami/p/DYSb1EKiFnj/) | Predecir el Mundial (⚠ dice 23 Mundiales; antes de 2026 eran 22) | ver web | ✅ Solo pie de foto |
-| P23–P59 | | | | | ⏳ Pendiente |
+| P23 | 17-may | [DYc7oO1jZ-L](https://www.instagram.com/datogami/p/DYc7oO1jZ-L/) | TikTok | ver web | ✅ Solo pie de foto |
+| P24 | 22-may | [DYpTQRxDRe3](https://www.instagram.com/datogami/p/DYpTQRxDRe3/) | MLflow Model Registry | ver web | ✅ Solo pie de foto |
+| P25 | 4-jun | [DZKWVcCDZwd](https://www.instagram.com/datogami/p/DZKWVcCDZwd/) | Neymar y el Mundial (anécdota, no incluida) | ver web | ➖ Excluida |
+| P26 | 9-jun | [DZXsJzQDRoX](https://www.instagram.com/datogami/p/DZXsJzQDRoX/) | Dropout | ver web | ✅ Solo pie de foto |
+| P27 | 13-jun | [DZicjTNjaPH](https://www.instagram.com/datogami/p/DZicjTNjaPH/) | Noticia sobre Claude Fable 5 (no incluida) | ver web | ➖ Excluida |
+| P28 | 18-jun | [DZu3ZKSDVK5](https://www.instagram.com/datogami/p/DZu3ZKSDVK5/) | Regularización | ver web | ✅ Solo pie de foto |
+| P29 | 23-jun | [DZ8cN3uDYQh](https://www.instagram.com/datogami/p/DZ8cN3uDYQh/) | Precio de vivienda | ver web | ✅ Solo pie de foto |
+| P30 | 27-jun | [DaF-aNDjXi1](https://www.instagram.com/datogami/p/DaF-aNDjXi1/) | Ruleta y valor esperado | ver web | ✅ Solo pie de foto |
+| P31 | 3-jul | [DaV3ofbCAlV](https://www.instagram.com/datogami/p/DaV3ofbCAlV/) | Ciclos de Bitcoin (especulativo, no incluido) | ver web | ➖ Excluida |
+| P32 | 7-jul | [Daft5KbDQ3i](https://www.instagram.com/datogami/p/Daft5KbDQ3i/) | Librerías de fine-tuning | ver web | ✅ Solo pie de foto |
+| P33 | 11-jul | [Daqan1xjVkx](https://www.instagram.com/datogami/p/Daqan1xjVkx/) | Haaland (anécdota, no incluida) | ver web | ➖ Excluida |
+| P34 | 15-jul | [Da1PZ-dDQkr](https://www.instagram.com/datogami/p/Da1PZ-dDQkr/) | Paseo aleatorio | ver web | ✅ Solo pie de foto |
+| P35 | 19-jul | [Da-r4riDXu_](https://www.instagram.com/datogami/p/Da-r4riDXu_/) | Shazam | ver web | ✅ Solo pie de foto |
+| P36 | 23-jul | [DbJnWmUlYzG](https://www.instagram.com/datogami/p/DbJnWmUlYzG/) | Notación Big O | ver web | ✅ Solo pie de foto |
+| P37 | 28-jul | [DbWGkxyFaby](https://www.instagram.com/datogami/p/DbWGkxyFaby/) | Cuantización (⚠ las cifras de tamaño no cuadran) | ver web | ✅ Solo pie de foto |
+| P38 | 1-ago | [DbgRUwSFU1L](https://www.instagram.com/datogami/p/DbgRUwSFU1L/) | Teorema de Bayes | ver web | ✅ Solo pie de foto |
+| P39 | 6-ago | [DbsnoHhDf-U](https://www.instagram.com/datogami/p/DbsnoHhDf-U/) | Divergencia KL | ver web | ✅ Solo pie de foto |
+| P40 | 11-ago | [Db5QaubjcT8](https://www.instagram.com/datogami/p/Db5QaubjcT8/) | SQL o Python | ver web | ✅ Solo pie de foto |
+| P41 | 15-ago | [DcDgZqYjS2m](https://www.instagram.com/datogami/p/DcDgZqYjS2m/) | APIs | ver web | ✅ Solo pie de foto |
+| P42 | 18-ago | [DcMAtzojT_e](https://www.instagram.com/datogami/p/DcMAtzojT_e/) | Análisis de supervivencia | ver web | ✅ Solo pie de foto |
+| P43 | 22-ago | [DcWi96UDUD1](https://www.instagram.com/datogami/p/DcWi96UDUD1/) | Predicción meteorológica | ver web | ✅ Solo pie de foto |
+| P44 | 29-ago | [DcoRAnJjRJp](https://www.instagram.com/datogami/p/DcoRAnJjRJp/) | Fine-tuning | ver web | ✅ Solo pie de foto |
+| P45 | 4-sep | [Dc5Qnb0jY8D](https://www.instagram.com/datogami/p/Dc5Qnb0jY8D/) | Cuándo falla la media | ver web | ✅ Solo pie de foto |
+| P46 | 11-sep | [DdJ19GVjbhw](https://www.instagram.com/datogami/p/DdJ19GVjbhw/) | Monte Carlo | ver web | ✅ Solo pie de foto |
+| P47 | 17-sep | [DdaET8kCPcc](https://www.instagram.com/datogami/p/DdaET8kCPcc/) | LLM frente a agente | ver web | ✅ Solo pie de foto |
+| P48 | 25-sep | [DdtOEHNje5q](https://www.instagram.com/datogami/p/DdtOEHNje5q/) | Noticia sobre Jev (no incluida) | ver web | ➖ Excluida |
+| P49 | 2-oct | [Dd_pc5RDVHW](https://www.instagram.com/datogami/p/Dd_pc5RDVHW/) | Noticia sobre Suncatcher (no incluida) | ver web | ➖ Excluida |
+| P50 | 20-oct | [DetopZRDf7m](https://www.instagram.com/datogami/p/DetopZRDf7m/) | Colapso de modelo | ver web | ✅ Solo pie de foto |
+| P51 | 26-oct | [De74Eq1DRa6](https://www.instagram.com/datogami/p/De74Eq1DRa6/) | Overfitting | ver web | ✅ Solo pie de foto |
+| P52 | 30-oct | [DfIQNbLjbl3](https://www.instagram.com/datogami/p/DfIQNbLjbl3/) | K-means | ver web | ✅ Solo pie de foto |
+| P53 | 5-nov | [DfXDpVtjXLK](https://www.instagram.com/datogami/p/DfXDpVtjXLK/) | XGBoost | ver web | ✅ Solo pie de foto |
+| P54 | 10-nov | [Dfk-fccDWKZ](https://www.instagram.com/datogami/p/Dfk-fccDWKZ/) | Modelos electorales | ver web | ✅ Solo pie de foto |
+| P55 | 12-nov | [DfpyhzODX75](https://www.instagram.com/datogami/p/DfpyhzODX75/) | SVM | ver web | ✅ Solo pie de foto |
+| P56 | 23-nov | [DgFbr9YDale](https://www.instagram.com/datogami/p/DgFbr9YDale/) | Cinco habilidades | ver web | ✅ Solo pie de foto |
+| P57 | 27-nov | [DgPl7rYjYNi](https://www.instagram.com/datogami/p/DgPl7rYjYNi/) | DBSCAN | ver web | ✅ Solo pie de foto |
+| P58 | 26-dic | [DhaaQPRCDQx](https://www.instagram.com/datogami/p/DhaaQPRCDQx/) | Roadmap de 18 pasos (⚠ faltan las diapositivas) | ver web | ✅ Solo pie de foto |
+| P59 | 28-dic | [Dhfj241Ddcl](https://www.instagram.com/datogami/p/Dhfj241Ddcl/) | Git | ver web | ✅ Solo pie de foto |
 
 ## 13. Huecos abiertos y decisiones
 
