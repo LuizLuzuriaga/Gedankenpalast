@@ -354,6 +354,19 @@ print(np.mean((y_test - pred) ** 2))                # MSE fuera de muestra
             }
         ]
     },
+    guia_ml: {
+        guide: 'guias/machine_learning.html',
+        sections: [
+            {
+                id: 'idea',
+                title: 'Idea clave',
+                blocks: [
+                    { type: 'guide', text: 'Guía en construcción: del dato al modelo evaluado, con ejemplos visuales de SQL, descenso de gradiente y matriz de confusión.' },
+                    { type: 'p', text: 'Se trabaja en <b>ciclo</b>: preparar los datos, entrenar un modelo base, evaluarlo y mejorarlo.' }
+                ]
+            }
+        ]
+    },
     data_science: {
         guide: 'guias/data_science.html',
         sections: [

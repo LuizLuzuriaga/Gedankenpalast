@@ -34,7 +34,7 @@ const BRANCHES = [
     { id: 'rama_solvencia', cluster: 'act', name: 'Riesgo y solvencia', topics: ['act_gestion_riesgos', 'act_solvencia', 'act_riesgo_suscripcion', 'act_erm', 'act_matematicas_seguro'] },
     { id: 'rama_contabilidad', cluster: 'act', name: 'Contabilidad y normativa', topics: ['act_contabilidad', 'act_contabilidad2', 'act_ifrs17', 'act_derecho_seguro', 'act_deontologia'] },
     { id: 'rama_estadistica', cluster: 'ds', name: 'Estadística', topics: ['ds_estadistica', 'ds_bayesiana', 'ds_simulacion', 'mcmc_bayesian', 'bootstrap_resampling'] },
-    { id: 'rama_ml', cluster: 'ds', name: 'Machine Learning', topics: ['ds_ml_supervisado', 'ds_ml_no_supervisado', 'ds_deep_learning', 'ds_data_mining', 'xgboost_tweedie'] },
+    { id: 'rama_ml', cluster: 'ds', name: 'Machine Learning', topics: ['ds_ml_supervisado', 'ds_ml_no_supervisado', 'ds_deep_learning', 'ds_data_mining', 'xgboost_tweedie', 'ds_guia_ml'] },
     { id: 'rama_aplicacion', cluster: 'ds', name: 'Aplicación', topics: ['ds_data_science', 'ds_tfm_hogar', 'ds_econometria'] },
     { id: 'rama_teoria_economica', cluster: 'eco', name: 'Teoría económica', topics: ['eco_micro', 'eco_macro', 'eco_teoria_juegos'] },
     { id: 'rama_empirica', cluster: 'eco', name: 'Economía empírica', topics: ['eco_econometria', 'eco_eval_impacto', 'eco_tfg'] },
@@ -168,6 +168,12 @@ const TOPICS = [
         desc: 'Ciclo de vida de la ciencia de datos actuarial (curso de Fei Huang, UNSW): planteamiento del problema, visualización, manipulación y limpieza de datos, GLM de frecuencia, severidad y Tweedie, regularización, árboles y bosques, boosting, redes neuronales, evaluación de modelos, comunicación y ética.',
         related: ['ds_estadistica', 'ds_simulacion', 'ds_ml_supervisado', 'ds_ml_no_supervisado', 'ds_deep_learning', 'ds_data_mining', 'act_no_vida'],
         knowledge: 'data_science'
+    },
+    {
+        id: 'ds_guia_ml', cluster: 'ds', name: 'Guía de Machine Learning',
+        desc: 'Guía en construcción con ejemplos visuales: flujo de un proyecto, base matemática, fuentes de datos, SQL, entrenamiento y matriz de confusión.',
+        related: ['ds_data_science', 'ds_ml_supervisado', 'ds_estadistica'],
+        knowledge: 'guia_ml'
     },
     {
         id: 'ds_tfm_hogar', cluster: 'ds', name: 'TFM: pricing de Hogar (GLM y XGBoost)',

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Guía de Machine Learning con ejemplos visuales: matemáticas, datos, SQL, modelado y matriz de confusión.">
+<title>Guía de Machine Learning</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css">
+<style>
+:root { color-scheme: dark; --bg:#000; --surface:#111; --ink:#f2f2f2; --muted:#b4b4b4; --rule:#2a2a2a; --line:#2a4f85;
+  --title:#d3e4fb; --accent:#9cc4f2; --soft:#101c2e; --pres:#f2dc8a; --bad:#f4968a; --ok:#a9dcf0;
+  --serif:"Computer Modern Serif","Latin Modern Roman",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace; }
+body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.65 var(--serif); }
+.wrap { max-width:880px; margin:0 auto; padding:0 16px 64px; }
+nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--rule); z-index:2; }
+nav div { max-width:880px; margin:0 auto; padding:10px 16px; display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; }
+nav a { color:var(--muted); text-decoration:none; } nav a:hover, nav a:focus-visible { color:var(--accent); }
+a { color:var(--accent); }
+h1, h2, h3 { color:var(--title); line-height:1.2; }
+h1 { font-size:clamp(30px,6vw,44px); margin:40px 0 8px; }
+h2 { font-size:28px; border-top:2px solid var(--line); padding-top:14px; margin-top:52px; }
+section { scroll-margin-top:56px; }
+.lede, .src, figcaption { color:var(--muted); }
+.src, figcaption { font-size:14px; }
+.tbl { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:15px; margin:10px 0; }
+th, td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--rule); vertical-align:top; }
+th { color:var(--muted); font-size:13px; }
+figure { margin:18px 0; } figure svg { display:block; width:100%; height:auto; }
+svg text { font:14px var(--mono); fill:var(--ink); }
+pre { background:#0a0a0a; border:1px solid var(--rule); border-radius:6px; padding:12px 14px; overflow-x:auto; font:13.5px/1.55 var(--mono); }
+code { font-family:var(--mono); font-size:.9em; }
+.note { border-left:3px solid var(--bad); background:var(--surface); padding:10px 16px; }
+.cm th, .cm td { text-align:center; border:1px solid var(--rule); }
+.cm .good { background:#0e2a1c; } .cm .bad { background:#2c1512; }
+.cm b { display:block; font-size:26px; }
+.dup td { color:var(--pres); }
+</style>
+</head>
+<body>
+<nav aria-label="Índice"><div>
+  <a href="../" target="_top">← Gedanken Palast</a>
+  <a href="#flujo">Flujo</a><a href="#mates">Matemáticas</a><a href="#datos">Datos</a><a href="#sql">SQL</a>
+  <a href="#modelo">Modelado</a><a href="#evaluacion">Evaluación</a><a href="#herramientas">Herramientas</a><a href="#fuentes">Fuentes</a>
+</div></nav>
+
+<div class="wrap">
+<h1>Guía de Machine Learning</h1>
+<p class="lede">De los datos al modelo evaluado, con ejemplos visuales. Guía en construcción: crece a medida que incorporamos contenido.</p>
+
+<section id="flujo">
+<h2>1. El flujo de un proyecto</h2>
+<p>Un modelo predictivo se apoya en datos de calidad. Se trabaja en ciclo: se entrena un modelo sencillo, se evalúa y se mejora.</p>
+<figure>
+<svg viewBox="0 0 800 200" role="img" aria-label="Datos, preparación, división, modelo base, evaluación; desde la evaluación se vuelve a las características">
+  <g fill="#101c2e" stroke="#9cc4f2">
+    <rect x="5" y="40" width="130" height="56" rx="6"/><rect x="170" y="40" width="130" height="56" rx="6"/><rect x="335" y="40" width="130" height="56" rx="6"/><rect x="500" y="40" width="130" height="56" rx="6"/><rect x="665" y="40" width="130" height="56" rx="6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="70" y="73">Datos</text><text x="235" y="73">Preparar</text><text x="400" y="73">Dividir</text><text x="565" y="73">Entrenar</text><text x="730" y="73">Evaluar</text>
+  </g>
+  <g stroke="#b4b4b4" fill="none"><path d="M135 68h30M300 68h30M465 68h30M630 68h30"/><path d="M730 96v50H235V100" stroke-dasharray="6 4"/></g>
+  <g fill="#b4b4b4"><path d="M170 68l-9-5v10zM335 68l-9-5v10zM500 68l-9-5v10zM665 68l-9-5v10zM235 96l-5 9h10z"/></g>
+  <text x="482" y="170" text-anchor="middle">iterar: cambiar características o modelo</text>
+</svg>
+</figure>
+</section>
+
+<section id="mates">
+<h2>2. Base matemática</h2>
+<div class="tbl"><table>
+<thead><tr><th>Área</th><th>Conceptos</th><th>Para qué sirve en ML</th></tr></thead>
+<tbody>
+<tr><td>Álgebra lineal</td><td>Vectores, matrices, valores y vectores propios</td><td>Imágenes, lenguaje, PCA</td></tr>
+<tr><td>Cálculo</td><td>Derivadas, integrales, derivadas parciales</td><td>Descenso de gradiente, retropropagación</td></tr>
+<tr><td>Optimización</td><td>Función de coste, restricciones, Lagrange</td><td>Encontrar los mejores parámetros</td></tr>
+<tr><td>Probabilidad y estadística</td><td>Bayes, esperanza, varianza</td><td>Naive Bayes, mezclas gaussianas, pruebas A/B</td></tr>
+<tr><td>Grafos e información</td><td>Árboles, centralidad, entropía</td><td>Árboles de decisión, PageRank, selección de variables</td></tr>
+<tr><td>Ecuaciones diferenciales</td><td>Ordinarias y parciales</td><td>Complementaria; no hace falta para empezar</td></tr>
+</tbody></table></div>
+<p>Para empezar bastan álgebra lineal, cálculo, probabilidad y estadística.</p>
+<figure>
+<svg viewBox="0 0 800 250" role="img" aria-label="Curva de coste en forma de U; los puntos bajan hacia el mínimo dando pasos cada vez más cortos">
+  <path d="M100 30 Q400 390 700 30" fill="none" stroke="#9cc4f2" stroke-width="2"/>
+  <g fill="#f2dc8a"><circle cx="130" cy="64" r="7"/><circle cx="220" cy="149" r="7"/><circle cx="292" cy="193" r="7"/><circle cx="346" cy="208" r="7"/></g>
+  <path d="M130 64L220 149L292 193L346 208" fill="none" stroke="#f2dc8a" stroke-dasharray="4 4"/>
+  <text x="145" y="55">inicio</text><text x="400" y="238" text-anchor="middle">mínimo del coste</text>
+</svg>
+<figcaption>Descenso de gradiente: cada paso mueve el parámetro cuesta abajo; los pasos se acortan al acercarse al mínimo.</figcaption>
+</figure>
+</section>
+
+<section id="datos">
+<h2>3. Datos: dónde conseguirlos</h2>
+<div class="tbl"><table>
+<thead><tr><th>Fuente</th><th>Qué ofrece</th></tr></thead>
+<tbody>
+<tr><td><a href="https://archive.ics.uci.edu/">UCI Machine Learning Repository</a></td><td>Conjuntos de datos clásicos</td></tr>
+<tr><td><a href="https://www.kaggle.com/datasets">Kaggle</a></td><td>Gran variedad de conjuntos de datos</td></tr>
+<tr><td><a href="https://openweathermap.org/api">OpenWeather</a></td><td>Datos meteorológicos</td></tr>
+<tr><td><a href="https://www.openstreetmap.org/">OpenStreetMap</a></td><td>Datos geoespaciales y de carreteras</td></tr>
+<tr><td><a href="https://data.worldbank.org/">Banco Mundial</a></td><td>Indicadores macroeconómicos</td></tr>
+<tr><td><a href="https://www.who.int/data">OMS</a></td><td>Estadísticas sanitarias</td></tr>
+</tbody></table></div>
+<p class="src">Revisa la licencia y las condiciones de uso de cada fuente antes de usar sus datos.</p>
+</section>
+
+<section id="sql">
+<h2>4. Preparar los datos con SQL</h2>
+<p>Los datos rara vez llegan listos: hay que filtrar, agrupar, unir tablas, controlar la <b>granularidad</b> (qué representa cada fila) y definir bien las métricas.</p>
+<div class="tbl"><table>
+<caption><code>polizas</code>: una fila por póliza</caption>
+<thead><tr><th>id</th><th>ramo</th></tr></thead>
+<tbody><tr><td>1</td><td>Hogar</td></tr><tr><td>2</td><td>Hogar</td></tr><tr><td>3</td><td>Auto</td></tr></tbody></table></div>
+<div class="tbl"><table>
+<caption><code>siniestros</code>: una fila por siniestro</caption>
+<thead><tr><th>id</th><th>poliza_id</th><th>importe</th></tr></thead>
+<tbody><tr><td>10</td><td>1</td><td>500</td></tr><tr><td>11</td><td>1</td><td>300</td></tr><tr><td>12</td><td>3</td><td>900</td></tr></tbody></table></div>
+<div class="tbl"><table>
+<caption>Tras el <code>LEFT JOIN</code> la póliza 1 aparece dos veces</caption>
+<thead><tr><th>póliza</th><th>ramo</th><th>siniestro</th><th>importe</th></tr></thead>
+<tbody><tr class="dup"><td>1</td><td>Hogar</td><td>10</td><td>500</td></tr><tr class="dup"><td>1</td><td>Hogar</td><td>11</td><td>300</td></tr><tr><td>2</td><td>Hogar</td><td>—</td><td>—</td></tr><tr><td>3</td><td>Auto</td><td>12</td><td>900</td></tr></tbody></table></div>
+<pre><code>SELECT p.ramo,
+       COUNT(DISTINCT p.id)        AS polizas,
+       COUNT(s.id)                 AS siniestros,
+       COALESCE(SUM(s.importe), 0) AS coste
+FROM polizas p
+LEFT JOIN siniestros s ON s.poliza_id = p.id
+GROUP BY p.ramo;</code></pre>
+<div class="tbl"><table>
+<caption>Resultado</caption>
+<thead><tr><th>ramo</th><th>pólizas</th><th>siniestros</th><th>coste</th></tr></thead>
+<tbody><tr><td>Hogar</td><td>2</td><td>2</td><td>800</td></tr><tr><td>Auto</td><td>1</td><td>1</td><td>900</td></tr></tbody></table></div>
+<p class="note">Con <code>COUNT(p.id)</code> en lugar de <code>COUNT(DISTINCT p.id)</code>, Hogar saldría con 3 pólizas en vez de 2.</p>
+</section>
+
+<section id="modelo">
+<h2>5. Elegir y entrenar el modelo</h2>
+<ol>
+<li>Empieza con un <b>modelo base</b> sencillo.</li>
+<li>Divide los datos en entrenamiento, validación y prueba.</li>
+<li>Entrena y evalúa con métricas simples.</li>
+<li>Itera: ajusta las características o prueba otros modelos.</li>
+</ol>
+<figure>
+<svg viewBox="0 0 800 80" role="img" aria-label="Reparto de ejemplo: 60 por ciento entrenamiento, 20 validación, 20 prueba">
+  <rect x="0" y="10" width="480" height="50" fill="#2a4f85"/><rect x="480" y="10" width="160" height="50" fill="#5a4d17"/><rect x="640" y="10" width="160" height="50" fill="#6b2a24"/>
+  <g text-anchor="middle"><text x="240" y="41">Entrenamiento 60 %</text><text x="560" y="41">Validación</text><text x="720" y="41">Prueba</text></g>
+</svg>
+<figcaption>Reparto orientativo 60/20/20: se aprende con el primero, se ajusta con el segundo y el tercero se reserva para la nota final.</figcaption>
+</figure>
+<p>Entrenar consiste en buscar los parámetros que minimizan una función de coste.</p>
+</section>
+
+<section id="evaluacion">
+<h2>6. Evaluar un clasificador: matriz de confusión</h2>
+<p>Cruza lo que el modelo predice con lo que ocurrió, y muestra en qué se equivoca.</p>
+<div class="tbl"><table class="cm">
+<thead><tr><th></th><th>Real: positivo</th><th>Real: negativo</th></tr></thead>
+<tbody>
+<tr><th>Predicho: positivo</th><td class="good"><b>70</b>verdadero positivo</td><td class="bad"><b>30</b>falso positivo (error tipo I)</td></tr>
+<tr><th>Predicho: negativo</th><td class="bad"><b>20</b>falso negativo (error tipo II)</td><td class="good"><b>180</b>verdadero negativo</td></tr>
+</tbody></table></div>
+<div class="tbl"><table>
+<thead><tr><th>Métrica</th><th>Fórmula</th><th>Con el ejemplo</th></tr></thead>
+<tbody>
+<tr><td>Exactitud</td><td>(VP + VN) / total</td><td>250 / 300 = 83,3 %</td></tr>
+<tr><td>Precisión</td><td>VP / (VP + FP)</td><td>70 / 100 = 70,0 %</td></tr>
+<tr><td>Sensibilidad (<i>recall</i>)</td><td>VP / (VP + FN)</td><td>70 / 90 = 77,8 %</td></tr>
+<tr><td>Especificidad</td><td>VN / (VN + FP)</td><td>180 / 210 = 85,7 %</td></tr>
+<tr><td>F1</td><td>2·VP / (2·VP + FP + FN)</td><td>140 / 190 = 73,7 %</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="herramientas">
+<h2>7. Herramientas</h2>
+<div class="tbl"><table>
+<thead><tr><th>Herramienta</th><th>Uso habitual</th></tr></thead>
+<tbody>
+<tr><td>scikit-learn</td><td>Machine learning clásico</td></tr>
+<tr><td>PyTorch, TensorFlow</td><td>Aprendizaje profundo</td></tr>
+<tr><td>Statsmodels</td><td>Modelos estadísticos e inferencia</td></tr>
+<tr><td>Hugging Face Papers</td><td>Ver qué funciona en la práctica</td></tr>
+<tr><td>Streamlit</td><td>Paneles para enseñar un modelo</td></tr>
+<tr><td>MLflow</td><td>Seguimiento de experimentos</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="fuentes">
+<h2>Fuentes</h2>
+<p class="src">Elaborada con redacción y gráficos propios a partir de publicaciones de <a href="https://www.instagram.com/datogami/">@datogami</a> (2026):
+<a href="https://www.instagram.com/datogami/p/DTsb1rZDR_p/">modelos predictivos</a>,
+<a href="https://www.instagram.com/datogami/p/DT2toKjDfdA/">matemáticas para ML</a>,
+<a href="https://www.instagram.com/datogami/p/DUBFIGUDXjr/">matriz de confusión</a> y
+<a href="https://www.instagram.com/datogami/p/DUN9b4ZjemA/">SQL</a>.
+Los ejemplos numéricos de SQL y las métricas derivadas son nuestros.</p>
+</section>
+</div>
+<script>if (window.top !== window) document.querySelectorAll('a[target="_top"]').forEach(function (a) { a.style.display = 'none'; });</script>
+</body>
+</html>
