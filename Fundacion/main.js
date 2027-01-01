@@ -936,6 +936,8 @@ const state = {
     page: false,              // página completa del tema abierta desde el cosmos
     filamentsOn: true,
     branchesOn: true,
+    clusterNamesOn: false,        // nombres de los cúmulos: ocultos hasta activarlos en «Ajustes de vista»
+    branchNamesOn: false,         // nombres de las ramas: idem
     spinOn: !prefersReducedMotion, // la vista general gira despacio
     hoverLabel: false,
     hoverNode: false,
@@ -1097,6 +1099,8 @@ function renderLabelsMenu() {
         ${sceneChip('filaments', 'Filamentos', state.filamentsOn)}
         ${sceneChip('branches', 'Ramas', state.branchesOn)}
         ${sceneChip('spin', 'Girar', state.spinOn)}
+        ${sceneChip('clusterNames', 'Nombres de grupos', state.clusterNamesOn)}
+        ${sceneChip('branchNames', 'Nombres de ramas', state.branchNamesOn)}
     </fieldset>
     <fieldset class="filter-group">
         <legend>Nombres de temas siempre visibles</legend>
@@ -1106,7 +1110,7 @@ function renderLabelsMenu() {
             return `<button type="button" class="chip${on ? ' is-on' : ''}" data-group="${c.id}" aria-pressed="${on}">${esc(c.name)}</button>`;
         }).join('')}
     </fieldset>
-    <p class="filter-result">Al acercarte a un cúmulo, sus temas muestran el nombre solos; los que tienen guía, antes.</p>
+    <p class="filter-result">Los nombres de los temas solo se ven en los grupos que actives aquí (y los de eventos próximos).</p>
     <p class="study-legend" aria-label="Anillo del estado de estudio">${STUDY_NAMES.map((name, i) =>
         `<span><span class="st-icon is-${i}" aria-hidden="true"></span>${name}</span>`).join('')}</p>`;
     labelsCount.textContent = String(state.labelGroups.size);
@@ -1124,6 +1128,12 @@ labelsMenu.addEventListener('click', (e) => {
     if (chip.dataset.toggle === 'branches') {
         state.branchesOn = !state.branchesOn;
         branchGroup.visible = state.branchesOn;
+        renderLabelsMenu();
+        return;
+    }
+    if (chip.dataset.toggle === 'clusterNames' || chip.dataset.toggle === 'branchNames') {
+        const key = chip.dataset.toggle + 'On';
+        state[key] = !state[key];
         renderLabelsMenu();
         return;
     }
@@ -2286,12 +2296,8 @@ function updateCosmos(dt) {
     const isFocal = (n) => state.selected === n.topic.id || n.nextEvent
         || (state.selected && NEIGHBOURS[state.selected].has(n.topic.id));
     topicNodes.forEach(n => n.labelEl.classList.toggle('is-glass', !!n.topic.cluster && !isFocal(n)));
-    const near = (c, factor) => c.id === state.focusCluster
-        || camera.position.distanceTo(trees[c.id].mid) < c.radius * LABEL_NEAR * factor * viewScale();
-    const nearClusters = new Set(CLUSTERS.filter(c => near(c, 1)).map(c => c.id));
-    const nearGuides = new Set(CLUSTERS.filter(c => near(c, GUIDE_NEAR)).map(c => c.id));
-    const topicVisible = (n) => !!n.topic.cluster && (isFocal(n) || state.labelGroups.has(n.topic.cluster)
-        || nearClusters.has(n.topic.cluster) || (hasGuide(n.topic) && nearGuides.has(n.topic.cluster)));
+    // Al abrir no hay nombres de temas: solo salen los de los grupos activados en «Ajustes de vista», el tema elegido y los temas con evento próximo
+    const topicVisible = (n) => !!n.topic.cluster && (state.selected === n.topic.id || !!n.nextEvent || state.labelGroups.has(n.topic.cluster));
     // El nombre de un tema va hacia fuera de su rama: a la izquierda si en pantalla queda a la izquierda de su nudo
     const sideOf = (n) => {
         if (!n.hub) return 1;
@@ -2302,8 +2308,8 @@ function updateCosmos(dt) {
         || Number(hasGuide(b.topic)) - Number(hasGuide(a.topic)));
     const [first, rest] = [ordered.filter(n => labelPriority(n) < 2), ordered.filter(n => labelPriority(n) === 2)];
     first.forEach(n => placeLabel(n.labelEl, n.pos, topicVisible(n), sideOf(n)));
-    CLUSTERS.forEach(c => trees[c.id].spots.some(spot => placeLabel(c.labelEl, spot, true)));
-    branchHubs.forEach(h => h.spots.some(spot => placeLabel(h.labelEl, spot, state.branchesOn)));
+    CLUSTERS.forEach(c => trees[c.id].spots.some(spot => placeLabel(c.labelEl, spot, state.clusterNamesOn)));
+    branchHubs.forEach(h => h.spots.some(spot => placeLabel(h.labelEl, spot, state.branchesOn && state.branchNamesOn)));
     rest.forEach(n => placeLabel(n.labelEl, n.pos, topicVisible(n), sideOf(n)));
 
     controls.autoRotate = state.spinOn && !state.selected && !paused && !state.transitioning;
