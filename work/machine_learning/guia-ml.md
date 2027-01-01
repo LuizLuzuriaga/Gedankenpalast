@@ -229,7 +229,7 @@ flowchart TD
 
 ## 12. Registro de publicaciones procesadas
 
-El orden es del más antiguo al más reciente. La cuenta tiene ahora 59 publicaciones (eran 53 al empezar); no queda ninguna por procesar. El contenido de P05–P10 está en Fundacion/guias/machine_learning.html.
+El orden es del más antiguo al más reciente. La cuenta tiene ahora 60 publicaciones (eran 53 al empezar); no queda ninguna por procesar. Los reels aparte no se han revisado. El contenido de P05–P10 está en Fundacion/guias/machine_learning.html.
 
 | Nº | Fecha | Enlace | Título | Fases que toca | Estado |
 |---|---|---|---|---|---|
@@ -292,6 +292,21 @@ El orden es del más antiguo al más reciente. La cuenta tiene ahora 59 publicac
 | P57 | 27-nov | [DgPl7rYjYNi](https://www.instagram.com/datogami/p/DgPl7rYjYNi/) | DBSCAN | ver web | ✅ Diapositivas revisadas |
 | P58 | 26-dic | [DhaaQPRCDQx](https://www.instagram.com/datogami/p/DhaaQPRCDQx/) | Roadmap de 18 pasos | ver web | ✅ Diapositivas revisadas |
 | P59 | 28-dic | [Dhfj241Ddcl](https://www.instagram.com/datogami/p/Dhfj241Ddcl/) | Git | ver web | ✅ Diapositivas revisadas |
+| P60 | 1-ene-2027 | [Dhp6eBLjaqI](https://www.instagram.com/datogami/p/Dhp6eBLjaqI/) | Resumen de 2026 de la cuenta (métricas propias, no incluida) | — | ➖ Excluida |
+
+### Blog de datogami.com (incorporado a la web el 1-ene-2027)
+
+| Artículo | Sección en la web |
+|---|---|
+| valores-faltantes-python-missingno | Valores faltantes |
+| csv-o-parquet | CSV o Parquet |
+| que-es-un-hiperparametro | Hiperparámetros |
+| aprendizaje-por-atajos | Aprendizaje por atajos (simulación reproducida: 95 %/55 % y 77 %/77 %) |
+| data-drift-concept-drift-machine-learning | Data drift |
+| guia-xgboost | XGBoost por dentro |
+| que-son-los-embeddings, atencion-transformers-explicada | Atención |
+
+Sin incorporar: Git y roadmap (ya cubiertos), y el artículo sobre predicción del tiempo. Varios artículos se leyeron solo hasta un límite de texto (atajos, atención, XGBoost, embeddings): falta su parte final.
 
 ## 13. Huecos abiertos y decisiones
 
@@ -300,7 +315,7 @@ El orden es del más antiguo al más reciente. La cuenta tiene ahora 59 publicac
 - Definición de modelo predictivo y tipos de aprendizaje.
 - Limpieza de datos y EDA.
 - Ingeniería de características.
-- Validación cruzada y fuga de datos.
+- Validación cruzada y fuga de datos: cubiertos en la web.
 - Elección de métricas según el problema (la matriz de confusión para clasificación ya está, [P03]; faltan regresión y clustering).
 - Cuándo usar cada biblioteca.
 
