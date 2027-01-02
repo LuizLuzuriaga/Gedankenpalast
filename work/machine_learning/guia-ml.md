@@ -229,7 +229,7 @@ flowchart TD
 
 ## 12. Registro de publicaciones procesadas
 
-El orden es del más antiguo al más reciente. La cuenta tiene ahora 60 publicaciones (eran 53 al empezar); no queda ninguna por procesar. Los reels aparte no se han revisado. El contenido de P05–P10 está en Fundacion/guias/machine_learning.html.
+El orden es del más antiguo al más reciente. La cuenta tiene ahora 60 publicaciones (eran 53 al empezar); no queda ninguna por procesar. Los 76 reels se revisaron el 2-ene-2027 solo por su texto (hasta 600 caracteres cada uno); no se han visto los vídeos. El contenido de P05–P10 está en Fundacion/guias/machine_learning.html.
 
 | Nº | Fecha | Enlace | Título | Fases que toca | Estado |
 |---|---|---|---|---|---|
@@ -306,7 +306,13 @@ El orden es del más antiguo al más reciente. La cuenta tiene ahora 60 publicac
 | guia-xgboost | XGBoost por dentro |
 | que-son-los-embeddings, atencion-transformers-explicada | Atención |
 
-Sin incorporar: Git y roadmap (ya cubiertos), y el artículo sobre predicción del tiempo. Varios artículos se leyeron solo hasta un límite de texto (atajos, atención, XGBoost, embeddings): falta su parte final.
+Sin incorporar: Git y roadmap (ya cubiertos), y el artículo sobre predicción del tiempo. El final de atajos, atención, XGBoost y embeddings se leyó e incorporó el 2-ene-2027.
+
+### Reels (texto de cada publicación)
+
+Incorporado: limpieza y tipos de huecos, atípicos, codificación y escalado, fuga de datos, SQL (COUNT y nulos, CTE, ventanas, NoSQL), memoria en pandas, acierto engañoso y tasa base, regresión frente a clasificación, ensembles, supuestos de la regresión lineal, teorema central del límite, lecturas engañosas y herramientas.
+
+Sin incorporar: reels de fútbol, actualidad, publicidad y anuncios de la comunidad.
 
 ## 13. Huecos abiertos y decisiones
 

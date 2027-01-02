@@ -43,7 +43,7 @@ code { font-family:var(--mono); font-size:.9em; }
 <nav aria-label="Índice"><div>
   <a href="../" target="_top">← Gedanken Palast</a>
   <a href="#flujo">Flujo</a><a href="#tipos">Tipos</a><a href="#mates">Matemáticas</a><a href="#datos">Datos</a><a href="#sql">SQL</a><a href="#nulos">Nulos</a><a href="#formatos">Parquet</a>
-  <a href="#modelo">Modelado</a><a href="#hiper">Hiperparámetros</a><a href="#evaluacion">Evaluación</a><a href="#atajos">Atajos</a><a href="#ajuste">Sobreajuste</a><a href="#regular">Regularización</a><a href="#etiquetas">Etiquetas</a><a href="#drift">Drift</a><a href="#algoritmos">Algoritmos</a><a href="#backprop">Redes</a><a href="#embeddings">Embeddings</a><a href="#atencion">Atención</a><a href="#rag">RAG</a><a href="#probabilidad">Probabilidad</a><a href="#produccion">Producción</a><a href="#llm">LLM</a><a href="#herramientas">Herramientas</a><a href="#sesgos">Sesgos</a><a href="#asistente">IA</a><a href="#finanzas">Finanzas</a><a href="#casos">Casos</a><a href="#ruta">Empezar</a><a href="#carrera">Carrera</a><a href="#fuentes">Fuentes</a>
+  <a href="#limpieza">Limpieza</a><a href="#escalar">Escalado</a><a href="#modelo">Modelado</a><a href="#hiper">Hiperparámetros</a><a href="#evaluacion">Evaluación</a><a href="#atajos">Atajos</a><a href="#ajuste">Sobreajuste</a><a href="#regular">Regularización</a><a href="#etiquetas">Etiquetas</a><a href="#drift">Drift</a><a href="#algoritmos">Algoritmos</a><a href="#backprop">Redes</a><a href="#embeddings">Embeddings</a><a href="#atencion">Atención</a><a href="#rag">RAG</a><a href="#probabilidad">Probabilidad</a><a href="#produccion">Producción</a><a href="#llm">LLM</a><a href="#herramientas">Herramientas</a><a href="#sesgos">Sesgos</a><a href="#asistente">IA</a><a href="#finanzas">Finanzas</a><a href="#casos">Casos</a><a href="#ruta">Empezar</a><a href="#carrera">Carrera</a><a href="#fuentes">Fuentes</a>
 </div></nav>
 
 <div class="wrap">
@@ -78,6 +78,7 @@ code { font-family:var(--mono); font-size:.9em; }
 <tr><td>Actualización</td><td>Por lotes (batch) / online</td><td>¿Se reentrena de golpe o aprende según llegan datos?</td></tr>
 <tr><td>Generalización</td><td>Por instancias / por modelo</td><td>¿Compara con ejemplos guardados o aprende una función?</td></tr>
 </tbody></table></div>
+<p>Dentro de lo supervisado: <b>regresión</b> si predices una cantidad (un importe) y <b>clasificación</b> si predices una categoría (fraude o no).</p>
 </section>
 
 <section id="mates">
@@ -146,6 +147,31 @@ GROUP BY p.ramo;</code></pre>
 <thead><tr><th>ramo</th><th>pólizas</th><th>siniestros</th><th>coste</th></tr></thead>
 <tbody><tr><td>Hogar</td><td>2</td><td>2</td><td>800</td></tr><tr><td>Auto</td><td>1</td><td>1</td><td>900</td></tr></tbody></table></div>
 <p class="note">Con <code>COUNT(p.id)</code> en lugar de <code>COUNT(DISTINCT p.id)</code>, Hogar saldría con 3 pólizas en vez de 2.</p>
+<h3>COUNT y los nulos</h3>
+<div class="tbl"><table>
+<thead><tr><th>Expresión</th><th>Cuenta</th></tr></thead>
+<tbody>
+<tr><td><code>COUNT(*)</code></td><td>Todas las filas</td></tr>
+<tr><td><code>COUNT(columna)</code></td><td>Solo las filas donde la columna no es nula</td></tr>
+</tbody></table></div>
+<h3>Siguientes pasos: CTE y funciones de ventana</h3>
+<pre><code>WITH mensual AS (                      -- CTE: tabla temporal con nombre
+  SELECT ramo, mes, SUM(prima) AS primas
+  FROM recibos
+  GROUP BY ramo, mes
+)
+SELECT ramo, mes, primas,
+       primas - LAG(primas) OVER (PARTITION BY ramo ORDER BY mes) AS variacion
+FROM mensual;</code></pre>
+<h3>NoSQL: cuatro familias</h3>
+<div class="tbl"><table>
+<thead><tr><th>Tipo</th><th>Para qué</th></tr></thead>
+<tbody>
+<tr><td>Documentos</td><td>Datos de estructura cambiante, tipo JSON</td></tr>
+<tr><td>Clave-valor</td><td>Accesos directos muy rápidos</td></tr>
+<tr><td>Columnas</td><td>Volúmenes masivos</td></tr>
+<tr><td>Grafos</td><td>Relaciones entre elementos</td></tr>
+</tbody></table></div>
 </section>
 
 <section id="nulos">
@@ -202,6 +228,68 @@ df = pd.read_parquet("pagos.parquet", columns=["Amount", "Class"])</code></pre>
 <tr><td>fecha 2026-01-15</td><td>texto</td><td>fecha</td></tr>
 </tbody></table></div>
 <p>Quédate con CSV para tablas diminutas, para editar a mano o para abrir en Excel. Conserva siempre el original: es la copia de los datos tal como llegaron.</p>
+<h3>Cargar un CSV con menos memoria</h3>
+<pre><code>df = pd.read_csv("creditcard.csv", usecols=["Time", "Amount", "Class"],
+                 dtype={"Time": "float32", "Amount": "float32", "Class": "int8"})
+# medición de Datogami: de 70,6 MB a 2,6 MB</code></pre>
+<p><code>float32</code> conserva unas 7 cifras. Para tablas grandes, <code>Polars</code> lee en paralelo y optimiza la consulta antes de ejecutarla.</p>
+</section>
+
+<section id="limpieza">
+<h2>Limpiar y explorar</h2>
+<p>Cinco frentes antes de modelar:</p>
+<div class="tbl"><table>
+<thead><tr><th>Frente</th><th>Qué mirar</th></tr></thead>
+<tbody>
+<tr><td>Valores nulos</td><td>Cuántos, dónde y por qué (ver arriba)</td></tr>
+<tr><td>Atípicos</td><td>Detectarlos con gráficos y reglas estadísticas antes de decidir</td></tr>
+<tr><td>Duplicados y formato</td><td>Filas repetidas, texto sucio, tipos de dato</td></tr>
+<tr><td>Codificación</td><td>Convertir categorías en números</td></tr>
+<tr><td>Escalado</td><td>Poner las variables en escalas comparables</td></tr>
+</tbody></table></div>
+<figure>
+<svg viewBox="0 0 800 124" role="img" aria-label="Diagrama de caja con dos valores atípicos más allá del límite">
+<path d="M139 60H244M309 60H386" stroke="#b4b4b4"/><rect x="244" y="38" width="65" height="44" fill="#101c2e" stroke="#9cc4f2"/><path d="M284 38v44" stroke="#f2dc8a" stroke-width="3"/><path d="M407 24v72" stroke="#f4968a" stroke-dasharray="5 4"/><circle cx="668" cy="60" r="6" fill="#f4968a"/><circle cx="732" cy="60" r="6" fill="#f4968a"/><text x="284" y="112" text-anchor="middle">mediana</text><text x="407" y="16" text-anchor="middle">Q3 + 1,5·IQR</text><text x="700" y="40" text-anchor="middle">atípicos</text>
+</svg>
+<figcaption>Regla habitual: es sospechoso lo que queda a más de 1,5 veces el rango intercuartílico de la caja. Sospechoso no significa erróneo.</figcaption>
+</figure>
+<p>Los huecos suelen clasificarse en tres tipos (definiciones nuestras):</p>
+<div class="tbl"><table>
+<thead><tr><th>Tipo</th><th>El hueco depende de</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td>MCAR</td><td>Nada; es puro azar</td><td>Un sensor que falla al azar</td></tr>
+<tr><td>MAR</td><td>Otras columnas que sí tienes</td><td>La edad falta más en un canal de venta</td></tr>
+<tr><td>MNAR</td><td>El propio valor que falta</td><td>Los ingresos altos no se declaran</td></tr>
+</tbody></table></div>
+<p>Para un primer vistazo: <code>ydata-profiling</code> genera un informe con distribuciones, correlaciones, nulos y avisos (pesa en conjuntos muy grandes), y <code>sidetable</code> resume los nulos con <code>df.stb.missing()</code>.</p>
+</section>
+
+<section id="escalar">
+<h2>Codificar y escalar</h2>
+<p><b>One-hot:</b> una columna de 0 y 1 por categoría, para no inventar un orden entre ellas.</p>
+<div class="tbl"><table>
+<thead><tr><th>ramo</th><th>ramo_Hogar</th><th>ramo_Auto</th><th>ramo_Vida</th></tr></thead>
+<tbody>
+<tr><td>Hogar</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Auto</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>Vida</td><td>0</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p><b>Escalado:</b> K-means, KNN o SVM miden distancias, así que la variable con números grandes manda.</p>
+<figure>
+<svg viewBox="0 0 800 104" role="img" aria-label="Sin escalar, la diferencia de duración aplasta a la de energía; estandarizadas son comparables">
+<text x="150" y="20" text-anchor="middle">diferencia sin escalar</text><text x="70" y="55" text-anchor="end">duración</text><rect x="80" y="40" width="220" height="20" fill="#f4968a"/><text x="308" y="55" text-anchor="start">30000 ms</text><text x="70" y="90" text-anchor="end">energía</text><rect x="80" y="75" width="2" height="20" fill="#9cc4f2"/><text x="90" y="90" text-anchor="start">0,6</text><text x="570" y="20" text-anchor="middle">estandarizadas</text><text x="490" y="55" text-anchor="end">duración</text><rect x="500" y="40" width="55" height="20" fill="#f4968a"/><text x="563" y="55" text-anchor="start">1,0</text><text x="490" y="90" text-anchor="end">energía</text><rect x="500" y="75" width="110" height="20" fill="#9cc4f2"/><text x="618" y="90" text-anchor="start">2,0</text>
+</svg>
+<figcaption>Diferencia entre dos canciones (cifras de ejemplo nuestras): la longitud de cada barra es su peso en la distancia.</figcaption>
+</figure>
+<pre><code>from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+prep = ColumnTransformer([("num", StandardScaler(), ["edad", "prima"]),
+                          ("cat", OneHotEncoder(handle_unknown="ignore"), ["ramo"])])
+modelo = make_pipeline(prep, LogisticRegression()).fit(X_train, y_train)</code></pre>
+<p class="note">Escalar antes de <code>train_test_split</code> es fuga de datos. Dentro de un <code>Pipeline</code> cada transformación aprende solo del entrenamiento, y en producción se aplica la misma.</p>
 </section>
 
 <section id="modelo">
@@ -265,6 +353,15 @@ df = pd.read_parquet("pagos.parquet", columns=["Amount", "Class"])</code></pre>
 <tr><td>Especificidad</td><td>VN / (VN + FP)</td><td>180 / 210 = 85,7 %</td></tr>
 <tr><td>F1</td><td>2·VP / (2·VP + FP + FN)</td><td>140 / 190 = 73,7 %</td></tr>
 </tbody></table></div>
+<h3>Cuando el acierto engaña</h3>
+<p>Con 492 fraudes entre 284.807 pagos, decir siempre «no es fraude» acierta el 99,8 % y detecta cero. En clases raras mira <i>recall</i>, precisión y F1.</p>
+<p>El <b>umbral</b> decide qué error pagas: bajo, más falsos positivos; alto, más falsos negativos.</p>
+<figure>
+<svg viewBox="0 0 800 190" role="img" aria-label="De 100000 personas, 99 positivos verdaderos y 999 falsos">
+<text x="400" y="22" text-anchor="middle">100.000 personas, enfermedad en 1 de cada 1.000</text><path d="M400 34L200 62M400 34L600 62" stroke="#b4b4b4"/><text x="200" y="80" text-anchor="middle">100 enfermas</text><text x="600" y="80" text-anchor="middle">99.900 sanas</text><path d="M200 90v24M600 90v24" stroke="#b4b4b4"/><text x="200" y="132" text-anchor="middle">99 dan positivo</text><text x="600" y="132" text-anchor="middle">999 dan positivo</text><rect x="100" y="150" width="54" height="26" fill="#a9dcf0"/><rect x="154" y="150" width="546" height="26" fill="#f4968a"/><text x="94" y="168" text-anchor="end">9 %</text><text x="706" y="168" text-anchor="start">91 %</text>
+</svg>
+<figcaption>Una prueba que acierta el 99 % en enfermos y sanos: de los 1.098 positivos solo 99 son reales (9 %). La prevalencia es un supuesto del ejemplo.</figcaption>
+</figure>
 </section>
 
 <section id="atajos">
@@ -278,6 +375,8 @@ df = pd.read_parquet("pagos.parquet", columns=["Amount", "Class"])</code></pre>
 <figcaption>Azul: validación. Rojo: datos donde la pista ya no vale. Random forest con datos simulados; el código es el de Datogami y lo ejecutamos.</figcaption>
 </figure>
 <p>El modelo honesto parece peor en validación, pero es el que funciona fuera. Para detectarlo: desconfía de resultados demasiado buenos, mira qué variables pesan (en el ejemplo, «hospital» se lleva el 69 % de la importancia) y evalúa con datos de otro origen.</p>
+<h3>Cazar el atajo</h3>
+<ul><li>¿Tendrás esa variable en el momento de predecir? Si se registra después, es fuga de datos.</li><li>Deja fuentes enteras fuera del entrenamiento (<code>GroupKFold</code>).</li><li>Desglosa las métricas por subgrupos.</li><li>Rompe la pista (recorta el fondo, baraja la variable) y mira si la predicción cambia.</li></ul>
 </section>
 
 <section id="ajuste">
@@ -857,6 +956,27 @@ df = pd.read_parquet("pagos.parquet", columns=["Amount", "Class"])</code></pre>
 </svg>
 <figcaption>El parámetro <code>C</code> regula cuánto se castiga invadir el margen: pequeño da una calle ancha y tolerante; grande, una estrecha que puede sobreajustar.</figcaption>
 </figure>
+<h3>Combinar modelos</h3>
+<div class="tbl"><table>
+<thead><tr><th>Técnica</th><th>Cómo combina</th></tr></thead>
+<tbody>
+<tr><td>Votación</td><td>La clase más repetida</td></tr>
+<tr><td>Promedio</td><td>La media de las predicciones (regresión)</td></tr>
+<tr><td>Random forest</td><td>Muchos árboles, cada uno con una muestra de filas (<i>bagging</i>) y de variables; luego votan</td></tr>
+<tr><td>Boosting</td><td>Árboles en cadena que corrigen el error anterior</td></tr>
+</tbody></table></div>
+<p>A cambio de precisión se pierde facilidad de explicación y se gasta más cómputo.</p>
+<h3>Regresión lineal: cuatro supuestos</h3>
+<p>Linealidad, independencia de los errores, varianza constante (homocedasticidad) y residuos normales. Se revisan dibujando los residuos:</p>
+<figure>
+<svg viewBox="0 0 800 222" role="img" aria-label="Residuos sin patrón, en curva y en embudo">
+<path d="M20 100h230" stroke="#b4b4b4" stroke-dasharray="5 4"/><circle cx="29" cy="97" r="3" fill="#9cc4f2"/><circle cx="34" cy="98" r="3" fill="#9cc4f2"/><circle cx="39" cy="129" r="3" fill="#9cc4f2"/><circle cx="44" cy="98" r="3" fill="#9cc4f2"/><circle cx="49" cy="67" r="3" fill="#9cc4f2"/><circle cx="54" cy="137" r="3" fill="#9cc4f2"/><circle cx="59" cy="79" r="3" fill="#9cc4f2"/><circle cx="64" cy="97" r="3" fill="#9cc4f2"/><circle cx="69" cy="115" r="3" fill="#9cc4f2"/><circle cx="74" cy="52" r="3" fill="#9cc4f2"/><circle cx="79" cy="82" r="3" fill="#9cc4f2"/><circle cx="84" cy="129" r="3" fill="#9cc4f2"/><circle cx="89" cy="98" r="3" fill="#9cc4f2"/><circle cx="94" cy="86" r="3" fill="#9cc4f2"/><circle cx="99" cy="105" r="3" fill="#9cc4f2"/><circle cx="104" cy="84" r="3" fill="#9cc4f2"/><circle cx="109" cy="102" r="3" fill="#9cc4f2"/><circle cx="115" cy="84" r="3" fill="#9cc4f2"/><circle cx="120" cy="65" r="3" fill="#9cc4f2"/><circle cx="125" cy="116" r="3" fill="#9cc4f2"/><circle cx="130" cy="95" r="3" fill="#9cc4f2"/><circle cx="135" cy="111" r="3" fill="#9cc4f2"/><circle cx="140" cy="97" r="3" fill="#9cc4f2"/><circle cx="145" cy="128" r="3" fill="#9cc4f2"/><circle cx="150" cy="114" r="3" fill="#9cc4f2"/><circle cx="155" cy="105" r="3" fill="#9cc4f2"/><circle cx="160" cy="78" r="3" fill="#9cc4f2"/><circle cx="165" cy="73" r="3" fill="#9cc4f2"/><circle cx="170" cy="132" r="3" fill="#9cc4f2"/><circle cx="175" cy="119" r="3" fill="#9cc4f2"/><circle cx="180" cy="84" r="3" fill="#9cc4f2"/><circle cx="185" cy="148" r="3" fill="#9cc4f2"/><circle cx="190" cy="111" r="3" fill="#9cc4f2"/><circle cx="195" cy="102" r="3" fill="#9cc4f2"/><circle cx="200" cy="70" r="3" fill="#9cc4f2"/><circle cx="205" cy="83" r="3" fill="#9cc4f2"/><circle cx="210" cy="108" r="3" fill="#9cc4f2"/><circle cx="215" cy="109" r="3" fill="#9cc4f2"/><circle cx="220" cy="106" r="3" fill="#9cc4f2"/><circle cx="225" cy="63" r="3" fill="#9cc4f2"/><circle cx="230" cy="110" r="3" fill="#9cc4f2"/><circle cx="235" cy="107" r="3" fill="#9cc4f2"/><circle cx="240" cy="92" r="3" fill="#9cc4f2"/><circle cx="245" cy="103" r="3" fill="#9cc4f2"/><circle cx="250" cy="105" r="3" fill="#9cc4f2"/><text x="135" y="210" text-anchor="middle">sin patrón: bien</text><path d="M285 100h230" stroke="#b4b4b4" stroke-dasharray="5 4"/><circle cx="294" cy="75" r="3" fill="#9cc4f2"/><circle cx="299" cy="72" r="3" fill="#9cc4f2"/><circle cx="304" cy="81" r="3" fill="#9cc4f2"/><circle cx="309" cy="73" r="3" fill="#9cc4f2"/><circle cx="314" cy="82" r="3" fill="#9cc4f2"/><circle cx="319" cy="91" r="3" fill="#9cc4f2"/><circle cx="324" cy="90" r="3" fill="#9cc4f2"/><circle cx="329" cy="101" r="3" fill="#9cc4f2"/><circle cx="334" cy="94" r="3" fill="#9cc4f2"/><circle cx="339" cy="105" r="3" fill="#9cc4f2"/><circle cx="344" cy="104" r="3" fill="#9cc4f2"/><circle cx="349" cy="121" r="3" fill="#9cc4f2"/><circle cx="354" cy="111" r="3" fill="#9cc4f2"/><circle cx="359" cy="128" r="3" fill="#9cc4f2"/><circle cx="364" cy="133" r="3" fill="#9cc4f2"/><circle cx="369" cy="122" r="3" fill="#9cc4f2"/><circle cx="374" cy="127" r="3" fill="#9cc4f2"/><circle cx="380" cy="121" r="3" fill="#9cc4f2"/><circle cx="385" cy="106" r="3" fill="#9cc4f2"/><circle cx="390" cy="130" r="3" fill="#9cc4f2"/><circle cx="395" cy="129" r="3" fill="#9cc4f2"/><circle cx="400" cy="122" r="3" fill="#9cc4f2"/><circle cx="405" cy="120" r="3" fill="#9cc4f2"/><circle cx="410" cy="125" r="3" fill="#9cc4f2"/><circle cx="415" cy="124" r="3" fill="#9cc4f2"/><circle cx="420" cy="117" r="3" fill="#9cc4f2"/><circle cx="425" cy="117" r="3" fill="#9cc4f2"/><circle cx="430" cy="127" r="3" fill="#9cc4f2"/><circle cx="435" cy="118" r="3" fill="#9cc4f2"/><circle cx="440" cy="116" r="3" fill="#9cc4f2"/><circle cx="445" cy="122" r="3" fill="#9cc4f2"/><circle cx="450" cy="109" r="3" fill="#9cc4f2"/><circle cx="455" cy="115" r="3" fill="#9cc4f2"/><circle cx="460" cy="98" r="3" fill="#9cc4f2"/><circle cx="465" cy="101" r="3" fill="#9cc4f2"/><circle cx="470" cy="98" r="3" fill="#9cc4f2"/><circle cx="475" cy="100" r="3" fill="#9cc4f2"/><circle cx="480" cy="92" r="3" fill="#9cc4f2"/><circle cx="485" cy="102" r="3" fill="#9cc4f2"/><circle cx="490" cy="91" r="3" fill="#9cc4f2"/><circle cx="495" cy="75" r="3" fill="#9cc4f2"/><circle cx="500" cy="89" r="3" fill="#9cc4f2"/><circle cx="505" cy="61" r="3" fill="#9cc4f2"/><circle cx="510" cy="75" r="3" fill="#9cc4f2"/><circle cx="515" cy="51" r="3" fill="#9cc4f2"/><text x="400" y="210" text-anchor="middle">curva: no es lineal</text><path d="M550 100h230" stroke="#b4b4b4" stroke-dasharray="5 4"/><circle cx="559" cy="102" r="3" fill="#9cc4f2"/><circle cx="564" cy="98" r="3" fill="#9cc4f2"/><circle cx="569" cy="100" r="3" fill="#9cc4f2"/><circle cx="574" cy="107" r="3" fill="#9cc4f2"/><circle cx="579" cy="93" r="3" fill="#9cc4f2"/><circle cx="584" cy="90" r="3" fill="#9cc4f2"/><circle cx="589" cy="101" r="3" fill="#9cc4f2"/><circle cx="594" cy="102" r="3" fill="#9cc4f2"/><circle cx="599" cy="102" r="3" fill="#9cc4f2"/><circle cx="604" cy="110" r="3" fill="#9cc4f2"/><circle cx="609" cy="87" r="3" fill="#9cc4f2"/><circle cx="614" cy="107" r="3" fill="#9cc4f2"/><circle cx="619" cy="101" r="3" fill="#9cc4f2"/><circle cx="624" cy="112" r="3" fill="#9cc4f2"/><circle cx="629" cy="110" r="3" fill="#9cc4f2"/><circle cx="634" cy="121" r="3" fill="#9cc4f2"/><circle cx="639" cy="78" r="3" fill="#9cc4f2"/><circle cx="645" cy="103" r="3" fill="#9cc4f2"/><circle cx="650" cy="81" r="3" fill="#9cc4f2"/><circle cx="655" cy="100" r="3" fill="#9cc4f2"/><circle cx="660" cy="115" r="3" fill="#9cc4f2"/><circle cx="665" cy="107" r="3" fill="#9cc4f2"/><circle cx="670" cy="113" r="3" fill="#9cc4f2"/><circle cx="675" cy="100" r="3" fill="#9cc4f2"/><circle cx="680" cy="110" r="3" fill="#9cc4f2"/><circle cx="685" cy="108" r="3" fill="#9cc4f2"/><circle cx="690" cy="138" r="3" fill="#9cc4f2"/><circle cx="695" cy="123" r="3" fill="#9cc4f2"/><circle cx="700" cy="52" r="3" fill="#9cc4f2"/><circle cx="705" cy="120" r="3" fill="#9cc4f2"/><circle cx="710" cy="133" r="3" fill="#9cc4f2"/><circle cx="715" cy="89" r="3" fill="#9cc4f2"/><circle cx="720" cy="53" r="3" fill="#9cc4f2"/><circle cx="725" cy="150" r="3" fill="#9cc4f2"/><circle cx="730" cy="107" r="3" fill="#9cc4f2"/><circle cx="735" cy="123" r="3" fill="#9cc4f2"/><circle cx="740" cy="165" r="3" fill="#9cc4f2"/><circle cx="745" cy="72" r="3" fill="#9cc4f2"/><circle cx="750" cy="101" r="3" fill="#9cc4f2"/><circle cx="755" cy="97" r="3" fill="#9cc4f2"/><circle cx="760" cy="131" r="3" fill="#9cc4f2"/><circle cx="765" cy="81" r="3" fill="#9cc4f2"/><circle cx="770" cy="123" r="3" fill="#9cc4f2"/><circle cx="775" cy="106" r="3" fill="#9cc4f2"/><circle cx="780" cy="150" r="3" fill="#9cc4f2"/><text x="665" y="210" text-anchor="middle">embudo: varianza creciente</text>
+</svg>
+<figcaption>Residuos simulados.</figcaption>
+</figure>
+<h3>Cuándo no usar XGBoost</h3>
+<ul><li>Imágenes, audio o texto libre: mejor redes neuronales.</li><li>Muy pocos datos: un modelo simple aguanta mejor.</li><li>Extrapolar: un árbol no predice fuera del rango que vio.</li><li>Clases desbalanceadas: ajusta <code>scale_pos_weight</code> (negativos / positivos).</li></ul>
+<p>La importancia de variables dice qué usa el modelo, no en qué dirección ni que sea causa. <code>SHAP</code> reparte cada predicción entre las variables.</p>
 </section>
 
 <section id="backprop">
@@ -879,6 +999,7 @@ df = pd.read_parquet("pagos.parquet", columns=["Amount", "Class"])</code></pre>
 </svg>
 <figcaption>rey − hombre + mujer ≈ reina (ejemplo clásico, aproximado).</figcaption>
 </figure>
+<p>Matices: el truco de «rey − hombre + mujer» suele descartar las palabras de entrada; si no, la más cercana al resultado es «rey». Además, los embeddings heredan sesgos, solo se comparan los del mismo modelo y frases opuestas pueden quedar cerca.</p>
 </section>
 
 <section id="atencion">
@@ -893,6 +1014,7 @@ df = pd.read_parquet("pagos.parquet", columns=["Amount", "Class"])</code></pre>
 </figure>
 <pre><code>Atención(Q, K, V) = softmax(Q·Kᵀ / √d) · V</code></pre>
 <p>En los modelos reales cada palabra genera tres vectores: <b>consulta</b> (qué busca), <b>clave</b> (cómo se la encuentra) y <b>valor</b> (qué aporta). Se calculan muchas atenciones en paralelo y en decenas de capas. Los modelos que generan texto solo miran hacia atrás.</p>
+<p>La atención no sabe el orden de las palabras, por eso a cada embedding se le suma información de posición. La idea llegó con el Transformer (<i>Attention Is All You Need</i>, 2017).</p>
 </section>
 
 <section id="rag">
@@ -1036,6 +1158,22 @@ df = pd.read_parquet("pagos.parquet", columns=["Amount", "Class"])</code></pre>
 </svg>
 <figcaption>Simulación nuestra con los mismos datos y el mismo error total por región (6 regiones, 20 escaños, 40.000 sorteos).</figcaption>
 </figure>
+<h3>Teorema central del límite</h3>
+<figure>
+<svg viewBox="0 0 800 192" role="img" aria-label="Datos muy asimétricos y medias de 30 datos con forma de campana">
+<rect x="100" y="20" width="9" height="140" fill="#9cc4f2"/><rect x="110" y="50" width="9" height="110" fill="#9cc4f2"/><rect x="120" y="72" width="9" height="88" fill="#9cc4f2"/><rect x="130" y="84" width="9" height="76" fill="#9cc4f2"/><rect x="140" y="100" width="9" height="60" fill="#9cc4f2"/><rect x="150" y="112" width="9" height="48" fill="#9cc4f2"/><rect x="160" y="121" width="9" height="39" fill="#9cc4f2"/><rect x="170" y="126" width="9" height="34" fill="#9cc4f2"/><rect x="180" y="136" width="9" height="24" fill="#9cc4f2"/><rect x="190" y="139" width="9" height="21" fill="#9cc4f2"/><rect x="200" y="143" width="9" height="17" fill="#9cc4f2"/><rect x="210" y="146" width="9" height="14" fill="#9cc4f2"/><rect x="220" y="149" width="9" height="11" fill="#9cc4f2"/><rect x="230" y="151" width="9" height="9" fill="#9cc4f2"/><rect x="240" y="154" width="9" height="6" fill="#9cc4f2"/><rect x="250" y="153" width="9" height="7" fill="#9cc4f2"/><rect x="260" y="156" width="9" height="4" fill="#9cc4f2"/><rect x="270" y="156" width="9" height="4" fill="#9cc4f2"/><rect x="280" y="157" width="9" height="3" fill="#9cc4f2"/><rect x="290" y="158" width="9" height="2" fill="#9cc4f2"/><rect x="300" y="157" width="9" height="3" fill="#9cc4f2"/><rect x="310" y="158" width="9" height="2" fill="#9cc4f2"/><rect x="320" y="159" width="9" height="1" fill="#9cc4f2"/><rect x="330" y="159" width="9" height="1" fill="#9cc4f2"/><text x="220" y="184" text-anchor="middle">datos sueltos</text><rect x="460" y="160" width="9" height="0" fill="#9cc4f2"/><rect x="470" y="160" width="9" height="0" fill="#9cc4f2"/><rect x="480" y="158" width="9" height="2" fill="#9cc4f2"/><rect x="490" y="153" width="9" height="7" fill="#9cc4f2"/><rect x="500" y="146" width="9" height="14" fill="#9cc4f2"/><rect x="510" y="123" width="9" height="37" fill="#9cc4f2"/><rect x="520" y="100" width="9" height="60" fill="#9cc4f2"/><rect x="530" y="75" width="9" height="85" fill="#9cc4f2"/><rect x="540" y="44" width="9" height="116" fill="#9cc4f2"/><rect x="550" y="28" width="9" height="132" fill="#9cc4f2"/><rect x="560" y="20" width="9" height="140" fill="#9cc4f2"/><rect x="570" y="25" width="9" height="135" fill="#9cc4f2"/><rect x="580" y="45" width="9" height="115" fill="#9cc4f2"/><rect x="590" y="68" width="9" height="92" fill="#9cc4f2"/><rect x="600" y="87" width="9" height="73" fill="#9cc4f2"/><rect x="610" y="108" width="9" height="52" fill="#9cc4f2"/><rect x="620" y="124" width="9" height="36" fill="#9cc4f2"/><rect x="630" y="137" width="9" height="23" fill="#9cc4f2"/><rect x="640" y="147" width="9" height="13" fill="#9cc4f2"/><rect x="650" y="153" width="9" height="7" fill="#9cc4f2"/><rect x="660" y="156" width="9" height="4" fill="#9cc4f2"/><rect x="670" y="157" width="9" height="3" fill="#9cc4f2"/><rect x="680" y="159" width="9" height="1" fill="#9cc4f2"/><rect x="690" y="160" width="9" height="0" fill="#9cc4f2"/><text x="580" y="184" text-anchor="middle">medias de 30 datos</text>
+</svg>
+<figcaption>Simulación de 20.000 muestras: aunque los datos sean muy asimétricos, sus medias se acercan a una campana.</figcaption>
+</figure>
+<p>Cuanta más varianza tienen los datos, más muestra necesitas para fiarte de la media.</p>
+<h3>Lecturas engañosas</h3>
+<figure>
+<svg viewBox="0 0 800 188" role="img" aria-label="La misma diferencia de 5 por ciento parece el triple al cortar el eje">
+<text x="160" y="20" text-anchor="middle">eje desde 0</text><rect x="90" y="60" width="50" height="120" fill="#9cc4f2"/><rect x="180" y="54" width="50" height="126" fill="#9cc4f2"/><text x="115" y="52" text-anchor="middle">2000</text><text x="205" y="46" text-anchor="middle">2100</text><path d="M60 180H260" stroke="#b4b4b4"/><text x="560" y="20" text-anchor="middle">eje desde 1950</text><rect x="490" y="140" width="50" height="40" fill="#f4968a"/><rect x="580" y="60" width="50" height="120" fill="#f4968a"/><text x="515" y="132" text-anchor="middle">2000</text><text x="605" y="52" text-anchor="middle">2100</text><path d="M460 180H660" stroke="#b4b4b4"/>
+</svg>
+<figcaption>Los mismos dos salarios (ejemplo nuestro): 5 % de diferencia que parece el triple al cortar el eje.</figcaption>
+</figure>
+<ul><li><b>Correlación no es causa:</b> dos series pueden moverse juntas por azar o por un tercer factor.</li><li><b>Respuesta múltiple:</b> si cada encuestado elige varias marcas, los porcentajes no suman 100 y todas pueden superar el 80 %.</li><li><b>Pruebas A/B:</b> cambia una cosa, fija el resto y exige significación antes de decidir (habitualmente p &lt; 0,05).</li></ul>
 </section>
 
 <section id="produccion">
@@ -1152,6 +1290,20 @@ git log --oneline</code></pre>
 <tr><td>Hugging Face Papers</td><td>Ver qué funciona en la práctica</td></tr>
 <tr><td>Streamlit</td><td>Paneles para enseñar un modelo</td></tr>
 <tr><td>MLflow</td><td>Seguimiento de experimentos</td></tr>
+</tbody></table></div>
+<h3>Trucos de la serie en reels</h3>
+<div class="tbl"><table>
+<thead><tr><th>Herramienta</th><th>Para qué</th></tr></thead>
+<tbody>
+<tr><td>SHAP</td><td>Explicar predicciones</td></tr>
+<tr><td>ydata-profiling</td><td>Informe exploratorio automático</td></tr>
+<tr><td>Optuna</td><td>Búsqueda bayesiana de hiperparámetros</td></tr>
+<tr><td>Weights &amp; Biases</td><td>Seguimiento de experimentos</td></tr>
+<tr><td>Polars</td><td>Tablas grandes con rapidez</td></tr>
+<tr><td>tqdm</td><td>Barra de progreso en bucles</td></tr>
+<tr><td>drawdata</td><td>Dibujar datos sintéticos</td></tr>
+<tr><td>clean-text</td><td>Limpiar texto</td></tr>
+<tr><td><a href="https://datasetsearch.research.google.com/">Google Dataset Search</a></td><td>Encontrar conjuntos de datos</td></tr>
 </tbody></table></div>
 </section>
 
@@ -1286,6 +1438,7 @@ Los ejemplos numéricos de SQL y las métricas derivadas son nuestros.</p>
 <p class="src">Publicaciones 11 a 22: <a href="https://www.instagram.com/datogami/p/DWW8D1dDd85/">11</a>, <a href="https://www.instagram.com/datogami/p/DWjCT4djWql/">12</a>, <a href="https://www.instagram.com/datogami/p/DWvu1RQDXug/">13</a>, <a href="https://www.instagram.com/datogami/p/DW6DBUUjXm_/">14</a>, <a href="https://www.instagram.com/datogami/p/DXM1pKnDRxO/">15</a>, <a href="https://www.instagram.com/datogami/p/DXUoZaAjWGY/">16</a>, <a href="https://www.instagram.com/datogami/p/DXhIi6EjfGt/">17</a>, <a href="https://www.instagram.com/datogami/p/DXpWncVjfSy/">18</a>, <a href="https://www.instagram.com/datogami/p/DX1Lej3DWw5/">19</a>, <a href="https://www.instagram.com/datogami/p/DYATrfbjVQy/">20</a>, <a href="https://www.instagram.com/datogami/p/DYKZMvXDW6X/">21</a>, <a href="https://www.instagram.com/datogami/p/DYSb1EKiFnj/">22</a>.</p>
 <p class="src">Publicaciones 23 a 59: <a href="https://www.instagram.com/datogami/p/DYc7oO1jZ-L/">23</a>, <a href="https://www.instagram.com/datogami/p/DYpTQRxDRe3/">24</a>, <a href="https://www.instagram.com/datogami/p/DZXsJzQDRoX/">26</a>, <a href="https://www.instagram.com/datogami/p/DZu3ZKSDVK5/">28</a>, <a href="https://www.instagram.com/datogami/p/DZ8cN3uDYQh/">29</a>, <a href="https://www.instagram.com/datogami/p/DaF-aNDjXi1/">30</a>, <a href="https://www.instagram.com/datogami/p/Daft5KbDQ3i/">32</a>, <a href="https://www.instagram.com/datogami/p/Da1PZ-dDQkr/">34</a>, <a href="https://www.instagram.com/datogami/p/Da-r4riDXu_/">35</a>, <a href="https://www.instagram.com/datogami/p/DbJnWmUlYzG/">36</a>, <a href="https://www.instagram.com/datogami/p/DbWGkxyFaby/">37</a>, <a href="https://www.instagram.com/datogami/p/DbgRUwSFU1L/">38</a>, <a href="https://www.instagram.com/datogami/p/DbsnoHhDf-U/">39</a>, <a href="https://www.instagram.com/datogami/p/Db5QaubjcT8/">40</a>, <a href="https://www.instagram.com/datogami/p/DcDgZqYjS2m/">41</a>, <a href="https://www.instagram.com/datogami/p/DcMAtzojT_e/">42</a>, <a href="https://www.instagram.com/datogami/p/DcWi96UDUD1/">43</a>, <a href="https://www.instagram.com/datogami/p/DcoRAnJjRJp/">44</a>, <a href="https://www.instagram.com/datogami/p/Dc5Qnb0jY8D/">45</a>, <a href="https://www.instagram.com/datogami/p/DdJ19GVjbhw/">46</a>, <a href="https://www.instagram.com/datogami/p/DdaET8kCPcc/">47</a>, <a href="https://www.instagram.com/datogami/p/DetopZRDf7m/">50</a>, <a href="https://www.instagram.com/datogami/p/De74Eq1DRa6/">51</a>, <a href="https://www.instagram.com/datogami/p/DfIQNbLjbl3/">52</a>, <a href="https://www.instagram.com/datogami/p/DfXDpVtjXLK/">53</a>, <a href="https://www.instagram.com/datogami/p/Dfk-fccDWKZ/">54</a>, <a href="https://www.instagram.com/datogami/p/DfpyhzODX75/">55</a>, <a href="https://www.instagram.com/datogami/p/DgFbr9YDale/">56</a>, <a href="https://www.instagram.com/datogami/p/DgPl7rYjYNi/">57</a>, <a href="https://www.instagram.com/datogami/p/DhaaQPRCDQx/">58</a>, <a href="https://www.instagram.com/datogami/p/Dhfj241Ddcl/">59</a>. Los gráficos y simulaciones son propios.</p>
 <p class="src">Artículos del blog de Datogami: <a href="https://datogami.com/blog/valores-faltantes-python-missingno">valores faltantes</a>, <a href="https://datogami.com/blog/csv-o-parquet">CSV o Parquet</a>, <a href="https://datogami.com/blog/que-es-un-hiperparametro">hiperparámetros</a>, <a href="https://datogami.com/blog/aprendizaje-por-atajos">atajos</a>, <a href="https://datogami.com/blog/data-drift-concept-drift-machine-learning">drift</a>, <a href="https://datogami.com/blog/guia-xgboost">XGBoost</a>, <a href="https://datogami.com/blog/que-son-los-embeddings">embeddings</a>, <a href="https://datogami.com/blog/atencion-transformers-explicada">atención</a>. La validación cruzada y la búsqueda de hiperparámetros dibujadas son esquemas nuestros.</p>
+<p class="src">También de los textos que acompañan a los <a href="https://www.instagram.com/datogami/reels/">reels de Datogami</a>.</p>
 </section>
 </div>
 <script>if (window.top !== window) document.querySelectorAll('a[target="_top"]').forEach(function (a) { a.style.display = 'none'; });</script>
